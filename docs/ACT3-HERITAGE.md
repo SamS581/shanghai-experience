@@ -1,0 +1,34 @@
+# Act 3 western bank: physical heritage geometry diagnostic v1
+
+**Not selected as production art; standalone diagnostic, not yet integrated.** Branch isolates this from the playable main. The significant change is replacing blank footprint extrusions with real recessed apertures, frames, stone relief, eaves, patterned facade axes, roofs and clock in metric world space. These genuinely have parallax. No photograph is stretched over a building. The context is not yet a faithful architectural reconstruction of each adjoining building.
+
+## Source and geometry
+
+* Shared frame: root `dot/act3-4-calibration` commit 8dbbb78; origin 31.23970 N, 121.48613 E, scene +X west / +Z north; 1 unit = 1 metre. Retained OSM footprint database extract from `reference/bund-frame.json` (OpenStreetMap contributors ODbL 1.0, https://www.openstreetmap.org/copyright). Building heights tagged estimated are not measurements. Eleven mapped footprints, without relocating them to compress the journey.
+* Fairmont Peace Hotel north (Cathay Hotel, 1929), adjoining south building (Palace Hotel, 1908): Shanghai official walking article https://www.meet-in-shanghai.net/en/news/hai-streets-a-heritagerich-stroll-from-peoples-square-to-the-bund-626016/. Reference: Legolas1024, Jan 2020, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:%E5%92%8C%E5%B9%B3%E9%A5%AD%E5%BA%97%E5%8C%97%E6%A5%BC%C2%B7%E5%8D%8E%E6%87%8B%E9%A5%AD%E5%BA%97%C2%B7%E4%B8%8A%E6%B5%B7.jpg ; DvTor8303, CC0, https://commons.wikimedia.org/wiki/File:Peace_Hotel_and_Bank_of_China_Building_Shanghai_at_night_20260417.jpg. Visual reference only; no image files copied into runtime.
+* Prior Bund project publicly committed source-calibration reports at f8b0a85278ca9989b05ca5fdde367320789114c2 (read-only), `quality-pilot-387/peace-body-1022/peace-east-body-1026-public.json` 19.1433m east chart width / 3.5–39m vertical chart; `quality-pilot-387/peace-roof-1043/peace-roof-1043-public.json` roof plane and slope. Actual prior rectified geometry reference reveals nine narrow window axes in 3 groups, eight rows, three arches; model uses that rhythm, roof eave 47.9m, 14.18m run to apex per approximate previous photo fit (62.08m physical candidate; published building heights may describe a higher total). The roof fit has **not** been independently recalibrated here, and actual height is unresolved. The east OSM edge is 19.8m. Long lane and Bank context window placements are inferred, not surveyed.
+* Customs House opened 1927, clock diameter 5.4m, 79.2m tower https://www.citynewsservice.cn/articles/shanghaidaily/news/iconic-customs-house-opens-to-public-for-urban-art-season-7kr59own and https://www.travelchinaguide.com/attraction/shanghai/bund-architecture.htm (four Doric columns / granite body). Source rectified front reference shows seven axes, classical portico and balconies. Source prior `quality-pilot-387/customs-side-672/body-679-report-public.json` model 41.1193m wide, 28.437m deep, 0.518m glazing recess. OSM east boundary is only ~36.3m; retain footprint and approximate merged east edge rather than stretch into neighbors. Clock disc 5.40m, modeled tower peak 79.2m; façade body height and width discrepancy remain subject to a fresh independent edge/pose fit.
+* CC0 Poly Haven stone/asphalt scans https://polyhaven.com/a/granite_tile_04, https://polyhaven.com/a/sandstone_blocks_04, https://polyhaven.com/a/asphalt_01; original JPEG scan source hashes documented in previous project public `public/materials/manifest.json`. This pilot reads only those CC0 WebP maps. Color derivative neutralized through grayscale + contrast 0.5 + brightness 1.24 + two-endpoint neutral tint in PIL; not an invented photographic reproduction. Metric UV uses world surface axis, 1.6m repeat; local walls are not projected from camera images. Stone source is still not an exact granite finish on all landmarks.
+
+## Geometry and render protocol
+
+`heritage-geometry.js` exports `createHeritage(scene,{texturePath,baseline})`; plain baseline uses same footprints as generic masses. Candidate batches real local solids by material (about 12 draw objects). Recesses have actual opening segments, dark backing and glazing, 3D surrounds, transoms/mullions, projected bands. Hotel copper crown uses seams. Customs uses rectangular deep central bays, four columns, 7-axis upper body and dark spandrels, balustrades, four analog clocks (18:30), cornice and stepped tower top. Context uses individually shaped mapped mass but generic repetitive windows and estimated heights, not suitable as production.
+ 
+Standalone preview:
+```bash
+npm ci
+# restore private CC0 texture archive per Drive checkpoint, extracting to private/texture/
+npx esbuild heritage-preview.js --bundle --outfile=dist/heritage.js
+python -m http.server 8789
+# open /heritage-preview.html?site=peace&eye=0&baseline=0
+# site=peace|corner|customs; eye=0|1; baseline=0|1
+node --test heritage.test.mjs
+```
+
+Actual 1024x768 WebGL screenshots are retained privately as `act3-heritage-v1-proof-grid.jpg` and originals in `act3-heritage-v1-proofs.zip`. All cameras at Y=1.65m; chosen target is above eye height to inspect complete architecture. Peace reveal eye EN(12.55,-132.594) and closer lane-adjacent camera EN(-46,-126); Customs eyes EN(12,113), (9,118). These are diagnostic camera positions, not independently surveyed accessible standing points. Lighting is deliberately cool blue-hour approximation, not final scene lighting. Ground is a simple diagnostic material plane, no claim of correct geometry or realistic paving; no water or skyline production work in this branch.
+
+## Visual gate and limitations
+
+Eye-height comparison demonstrates major increase in recognizable geometry and tangible fenestration against intentionally plain footprint masses. Actual result is still noticeably game-like: repetitive context openings, simplified Bank of China roof, overly regular edges/glazing, over-simplified lower street/doors, missing exact East Nanjing awnings/signage/street furniture, absent awnings/cars/trees, flat sky and pavement, physically implausible lack of reflected environment, sparse light/shadow detail. Do not select as final photorealistic art or make an accuracy percentage claim. Before promoting: calibrate true architectural proportions at at least three independent stations, correct roof/top/clock volume outlines, author distinct Bank of China and South Hotel elevations, true masonry material scans and nuanced metal/window material, accurate ground/street/wet reflection system, translated eye-height source comparison including actual north and south street context.
+
+Spatial constraint: Nanjing reveal at EN(12.55,-132.59), Customs center around EN(-66,120), more than 250m away; Act 3's ~240m inclusive path cannot both cover ~80m Nanjing Road and traverse this complete physical segment at 1:1. Preserve mapped reality and discuss a route threshold with the root rather than distort city scale.
