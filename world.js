@@ -1,3 +1,4 @@
+import {streetscape} from './corner.js'
 import {mansion} from './wukang.js'
 import * as T from 'three'
 import {Reflector} from 'three/examples/jsm/objects/Reflector.js'
@@ -69,12 +70,7 @@ function lantern(x,y,s){
 function street(s,n,w){
  for(let j=0;j<n;j+=4)for(let x=-w;x<w;x+=4)box(stone,x+2,-.12,s+j+2,4,.24,4)
 }
-street(-24,128,4);street(100,12,4);street(168,72,4);street(320,160,4)
-box(0x56514b,0,-.22,40,130,.2,150)
-for(let side of [-1,1]){
- for(let j=-16;j<95;j+=4)box(cream,side*4,.005,j,.22,.07,3.96)
- for(let j=-16;j<97;j+=6)box(0xece1cc,side*7,-.109,j,.1,.01,2.3)
-}
+street(100,12,4);street(168,72,4);street(320,160,4)
 gate(100);gate(177)
 mansion({box,part,mat,tex,brick,iron,pole})
 for(let i=0;i<14;i++){
@@ -95,12 +91,6 @@ const leaves=tex(512,512,g=>{
  }
 })
 const leaf=mat(0xffffff,{map:leaves,side:T.DoubleSide,alphaTest:.47}),plane=new T.PlaneGeometry()
-for(let i=0;i<15;i++){
- let h=8+rand()*12
- box([0x87644a,0xb5a490,0x956857][i%3],-50-Math.max(0,i*9-50)*.62,h/2,i*9-32,12,h,8.9)
- for(let k=2;k<h;k+=3)for(let j=-1;j<=1;j++)box(glass,-43.95-Math.max(0,i*9-50)*.62,k,i*9-32+j*2.7,.1,1.8,1.4)
- box(cream,-44-Math.max(0,i*9-50)*.62,h,i*9-32,.8,.42,9)
-}
 box(0x95836b,0,9,-23,95,18,6)
 function planeTree(x,s){
  const bark=0x756451
@@ -112,8 +102,8 @@ function planeTree(x,s){
  for(let j=0;j<18;j++)part(plane,leaf,tx+rand()*3-1.5,y+rand()*2,-z+rand()*3-1.5,1.55+rand(),1.7+rand(),1,rand()*6,rand()*2,rand()*3)
  }
 }
-for(let s=-6;s<97;s+=12){planeTree(3.55,s);if(s!==6&&s!==18)planeTree(-3.55,s+2)}
-for(let i=0;i<10;i++)box(0xf1e8d9,-4.4+i,0.015,21,.55,.035,3)
+for(let s=-6;s<97;s+=12){planeTree(3.55,s);if(s!==6&&s!==18&&s!==30)planeTree(-3.55,s+2)}
+streetscape({box,pole,oval,mat,tex,part,beam,planeTree})
 const waves=tex(256,256,(g,w,h)=>{
  const image=g.createImageData(w,h)
  for(let i=0;i<w*h;i++){
