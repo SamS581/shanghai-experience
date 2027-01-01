@@ -22,3 +22,7 @@ This record concerns the new Shanghai: Dusk to Neon project, not the earlier Bun
 ### Independent portability checkpoint 01
 
 Reused the owner's detailed CP1424 geometric east bank as a separate private, metric real-time skyline candidate. 1,024 source objects, 236,395 faces, 107 material primitives. The compressed model is 10.43 MB; eight fixed and translated view comparisons on each of three variants passed. Actual frames expose the remaining blur, blank contextual facades, vegetation and sky/water quality issues; no photorealistic acceptance. The actual prior native Blender and browser comparison is in the private Drive proof. See [portable skyline notes](PUDONG-WEB-PORT-01.md) for reproduction. Root is also coordinating an independent ferry/terminal branch and heritage workstream; preserve main throughout.
+
+### Actual night sources and material trial
+
+Five CC0 original source photos acquired/verified, three train and two whole-photo reserves. Pose fitting failed physical plausibility, so no whole-photo projection was selected. Source-color emissive material trial and actual source Citi panel applied to the metric geometry; still a visibly synthetic night scene. See [night-source register](PUDONG-NIGHT-SOURCES-01.md) and [material experiment](PUDONG-NIGHT-MATERIAL-TRIAL-01.md). This remains separate from playable main. Continue using actual whole-scene view comparisons and source-supported close-detail assets.
