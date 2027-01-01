@@ -141,3 +141,7 @@ build/pack V26 as docs/ACT34-ROAM-V26.md describes.
 V27 optional customs13=1 uses V26 and existing bank12-stone assets;
 fetch exact commit in reference/act34-v27-pins.json then run
 tools/restore_act34_v27_components.py. See docs/ACT34-ROAM-V27.md.
+V28 exact architecture is V27 plus optional root rail=v28; no new
+runtime texture files. Build as V27, bundle ESM/minify and pack via
+tools/pack_act34_roam_v28.py. Inspect docs/ACT34-ROAM-V28.md and source
+fit numeric reference; private source images not required by runtime.

@@ -1,0 +1,358 @@
+{
+  "source": "andreymaznyak / Mapillary CC BY-SA 4.0 Nov 20 2026, previous modified photo derivative from exact prior CP168 7779f081e4645951c10266661a2bc94a26ea6607; inherited original global holdouts excluded. These local holdouts were newly reserved for independent fit only.",
+  "dayMorphology": "Balon Greyjoy, 20191112 Bund walkway-2.jpg, Wikimedia Commons CC0 1.0, downloaded original SHA256 c20e63b0e746bb2f97b80fad434b79f5a85e06d2d2cd4fe874ffb1ee668f937c; source URL https://commons.wikimedia.org/wiki/File:20191112_Bund_walkway-2.jpg",
+  "rectifiedCamera": {
+    "width": 1200,
+    "height": 820,
+    "focalPx": 700,
+    "direction": "east, horizontal"
+  },
+  "lanterns": {
+    "B": {
+      "centerESY": [
+        15.39112846722798,
+        -1.708015098725382,
+        2.116305462549987
+      ],
+      "sourceRole": "two fit + reserved views",
+      "observations": [
+        {
+          "id": "1656266088674759",
+          "role": "fit",
+          "box": [
+            1067,
+            366,
+            1113,
+            424
+          ],
+          "center": [
+            1090.0,
+            395.0
+          ],
+          "cameraXYZ": [
+            8.739577450218059,
+            1.9769559730158501,
+            -6.3640878757008394
+          ],
+          "reprojectionErrorPx": 0.33505583415059415,
+          "projectedCenter": [
+            1089.9986387457575,
+            395.33505306890885
+          ],
+          "apparentWidthHeightM": [
+            0.4371019239749376,
+            0.5511285128379648
+          ]
+        },
+        {
+          "id": "1923943142310508",
+          "role": "fit",
+          "box": [
+            524,
+            371,
+            566,
+            427
+          ],
+          "center": [
+            545.0,
+            399.0
+          ],
+          "cameraXYZ": [
+            8.416779538190783,
+            2.0035251005386248,
+            -1.1600031074371913
+          ],
+          "reprojectionErrorPx": 0.3195277361859974,
+          "projectedCenter": [
+            544.9972466527151,
+            398.68048412673096
+          ],
+          "apparentWidthHeightM": [
+            0.41846093574223175,
+            0.5579479143229757
+          ]
+        },
+        {
+          "id": "1619003929977744",
+          "role": "holdout",
+          "box": [
+            755,
+            365,
+            797,
+            423
+          ],
+          "center": [
+            776.0,
+            394.0
+          ],
+          "cameraXYZ": [
+            8.597471760965615,
+            1.9607858573868187,
+            -3.4136706531154744
+          ],
+          "reprojectionErrorPx": 0.2550301925680563,
+          "projectedCenter": [
+            775.7461319722673,
+            393.9756807973727
+          ],
+          "apparentWidthHeightM": [
+            0.40761940237574185,
+            0.5629029842331673
+          ]
+        },
+        {
+          "id": "1631186428690159",
+          "role": "holdout",
+          "box": [
+            229,
+            373,
+            269,
+            431
+          ],
+          "center": [
+            249.0,
+            402.0
+          ],
+          "cameraXYZ": [
+            8.517286886665218,
+            2.0455807233153127,
+            1.704898874692823
+          ],
+          "reprojectionErrorPx": 3.5359030748755136,
+          "projectedCenter": [
+            252.444742376918,
+            402.797722076653
+          ],
+          "apparentWidthHeightM": [
+            0.3927909474607292,
+            0.5695468738180574
+          ]
+        }
+      ],
+      "meanFitSizeM": [
+        0.4277814298585847,
+        0.5545382135804703
+      ]
+    },
+    "C": {
+      "centerESY": [
+        16.1342124545154,
+        8.471475529859541,
+        2.1403672940732594
+      ],
+      "sourceRole": "two fit + reserved views",
+      "observations": [
+        {
+          "id": "1711232787134265",
+          "role": "fit",
+          "box": [
+            930,
+            376,
+            965,
+            425
+          ],
+          "center": [
+            947.5,
+            400.5
+          ],
+          "cameraXYZ": [
+            8.226599288604529,
+            2.028028435366285,
+            4.545872362841877
+          ],
+          "reprojectionErrorPx": 0.44450542938775695,
+          "projectedCenter": [
+            947.5033691276722,
+            400.05550733894256
+          ],
+          "apparentWidthHeightM": [
+            0.39538065829554353,
+            0.553532921613761
+          ]
+        },
+        {
+          "id": "1813114223314332",
+          "role": "fit",
+          "box": [
+            190,
+            374,
+            228,
+            426
+          ],
+          "center": [
+            209.0,
+            400.0
+          ],
+          "cameraXYZ": [
+            8.853964690924203,
+            2.0413850559201734,
+            12.537978323024596
+          ],
+          "reprojectionErrorPx": 0.4828131381111633,
+          "projectedCenter": [
+            209.00342300831352,
+            400.4828010038793
+          ],
+          "apparentWidthHeightM": [
+            0.3952134500235221,
+            0.5408184052953461
+          ]
+        },
+        {
+          "id": "1888609395834269",
+          "role": "holdout",
+          "box": [
+            697,
+            375,
+            732,
+            424
+          ],
+          "center": [
+            714.5,
+            399.5
+          ],
+          "cameraXYZ": [
+            8.170734846767493,
+            2.0142645120338956,
+            7.1775713768974185
+          ],
+          "reprojectionErrorPx": 0.9621213985632762,
+          "projectedCenter": [
+            713.7358515571477,
+            398.915402067349
+          ],
+          "apparentWidthHeightM": [
+            0.3981738803873953,
+            0.5574434325423535
+          ]
+        }
+      ],
+      "meanFitSizeM": [
+        0.3952970541595328,
+        0.5471756634545535
+      ]
+    },
+    "D": {
+      "centerESY": [
+        17.014521910302335,
+        19.415941038263007,
+        2.1414245051166887
+      ],
+      "sourceRole": "partial clipped fit plus one full fit and one reserved view",
+      "observations": [
+        {
+          "id": "1813114223314332",
+          "role": "fitpartial",
+          "box": [
+            1164,
+            377,
+            1200,
+            424
+          ],
+          "center": [
+            1190.0,
+            400.5
+          ],
+          "cameraXYZ": [
+            8.853964690924203,
+            2.0413850559201734,
+            12.537978323024596
+          ],
+          "reprojectionErrorPx": 0.9189664404592401,
+          "projectedCenter": [
+            1189.981023505865,
+            401.4187704889474
+          ],
+          "apparentWidthHeightM": [
+            0.4196857998537325,
+            0.5479231275868175
+          ]
+        },
+        {
+          "id": "1665430238660150",
+          "role": "fit",
+          "box": [
+            797,
+            368,
+            841,
+            429
+          ],
+          "center": [
+            819.0,
+            398.5
+          ],
+          "cameraXYZ": [
+            10.892925703554656,
+            2.030143900130909,
+            17.50063752345359
+          ],
+          "reprojectionErrorPx": 1.224929744702737,
+          "projectedCenter": [
+            819.0135407638875,
+            397.2751450995441
+          ],
+          "apparentWidthHeightM": [
+            0.3847860472812827,
+            0.5334533837308691
+          ]
+        },
+        {
+          "id": "1224135073272502",
+          "role": "holdout",
+          "box": [
+            1015,
+            374,
+            1055,
+            430
+          ],
+          "center": [
+            1035.0,
+            402.0
+          ],
+          "cameraXYZ": [
+            10.10686000275265,
+            2.0677019063972217,
+            15.09171257479219
+          ],
+          "reprojectionErrorPx": 3.2466719795326884,
+          "projectedCenter": [
+            1038.2032538566018,
+            402.5291915275667
+          ],
+          "apparentWidthHeightM": [
+            0.39472353757426765,
+            0.5526129526039748
+          ]
+        }
+      ],
+      "meanFitSizeM": [
+        0.3847860472812827,
+        0.5334533837308691
+      ]
+    },
+    "A": {
+      "centerESY": [
+        14.55094598375202,
+        -12.458200376530783,
+        2.0768995311902922
+      ],
+      "sourceRole": "single ray inferred along fitted centerline; no holdout",
+      "observations": [
+        {
+          "id": "1148021491293071",
+          "role": "inference",
+          "center": [
+            222,
+            400.5
+          ],
+          "cameraXYZ": [
+            8.704683072138469,
+            1.997557391675537,
+            -9.301218404259465
+          ]
+        }
+      ]
+    }
+  },
+  "limits": "A single view inferred; B/C independent fit+reserved holdouts, D partial clipped fit. Geographic east coordinate and absolute vertical datum of old promenade not applied to current authored deck; only longitudinal center positions and measured relative approximate lamp envelope used locally. Glow spreads apparent width; use daylight morphology for cap, frame and pole. No exact pier dimensions inferred."
+}

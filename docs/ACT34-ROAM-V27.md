@@ -27,3 +27,21 @@ versions and pack tools/pack_act34_roam_v27.py. Optional
 customsFront, customsNorth, customsSouth diagnostic stations share
 the exact joined worker cameras. Use customs13=1, bank12=1, wash12=1
 with earlier V26 flags. Compare same exact camera and visibility states.
+
+## Root actual validation
+
+Root V26/V27 complete-scene trial reached both native boots and captured a
+baseline frame, but candidate full draw exceeded a bounded 240s timeout.
+Do not infer a complete-screen validation. Repeated with a fixed west-only
+visibility scope (both modes: no river/east/south/actors/local probe) and
+identical three 1.65m eye cameras at [20,114], [12,90], [23,138].
+All six actual frames passed, zero browser/failed/external requests.
+Native 3672 connector, 1641 terminal and 162 Nanjing probes passed in
+both; bank12 remains enabled; Customs enabled and mode setter active.
+Compared to the previous dark overlapping corner blocks, the candidate
+reveals the whole facade, illuminated clock and recessed portico profile.
+No.14 articulation is clearly improved. The image remains rather flat
+and synthetic; some facade details have speckled/aliasing edges. Changes
+in >8 RGB levels are 25.56%, 31.46%, 20.63%, not a realism metric.
+No promotion to main or photorealism selection. Reproduce with
+tools/verify_act34_v27_customs.py --scoped-west --views three.

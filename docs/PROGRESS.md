@@ -401,3 +401,14 @@ passed, native 1.65m, 41 authored seconds, exact 2463 wake domain frames
 with zero invalid, no browser/failed/external requests. Earlier glowing
 detached V is replaced by a connected, cloudy actual water wake; ambient
 river remains coarse and not near-lifelike. Scope excludes both city banks.
+
+V27 root six matched actual 1.65m scoped west frames passed, zero
+browser/network errors and native 3672 connector+1641 terminal+162
+Nanjing probes. Full candidate draw timed out; no full-scene claim.
+Customs and No.14 now have recognizably source-informed geometry and
+light clock/portico, overlapping dark context blocks removed; still
+visibly synthetic. V28 optional reference-informed rail and lamps
+compiled: two central independently triangulated lantern centers and
+two separately labelled partial/inferred centers, slanted black supports,
+six bars, real frosted lantern profile, rounded caps, stone piers,
+preserved mapped deck envelope. Actual rail comparison pending.
