@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';import * as T from 'three';import {mergeGeometries} from 'three/examples/jsm/utils/BufferGeometryUtils.js';import {addStaticContextBatches} from './static-context-batches.js';
+for(const indexed of [true,false]){
+ const shapes=[-150,0,150].map(z=>new T.BoxGeometry(20,40,20).translate(0,20,z));let g=mergeGeometries(shapes,false);if(!indexed)g=g.toNonIndexed();
+ let parent=new T.Group();parent.position.set(13,0,7);const m=new T.Mesh(g,new T.MeshStandardMaterial());m.position.set(5,0,8);m.rotation.y=.06;m.castShadow=true;m.receiveShadow=true;parent.add(m);parent.updateMatrixWorld(true);
+ let test=addStaticContextBatches([parent],{cellM:96,minTriangles:1,minSpan:20,nativeAudit:true,axis:'z',enabled:false});assert.equal(test.entries.length,1);let x=test.entries[0];assert.equal(x.audit.sourceTriangles,36);assert.equal(x.audit.exactBatchIndexValues,indexed?108:0);assert.equal(x.batch.material,m.material);assert.ok(x.batch.castShadow&&x.batch.receiveShadow);
+ const p=m.localToWorld(new T.Vector3(0,80,150));const ray=new T.Raycaster(p,new T.Vector3(0,-1,0));const a=ray.intersectObject(parent,true);assert.ok(a.length);
+ test.setEnabled(true);const b=ray.intersectObject(parent,true);assert.deepEqual(a.map(h=>[h.object.uuid,h.distance,h.faceIndex,...h.point.toArray()]),b.map(h=>[h.object.uuid,h.distance,h.faceIndex,...h.point.toArray()]));test.dispose();assert.equal(m.visible,true);assert.equal(parent.children.length,1);
+}
+let parent=new T.Group();let g=mergeGeometries([-150,150].map(z=>new T.BoxGeometry(20,40,20).translate(0,20,z)));let m=new T.Mesh(g,new T.MeshStandardMaterial({transparent:true}));parent.add(m);assert.equal(addStaticContextBatches([parent],{nativeAudit:true,minTriangles:1}).entries.length,0);m.material.transparent=false;m.material.onBeforeCompile=()=>{};assert.equal(addStaticContextBatches([parent],{nativeAudit:true,minTriangles:1}).entries.length,0);
+console.log('PASS indexed/non-indexed exact corner and ray identity, transform/shadows, unsupported and custom/transparent exclusions');

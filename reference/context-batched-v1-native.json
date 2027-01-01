@@ -1,0 +1,153 @@
+{
+  "prior": {
+    "enabled": false,
+    "supported": false,
+    "nativeAudit": true,
+    "axis": "xz",
+    "cellM": 96,
+    "minTriangles": 12000,
+    "minSpan": 110,
+    "sourceMeshes": 11,
+    "skipped": [
+      {
+        "reason": "ineligible material/geometry/object"
+      },
+      {
+        "reason": "ineligible material/geometry/object"
+      },
+      {
+        "reason": "ineligible material/geometry/object"
+      },
+      {
+        "reason": "ineligible material/geometry/object"
+      },
+      {
+        "reason": "ineligible material/geometry/object"
+      },
+      {
+        "reason": "ineligible material/geometry/object"
+      },
+      {
+        "reason": "ineligible material/geometry/object"
+      },
+      {
+        "reason": "ineligible material/geometry/object"
+      },
+      {
+        "reason": "ineligible material/geometry/object"
+      },
+      {
+        "reason": "ineligible material/geometry/object"
+      },
+      {
+        "reason": "ineligible material/geometry/object"
+      }
+    ],
+    "additionalGeometryBytes": 57654528,
+    "sourceTriangles": 600568,
+    "chunks": 224,
+    "triangleCornerSamples": 1801704,
+    "exactAttributeValues": 14413632,
+    "sourceVertexCount": 1801704,
+    "chunkVertexCount": 1801704,
+    "batchedMeshes": 11,
+    "exactBatchAttributeValues": 14413632,
+    "exactBatchIndexValues": 0,
+    "batchBytes": 57654528,
+    "sourceBytes": 57654528,
+    "scope": "Southern/context visual-only exact triangle partition. No LOD or deletion; native original remains sole ray target."
+  },
+  "raySamples": 208,
+  "rayHits": 132,
+  "exactRayIdentity": true,
+  "frames": [
+    {
+      "s": 285,
+      "e": 20,
+      "heading": 0,
+      "origTriangles": 448498,
+      "batchedTriangles": 1737,
+      "originalCalls": 7,
+      "multiDrawApiCalls": 4,
+      "fallbackDrawCalls": 4,
+      "triangleReduction": 0.996127073030426
+    },
+    {
+      "s": 285,
+      "e": 20,
+      "heading": 180,
+      "origTriangles": 600568,
+      "batchedTriangles": 600002,
+      "originalCalls": 11,
+      "multiDrawApiCalls": 11,
+      "fallbackDrawCalls": 220,
+      "triangleReduction": 0.0009424411557059642
+    },
+    {
+      "s": 450,
+      "e": 10,
+      "heading": 90,
+      "origTriangles": 448498,
+      "batchedTriangles": 117667,
+      "originalCalls": 7,
+      "multiDrawApiCalls": 8,
+      "fallbackDrawCalls": 19,
+      "triangleReduction": 0.7376420853604698
+    },
+    {
+      "s": 600,
+      "e": 10,
+      "heading": 270,
+      "origTriangles": 600568,
+      "batchedTriangles": 331552,
+      "originalCalls": 11,
+      "multiDrawApiCalls": 11,
+      "fallbackDrawCalls": 90,
+      "triangleReduction": 0.4479359539635811
+    },
+    {
+      "s": 805,
+      "e": 20,
+      "heading": 0,
+      "origTriangles": 600568,
+      "batchedTriangles": 446006,
+      "originalCalls": 11,
+      "multiDrawApiCalls": 11,
+      "fallbackDrawCalls": 89,
+      "triangleReduction": 0.257359699484488
+    },
+    {
+      "s": 805,
+      "e": 20,
+      "heading": 180,
+      "origTriangles": 185648,
+      "batchedTriangles": 78845,
+      "originalCalls": 4,
+      "multiDrawApiCalls": 4,
+      "fallbackDrawCalls": 54,
+      "triangleReduction": 0.5752984142032234
+    },
+    {
+      "s": 1000,
+      "e": 10,
+      "heading": 90,
+      "origTriangles": 185648,
+      "batchedTriangles": 41884,
+      "originalCalls": 4,
+      "multiDrawApiCalls": 4,
+      "fallbackDrawCalls": 48,
+      "triangleReduction": 0.774390243902439
+    },
+    {
+      "s": 1150,
+      "e": 30,
+      "heading": 270,
+      "origTriangles": 185648,
+      "batchedTriangles": 101600,
+      "originalCalls": 4,
+      "multiDrawApiCalls": 4,
+      "fallbackDrawCalls": 71,
+      "triangleReduction": 0.4527277428251314
+    }
+  ]
+}
