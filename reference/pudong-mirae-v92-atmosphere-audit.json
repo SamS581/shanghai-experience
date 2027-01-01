@@ -1,0 +1,55 @@
+{
+  "kind": "CPU analytical proposal, no new renderer",
+  "camera": [
+    12.455528914039204,
+    1.1980082645813284,
+    -253.79172499968766
+  ],
+  "projectionDepthM": [
+    937.6071958576847,
+    985.8158762938533,
+    1023.5559384870136
+  ],
+  "referenceFogFactor": 0.054439662479496054,
+  "fogLinear": [
+    0.34191442489801843,
+    0.4735314961384573,
+    0.5840784178830671
+  ],
+  "sourceRGB": [
+    72,
+    86,
+    100
+  ],
+  "targetRadiance": [
+    0.0697345434619031,
+    0.09053053137316343,
+    0.11465791150878145
+  ],
+  "predictedDoubleFogRGB": [
+    83.51617440046036,
+    99.5270412634828,
+    114.12572833247646
+  ],
+  "minimumFogRGB": [
+    21.500562385121313,
+    29.40116893145679,
+    35.31406273656203
+  ],
+  "unfoggedTargetRadiance": [
+    0.054064067141009337,
+    0.06847964532836692,
+    0.08763150937036043
+  ],
+  "refoggedRGB": [
+    72.00000007259565,
+    86.00000037784255,
+    99.99999992235006
+  ],
+  "actualMedianRGB": [
+    99,
+    114,
+    129
+  ],
+  "note": "Linear composer intermediate fog model; no bloom contribution or residual physical outgoingLight included. Source camera conditional, no independent metric. V9.2 actual additionally receives residual physical contribution; current shader uses source weight below 1. Future correction must preserve distance-dependent runtime fog, use source-derived reference de-fogging before blend, and independently assess physical residual."
+}
