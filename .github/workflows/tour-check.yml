@@ -1,0 +1,55 @@
+name: Tour checkpoint
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/tour-check.yml'
+      - 'docs/checkpoint.txt'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install build and browser tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y imagemagick fonts-noto-cjk
+          python -m pip install playwright==1.51.0
+          python -m playwright install --with-deps chromium
+          python - <<'PY' >> "$GITHUB_ENV"
+          from playwright.sync_api import sync_playwright
+          with sync_playwright() as pw:
+              print("CHROME="+pw.chromium.executable_path)
+          PY
+      - name: Build and verify
+        run: |
+          npm ci
+          npm test
+          npm run build
+          python pack.py
+          python smoke.py
+          python verify.py --corner
+          python verify.py --shops
+          python verify.py
+          sha256sum dist/Shanghai-Dusk-to-Neon.html
+      - name: Retain checkpoint for review
+        uses: actions/upload-artifact@v4
+        with:
+          name: shanghai-browser-review
+          path: |
+            dist/Shanghai-Dusk-to-Neon.html
+            review/*.jpg
+          retention-days: 7
+          if-no-files-found: error
