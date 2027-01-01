@@ -1,0 +1,553 @@
+{
+  "variants": {
+    "jpeg": {
+      "kind": "jpeg",
+      "meshes": 107,
+      "triangles": 255894,
+      "materialCount": 107,
+      "sourceMaterialNames": [
+        "Aurora curved gold glass",
+        "BOC upper glazing",
+        "East corner silver glazing",
+        "East wing vertical glass study",
+        "IFC photographic upper glass trial",
+        "IFC photographic upper glass trial.001",
+        "IFC photographic upper glass trial.002",
+        "Mirae curved glass upper trial",
+        "Museum framed river window",
+        "Northern bank observed surfaces",
+        "Pearl observed lattice",
+        "River hotel bays",
+        "Southern bank residential glazing"
+      ],
+      "texture": {
+        "name": "4236",
+        "width": 5712,
+        "height": 4284,
+        "isCompressedTexture": false,
+        "format": 1023,
+        "formatName": "RGBAFormat",
+        "colorSpace": "srgb",
+        "flipY": false,
+        "mipmaps": [],
+        "uploadedCompressedPayloadBytes": 0,
+        "internalFormat": null,
+        "mapping": 300,
+        "wrapS": 1000,
+        "wrapT": 1000,
+        "minFilter": 1008,
+        "magFilter": 1006
+      },
+      "decodeMs": 2254.6999999999534,
+      "views": [
+        {
+          "view": "day",
+          "position": [
+            0,
+            1.65,
+            -320
+          ],
+          "quaternion": [
+            0.0578461131467561,
+            0.6735075884724151,
+            -0.05300619677211182,
+            0.7350045568346096
+          ],
+          "fov": 42,
+          "triangles": 255879,
+          "calls": 107
+        },
+        {
+          "view": "night",
+          "position": [
+            -715.8887890480179,
+            1.65,
+            -1165.3778812498106
+          ],
+          "quaternion": [
+            0.028755354831939316,
+            0.9275494011310883,
+            -0.07299972103317597,
+            0.36537142575593834
+          ],
+          "fov": 42,
+          "triangles": 239680,
+          "calls": 73
+        },
+        {
+          "view": "grazing",
+          "position": [
+            -858.7045796361077,
+            130,
+            -700.6790247529232
+          ],
+          "quaternion": [
+            0,
+            0.2947043520220024,
+            0,
+            0.9555884809368997
+          ],
+          "fov": 36,
+          "triangles": 127908,
+          "calls": 30
+        },
+        {
+          "view": "crop",
+          "sourceRect": [
+            3730,
+            2250,
+            3930,
+            2440
+          ]
+        }
+      ]
+    },
+    "uastc": {
+      "kind": "uastc",
+      "meshes": 107,
+      "triangles": 255894,
+      "materialCount": 107,
+      "sourceMaterialNames": [
+        "Aurora curved gold glass",
+        "BOC upper glazing",
+        "East corner silver glazing",
+        "East wing vertical glass study",
+        "IFC photographic upper glass trial",
+        "IFC photographic upper glass trial.001",
+        "IFC photographic upper glass trial.002",
+        "Mirae curved glass upper trial",
+        "Museum framed river window",
+        "Northern bank observed surfaces",
+        "Pearl observed lattice",
+        "River hotel bays",
+        "Southern bank residential glazing"
+      ],
+      "texture": {
+        "name": "4236",
+        "width": 5712,
+        "height": 4284,
+        "isCompressedTexture": true,
+        "format": 36492,
+        "formatName": "RGBA_BPTC_Format",
+        "colorSpace": "srgb",
+        "flipY": false,
+        "mipmaps": [
+          {
+            "width": 5712,
+            "height": 4284,
+            "bytes": 24470208
+          },
+          {
+            "width": 2856,
+            "height": 2142,
+            "bytes": 6123264
+          },
+          {
+            "width": 1428,
+            "height": 1071,
+            "bytes": 1530816
+          },
+          {
+            "width": 714,
+            "height": 535,
+            "bytes": 383776
+          },
+          {
+            "width": 357,
+            "height": 267,
+            "bytes": 96480
+          },
+          {
+            "width": 178,
+            "height": 133,
+            "bytes": 24480
+          },
+          {
+            "width": 89,
+            "height": 66,
+            "bytes": 6256
+          },
+          {
+            "width": 44,
+            "height": 33,
+            "bytes": 1584
+          },
+          {
+            "width": 22,
+            "height": 16,
+            "bytes": 384
+          },
+          {
+            "width": 11,
+            "height": 8,
+            "bytes": 96
+          },
+          {
+            "width": 5,
+            "height": 4,
+            "bytes": 32
+          },
+          {
+            "width": 2,
+            "height": 2,
+            "bytes": 16
+          },
+          {
+            "width": 1,
+            "height": 1,
+            "bytes": 16
+          }
+        ],
+        "uploadedCompressedPayloadBytes": 32637408,
+        "internalFormat": null,
+        "mapping": 300,
+        "wrapS": 1000,
+        "wrapT": 1000,
+        "minFilter": 1008,
+        "magFilter": 1006
+      },
+      "decodeMs": 2265.3000000000466,
+      "views": [
+        {
+          "view": "day",
+          "position": [
+            0,
+            1.65,
+            -320
+          ],
+          "quaternion": [
+            0.0578461131467561,
+            0.6735075884724151,
+            -0.05300619677211182,
+            0.7350045568346096
+          ],
+          "fov": 42,
+          "triangles": 255879,
+          "calls": 107
+        },
+        {
+          "view": "night",
+          "position": [
+            -715.8887890480179,
+            1.65,
+            -1165.3778812498106
+          ],
+          "quaternion": [
+            0.028755354831939316,
+            0.9275494011310883,
+            -0.07299972103317597,
+            0.36537142575593834
+          ],
+          "fov": 42,
+          "triangles": 239680,
+          "calls": 73
+        },
+        {
+          "view": "grazing",
+          "position": [
+            -858.7045796361077,
+            130,
+            -700.6790247529232
+          ],
+          "quaternion": [
+            0,
+            0.2947043520220024,
+            0,
+            0.9555884809368997
+          ],
+          "fov": 36,
+          "triangles": 127908,
+          "calls": 30
+        },
+        {
+          "view": "crop",
+          "sourceRect": [
+            3730,
+            2250,
+            3930,
+            2440
+          ]
+        }
+      ]
+    },
+    "etc1s": {
+      "kind": "etc1s",
+      "meshes": 107,
+      "triangles": 255894,
+      "materialCount": 107,
+      "sourceMaterialNames": [
+        "Aurora curved gold glass",
+        "BOC upper glazing",
+        "East corner silver glazing",
+        "East wing vertical glass study",
+        "IFC photographic upper glass trial",
+        "IFC photographic upper glass trial.001",
+        "IFC photographic upper glass trial.002",
+        "Mirae curved glass upper trial",
+        "Museum framed river window",
+        "Northern bank observed surfaces",
+        "Pearl observed lattice",
+        "River hotel bays",
+        "Southern bank residential glazing"
+      ],
+      "texture": {
+        "name": "4236",
+        "width": 5712,
+        "height": 4284,
+        "isCompressedTexture": true,
+        "format": 36492,
+        "formatName": "RGBA_BPTC_Format",
+        "colorSpace": "srgb",
+        "flipY": false,
+        "mipmaps": [
+          {
+            "width": 5712,
+            "height": 4284,
+            "bytes": 24470208
+          },
+          {
+            "width": 2856,
+            "height": 2142,
+            "bytes": 6123264
+          },
+          {
+            "width": 1428,
+            "height": 1071,
+            "bytes": 1530816
+          },
+          {
+            "width": 714,
+            "height": 535,
+            "bytes": 383776
+          },
+          {
+            "width": 357,
+            "height": 267,
+            "bytes": 96480
+          },
+          {
+            "width": 178,
+            "height": 133,
+            "bytes": 24480
+          },
+          {
+            "width": 89,
+            "height": 66,
+            "bytes": 6256
+          },
+          {
+            "width": 44,
+            "height": 33,
+            "bytes": 1584
+          },
+          {
+            "width": 22,
+            "height": 16,
+            "bytes": 384
+          },
+          {
+            "width": 11,
+            "height": 8,
+            "bytes": 96
+          },
+          {
+            "width": 5,
+            "height": 4,
+            "bytes": 32
+          },
+          {
+            "width": 2,
+            "height": 2,
+            "bytes": 16
+          },
+          {
+            "width": 1,
+            "height": 1,
+            "bytes": 16
+          }
+        ],
+        "uploadedCompressedPayloadBytes": 32637408,
+        "internalFormat": null,
+        "mapping": 300,
+        "wrapS": 1000,
+        "wrapT": 1000,
+        "minFilter": 1008,
+        "magFilter": 1006
+      },
+      "decodeMs": 753.4000000001397,
+      "views": [
+        {
+          "view": "day",
+          "position": [
+            0,
+            1.65,
+            -320
+          ],
+          "quaternion": [
+            0.0578461131467561,
+            0.6735075884724151,
+            -0.05300619677211182,
+            0.7350045568346096
+          ],
+          "fov": 42,
+          "triangles": 255879,
+          "calls": 107
+        },
+        {
+          "view": "night",
+          "position": [
+            -715.8887890480179,
+            1.65,
+            -1165.3778812498106
+          ],
+          "quaternion": [
+            0.028755354831939316,
+            0.9275494011310883,
+            -0.07299972103317597,
+            0.36537142575593834
+          ],
+          "fov": 42,
+          "triangles": 239680,
+          "calls": 73
+        },
+        {
+          "view": "grazing",
+          "position": [
+            -858.7045796361077,
+            130,
+            -700.6790247529232
+          ],
+          "quaternion": [
+            0,
+            0.2947043520220024,
+            0,
+            0.9555884809368997
+          ],
+          "fov": 36,
+          "triangles": 127908,
+          "calls": 30
+        },
+        {
+          "view": "crop",
+          "sourceRect": [
+            3730,
+            2250,
+            3930,
+            2440
+          ]
+        }
+      ]
+    }
+  },
+  "revision": "188",
+  "decoderSingleton": true,
+  "glRenderer": "WebKit WebGL",
+  "extensions": [
+    "EXT_clip_control",
+    "EXT_color_buffer_float",
+    "EXT_color_buffer_half_float",
+    "EXT_conservative_depth",
+    "EXT_depth_clamp",
+    "EXT_disjoint_timer_query_webgl2",
+    "EXT_float_blend",
+    "EXT_polygon_offset_clamp",
+    "EXT_texture_compression_bptc",
+    "EXT_texture_compression_rgtc",
+    "EXT_texture_filter_anisotropic",
+    "EXT_texture_mirror_clamp_to_edge",
+    "NV_shader_noperspective_interpolation",
+    "OES_draw_buffers_indexed",
+    "OES_sample_variables",
+    "OES_shader_multisample_interpolation",
+    "OES_texture_float_linear",
+    "OVR_multiview2",
+    "WEBGL_clip_cull_distance",
+    "WEBGL_compressed_texture_astc",
+    "WEBGL_compressed_texture_etc",
+    "WEBGL_compressed_texture_etc1",
+    "WEBGL_compressed_texture_s3tc",
+    "WEBGL_compressed_texture_s3tc_srgb",
+    "WEBGL_debug_renderer_info",
+    "WEBGL_debug_shaders",
+    "WEBGL_lose_context",
+    "WEBGL_multi_draw",
+    "WEBGL_polygon_mode",
+    "WEBGL_shader_pixel_local_storage",
+    "WEBGL_stencil_texturing"
+  ],
+  "decoderRoot": "/foundation/repo/dist/app/decoders/",
+  "browser": {
+    "errors": [],
+    "failed": [],
+    "external": [],
+    "warnings": []
+  },
+  "actualFramebufferComparison": {
+    "day": {
+      "uastc": {
+        "rgbMAECode": 0.13164583333333332,
+        "rgbPSNRdB": 51.042198645139166,
+        "pixelFractionMaxChannelAbove8": 0.0016025,
+        "p99ChannelError": 3.0,
+        "maximumChannelError": 28
+      },
+      "etc1s": {
+        "rgbMAECode": 0.23207,
+        "rgbPSNRdB": 47.257243388743404,
+        "pixelFractionMaxChannelAbove8": 0.00553,
+        "p99ChannelError": 5.0,
+        "maximumChannelError": 36
+      }
+    },
+    "night": {
+      "uastc": {
+        "rgbMAECode": 0.359105,
+        "rgbPSNRdB": 47.529121791026874,
+        "pixelFractionMaxChannelAbove8": 0.002055,
+        "p99ChannelError": 5.0,
+        "maximumChannelError": 41
+      },
+      "etc1s": {
+        "rgbMAECode": 1.0800891666666668,
+        "rgbPSNRdB": 38.79708115552185,
+        "pixelFractionMaxChannelAbove8": 0.046075,
+        "p99ChannelError": 13.0,
+        "maximumChannelError": 51
+      }
+    },
+    "grazing": {
+      "uastc": {
+        "rgbMAECode": 0.338105,
+        "rgbPSNRdB": 51.77869809532613,
+        "pixelFractionMaxChannelAbove8": 7.5e-06,
+        "p99ChannelError": 2.0,
+        "maximumChannelError": 9
+      },
+      "etc1s": {
+        "rgbMAECode": 1.751325,
+        "rgbPSNRdB": 39.507254291449186,
+        "pixelFractionMaxChannelAbove8": 0.015775,
+        "p99ChannelError": 8.0,
+        "maximumChannelError": 26
+      }
+    },
+    "crop": {
+      "uastc": {
+        "rgbMAECode": 0.39453916666666666,
+        "rgbPSNRdB": 51.895390539261456,
+        "pixelFractionMaxChannelAbove8": 0.0,
+        "p99ChannelError": 2.0,
+        "maximumChannelError": 7
+      },
+      "etc1s": {
+        "rgbMAECode": 1.6718675,
+        "rgbPSNRdB": 41.25078941607584,
+        "pixelFractionMaxChannelAbove8": 0.0022775,
+        "p99ChannelError": 6.0,
+        "maximumChannelError": 22
+      }
+    }
+  },
+  "actualGPUCompressedMipPayloadReductionVsEstimatedOriginalRGBA": 0.7499119871616196,
+  "recommendation": "UASTC q2 optional preferred high-fidelity streamed artifact; ETC1S q255 loses visible fine source and night detail; both select BC7 on this tested runtime. No integrated/root default selection. SwiftShader proof not hardware FPS or measured VRAM residence."
+}

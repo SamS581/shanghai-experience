@@ -1,0 +1,96 @@
+{
+  "sourceSHA256": "a3c29347970faf48d121c514bfab4d743d3d829bb1169a1a5a29db8d1e2651d2",
+  "decodedSHA256": "954d6b925dd118c3d48dc3cfb07bf9a4dec85fccb44d87390cd6bf1775b0d5ea",
+  "dimensions": [
+    5712,
+    4284
+  ],
+  "sourceICC": "Display P3",
+  "comparison": "encoded numeric RGB, orientation same; no P3 gamut conversion. Khronos rgba8 CPU transcode, not actual GPU compressed target.",
+  "regions": {
+    "full": {
+      "rect": [
+        0,
+        0,
+        5712,
+        4284
+      ],
+      "pixels": 24470208,
+      "rgbMAECode": 2.0844928657737607,
+      "rgbPSNRdB": 38.54826652596236,
+      "luminanceSSIM8x8": 0.9786415808133492,
+      "signedMeanRGBBiasCode": [
+        -0.4129015985479159,
+        0.12984278678791777,
+        -0.19287142961759868
+      ],
+      "pixelFractionMaxChannelAbove8": 0.031242317188313235,
+      "pixelFractionMaxChannelAbove16": 0.002842149931868172,
+      "p95ChannelAbsoluteError": 6,
+      "p99ChannelAbsoluteError": 10
+    },
+    "miraeKnownSourceCrop": {
+      "rect": [
+        3700,
+        2140,
+        3980,
+        2810
+      ],
+      "pixels": 187600,
+      "rgbMAECode": 2.296865671641791,
+      "rgbPSNRdB": 37.96949622685821,
+      "luminanceSSIM8x8": 0.9693284809095805,
+      "signedMeanRGBBiasCode": [
+        -0.6845788912579958,
+        0.24497867803837953,
+        -0.22878997867803838
+      ],
+      "pixelFractionMaxChannelAbove8": 0.03227078891257996,
+      "pixelFractionMaxChannelAbove16": 0.003800639658848614,
+      "p95ChannelAbsoluteError": 6,
+      "p99ChannelAbsoluteError": 11
+    },
+    "centralSkylineContext": {
+      "rect": [
+        2800,
+        1850,
+        4550,
+        2850
+      ],
+      "pixels": 1750000,
+      "rgbMAECode": 2.4368893333333332,
+      "rgbPSNRdB": 37.09070917411098,
+      "luminanceSSIM8x8": 0.9727704207577055,
+      "signedMeanRGBBiasCode": [
+        -0.32286514285714285,
+        0.08676457142857143,
+        -0.09933428571428571
+      ],
+      "pixelFractionMaxChannelAbove8": 0.05095485714285714,
+      "pixelFractionMaxChannelAbove16": 0.007109142857142857,
+      "p95ChannelAbsoluteError": 7,
+      "p99ChannelAbsoluteError": 13
+    },
+    "fineFacadeCrop": {
+      "rect": [
+        3730,
+        2250,
+        3930,
+        2440
+      ],
+      "pixels": 38000,
+      "rgbMAECode": 1.9527982456140351,
+      "rgbPSNRdB": 40.02589032278246,
+      "luminanceSSIM8x8": 0.9672824831274125,
+      "signedMeanRGBBiasCode": [
+        -0.869,
+        0.25357894736842107,
+        0.5304473684210527
+      ],
+      "pixelFractionMaxChannelAbove8": 0.006631578947368421,
+      "pixelFractionMaxChannelAbove16": 0.00018421052631578948,
+      "p95ChannelAbsoluteError": 5,
+      "p99ChannelAbsoluteError": 7
+    }
+  }
+}

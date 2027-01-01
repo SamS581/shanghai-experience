@@ -1,0 +1,137 @@
+{
+  "originalGLBSHA256": "71679a273d76b28579a76ca2bfc6210081ef79c0393b024e551892ec0791a4ef",
+  "originalImageSHA256": "a3c29347970faf48d121c514bfab4d743d3d829bb1169a1a5a29db8d1e2651d2",
+  "originalGLBBytes": 9795672,
+  "originalImageBytes": 6939478,
+  "replacementKTX2SHA256": "a29725ca9116f344044ea4012ca2bd7951bc195c622be8ce86ddd85c2e8940de",
+  "replacementKTX2Bytes": 3435736,
+  "derivedGLBSHA256": "51e2d603b017efafedf63548753b58463d90c554cdf078679b2c8431fb2c734a",
+  "derivedGLBBytes": 6292008,
+  "dimensions": [
+    5712,
+    4284
+  ],
+  "mipLevels": 13,
+  "ktxSupercompressionScheme": 1,
+  "sourceImageIndex": 3,
+  "sourceTextureIndex": 3,
+  "targetBufferView": 3,
+  "materialReferences": [
+    {
+      "index": 5,
+      "name": "BOC upper glazing",
+      "slots": [
+        "baseColor",
+        "emissive"
+      ]
+    },
+    {
+      "index": 11,
+      "name": "IFC photographic upper glass trial.002",
+      "slots": [
+        "baseColor",
+        "emissive"
+      ]
+    },
+    {
+      "index": 24,
+      "name": "Northern bank observed surfaces",
+      "slots": [
+        "baseColor",
+        "emissive"
+      ]
+    },
+    {
+      "index": 31,
+      "name": "IFC photographic upper glass trial",
+      "slots": [
+        "baseColor",
+        "emissive"
+      ]
+    },
+    {
+      "index": 33,
+      "name": "Aurora curved gold glass",
+      "slots": [
+        "baseColor",
+        "emissive"
+      ]
+    },
+    {
+      "index": 42,
+      "name": "River hotel bays",
+      "slots": [
+        "baseColor",
+        "emissive"
+      ]
+    },
+    {
+      "index": 43,
+      "name": "East wing vertical glass study",
+      "slots": [
+        "baseColor",
+        "emissive"
+      ]
+    },
+    {
+      "index": 45,
+      "name": "Mirae curved glass upper trial",
+      "slots": [
+        "baseColor",
+        "emissive"
+      ]
+    },
+    {
+      "index": 48,
+      "name": "East corner silver glazing",
+      "slots": [
+        "baseColor",
+        "emissive"
+      ]
+    },
+    {
+      "index": 49,
+      "name": "Museum framed river window",
+      "slots": [
+        "baseColor",
+        "emissive"
+      ]
+    },
+    {
+      "index": 52,
+      "name": "Southern bank residential glazing",
+      "slots": [
+        "baseColor",
+        "emissive"
+      ]
+    },
+    {
+      "index": 77,
+      "name": "IFC photographic upper glass trial.001",
+      "slots": [
+        "baseColor",
+        "emissive"
+      ]
+    },
+    {
+      "index": 98,
+      "name": "Pearl observed lattice",
+      "slots": [
+        "baseColor",
+        "emissive"
+      ]
+    }
+  ],
+  "rawOtherBufferViewsExact": 63,
+  "rawOtherBufferViewBytesExact": 10599,
+  "compressedMeshoptBufferViewsExact": 358,
+  "compressedMeshoptBytesExact": 2655512,
+  "allOtherJSONSemanticsExact": true,
+  "exactBeforeAfterBinPayload": true,
+  "estimatedMipBytes": {
+    "RGBA8": 130503688,
+    "BC7_or_ASTC4x4_or_ETC2RGBA": 32637408,
+    "ETC1_or_ETC2RGB_or_BC1": 16318704
+  },
+  "note": "Only image3 replacement; actual transcoded format and resident allocation vary by device. No GPU resident memory claim. Original JPEG ICC Display P3; pinned Chromium glTF ImageBitmapLoader explicitly disables conversion then marks sRGB. Preserve numeric encoded channels/appearance; no P3 gamut conversion. All source-derived images private."
+}
