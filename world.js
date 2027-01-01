@@ -205,20 +205,65 @@ for(const [pier,end] of [[ferry.west,1],[ferry.east,-1]]){
 }
 parent=scene
 box(0x343541,0,-3,1440,2400,5,670)
-const offices=tex(512,128,g=>{
- g.fillStyle='#192e49';g.fillRect(0,0,512,128)
- for(let x=0;x<512;x+=8)for(let y=0;y<128;y+=16){
- g.fillStyle=rand()<.38?['#ecbb72','#ffd298','#b4c8ed','#6e819f'][Math.floor(rand()*4)]:'#10243b'
- g.fillRect(x+1,y+1,6,11)
+// Quay coping, fenders and a line of small waterfront luminaires on the east bank.
+for(let side of [-1,1])for(let n=0;n<45;n++){
+ const x=side*(8+n*12)
+ box(0x666970,x,-1.34,1106.4,12,2.4,1.5)
+ box(0xa6a8ad,x,-.1,1106.36,12,.28,1.72)
+ box(0x161b22,x,-1.32,1105.52,.62,2.21,.43)
+ for(let k=0;k<6;k++)pole(iron,x-5+k*2,.55,1106,.067,1.15,.067)
+ box(0x647080,x,1.08,1106,12,.075,.075)
+ pole(iron,x,2.21,1108,.12,5.45,.12)
+ oval(lamp,x,4.92,1108,.58,.36,.58)
+ box(lamp,x,-.25,1105.56,6.8,.081,.09)
+ if(n%2===0)box(0x273c38,x,1.6,1121,18,4,8)
+}
+// Two storeys per seven-metre slice. Larger windows, variable room groups
+// and mip filtering prevent entire office facades turning into white noise.
+let officeSeed=4203
+const sample=()=>((officeSeed=Math.imul(officeSeed,1664525)+1013904223>>>0)/4294967296)
+const offices=tex(1024,1024,g=>{
+ g.fillStyle='#101e32';g.fillRect(0,0,1024,1024)
+ for(let row=0;row<32;row++){
+  const y=row*32,occupied=sample()>.19
+  let tint='#1e384f',power=.1
+  for(let col=0;col<64;col++){
+   if(!col||sample()<.36){
+    tint=['#ffbd70','#aacdfa','#fce6b6','#84a4c7','#c8e3ff'][Math.floor(sample()*5)]
+    power=occupied&&sample()<.53?.33+sample()*.57:.015+sample()*.08
+   }
+   const x=col*16
+   g.globalAlpha=power;g.fillStyle=tint;g.fillRect(x+1,y+5,14,21)
+   g.globalAlpha=power*.52;g.fillStyle='#fff9de';g.fillRect(x+1,y+5,14,3)
+   g.globalAlpha=.35;g.fillStyle='#111f31'
+   if(sample()<.37)g.fillRect(x+2,y+12,12,14)
+   g.globalAlpha=1
+  }
+  g.fillStyle='#24344c';g.fillRect(0,y+29,1024,1)
  }
 })
-const curtain=mat(0x445576,{map:offices,emissiveMap:offices,emissive:0xffe6c8,emissiveIntensity:1.4})
+const curtain=mat(0x677c92,{map:offices,roughness:.31,metalness:.26,emissiveMap:offices,emissive:0xf9eeea,emissiveIntensity:1.04})
+curtain.onBeforeCompile=shader=>{
+ shader.vertexShader=shader.vertexShader.replace('#include <uv_vertex>',`
+ #include <uv_vertex>
+ vec3 location=instanceMatrix[3].xyz;
+ vec2 extent=vec2(length(instanceMatrix[0].xyz),length(instanceMatrix[1].xyz));
+ vec2 count=vec2(max(4.,floor(extent.x/1.76)),max(1.,floor(extent.y/3.5)));
+ vec2 tile=vec2(floor(mod(location.x*.5+location.z,64.)),floor(mod(location.y/3.5,32.)));
+ vMapUv=(tile+uv*count)/vec2(64.,32.);
+ vEmissiveMapUv=vMapUv;
+ `)
+}
+const fins=[0x39516c,0x243b51,0x566373]
+const lines=[0x64acae,0xcaba8a,0x7787c5].map(color=>new T.MeshBasicMaterial({color}))
 function tower(x,s,h,r,twist){
- const count=Math.ceil(h/7)
+ const count=Math.ceil(h/7),family=Math.floor(sample()*3)
+ const interval=7+Math.floor(sample()*13)
  for(let i=0;i<count;i++){
  const t=i/count,w=r*(1-t*.37),a=t*twist
  box(curtain,x,h*t,s,w,7.3,w,a)
- box(i%5===0?lamp:0x708798,x,h*t+3.3,s,w+.5,.42,w+.5,a)
+ const accent=i===count-1||i%interval===0
+ box(accent?lines[family]:fins[family],x,h*t+3.28,s,w+.49,accent?.26:.17,w+.49,a)
  }
 }
 for(let i=0;i<110;i++){
@@ -293,6 +338,8 @@ for(let k=0;k<50;k++){
 const ride=bicycles(scene)
 function update(s,t,boat,weather){
  ferry.update(boat/82)
+ deck.visible=s>=278
+ curtain.emissiveIntensity=weather===1?.06:weather===2?.37:1.04
  ride(s,t)
  wind.value=t;distantCity.visible=s>340
  wet.visible=s>=175&&s<370;wet.layers.set(1)
