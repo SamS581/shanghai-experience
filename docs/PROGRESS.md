@@ -548,3 +548,10 @@ V39 actual yet. Next source-backed Palace NE turret (short edges
 Source texture-only skyline LOD actual scoped proof passed near-identical
 2048/full frames at fixed Bund and middle ferry, atomic one allocation
 upgrade; keep deferred full before approaching Pudong, root not selected.
+V39 actual three full native dusk/day views complete, same 1.65m positions
+and all route checks, zero errors. Clearer historic grouped facade and
+warmer light, realism still not achieved. V40 independent source-informed
+modern East Nanjing lamp row with actual published 14m spacing, inferred
+first phase, source photo-proportioned clear casings and direct downward
+projectors. Native ground/path byte identical; 3 CPU tests passed. V40
+actual root proof pending.

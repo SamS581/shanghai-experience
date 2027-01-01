@@ -209,3 +209,8 @@ V39: V38 exact runtime assets unchanged, revised source-only glazing/
 ornamental illumination on same geometry. Build ESM act34-roam-v39.js,
 node --test peace-palace-v39.test.mjs; verify tools/verify_act34_v39_joined.py
 and new root actual before any selection. 
+V40 candidate: V39 exact 209 runtime assets unchanged; new code
+nanjing-approach-v40.js/nanjing-lightrow-v40.js and primary source evidence
+reference/nanjing-lightrow-v40.json. `lightrow=v40` optional; 3 native
+CPU tests pass; bundle ESM V40 entry and use verify_act34_v40_joined.py.
+No source photos or new heavy assets required.

@@ -35,3 +35,20 @@ The ugly beige corner at NanjingMid is mapped Palace east turret,
 OSM 177998982 short facets edges 23–26 and first metres of HN1 27 (40
 actual native ray study on separate branch). Next exact geometry needs
 real corners and continuous mapped facade; don't hide as unrelated block.
+
+## Actual full-scene V39 proof
+All three actual native NanjingStart dusk, NanjingMid dusk and day at
+unchanged 1.65m eye, full skyline and water included, no visibility
+hiding. Both HR3 upper and Palace profiles verified, native 3672/1641/162
+connector/terminal/approach gates, no errors/failed/external requests.
+Submitted multi-pass triangles/calls 6,764,581/980; 6,642,547/869;
+6,642,534/856. Actual cold local declared responses 37.50MB, not measured
+device FPS or actual compressed CDN bytes. Compared V37b, source warm
+front less excessively uniform, Peace grouped recessed upper windows
+much more legible, but lower empty open pavement, harsh bright canopy,
+an exposed blank Palace corner, skyline blockiness and narrow lamp
+typology are still very apparent. No finished realism or main selection.
+PC1 agent exact native ray diagnosis confirms corner belongs to Palace
+Hotel itself with exposed internal backing; native replacement under
+verification. V40 source lamp row corrects nominal 14m spacing and
+actual transparent source shape, adds authored bounded downward light.

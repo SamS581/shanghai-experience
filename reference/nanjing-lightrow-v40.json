@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "scope": "East extension central modern lighting row from Sichuan Middle Road to Zhongshan East No. 1 Road",
+  "sources": [
+    "https://www.snohetta.com/projects/shanghai-nanjing-road-east-extension",
+    "https://www.cnr.cn/shanghai/tt/20200809/t20200809_525199163.shtml",
+    "https://sh.people.com.cn/n2/2020/0905/c134768-34273669.html",
+    "https://www.thepaper.cn/newsDetail_forward_9146606",
+    "https://snohetta.b-cdn.net/uploads/oa/shanghai-nanjing-road-east-extension/2019236_HK_N12_webimageport.jpg",
+    "https://www.cnr.cn/shanghai/tt/20200809/W020200809792210668519.png"
+  ],
+  "sourceCountEastSection": 13,
+  "sourceNominalSpacingM": 14,
+  "selectedRoadArcM": 80,
+  "inferredFirstLampArcM": 12,
+  "selectedArcsM": [12, 26, 40, 54, 68],
+  "sourcePhotoN12": {"nativeImagePx": [1557,2048], "poleX":216, "topY":1028, "baseY":1687, "glassTopY":1040, "glassBottomY":1099, "sideModuleTopY":1168, "sideModuleBottomY":1255, "shaftWidthPx":20, "referenceCorniceHeightM":5.25, "referenceCorniceVisibleHeightPxApprox":550},
+  "nominalHeightM": 6.1,
+  "shaftDiameterM": 0.19,
+  "glassHeightM": 0.55,
+  "glassOuterDiameterM": 0.216,
+  "sideModuleHeightM": 0.81,
+  "sideModuleCenterHeightM": 4.37,
+  "limits": "14m approximate spacing and central row explicitly published, east section count 13. First lamp phase 12m inherited uncertain V1 estimate, not surveyed. Height and diameters photo-ratio estimates from adjacent but not equal-depth cornice scale; glass cap, casing, dual black integral equipment housings corroborated by daytime and night photos. No absolute lamp power/IES available; author bounded warm/neutral spot lighting for visual review. N14 planar fit failed absolute height sanity and is not used for position or scale. No photos embedded."
+}
