@@ -13,3 +13,5 @@ Drag to look. WASD, a touch stick or tapping the ground moves within the path. G
 Install Python Playwright, set CHROME to a Chromium executable, and run `python smoke.py` and `python verify.py`. The latter starts a temporary local server and captures eight reproducible viewpoints to review/. The special ?review mode renders on request for software testing. Use ordinary URLs for interactive walks.
 
 [Architecture](docs/ARCHITECTURE.md) · [Decision record](docs/DECISIONS.md) · [Checkpoint 01](docs/REVIEW-01.md)
+
+[Checkpoint 02 · Wukang corner](docs/REVIEW-02.md) · [Reference notes](docs/WUKANG.md)
