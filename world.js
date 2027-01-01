@@ -1,4 +1,5 @@
 import * as T from 'three'
+import {Water} from 'three/examples/jsm/objects/Water.js'
 import {center,ease} from './route.js'
 export function world(scene){
 let seed=3395
@@ -110,6 +111,24 @@ for(let i=0;i<14;i++){
  box(wood,10,3.7,s,2.6,.15,5.94,0,.19)
 }
 sign('CAFÉ  武康',9,3.8,14,-Math.PI/2,5,1)
+const leaves=tex(512,512,g=>{
+ for(let j=0;j<620;j++){
+ let a=rand()*6.28,r=220*Math.sqrt(rand())
+ g.save();g.translate(256+Math.cos(a)*r,256+Math.sin(a)*r);g.rotate(rand()*6.28)
+ g.fillStyle=['#465722','#687433','#87903e','#919849','#414e25'][j%5]
+ g.beginPath();g.moveTo(0,14)
+ for(let [x,y] of [[-18,8],[-11,1],[-24,-10],[-7,-9],[0,-26],[7,-9],[24,-10],[11,1],[18,8]])g.lineTo(x,y)
+ g.fill();g.restore()
+ }
+})
+const leaf=mat(0xffffff,{map:leaves,side:T.DoubleSide,alphaTest:.47}),plane=new T.PlaneGeometry()
+for(let i=0;i<15;i++){
+ let h=8+rand()*12
+ box([0x87644a,0xb5a490,0x956857][i%3],-43,h/2,i*9-32,12,h,8.9)
+ for(let k=2;k<h;k+=3)for(let j=-1;j<=1;j++)box(glass,-36.95,k,i*9-32+j*2.7,.1,1.8,1.4)
+ box(cream,-37,h,i*9-32,.8,.42,9)
+}
+box(0x95836b,0,9,-23,95,18,6)
 function planeTree(x,s){
  const bark=0x756451
  pole(bark,x,1.66,s,.52,3.5,.57)
@@ -117,13 +136,26 @@ function planeTree(x,s){
  const a=i*2.4,tx=x+Math.sin(a)*(2+rand()*2),z=-s+Math.cos(a)*3,y=5+rand()*4
  beam(bark,[x,2.45,-s],[(tx+x)/2,4.7,(z-s)/2],.23)
  beam(bark,[(tx+x)/2,4.7,(z-s)/2],[tx,y,z],.13)
- for(let j=0;j<26;j++)oval([0x516224,0x75823b,0x9a9734,0x354b1b][j%4],tx+rand()*3-1.5,y+rand()*2,z*-1+rand()*3-1.5,.7+rand(),.35+rand()*.65,1.2,a,rand()-.5)
+ for(let j=0;j<18;j++)part(plane,leaf,tx+rand()*3-1.5,y+rand()*2,-z+rand()*3-1.5,1.55+rand(),1.7+rand(),1,rand()*6,rand()*2,rand()*3)
  }
 }
 for(let s=-6;s<97;s+=12){planeTree(3.55,s);if(s!==6&&s!==18)planeTree(-3.55,s+2)}
 for(let i=0;i<10;i++)box(0xf1e8d9,-4.4+i,0.015,21,.55,.035,3)
-const water=mat(0x356160,{roughness:.18})
-box(water,0,-.55,140,130,.1,65)
+const waves=tex(256,256,(g,w,h)=>{
+ const image=g.createImageData(w,h)
+ for(let i=0;i<w*h;i++){
+ let u=i%w*Math.PI*2/w,v=Math.floor(i/w)*Math.PI*2/h
+ image.data.set([128+38*Math.sin(6*u+2*Math.cos(v*5))+15*Math.cos(v*19+u*5),128+46*Math.sin(17*v+3*Math.sin(u*4))+18*Math.cos(37*v+u*8),235,255],i*4)
+ }
+ g.putImageData(image,0,0)
+})
+waves.colorSpace=T.NoColorSpace
+const water=[]
+function surface(w,d,s,y,color){
+ const m=new Water(new T.PlaneGeometry(w,d),{textureWidth:512,textureHeight:256,waterNormals:waves,waterColor:color,sunDirection:new T.Vector3(.5,.8,.3),distortionScale:1.55,fog:true})
+ m.rotation.x=-Math.PI/2;m.position.set(0,y,-s);scene.add(m);water.push(m)
+}
+surface(130,65,140,-.5,0x28594d)
 for(let i=110;i<170;i++){
  let x=center(i+.5),a=Math.atan(center(i+1)-center(i))
  box(wood,x,-.1,i+.5,3.55,.2,1.3,a)
@@ -178,7 +210,7 @@ for(let i=0;i<14;i++)box(cream,0,.012,238+i*.62,7,.025,.32)
 // Bank recedes to the west beyond the promenade
 box(0x524c49,165,-.68,397,340,1,165)
 box(0x524c49,0,-.68,272,620,1,96)
-box(water,0,-2.5,750,2500,.2,880)
+surface(2500,880,750,-2.4,0x103044)
 for(let i=0;i<8;i++){
  const s=331+i*19,h=i===0?38:24+rand()*6
  box(cream,25,h/2,s,22,h,18.75)
@@ -242,7 +274,15 @@ for(let side of [-1,1]){
 }
 for(const {geo,color,parent,items} of batches.values()){
  const m=new T.InstancedMesh(geo,color.isMaterial?color:mat(color),items.length)
- items.forEach((v,i)=>m.setMatrixAt(i,v));m.castShadow=true;m.receiveShadow=true;parent.add(m)
+ m.userData.zone=Math.floor(-items[0].elements[14]/60);items.forEach((v,i)=>m.setMatrixAt(i,v));m.castShadow=true;m.receiveShadow=true;parent.add(m)
 }
-return {deck,lift,eaves,water,moving}
+function update(s,t){
+ water.forEach((m,i)=>{m.visible=i===0?s>50&&s<245:s>265;m.material.uniforms.time.value=t*.32})
+ for(const m of scene.children){
+ let z=m.userData.zone
+ if(z===undefined)continue
+ m.visible=s<265?Math.abs(z*60-s)<170:s<505?z>=3:z>=4
+ }
+}
+return {deck,lift,eaves,water,moving,update}
 }

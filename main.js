@@ -13,6 +13,16 @@ scene.add(sky,sun,sun.target);sun.castShadow=true;sun.shadow.mapSize.set(2048,20
 Object.assign(sun.shadow.camera,{left:-36,right:36,top:36,bottom:-36,near:.1,far:170})
 sun.shadow.normalBias=.045;sun.shadow.bias=-.00015
 scene.background=new T.Color();scene.fog=new T.FogExp2(0xffebcb,.009)
+const dome=new T.Mesh(new T.SphereGeometry(2900,40,20),new T.ShaderMaterial({
+ side:T.BackSide,depthWrite:false,uniforms:{horizon:{value:scene.background},zenith:{value:new T.Color()}},
+ vertexShader:'varying vec3 v;void main(){v=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+ fragmentShader:`varying vec3 v;uniform vec3 horizon,zenith;
+ void main(){vec3 d=normalize(v);float a=pow(max(0.,dot(d,normalize(vec3(.6,.42,.3)))),12.);
+ gl_FragColor=vec4(mix(horizon,zenith,pow(max(d.y,0.),.48))+a*horizon*.46,1.);
+ #include <colorspace_fragment>
+ }`
+}))
+scene.add(dome)
 const palette=[0xffe6bc,0xffbb78,0x596c98,0x34446a,0x101c38].map(c=>new T.Color(c))
 const p={s:0,x:0,boat:0,lift:0}
 let yaw=.29,pitch=.29,guide=false,breeze=false,started=false,t=0,lastInput=0,aim=null,joy=[0,0],drag,shoot=false,unlocked=false
@@ -168,13 +178,15 @@ function draw(now){
  let light=$('dial').selectedIndex?$('dial').selectedIndex-1+($('dial').selectedIndex===4?1:0):clamp(p.s/140,0,2)+clamp((p.s-340)/150)+clamp(p.boat/82*.7+(p.s-505)/90,0,1)
  let j=Math.floor(light)
  scene.background.copy(palette[j]).lerp(palette[Math.min(4,j+1)],light-j)
+ dome.position.copy(cam.position);dome.material.uniforms.zenith.value.set(0x589ad0).lerp(new T.Color(0x02071b),clamp(light/3))
+ env.update(p.s,t)
  scene.fog.color.copy(scene.background);scene.fog.density=.012-.01135*ease((p.s-285)/80)
  sky.intensity=1.68-.98*clamp(light/2);sun.intensity=3.1-2.95*clamp(light/2)
  sun.position.copy(cam.position).add(new T.Vector3(40,42-7*light,28));sun.target.position.copy(cam.position)
  env.eaves.emissive.set(0xff9a32);env.eaves.emissiveIntensity=2*ease((p.s-138)/5)
  thread();if(started)sound(dt,d,i)
  renderer.render(scene,cam)
- requestAnimationFrame(draw)
+ if(!window.review?.manual)requestAnimationFrame(draw)
 }
-if(location.search.includes('review'))window.review={p,goto,cam,renderer,look:(a,b)=>{yaw=a;pitch=b},start:()=>{started=true;$('intro').hidden=true;audio=false}}
+if(location.search.includes('review'))window.review={manual:true,draw:()=>draw(performance.now()),p,goto,cam,renderer,look:(a,b)=>{yaw=a;pitch=b},start:()=>{started=true;$('intro').hidden=true;audio=false}}
 requestAnimationFrame(draw)
