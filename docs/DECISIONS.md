@@ -13,3 +13,11 @@ Use a shared tangent frame for the wings and the circular nose at Wukang. Sweep 
 
 ## 006 · 2027-01-01 · Calibrated surface scans
 Adopt four CC0 scans for the first district. The same geometry is reused across instances with different dimensions. Calculate planar texture coordinates in metres so scaling a panel does not change brick dimensions. Integrate offline via a checksummed manifest and embedded WebP derivative. See [sources and memory cost](MATERIALS.md).
+
+## 007 · 2027-01-01 · Separate LDR sky appearance from emissive bloom
+Use an optional directional numeric sky fit rather than a blurry imported
+sky photo. Invert the pinned ACES transform for the measured display
+appearance, then exclude the sky-only far-depth pixels from the bloom
+bright pass while retaining genuine illuminated geometry. Treat clear
+dusk as a distinct weather state; no inferred HDR lighting claim.
+[Actual shader proof and limitations](ACT34-ROAM-V29.md).

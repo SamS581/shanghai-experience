@@ -412,3 +412,17 @@ compiled: two central independently triangulated lantern centers and
 two separately labelled partial/inferred centers, slanted black supports,
 six bars, real frosted lantern profile, rounded caps, stone piers,
 preserved mapped deck envelope. Actual rail comparison pending.
+
+V28 actual six matched native river-edge comparison captures passed:
+two dusk and one daytime pair, eye 1.65m, unchanged route probes and zero
+browser/network errors. Source-informed slanted dark six-bar rail and
+lanterns look more like the observed Bund; close material and water
+remain synthetic, city banks were deliberately excluded. V29 source-fit
+clear dusk sky adds a 16-coefficient directional sky from six fit/four
+reserve source panoramas. 19 actual sky-only compositor frames verify
+ACES display calibration, exact 80m translation invariance and
+depth-masked bloom with actual emissive geometry retained.
+Optional clear weather only; actual combined city check pending.
+The stronger optional three-tree V15b and dusk spectral water F10 V2
+are separately verified, not promoted. V9.2 Mirae remains rejected
+because its actual materials became washed out.

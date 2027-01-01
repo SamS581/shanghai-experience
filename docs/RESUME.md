@@ -145,3 +145,9 @@ V28 exact architecture is V27 plus optional root rail=v28; no new
 runtime texture files. Build as V27, bundle ESM/minify and pack via
 tools/pack_act34_roam_v28.py. Inspect docs/ACT34-ROAM-V28.md and source
 fit numeric reference; private source images not required by runtime.
+V29 optional clear-dusk sky `observedsky=v29&infiniteSky=1`: no new
+runtime photo assets; build from V28 with existing 177 archived assets
+and numeric sky reference, see docs/ACT34-ROAM-V29.md. The new V29
+compiled snapshot checksums every file. Do not select as default
+post-rain weather until integrated review. All source references and
+private artifacts are maintained by exact hashes in Drive manifests.
