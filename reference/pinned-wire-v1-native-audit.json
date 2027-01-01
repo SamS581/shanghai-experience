@@ -1,0 +1,430 @@
+{
+  "v39-full": {
+    "actualDeclaredBytes": 37497012,
+    "requestRecords": 112,
+    "manifestEntries": 44,
+    "uniqueManifestHashes": 29,
+    "duplicateManifestBytes": 2216760,
+    "duplicateGroups": [
+      {
+        "sha256": "de28f4e4cb1e48996748e0bf51f9f0139ad1be21c83cf79b139adaa60871562e",
+        "observedAliases": [
+          "private-assets/f03-textures/clean_asphalt_color.webp",
+          "private-assets/heritage-v7/texture/clean_asphalt_color.webp"
+        ],
+        "declaredDuplicateBytes": 288660
+      },
+      {
+        "sha256": "a3ec86bdd59ea0f00d54c307d5de8d7a4fb482d97a5677ab8f6f3f725117f0d2",
+        "observedAliases": [
+          "private-assets/f03-textures/clean_asphalt_normal.webp",
+          "private-assets/heritage-v7/texture/clean_asphalt_normal.webp"
+        ],
+        "declaredDuplicateBytes": 286028
+      },
+      {
+        "sha256": "565d3762c3cf63b7e69c61cd6577627296dbe1160704c7dab7d18881686ea77c",
+        "observedAliases": [
+          "private-assets/f03-textures/clean_asphalt_roughness.webp",
+          "private-assets/heritage-v7/texture/clean_asphalt_roughness.webp"
+        ],
+        "declaredDuplicateBytes": 295928
+      },
+      {
+        "sha256": "b908466a5628c1a915e0c57318d2201a097025088bd89e289b34ded53ea92810",
+        "observedAliases": [
+          "private-assets/f03-textures/granite_tile_04_neutral.webp",
+          "private-assets/heritage-v7/texture/granite_tile_04_neutral.webp"
+        ],
+        "declaredDuplicateBytes": 48676
+      },
+      {
+        "sha256": "72ad536324e3cbfad722463d56dab696beb033faa73cd9254f6deff896be3395",
+        "observedAliases": [
+          "private-assets/f03-textures/granite_tile_04_normal.webp",
+          "private-assets/heritage-v7/texture/granite_tile_04_normal.webp"
+        ],
+        "declaredDuplicateBytes": 7712
+      },
+      {
+        "sha256": "bc4c8817218b04bc8aa001ef02e73adf4e748b86da12ebfbafbcb352e96e6a0d",
+        "observedAliases": [
+          "private-assets/f03-textures/granite_tile_04_roughness.webp",
+          "private-assets/heritage-v7/texture/granite_tile_04_roughness.webp"
+        ],
+        "declaredDuplicateBytes": 57958
+      },
+      {
+        "sha256": "fd8a86fd41221163f7ce54ad38db2b2ff4b0a27cc14cb65d5936f68dbc34cb2a",
+        "observedAliases": [
+          "private-assets/f03-textures/sandstone_blocks_04_neutral.webp",
+          "private-assets/heritage-v7/texture/sandstone_blocks_04_neutral.webp"
+        ],
+        "declaredDuplicateBytes": 32886
+      },
+      {
+        "sha256": "3fceb861eeda963dbc4ecd2a4bd6d363f3193ac0581e53854ceca9cae92d4a4c",
+        "observedAliases": [
+          "private-assets/f03-textures/sandstone_blocks_04_normal.webp",
+          "private-assets/heritage-v7/texture/sandstone_blocks_04_normal.webp"
+        ],
+        "declaredDuplicateBytes": 29488
+      },
+      {
+        "sha256": "bf99f23bcd5b9fbf448eef05e0e32f59591a0d7c76380099b5d0988236541cb8",
+        "observedAliases": [
+          "private-assets/f03-textures/sandstone_blocks_04_roughness.webp",
+          "private-assets/heritage-v7/texture/sandstone_blocks_04_roughness.webp"
+        ],
+        "declaredDuplicateBytes": 44632
+      },
+      {
+        "sha256": "76f848351e0d478fcf485e40b01b0eb0b50f0f1bb8e14dab579543a30bd8ee91",
+        "observedAliases": [
+          "private-assets/f03-textures/street-bark-Diffuse.webp",
+          "private-assets/heritage-v7/texture/street-bark-Diffuse.webp"
+        ],
+        "declaredDuplicateBytes": 397812
+      },
+      {
+        "sha256": "4f39da662525eb521a488bc313977312164494f6344b500f861d981768c04d39",
+        "observedAliases": [
+          "private-assets/f03-textures/street-bark-Rough.webp",
+          "private-assets/heritage-v7/texture/street-bark-Rough.webp"
+        ],
+        "declaredDuplicateBytes": 71038
+      },
+      {
+        "sha256": "8b33a5bdedab7f9cf4ddaba7ef78fcab7366137797b6045328815c7b97afa652",
+        "observedAliases": [
+          "private-assets/f03-textures/street-bark-nor_gl.webp",
+          "private-assets/heritage-v7/texture/street-bark-nor_gl.webp"
+        ],
+        "declaredDuplicateBytes": 546372
+      },
+      {
+        "sha256": "e4611b5000e926d6315baa23328db8c020fa8c07023e3cf0ebe1b9d2cc52aeef",
+        "observedAliases": [
+          "private-assets/f03-textures/street-twig-0.webp",
+          "private-assets/heritage-v7/texture/street-twig-0.webp"
+        ],
+        "declaredDuplicateBytes": 36246
+      },
+      {
+        "sha256": "0dd905da970374f1892e85864ff0e9de4c51cd7741758d122bef90341613f486",
+        "observedAliases": [
+          "private-assets/f03-textures/street-twig-1.webp",
+          "private-assets/heritage-v7/texture/street-twig-1.webp"
+        ],
+        "declaredDuplicateBytes": 35836
+      },
+      {
+        "sha256": "9acec0f026187cea236603375b2d03de29c7a88d8b05b9732eaae59390f29ebc",
+        "observedAliases": [
+          "private-assets/f03-textures/street-twig-2.webp",
+          "private-assets/heritage-v7/texture/street-twig-2.webp"
+        ],
+        "declaredDuplicateBytes": 37488
+      }
+    ],
+    "nonCurrentHDRs": [
+      {
+        "path": "private-assets/lighting-v30/derived/day-relative.hdr",
+        "bytes": 529457
+      },
+      {
+        "path": "private-assets/lighting-v30/derived/night-relative.hdr",
+        "bytes": 529457
+      }
+    ],
+    "potentialNonCurrentHDRBytes": 1058914,
+    "actualTopAssets": [
+      {
+        "path": "private-assets/pudong-architectural-heroes-meshopt.glb",
+        "bytes": 9795672
+      },
+      {
+        "path": "dist/act34-roam-v39.js",
+        "bytes": 3675127
+      },
+      {
+        "path": "bank12-stone/stone.webp",
+        "bytes": 1703748
+      },
+      {
+        "path": "private-assets/pudong-night-panels.jpg",
+        "bytes": 1699998
+      },
+      {
+        "path": "heritage-v12-assets/bund-granite-rough.webp",
+        "bytes": 1697238
+      },
+      {
+        "path": "heritage-v12-assets/bund-granite-diff.webp",
+        "bytes": 1632288
+      },
+      {
+        "path": "bank12-stone/rough.webp",
+        "bytes": 1358408
+      },
+      {
+        "path": "private-assets/pudong-waterfront-globes-v3.png",
+        "bytes": 1296967
+      },
+      {
+        "path": "heritage-v12-assets/bund-granite-nor_gl.webp",
+        "bytes": 775096
+      },
+      {
+        "path": "bank12-stone/normal.webp",
+        "bytes": 761932
+      },
+      {
+        "path": "private-assets/pudong-projected-local-charts.webp",
+        "bytes": 631170
+      },
+      {
+        "path": "private-assets/heritage-v7/texture/pavement_03_normal.webp",
+        "bytes": 562730
+      },
+      {
+        "path": "private-assets/f03-textures/street-bark-nor_gl.webp",
+        "bytes": 546372
+      },
+      {
+        "path": "private-assets/heritage-v7/texture/street-bark-nor_gl.webp",
+        "bytes": 546372
+      },
+      {
+        "path": "private-assets/lighting-v30/derived/day-relative.hdr",
+        "bytes": 529457
+      },
+      {
+        "path": "private-assets/lighting-v30/derived/dusk-relative.hdr",
+        "bytes": 529457
+      },
+      {
+        "path": "private-assets/lighting-v30/derived/night-relative.hdr",
+        "bytes": 529457
+      },
+      {
+        "path": "decoders/basis/basis_transcoder.wasm",
+        "bytes": 527333
+      }
+    ]
+  },
+  "v42-full": {
+    "actualDeclaredBytes": 37530148,
+    "requestRecords": 112,
+    "manifestEntries": 44,
+    "uniqueManifestHashes": 29,
+    "duplicateManifestBytes": 2216760,
+    "duplicateGroups": [
+      {
+        "sha256": "de28f4e4cb1e48996748e0bf51f9f0139ad1be21c83cf79b139adaa60871562e",
+        "observedAliases": [
+          "private-assets/f03-textures/clean_asphalt_color.webp",
+          "private-assets/heritage-v7/texture/clean_asphalt_color.webp"
+        ],
+        "declaredDuplicateBytes": 288660
+      },
+      {
+        "sha256": "a3ec86bdd59ea0f00d54c307d5de8d7a4fb482d97a5677ab8f6f3f725117f0d2",
+        "observedAliases": [
+          "private-assets/f03-textures/clean_asphalt_normal.webp",
+          "private-assets/heritage-v7/texture/clean_asphalt_normal.webp"
+        ],
+        "declaredDuplicateBytes": 286028
+      },
+      {
+        "sha256": "565d3762c3cf63b7e69c61cd6577627296dbe1160704c7dab7d18881686ea77c",
+        "observedAliases": [
+          "private-assets/f03-textures/clean_asphalt_roughness.webp",
+          "private-assets/heritage-v7/texture/clean_asphalt_roughness.webp"
+        ],
+        "declaredDuplicateBytes": 295928
+      },
+      {
+        "sha256": "b908466a5628c1a915e0c57318d2201a097025088bd89e289b34ded53ea92810",
+        "observedAliases": [
+          "private-assets/f03-textures/granite_tile_04_neutral.webp",
+          "private-assets/heritage-v7/texture/granite_tile_04_neutral.webp"
+        ],
+        "declaredDuplicateBytes": 48676
+      },
+      {
+        "sha256": "72ad536324e3cbfad722463d56dab696beb033faa73cd9254f6deff896be3395",
+        "observedAliases": [
+          "private-assets/f03-textures/granite_tile_04_normal.webp",
+          "private-assets/heritage-v7/texture/granite_tile_04_normal.webp"
+        ],
+        "declaredDuplicateBytes": 7712
+      },
+      {
+        "sha256": "bc4c8817218b04bc8aa001ef02e73adf4e748b86da12ebfbafbcb352e96e6a0d",
+        "observedAliases": [
+          "private-assets/f03-textures/granite_tile_04_roughness.webp",
+          "private-assets/heritage-v7/texture/granite_tile_04_roughness.webp"
+        ],
+        "declaredDuplicateBytes": 57958
+      },
+      {
+        "sha256": "fd8a86fd41221163f7ce54ad38db2b2ff4b0a27cc14cb65d5936f68dbc34cb2a",
+        "observedAliases": [
+          "private-assets/f03-textures/sandstone_blocks_04_neutral.webp",
+          "private-assets/heritage-v7/texture/sandstone_blocks_04_neutral.webp"
+        ],
+        "declaredDuplicateBytes": 32886
+      },
+      {
+        "sha256": "3fceb861eeda963dbc4ecd2a4bd6d363f3193ac0581e53854ceca9cae92d4a4c",
+        "observedAliases": [
+          "private-assets/f03-textures/sandstone_blocks_04_normal.webp",
+          "private-assets/heritage-v7/texture/sandstone_blocks_04_normal.webp"
+        ],
+        "declaredDuplicateBytes": 29488
+      },
+      {
+        "sha256": "bf99f23bcd5b9fbf448eef05e0e32f59591a0d7c76380099b5d0988236541cb8",
+        "observedAliases": [
+          "private-assets/f03-textures/sandstone_blocks_04_roughness.webp",
+          "private-assets/heritage-v7/texture/sandstone_blocks_04_roughness.webp"
+        ],
+        "declaredDuplicateBytes": 44632
+      },
+      {
+        "sha256": "76f848351e0d478fcf485e40b01b0eb0b50f0f1bb8e14dab579543a30bd8ee91",
+        "observedAliases": [
+          "private-assets/f03-textures/street-bark-Diffuse.webp",
+          "private-assets/heritage-v7/texture/street-bark-Diffuse.webp"
+        ],
+        "declaredDuplicateBytes": 397812
+      },
+      {
+        "sha256": "4f39da662525eb521a488bc313977312164494f6344b500f861d981768c04d39",
+        "observedAliases": [
+          "private-assets/f03-textures/street-bark-Rough.webp",
+          "private-assets/heritage-v7/texture/street-bark-Rough.webp"
+        ],
+        "declaredDuplicateBytes": 71038
+      },
+      {
+        "sha256": "8b33a5bdedab7f9cf4ddaba7ef78fcab7366137797b6045328815c7b97afa652",
+        "observedAliases": [
+          "private-assets/f03-textures/street-bark-nor_gl.webp",
+          "private-assets/heritage-v7/texture/street-bark-nor_gl.webp"
+        ],
+        "declaredDuplicateBytes": 546372
+      },
+      {
+        "sha256": "e4611b5000e926d6315baa23328db8c020fa8c07023e3cf0ebe1b9d2cc52aeef",
+        "observedAliases": [
+          "private-assets/f03-textures/street-twig-0.webp",
+          "private-assets/heritage-v7/texture/street-twig-0.webp"
+        ],
+        "declaredDuplicateBytes": 36246
+      },
+      {
+        "sha256": "0dd905da970374f1892e85864ff0e9de4c51cd7741758d122bef90341613f486",
+        "observedAliases": [
+          "private-assets/f03-textures/street-twig-1.webp",
+          "private-assets/heritage-v7/texture/street-twig-1.webp"
+        ],
+        "declaredDuplicateBytes": 35836
+      },
+      {
+        "sha256": "9acec0f026187cea236603375b2d03de29c7a88d8b05b9732eaae59390f29ebc",
+        "observedAliases": [
+          "private-assets/f03-textures/street-twig-2.webp",
+          "private-assets/heritage-v7/texture/street-twig-2.webp"
+        ],
+        "declaredDuplicateBytes": 37488
+      }
+    ],
+    "nonCurrentHDRs": [
+      {
+        "path": "private-assets/lighting-v30/derived/day-relative.hdr",
+        "bytes": 529457
+      },
+      {
+        "path": "private-assets/lighting-v30/derived/night-relative.hdr",
+        "bytes": 529457
+      }
+    ],
+    "potentialNonCurrentHDRBytes": 1058914,
+    "actualTopAssets": [
+      {
+        "path": "private-assets/pudong-architectural-heroes-meshopt.glb",
+        "bytes": 9795672
+      },
+      {
+        "path": "dist/act34-roam-v42.js",
+        "bytes": 3708263
+      },
+      {
+        "path": "bank12-stone/stone.webp",
+        "bytes": 1703748
+      },
+      {
+        "path": "private-assets/pudong-night-panels.jpg",
+        "bytes": 1699998
+      },
+      {
+        "path": "heritage-v12-assets/bund-granite-rough.webp",
+        "bytes": 1697238
+      },
+      {
+        "path": "heritage-v12-assets/bund-granite-diff.webp",
+        "bytes": 1632288
+      },
+      {
+        "path": "bank12-stone/rough.webp",
+        "bytes": 1358408
+      },
+      {
+        "path": "private-assets/pudong-waterfront-globes-v3.png",
+        "bytes": 1296967
+      },
+      {
+        "path": "heritage-v12-assets/bund-granite-nor_gl.webp",
+        "bytes": 775096
+      },
+      {
+        "path": "bank12-stone/normal.webp",
+        "bytes": 761932
+      },
+      {
+        "path": "private-assets/pudong-projected-local-charts.webp",
+        "bytes": 631170
+      },
+      {
+        "path": "private-assets/heritage-v7/texture/pavement_03_normal.webp",
+        "bytes": 562730
+      },
+      {
+        "path": "private-assets/f03-textures/street-bark-nor_gl.webp",
+        "bytes": 546372
+      },
+      {
+        "path": "private-assets/heritage-v7/texture/street-bark-nor_gl.webp",
+        "bytes": 546372
+      },
+      {
+        "path": "private-assets/lighting-v30/derived/day-relative.hdr",
+        "bytes": 529457
+      },
+      {
+        "path": "private-assets/lighting-v30/derived/dusk-relative.hdr",
+        "bytes": 529457
+      },
+      {
+        "path": "private-assets/lighting-v30/derived/night-relative.hdr",
+        "bytes": 529457
+      },
+      {
+        "path": "decoders/basis/basis_transcoder.wasm",
+        "bytes": 527333
+      }
+    ]
+  }
+}
