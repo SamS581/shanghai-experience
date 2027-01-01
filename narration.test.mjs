@@ -35,13 +35,14 @@ test('live speech can finish before the caption estimate or extend it',()=>{
 test('ferry gaze uses world position and permits looking back',()=>{
  const tick=narrator(),ferry={...view,act:3,s:489,worldS:789}
  assert.ok(gazeScore(beats[3].target,ferry)>.9)
+ assert.equal(tick(.6,{...ferry,worldS:489}).action,'')
  assert.equal(tick(.5,ferry).action,'speak')
  assert.ok(tick(1.5,{...ferry,yaw:Math.PI}).caption)
 })
 test('every act can play all lines once per visit with captions alone',()=>{
  for(let i=0;i<beats.length;i++){
  const b=beats[i],tick=narrator(),lines=[]
- const s=b.range[0],worldS=s+(i===4?600:0)
+ const s=b.range[0],worldS=s+(i===4?600:i===3?300:0)
  const [x,y,z]=b.target
  const focus={...view,s,worldS,act:i,yaw:Math.atan2(-x,z-worldS),pitch:Math.atan2(y-1.65,Math.hypot(x,z-worldS))}
  for(let j=0;j<600;j++){
