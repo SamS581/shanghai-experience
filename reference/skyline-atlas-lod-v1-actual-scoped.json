@@ -1,0 +1,103 @@
+{
+  "2048": {
+    "initial": {
+      "sha": "274f9b220fcca94f222e5ca17c3fc0a82b37a6f334d5edc8ae535f831ee52ee9",
+      "dimensions": [
+        2048,
+        1536
+      ],
+      "bindings": 39,
+      "uniqueTextures": 1
+    },
+    "views": {
+      "proxy-bund-dusk": {
+        "triangles": 2135200,
+        "calls": 355,
+        "camera": [
+          -1.6659585833364918,
+          1.65,
+          -459.5943499999389
+        ]
+      },
+      "proxy-midriver-day": {
+        "triangles": 2047719,
+        "calls": 270,
+        "camera": [
+          -327.44929191666984,
+          1.65,
+          -737.5943499999389
+        ]
+      },
+      "upgraded-bund-dusk": {
+        "triangles": 2135200,
+        "calls": 355,
+        "camera": [
+          -1.6659585833364918,
+          1.65,
+          -459.5943499999389
+        ]
+      },
+      "upgraded-midriver-day": {
+        "triangles": 2047719,
+        "calls": 270,
+        "camera": [
+          -327.44929191666984,
+          1.65,
+          -737.5943499999389
+        ]
+      }
+    }
+  },
+  "scope": "Exact V31 east preview geometry and selected root east flags, scoped translated source-space cameras; no full V36 west/ferry route claim. Proxy then exact full atlas upgrade without second geometry.",
+  "upgrade": {
+    "before": 87,
+    "staged": 88,
+    "afterBindings": 0,
+    "audit": {
+      "status": "committed",
+      "bindings": 39,
+      "proxyTextureObjects": 1,
+      "newGPUKeysEstimated": 1,
+      "estimatedIncrementalRGBABytes": 130507776,
+      "assetSha256": "a3c29347970faf48d121c514bfab4d743d3d829bb1169a1a5a29db8d1e2651d2",
+      "dimensions": [
+        5712,
+        4284
+      ]
+    }
+  },
+  "retire": {
+    "audit": {
+      "status": "retired",
+      "bindings": 39,
+      "proxyTextureObjects": 1,
+      "newGPUKeysEstimated": 1,
+      "estimatedIncrementalRGBABytes": 130507776,
+      "assetSha256": "a3c29347970faf48d121c514bfab4d743d3d829bb1169a1a5a29db8d1e2651d2",
+      "dimensions": [
+        5712,
+        4284
+      ]
+    },
+    "textures": 87
+  },
+  "comparison": {
+    "proxy-upgraded-bund-dusk": {
+      "equal": false,
+      "maxRGB": 20,
+      "maeRGB": 0.050736689814814814,
+      "changedPixels": 31195,
+      "changedOver8": 164
+    },
+    "proxy-upgraded-midriver-day": {
+      "equal": false,
+      "maxRGB": 45,
+      "maeRGB": 0.2626834490740741,
+      "changedPixels": 91682,
+      "changedOver8": 3121
+    }
+  },
+  "errors": [],
+  "failedRequests": [],
+  "externalRequests": []
+}
