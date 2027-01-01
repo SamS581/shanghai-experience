@@ -1,3 +1,4 @@
+import {bicycles} from './cyclists.js'
 import {trees} from './plane-trees.js'
 import {streetscape} from './corner.js'
 import {mansion} from './wukang.js'
@@ -290,7 +291,9 @@ for(let k=0;k<50;k++){
  const spr=new T.Sprite(new T.SpriteMaterial({map:puff,depthWrite:false}))
  deck.add(spr);wake.push(spr)
 }
+const ride=bicycles(scene)
 function update(s,t,boat,weather){
+ ride(s,t)
  wind.value=t;distantCity.visible=s>340
  wet.visible=s>=175&&s<370;wet.layers.set(1)
  paving.opacity=weather===1||weather===2?.99:.65
