@@ -479,3 +479,11 @@ Not real-time hardware proof; full scene still stylized. V32 batch
 candidate will compare this same actual baseline and lower unnecessary
 work while preserving geometry. New material asset pipelines verified
 separately; global geometry/texture fidelity remains ongoing.
+V32 full actual native NanjingStart dusk compared with V31b: decoded
+frame RGB exactly unchanged, no change in submitted tris/calls (6.32M/909)
+at this location. Native connector/terminal/Nanjing support gates pass.
+The scoped southern benefit is not a global draw saving. V33 optional
+East Nanjing source-calibrated paver material prepared: actual municipal
+maintenance tender sizes, designer modules, CC0 seam-free metric grain,
+5 mm inferred joints and variable wetness. Route and geometry unchanged;
+fixed-pose visual review pending. See NANJING-PAVING-V33.md.

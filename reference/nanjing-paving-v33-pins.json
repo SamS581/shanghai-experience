@@ -1,0 +1,33 @@
+{
+  "source": "Poly Haven granite_tile_04, CC0, Amal Kumar; https://polyhaven.com/a/granite_tile_04",
+  "sourceExtentM": [
+    2,
+    2
+  ],
+  "cropXYWH": [
+    700,
+    510,
+    256,
+    256
+  ],
+  "periodM": 0.5,
+  "files": {
+    "nanjing-v33-assets/stone.webp": {
+      "sha256": "f1b3dcced47344c579c7bd40f9f62516791b9550dc12fe437cad3e8ed0b2d69a",
+      "bytes": 85036
+    },
+    "nanjing-v33-assets/normal.webp": {
+      "sha256": "89fcf7be98bb589b2c018e66b0d0622f19f2ba88e7add6748485d3ffa92ed2c2",
+      "bytes": 286476
+    },
+    "nanjing-v33-assets/rough.webp": {
+      "sha256": "71c3cde6f6d2997c2ac5b3d1c72f69a4041c955195f3c301e194bf13210b3dbe",
+      "bytes": 80766
+    }
+  },
+  "inputs": {
+    "bank12-stone/stone.webp": "2dd896d106b4108cd1be043df1713f70c08b7738974d8ff0886cb91572233154",
+    "bank12-stone/normal.webp": "9979b02b4c2d0149d1a98c4f4c9d73ce139689abf5b42aace56e181f9fd8b172",
+    "bank12-stone/rough.webp": "b2fcf905ec343378f697589f56109dd6d6eb636a28ce6ba3885bc98233cdd7aa"
+  }
+}

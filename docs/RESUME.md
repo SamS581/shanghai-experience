@@ -170,3 +170,11 @@ exact source pins by tools/restore_act34_v32_components.py, bundle ESM
 act34-roam-v32.js and pack. Only optional canopy=v16 and contextbatch=v1
 extension-qualified exact renderer changes; actual full root proof still
 needed. See docs/ACT34-ROAM-V32.md.
+V33: restore V32 exact components/runtime; generate the three CC0 granite
+swatches using tools/make_nanjing_grain_v33.py and verify their SHA-256 in
+reference/nanjing-paving-v33-pins.json. Bundle with
+npx esbuild act34-roam-v33.js --bundle --minify --format=esm --outfile=dist/act34-roam-v33.js
+and run tools/pack_act34_roam_v33.py. Use paving=review for unchanged V1
+baseline / toggled V33, paving=v33 for the optional candidate. V33 no
+new private raw photo dependency; the 2023 dimensions and 2020 designer
+reference links are recorded in docs/NANJING-PAVING-V33.md.
