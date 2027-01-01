@@ -1,0 +1,41 @@
+"""Actual matched V16/V17 fixed eye-height render and native review.
+No external runtime requests; one page at a time; diagnostic boot-only suppresses
+initial automatic draw but all evidence below comes from actual scene rendering.
+"""
+from pathlib import Path
+import argparse,threading,http.server,json,base64
+from playwright.sync_api import sync_playwright
+ap=argparse.ArgumentParser();ap.add_argument('--out',type=Path,required=True);ap.add_argument('--candidate-only',action='store_true');ap.add_argument('--boot-only',action='store_true');ap.add_argument('--viewport',type=int,default=640);a=ap.parse_args();a.out.mkdir(parents=True,exist_ok=True)
+srv=http.server.ThreadingHTTPServer(('127.0.0.1',0),http.server.SimpleHTTPRequestHandler);threading.Thread(target=srv.serve_forever,daemon=True).start();out={}
+base='connector=f03b&terminals=f02&frontage=v10&blueglass=1&stalecontext=1&vessel=f04&waterfront=v3&puresky=overcast&waterv4=1&bootonly=1'
+extra='&people=1&southerncontext=f03c&venttower=v4'
+try:
+ with sync_playwright() as pw:
+  b=pw.chromium.launch(executable_path='/tmp/chromium',args=['--no-sandbox','--enable-unsafe-swiftshader','--disable-dev-shm-usage','--use-angle=swiftshader','--num-raster-threads=2'])
+  for candidate in ([True] if a.candidate_only else [False,True]):
+   name='candidate' if candidate else 'baseline';res=out[name]={};err=[];f=[];e=[]
+   p=b.new_page(viewport={'width':a.viewport,'height':round(a.viewport*410/640)});p.on('pageerror',lambda x:(err.append(str(x)),print('PAGEERROR',x,flush=True)));p.on('console',lambda x:(err.append(x.text),print('CONSOLE',x.text,flush=True)) if x.type=='error' else None);p.on('requestfailed',lambda r:f.append(r.url));p.on('request',lambda r:e.append(r.url) if not r.url.startswith(f'http://127.0.0.1:{srv.server_port}/') and not r.url.startswith(('data:','blob:')) else None)
+   url=f'http://127.0.0.1:{srv.server_port}/act34-roam-v{17 if candidate else 16}.html?'+base+(extra if candidate else '')
+   try:
+    p.goto(url);p.wait_for_function('!!window.act34Review',timeout=200000);p.wait_for_load_state('networkidle',timeout=60000)
+    res['boot']=p.evaluate('window.act34BootTrace');print(name,'BOOT',res['boot'],flush=True)
+    res['native']=p.evaluate('act34Review.auditConnectorNative()');res['terminal']=p.evaluate('act34Review.auditTerminalIntegration()');assert res['native']['failed']==0 and res['terminal']['failed']==0
+    if candidate:
+     res['people']=p.evaluate('act34Review.auditPeople()');res['context']=p.evaluate('act34Review.southContextAudit()');res['clearance']=p.evaluate('act34Review.auditSouthernClearance()');res['vent']=p.evaluate('pudongReview.ventTowerMetrics');assert res['people']['enabled'] and res['people']['actors']==22 and res['clearance']['failed']==0 and res['vent'];print(name,'NATIVE PEOPLE CONTEXT VENT',res['people']['actors'],res['clearance'],flush=True)
+    if not a.boot_only:
+     def save(tag):
+      (a.out/f'{name}-{tag}.png').write_bytes(base64.b64decode(p.evaluate("document.querySelector('canvas').toDataURL('image/png').split(',')[1]")));print(name,tag,flush=True)
+     res['views']={}
+     for tag,station,mode,progress in [('west-dusk','centralWest','dusk',.35),('east-dusk','reveal','dusk',.35),('ferry-night','ferryEast','night',.50)]:
+      res['views'][tag]=p.evaluate('(q)=>act34Review.select(...q)',[station,mode,progress]);save(tag)
+     p.evaluate("act34Review.roam.startTerminalRoam('west','dusk');act34Review.roam.look(180,0)")
+     res['views']['west-terminal-reverse']=p.evaluate("act34Review.roam.advanceRoam(2.2,{forward:1},true)");save('west-terminal-reverse')
+     if candidate:
+      p.evaluate("act34Review.select('centralWest','dusk')");res['motion0']=p.evaluate('act34Review.peopleSnapshot()');p.evaluate('act34Review.peopleProbe(2)');res['motion2']=p.evaluate('act34Review.peopleSnapshot()');save('people-motion2')
+    res.update(errors=err,failedRequests=f,externalRequests=e);assert not err and not f and not e
+   finally:
+    res.update(errors=err,failedRequests=f,externalRequests=e)
+    p.close();(a.out/'report.json').write_text(json.dumps(out,indent=2))
+  b.close()
+finally:
+ srv.shutdown();(a.out/'report.json').write_text(json.dumps(out,indent=2))

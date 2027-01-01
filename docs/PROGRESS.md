@@ -216,3 +216,19 @@ context and V4 ventilation sign tower using opt-in flags on a separate preview
 entry. Source objects and private assets verified; compile succeeded. Root
 startup/visual/native verification is pending, and previous V15 remains
 verified playable. Component-specific evidence is preserved separately.
+
+V16 load isolation after cloud rehydration: exact 157-file V15 archive and
+pinned source restoration passed. Diagnostic boot skips the costly default
+first draw only (`bootonly=1`); all subsequent review views still draw the
+actual renderer. Boot trace reached preview import/material completion/review
+exposure. Actual root native 3,672 connector + 1,641 terminal probes, all
+passed, native waterfront scope unchanged (41,120 new tris / 15 calls); zero
+browser errors, failed or external requests. This isolates the earlier
+startup timeout to work after review exposure or first-frame scheduling;
+actual integrated appearance still needs to pass eye-height visual proof.
+
+V17 all three options enabled: actual native browser boot passed, 3,672
+connector and 1,641 terminal probes zero misses, 22 people with 648 native
+floor samples, 120 additional integrated southern-context low-body probes
+zero obstruction. Actual vent and southern-context metrics present. No page,
+failed or external requests. First-frame/eye-height visual proof pending.
