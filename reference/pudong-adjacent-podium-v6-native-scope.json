@@ -1,0 +1,128 @@
+{
+  "stale": {
+    "id": "165166855",
+    "found": 1,
+    "triangles": 24,
+    "top": 72.6248874057689,
+    "bottom": -1.3671777817673387,
+    "roofIndices": [
+      285,
+      286,
+      287,
+      288,
+      289,
+      290,
+      291,
+      292,
+      293,
+      294
+    ],
+    "roofRemoved": true,
+    "ambiguous": 0,
+    "totalOriginal": 17153,
+    "retained": 17143,
+    "unchangedAttributes": true,
+    "hiddenOnly": true
+  },
+  "context": null,
+  "waterfront": {
+    "Convention stone": {
+      "id": "40778072",
+      "original": 101,
+      "removed": 101,
+      "retained": 0,
+      "partial": 0,
+      "height": [
+        -1.3671777817673387,
+        12.107415559093909
+      ],
+      "unchangedAttributes": true
+    },
+    "Northern bank observed surfaces": {
+      "id": "40778072",
+      "original": 15578,
+      "removed": 15556,
+      "retained": 22,
+      "partial": 0,
+      "height": [
+        -1.3671777817673387,
+        48.0396644680572
+      ],
+      "unchangedAttributes": true
+    },
+    "Museum framed river window": {
+      "id": "803292747",
+      "original": 2,
+      "removed": 2,
+      "retained": 0,
+      "partial": 0,
+      "height": [
+        -1.3671777817673387,
+        28.65516176716909
+      ],
+      "unchangedAttributes": true
+    },
+    "Museum pale stone": {
+      "id": "803292747",
+      "original": 44,
+      "removed": 44,
+      "retained": 0,
+      "partial": 0,
+      "height": [
+        -1.3671777817673387,
+        28.65516176716909
+      ],
+      "unchangedAttributes": true
+    }
+  },
+  "mall": {
+    "id": "40779113",
+    "scope": {
+      "id": "40779113",
+      "wallRemoved": 48,
+      "roofRemoved": 22,
+      "sharedRoofOriginal": 17127,
+      "sharedRoofRetained": 17105,
+      "partial": 0,
+      "unchangedAttributes": true,
+      "oldHeight": 33.61948562959162
+    },
+    "roofHeights": {
+      "north": 55.045956509345224,
+      "curved": 58.79722559988188,
+      "south": 50.17530416972736
+    },
+    "aboveGroundFloors": 10,
+    "curveMapDeviationM": 0.1261541664409116,
+    "triangles": 15588,
+    "drawCalls": 12,
+    "conditionalFit": true,
+    "otherContextUnchanged": true
+  },
+  "adjacent": {
+    "id": "165166871",
+    "scope": {
+      "id": "165166871",
+      "wallRemoved": 12,
+      "roofRemoved": 4,
+      "sharedRoofOriginal": 17105,
+      "sharedRoofRetained": 17101,
+      "partial": 0,
+      "unchangedAttributes": true,
+      "oldHeight": 43.07534060563461,
+      "otherNativeUntouched": true
+    },
+    "fit": {
+      "u0": 0,
+      "v0": 1.3010832089105706,
+      "w": 11.583589714654932,
+      "d": 8.597408757572454,
+      "hi": 25.706559646621947,
+      "low": 22.771712896143065
+    },
+    "triangles": 188,
+    "drawCalls": 5,
+    "conditionalFit": true,
+    "otherContextUnchanged": true
+  }
+}

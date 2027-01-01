@@ -1,0 +1,37 @@
+{
+  "sourceRole": "same conditional source, manually marked visible podium and mall region; NOT independent geometry validation",
+  "polygon": [
+    [
+      978,
+      531
+    ],
+    [
+      1022,
+      536
+    ],
+    [
+      1024,
+      574
+    ],
+    [
+      975,
+      574
+    ],
+    [
+      978,
+      554
+    ]
+  ],
+  "pixels": 1918,
+  "V5": {
+    "MAE": 0.15527885119984733,
+    "meanSourceRGB8": 68.01094890510949,
+    "meanRenderRGB8": 107.48887730274592
+  },
+  "V6": {
+    "MAE": 0.19713481499655824,
+    "meanSourceRGB8": 68.01094890510949,
+    "meanRenderRGB8": 117.55422314911365
+  },
+  "relativeMAEReduction": -0.2695535385101566
+}
