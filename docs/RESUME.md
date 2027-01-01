@@ -129,3 +129,9 @@ V23 optional former HSBC relief and masonry lighting extend V22. Restore
 three bank12-stone textures from the checksum-verified private
 Bund12-lit-V19-overlay.zip, fetch exact commit in reference/act34-v23-pins.json,
 and run tools/restore_act34_v23_components.py. See docs/ACT34-ROAM-V23.md.
+V24 optional infiniteSky=1 source-only trial uses prior V23 assets;
+see docs/ACT34-INFINITE-SKY-V24.md. V25 optional nanjing=v1 keeps the
+same verified assets, map source in reference/nanjing-east-approach-v1.json,
+and uses the extended optional controller. See
+docs/ACT34-NANJING-APPROACH-V1.md. Restore source OSM way original from
+private research manifest; it is not needed for runtime.

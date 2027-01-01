@@ -364,3 +364,11 @@ eye cameras, native connector/terminal probes passed and no errors or
 external requests. No.12 relief and warm masonry clearly improve evening
 legibility, but observed stone speckling and synthetic trees/adjacent
 context disqualify final promotion. Retain opt-in; archive actual proof.
+
+V24 native ray audit isolated observed cargo-sky strokes to distant sky
+projection, not a near static visible object. Optional translation-invariant
+one-triangle sky passes two numerical tests; full actual render crashed
+under software Chromium, so no visual selection. V25 source-calibrated
+80m Nanjing approach adds the actual pedestrian-way geometry, Stone
+PBR and source-informed central lamps; native mathematical walking
+tests passed. Actual V25 browser proof underway.
