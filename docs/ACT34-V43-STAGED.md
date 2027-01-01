@@ -92,3 +92,34 @@ integrity failure. No hardware FPS/memory claim. V43 is experimental
 until full visual parity and shader/readiness proof. Root separately
 owns lazy mode-specific HDR optimization; no changes to it in this branch.
 
+
+## Actual whole-scene fixed dusk A/B (one pair)
+Cold local declared HTTP before full-atlas upgrade 28,941,118 B,
+8,589,030 B (22.89%) below V42 37,530,148 B. Actual pinned wire pool
+97 completed texture demands, 27 canonical fetches/decodes, 4,392,098B
+verified and observed, zero duplicate SHA responses, no failed requests,
+zero pending or already-uploaded Source modifications. Source objects 27,
+50 distinct GPU sampler/format keys (reference footprint, not resident VRAM).
+Native 3,672 connector + 1,641 terminal + 162 Nanjing checks passed (zero
+failures), PC1 50 exact native changed vertices preserved.
+
+Actual NanjingMid dusk at exact 1.65m eye/camera, both initial and full
+6,775,585 submitted triangles / 893 calls. Initial 2048 source atlas
+MAE 0.031279 RGB 8-bit channels (32 of 262,400 pixels have maximum
+channel difference >8, max23). After atomic full exact atlas swap of
+39 bindings (one texture), **the complete V43 JPEG is byte-identical
+with V42 baseline** (SHA-256
+096c336b069f6561591dc18de823426536a39d3cbf4a1ae9e67840fadb31685c).
+Both frames are actual unscoped full-scene renders. Geometry inventory
+unchanged before/after: 789 mesh objects and unique geometries,
+5,401,056 logical triangles, 388,086,920 geometry buffer bytes.
+After full atlas total declared HTTP 35,880,596 B, 1,649,552 B below V42.
+Zero browser/failed/external requests. Native floor supports exact.
+Software first render 285.14s, subsequent same frame 16.56s; not hardware
+performance. Frames still synthetic and empty-looking, not a visual
+realism improvement. This is one fixed full-scene material/texture parity
+check and measured wire saving; translated/day/ferry visual parity and
+whole production release gates remain unverified. Root may integrate as
+explicit opt-in only, do not change defaults. Private actual comparison
+report and source-derived renders archived with exact SHA manifest.
+
