@@ -540,3 +540,11 @@ source HDR glazed materials and 24 window profiles, zero errors).
 Lifelike source light rhythm visibly closer but thin orange oversaturated
 lines remain. V39 combined HR3 and V37 actual-based refined warm wall
 wash, native geometry unchanged; upcoming full integrated root test.
+V39 actual native root + west scoped NanjingStart dusk passed all
+connector/terminal/Nanjing route and texture gates; source HR3 upper
+and Palace broad light confirmed, 2.15M multipass/277 scope. No whole
+V39 actual yet. Next source-backed Palace NE turret (short edges
+23–26, edge27 exposed backing), actual mapped 40-ray diagnosis.
+Source texture-only skyline LOD actual scoped proof passed near-identical
+2048/full frames at fixed Bund and middle ferry, atomic one allocation
+upgrade; keep deferred full before approaching Pudong, root not selected.

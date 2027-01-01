@@ -20,3 +20,18 @@ byte-identical versus V38 in native unit scope (hash
 504 recessed upper Peace rays exactly -0.340013 to -0.279988m and all
 22 lower openings remain. Three native CPU tests pass. No final visual
 selection yet. Same 209 asset files; no extra image beyond V38.
+## Actual integrated west-scope first proof
+Full root native boot completed with both HR3 504 and Palace 24
+source profiles, KTX2, 3 source HDR environment textures, native support
+3,672/1,641/162; no browser, failed or external requests. One actual
+1.65m NanjingStart dusk camera, WEST-SCOPED with shared wet reflector,
+2,151,534 submitted triangles and 277 calls. Distant city hidden for this
+scoped review, not blank in actual whole scene. Upper Peace clearly has
+real vertical glazing channels instead of blank/warped stone; Palace band
+light warmer and more distributed but still strongly stylized. Native
+geometry and source material verified, no final realism selection.
+Next actual full V39 with same 1.65m baseline and translated views.
+The ugly beige corner at NanjingMid is mapped Palace east turret,
+OSM 177998982 short facets edges 23–26 and first metres of HN1 27 (40
+actual native ray study on separate branch). Next exact geometry needs
+real corners and continuous mapped facade; don't hide as unrelated block.
