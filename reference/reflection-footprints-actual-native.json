@@ -1,0 +1,1360 @@
+{
+  "profile": "exact V44 receiver geometry and shader native projection audit; mocked no-op renderer, no full city draw or pixel claim",
+  "sourceV42ReportSHA256": "7b7121e4664f521a20b9b2ef7c46b202b9af75d6b08462d2c84046744f2970df",
+  "waterClip": {
+    "holeSamples": 89,
+    "nearRange": [
+      -246,
+      270
+    ],
+    "triangles": 93
+  },
+  "nanjingFloor": {
+    "enabled": true,
+    "sourceArc": 80,
+    "sourceWayLength": 204.64450881614877,
+    "rows": 161,
+    "pavingTriangles": 5760,
+    "lamps": 5,
+    "lightrowV40": {
+      "source": 13,
+      "nominalSpacingM": 14,
+      "arcs": [
+        12,
+        26,
+        40,
+        54,
+        68
+      ],
+      "poles": 5,
+      "actualPoleBases": [
+        [
+          102.59587519178717,
+          -0.1119999960064888,
+          -321.8567729703276
+        ],
+        [
+          116.42737402895344,
+          -0.1119999960064888,
+          -324.02233061617045
+        ],
+        [
+          130.25372904625388,
+          -0.11199999600649058,
+          -326.2155388894314
+        ],
+        [
+          143.93868452849478,
+          -0.1119999960064888,
+          -329.16884101571054
+        ],
+        [
+          157.62364001073567,
+          -0.11199999600649058,
+          -332.1221431419897
+        ]
+      ],
+      "height": 6.1,
+      "glassHeight": 0.55,
+      "glassCasing": true,
+      "projectorCount": 10,
+      "beams": [
+        {
+          "pole": 0,
+          "side": -1,
+          "origin": [
+            102.56803230776919,
+            3.9980000039935115,
+            -322.0346065268055
+          ],
+          "target": [
+            102.00808097362983,
+            -0.0919999960064888,
+            -325.6110369404156
+          ]
+        },
+        {
+          "pole": 0,
+          "side": 1,
+          "origin": [
+            102.62371807580516,
+            3.9980000039935115,
+            -321.6789394138498
+          ],
+          "target": [
+            103.18366940994451,
+            -0.0919999960064888,
+            -318.10250900023965
+          ]
+        },
+        {
+          "pole": 1,
+          "side": -1,
+          "origin": [
+            116.39953114493545,
+            3.9980000039935115,
+            -324.20016417264833
+          ],
+          "target": [
+            115.8395798107961,
+            -0.0919999960064888,
+            -327.77659458625845
+          ]
+        },
+        {
+          "pole": 1,
+          "side": 1,
+          "origin": [
+            116.45521691297142,
+            3.9980000039935115,
+            -323.84449705969257
+          ],
+          "target": [
+            117.01516824711078,
+            -0.0919999960064888,
+            -320.2680666460825
+          ]
+        },
+        {
+          "pole": 2,
+          "side": -1,
+          "origin": [
+            130.215758018916,
+            3.9980000039935097,
+            -326.3914883170602
+          ],
+          "target": [
+            129.452118469121,
+            -0.09199999600649057,
+            -329.9300268060397
+          ]
+        },
+        {
+          "pole": 2,
+          "side": 1,
+          "origin": [
+            130.29170007359176,
+            3.9980000039935097,
+            -326.0395894618026
+          ],
+          "target": [
+            131.0553396233868,
+            -0.09199999600649057,
+            -322.5010509728231
+          ]
+        },
+        {
+          "pole": 3,
+          "side": -1,
+          "origin": [
+            143.9007135011569,
+            3.9980000039935115,
+            -329.3447904433393
+          ],
+          "target": [
+            143.13707395136186,
+            -0.0919999960064888,
+            -332.8833289323188
+          ]
+        },
+        {
+          "pole": 3,
+          "side": 1,
+          "origin": [
+            143.97665555583265,
+            3.9980000039935115,
+            -328.99289158808176
+          ],
+          "target": [
+            144.7402951056277,
+            -0.0919999960064888,
+            -325.45435309910226
+          ]
+        },
+        {
+          "pole": 4,
+          "side": -1,
+          "origin": [
+            157.5856689833978,
+            3.9980000039935097,
+            -332.29809256961846
+          ],
+          "target": [
+            156.82202943360275,
+            -0.09199999600649057,
+            -335.83663105859796
+          ]
+        },
+        {
+          "pole": 4,
+          "side": 1,
+          "origin": [
+            157.66161103807354,
+            3.9980000039935097,
+            -331.9461937143609
+          ],
+          "target": [
+            158.4252505878686,
+            -0.09199999600649057,
+            -328.4076552253814
+          ]
+        }
+      ],
+      "mode": "day",
+      "fixtureMeshes": 9,
+      "lightsCastShadows": false,
+      "scope": "Authored relative photometry, inferred phase, physically clear casing; no surveyed installation heights/locations."
+    },
+    "limits": "Source documented nominal 14m central lighting row; original native floor/path and support preserved; first phase and dimensions inferred photo ratios, not survey."
+  },
+  "views": [
+    {
+      "name": "nanjingMid",
+      "mode": "dusk",
+      "pose": [
+        -118.06163622111475,
+        -128.04055570477962,
+        1.5380000039935093,
+        80,
+        4
+      ],
+      "source": "exact V42 whole-root fixed camera",
+      "waterGeoTriangles": 93,
+      "mirrorGeoTriangles": 5760,
+      "mirrorState": {
+        "active": true,
+        "inside": true,
+        "planeY": -0.1089999960064888,
+        "nativeFloorRange": [
+          -0.1119999960064888,
+          -0.1119999960064888
+        ],
+        "baselineY": 0.018,
+        "fade": 1,
+        "geometryUnchanged": true,
+        "sharedReflector": true,
+        "triangleCount": 5760
+      },
+      "mockNestedCalls": 2,
+      "proof": {
+        "enabled": true,
+        "shaderPins": [
+          "waterV44",
+          "wetV35"
+        ],
+        "rangeSourceMeshes": 0,
+        "passes": [
+          {
+            "profile": "waterV44",
+            "receiver": "actual root Water V44",
+            "triangleCount": 93,
+            "clippedTriangles": 41,
+            "clippedVertices": 130,
+            "minDistance": 132.04032865801395,
+            "uv": [
+              -4.99999985897318e-7,
+              0.38042376117907617,
+              1.0000005000000152,
+              0.42547534080816724
+            ],
+            "skippedCalls": 0,
+            "skippedTriangles": 0,
+            "trimmedTriangles": 0,
+            "rangeCalls": 0,
+            "expandedUV": [
+              0,
+              0.24761759420271634,
+              1,
+              0.5582815077845271
+            ],
+            "margin": {
+              "x": 0.04396855347779314,
+              "y": 0.12499366697635984
+            },
+            "sampledArea": 0.3106639135818108
+          },
+          {
+            "profile": "wetV35",
+            "receiver": "wet-ground-actual-mirrored-view",
+            "triangleCount": 5760,
+            "clippedTriangles": 2337,
+            "clippedVertices": 7066,
+            "minDistance": 4.3529914146951425,
+            "uv": [
+              -5.000000032736487e-7,
+              -4.999999913870814e-7,
+              1.0000005000000063,
+              0.38343647105008377
+            ],
+            "skippedCalls": 0,
+            "skippedTriangles": 0,
+            "trimmedTriangles": 0,
+            "rangeCalls": 0,
+            "expandedUV": [
+              0,
+              0,
+              1,
+              0.4048631377167504
+            ],
+            "margin": {
+              "x": 0.01101,
+              "y": 0.01101
+            },
+            "sampledArea": 0.4048631377167504
+          }
+        ],
+        "fallbacks": {},
+        "skippedPasses": 0,
+        "skippedCalls": 0,
+        "skippedTriangles": 0,
+        "trimmedTriangles": 0,
+        "scope": "Conservative CPU reflection sample footprint / exact source range only. No raster camera or shader changes; counts are suppressed source submissions, not hardware timings."
+      }
+    },
+    {
+      "name": "nanjingStart",
+      "mode": "dusk",
+      "pose": [
+        -157.1615090275173,
+        -119.60254962969637,
+        1.5200000047683715,
+        78,
+        4
+      ],
+      "source": "exact V42 whole-root fixed camera",
+      "waterGeoTriangles": 93,
+      "mirrorGeoTriangles": 5760,
+      "mirrorState": {
+        "active": true,
+        "inside": true,
+        "planeY": -0.1089999960064888,
+        "nativeFloorRange": [
+          -0.1119999960064888,
+          -0.1119999960064888
+        ],
+        "baselineY": 0.018,
+        "fade": 1,
+        "geometryUnchanged": true,
+        "sharedReflector": true,
+        "triangleCount": 5760
+      },
+      "mockNestedCalls": 2,
+      "proof": {
+        "enabled": true,
+        "shaderPins": [
+          "waterV44",
+          "wetV35"
+        ],
+        "rangeSourceMeshes": 0,
+        "passes": [
+          {
+            "profile": "waterV44",
+            "receiver": "actual root Water V44",
+            "triangleCount": 93,
+            "clippedTriangles": 45,
+            "clippedVertices": 140,
+            "minDistance": 168.75641199739027,
+            "uv": [
+              -5.000000013353311e-7,
+              0.3865686706550098,
+              1.0000005000000007,
+              0.4255112553098711
+            ],
+            "skippedCalls": 0,
+            "skippedTriangles": 0,
+            "trimmedTriangles": 0,
+            "rangeCalls": 0,
+            "expandedUV": [
+              0,
+              0.25442878516911455,
+              1,
+              0.5576511407957664
+            ],
+            "margin": {
+              "x": 0.04311719379553288,
+              "y": 0.1243273854858953
+            },
+            "sampledArea": 0.30322235562665184
+          },
+          {
+            "profile": "wetV35",
+            "receiver": "wet-ground-actual-mirrored-view",
+            "triangleCount": 5760,
+            "clippedTriangles": 5223,
+            "clippedVertices": 15724,
+            "minDistance": 4.309476931634849,
+            "uv": [
+              -4.999999991882269e-7,
+              -4.999999928501282e-7,
+              1.0000005000000227,
+              0.4053277464999601
+            ],
+            "skippedCalls": 0,
+            "skippedTriangles": 0,
+            "trimmedTriangles": 0,
+            "rangeCalls": 0,
+            "expandedUV": [
+              0,
+              0,
+              1,
+              0.42675441316662677
+            ],
+            "margin": {
+              "x": 0.01101,
+              "y": 0.01101
+            },
+            "sampledArea": 0.42675441316662677
+          }
+        ],
+        "fallbacks": {},
+        "skippedPasses": 0,
+        "skippedCalls": 0,
+        "skippedTriangles": 0,
+        "trimmedTriangles": 0,
+        "scope": "Conservative CPU reflection sample footprint / exact source range only. No raster camera or shader changes; counts are suppressed source submissions, not hardware timings."
+      }
+    },
+    {
+      "name": "nanjingMid",
+      "mode": "day",
+      "pose": [
+        -118.06163622111475,
+        -128.04055570477962,
+        1.5380000039935093,
+        80,
+        4
+      ],
+      "source": "exact V42 whole-root fixed camera",
+      "waterGeoTriangles": 93,
+      "mirrorGeoTriangles": 5760,
+      "mirrorState": {
+        "active": true,
+        "inside": true,
+        "planeY": -0.1089999960064888,
+        "nativeFloorRange": [
+          -0.1119999960064888,
+          -0.1119999960064888
+        ],
+        "baselineY": 0.018,
+        "fade": 1,
+        "geometryUnchanged": true,
+        "sharedReflector": true,
+        "triangleCount": 5760
+      },
+      "mockNestedCalls": 2,
+      "proof": {
+        "enabled": true,
+        "shaderPins": [
+          "waterV44",
+          "wetV35"
+        ],
+        "rangeSourceMeshes": 0,
+        "passes": [
+          {
+            "profile": "waterV44",
+            "receiver": "actual root Water V44",
+            "triangleCount": 93,
+            "clippedTriangles": 41,
+            "clippedVertices": 130,
+            "minDistance": 132.04032865801395,
+            "uv": [
+              -4.99999985897318e-7,
+              0.38042376117907617,
+              1.0000005000000152,
+              0.42547534080816724
+            ],
+            "skippedCalls": 0,
+            "skippedTriangles": 0,
+            "trimmedTriangles": 0,
+            "rangeCalls": 0,
+            "expandedUV": [
+              0,
+              0.24761759420271634,
+              1,
+              0.5582815077845271
+            ],
+            "margin": {
+              "x": 0.04396855347779314,
+              "y": 0.12499366697635984
+            },
+            "sampledArea": 0.3106639135818108
+          },
+          {
+            "profile": "wetV35",
+            "receiver": "wet-ground-actual-mirrored-view",
+            "triangleCount": 5760,
+            "clippedTriangles": 2337,
+            "clippedVertices": 7066,
+            "minDistance": 4.3529914146951425,
+            "uv": [
+              -5.000000032736487e-7,
+              -4.999999913870814e-7,
+              1.0000005000000063,
+              0.38343647105008377
+            ],
+            "skippedCalls": 0,
+            "skippedTriangles": 0,
+            "trimmedTriangles": 0,
+            "rangeCalls": 0,
+            "expandedUV": [
+              0,
+              0,
+              1,
+              0.4048631377167504
+            ],
+            "margin": {
+              "x": 0.01101,
+              "y": 0.01101
+            },
+            "sampledArea": 0.4048631377167504
+          }
+        ],
+        "fallbacks": {},
+        "skippedPasses": 0,
+        "skippedCalls": 0,
+        "skippedTriangles": 0,
+        "trimmedTriangles": 0,
+        "scope": "Conservative CPU reflection sample footprint / exact source range only. No raster camera or shader changes; counts are suppressed source submissions, not hardware timings."
+      }
+    },
+    {
+      "name": "nanjingMid free-look 270/4",
+      "mode": "dusk",
+      "pose": [
+        -118.06163622111475,
+        -128.04055570477962,
+        1.5380000039935093,
+        270,
+        4
+      ],
+      "source": "exact same walking eye, alternate authored heading",
+      "waterGeoTriangles": 93,
+      "mirrorGeoTriangles": 5760,
+      "mirrorState": {
+        "active": true,
+        "inside": true,
+        "planeY": -0.1089999960064888,
+        "nativeFloorRange": [
+          -0.1119999960064888,
+          -0.1119999960064888
+        ],
+        "baselineY": 0.018,
+        "fade": 1,
+        "geometryUnchanged": true,
+        "sharedReflector": true,
+        "triangleCount": 5760
+      },
+      "mockNestedCalls": 2,
+      "proof": {
+        "enabled": true,
+        "shaderPins": [
+          "waterV44",
+          "wetV35"
+        ],
+        "rangeSourceMeshes": 0,
+        "passes": [
+          {
+            "profile": "waterV44",
+            "receiver": "actual root Water V44",
+            "triangleCount": 93,
+            "clippedTriangles": 4,
+            "clippedVertices": 15,
+            "minDistance": 198.17969520586954,
+            "uv": [
+              -5.000000005861759e-7,
+              0.3924196857651558,
+              1.0000005000000005,
+              0.42453655884284636
+            ],
+            "skippedCalls": 0,
+            "skippedTriangles": 0,
+            "trimmedTriangles": 0,
+            "rangeCalls": 0,
+            "expandedUV": [
+              0,
+              0.26063554623711804,
+              1,
+              0.5563206983708842
+            ],
+            "margin": {
+              "x": 0.04266262951604823,
+              "y": 0.12397163952803775
+            },
+            "sampledArea": 0.2956851521337661
+          },
+          {
+            "profile": "wetV35",
+            "receiver": "wet-ground-actual-mirrored-view",
+            "triangleCount": 5760,
+            "clippedTriangles": 2135,
+            "clippedVertices": 6470,
+            "minDistance": 4.483841371390065,
+            "uv": [
+              -4.999999919534481e-7,
+              -4.999999885027726e-7,
+              1.0000005000000165,
+              0.3838186157836834
+            ],
+            "skippedCalls": 0,
+            "skippedTriangles": 0,
+            "trimmedTriangles": 0,
+            "rangeCalls": 0,
+            "expandedUV": [
+              0,
+              0,
+              1,
+              0.4052452824503501
+            ],
+            "margin": {
+              "x": 0.01101,
+              "y": 0.01101
+            },
+            "sampledArea": 0.4052452824503501
+          }
+        ],
+        "fallbacks": {},
+        "skippedPasses": 0,
+        "skippedCalls": 0,
+        "skippedTriangles": 0,
+        "trimmedTriangles": 0,
+        "scope": "Conservative CPU reflection sample footprint / exact source range only. No raster camera or shader changes; counts are suppressed source submissions, not hardware timings."
+      }
+    },
+    {
+      "name": "nanjingMid free-look 0/4",
+      "mode": "dusk",
+      "pose": [
+        -118.06163622111475,
+        -128.04055570477962,
+        1.5380000039935093,
+        0,
+        4
+      ],
+      "source": "exact same walking eye, alternate authored heading",
+      "waterGeoTriangles": 93,
+      "mirrorGeoTriangles": 5760,
+      "mirrorState": {
+        "active": true,
+        "inside": true,
+        "planeY": -0.1089999960064888,
+        "nativeFloorRange": [
+          -0.1119999960064888,
+          -0.1119999960064888
+        ],
+        "baselineY": 0.018,
+        "fade": 1,
+        "geometryUnchanged": true,
+        "sharedReflector": true,
+        "triangleCount": 5760
+      },
+      "mockNestedCalls": 2,
+      "proof": {
+        "enabled": true,
+        "shaderPins": [
+          "waterV44",
+          "wetV35"
+        ],
+        "rangeSourceMeshes": 0,
+        "passes": [
+          {
+            "profile": "waterV44",
+            "receiver": "actual root Water V44",
+            "triangleCount": 93,
+            "clippedTriangles": 2,
+            "clippedVertices": 8,
+            "minDistance": 118.06258903037168,
+            "uv": [
+              -5.000000007316287e-7,
+              0.38040476175179727,
+              1.0000005000000003,
+              0.4249268368276208
+            ],
+            "skippedCalls": 0,
+            "skippedTriangles": 0,
+            "trimmedTriangles": 0,
+            "rangeCalls": 0,
+            "expandedUV": [
+              0,
+              0.2472360293990502,
+              1,
+              0.5580955691803678
+            ],
+            "margin": {
+              "x": 0.04443183145873241,
+              "y": 0.1253562323527471
+            },
+            "sampledArea": 0.31085953978131764
+          },
+          {
+            "profile": "wetV35",
+            "receiver": "wet-ground-actual-mirrored-view",
+            "triangleCount": 5760,
+            "clippedTriangles": 106,
+            "clippedVertices": 342,
+            "minDistance": 4.483841371390013,
+            "uv": [
+              -5.000000073877107e-7,
+              -4.999999994891692e-7,
+              1.0000005000000143,
+              0.20771321693866782
+            ],
+            "skippedCalls": 0,
+            "skippedTriangles": 0,
+            "trimmedTriangles": 0,
+            "rangeCalls": 0,
+            "expandedUV": [
+              0,
+              0,
+              1,
+              0.2291398836053345
+            ],
+            "margin": {
+              "x": 0.01101,
+              "y": 0.01101
+            },
+            "sampledArea": 0.2291398836053345
+          }
+        ],
+        "fallbacks": {},
+        "skippedPasses": 0,
+        "skippedCalls": 0,
+        "skippedTriangles": 0,
+        "trimmedTriangles": 0,
+        "scope": "Conservative CPU reflection sample footprint / exact source range only. No raster camera or shader changes; counts are suppressed source submissions, not hardware timings."
+      }
+    },
+    {
+      "name": "nanjingMid free-look 180/4",
+      "mode": "dusk",
+      "pose": [
+        -118.06163622111475,
+        -128.04055570477962,
+        1.5380000039935093,
+        180,
+        4
+      ],
+      "source": "exact same walking eye, alternate authored heading",
+      "waterGeoTriangles": 93,
+      "mirrorGeoTriangles": 5760,
+      "mirrorState": {
+        "active": true,
+        "inside": true,
+        "planeY": -0.1089999960064888,
+        "nativeFloorRange": [
+          -0.1119999960064888,
+          -0.1119999960064888
+        ],
+        "baselineY": 0.018,
+        "fade": 1,
+        "geometryUnchanged": true,
+        "sharedReflector": true,
+        "triangleCount": 5760
+      },
+      "mockNestedCalls": 2,
+      "proof": {
+        "enabled": true,
+        "shaderPins": [
+          "waterV44",
+          "wetV35"
+        ],
+        "rangeSourceMeshes": 0,
+        "passes": [
+          {
+            "profile": "waterV44",
+            "receiver": "actual root Water V44",
+            "triangleCount": 93,
+            "clippedTriangles": 41,
+            "clippedVertices": 130,
+            "minDistance": 235.91224466348118,
+            "uv": [
+              -4.999999996692134e-7,
+              0.3979116291661036,
+              1.0000005000000005,
+              0.4251082573555711
+            ],
+            "skippedCalls": 0,
+            "skippedTriangles": 0,
+            "trimmedTriangles": 0,
+            "rangeCalls": 0,
+            "expandedUV": [
+              0,
+              0.2664538330068131,
+              1,
+              0.5565660535148617
+            ],
+            "margin": {
+              "x": 0.04224563521153791,
+              "y": 0.12364529615929053
+            },
+            "sampledArea": 0.2901122205080486
+          },
+          {
+            "profile": "wetV35",
+            "receiver": "wet-ground-actual-mirrored-view",
+            "triangleCount": 5760,
+            "clippedTriangles": 511,
+            "clippedVertices": 1585,
+            "minDistance": 4.483841371390065,
+            "uv": [
+              -4.999999990446122e-7,
+              -4.999999884240798e-7,
+              1.0000005000000034,
+              0.3178853570184327
+            ],
+            "skippedCalls": 0,
+            "skippedTriangles": 0,
+            "trimmedTriangles": 0,
+            "rangeCalls": 0,
+            "expandedUV": [
+              0,
+              0,
+              1,
+              0.33931202368509933
+            ],
+            "margin": {
+              "x": 0.01101,
+              "y": 0.01101
+            },
+            "sampledArea": 0.33931202368509933
+          }
+        ],
+        "fallbacks": {},
+        "skippedPasses": 0,
+        "skippedCalls": 0,
+        "skippedTriangles": 0,
+        "trimmedTriangles": 0,
+        "scope": "Conservative CPU reflection sample footprint / exact source range only. No raster camera or shader changes; counts are suppressed source submissions, not hardware timings."
+      }
+    },
+    {
+      "name": "nanjingMid free-look 80/-30",
+      "mode": "dusk",
+      "pose": [
+        -118.06163622111475,
+        -128.04055570477962,
+        1.5380000039935093,
+        80,
+        -30
+      ],
+      "source": "exact same walking eye, alternate authored heading",
+      "waterGeoTriangles": 93,
+      "mirrorGeoTriangles": 5760,
+      "mirrorState": {
+        "active": true,
+        "inside": true,
+        "planeY": -0.1089999960064888,
+        "nativeFloorRange": [
+          -0.1119999960064888,
+          -0.1119999960064888
+        ],
+        "baselineY": 0.018,
+        "fade": 1,
+        "geometryUnchanged": true,
+        "sharedReflector": true,
+        "triangleCount": 5760
+      },
+      "mockNestedCalls": 1,
+      "proof": {
+        "enabled": true,
+        "shaderPins": [
+          "waterV44",
+          "wetV35"
+        ],
+        "rangeSourceMeshes": 0,
+        "passes": [
+          {
+            "profile": "waterV44",
+            "receiver": "actual root Water V44",
+            "triangleCount": 93,
+            "clippedTriangles": 0,
+            "clippedVertices": 0,
+            "minDistance": null,
+            "uv": null,
+            "skippedCalls": 0,
+            "skippedTriangles": 0,
+            "trimmedTriangles": 0,
+            "rangeCalls": 0,
+            "skippedPass": true
+          },
+          {
+            "profile": "wetV35",
+            "receiver": "wet-ground-actual-mirrored-view",
+            "triangleCount": 5760,
+            "clippedTriangles": 1021,
+            "clippedVertices": 3151,
+            "minDistance": 1.9322957579817832,
+            "uv": [
+              -5.000000204473361e-7,
+              -4.999999846715051e-7,
+              1.0000005,
+              1.0000005
+            ],
+            "skippedCalls": 0,
+            "skippedTriangles": 0,
+            "trimmedTriangles": 0,
+            "rangeCalls": 0,
+            "expandedUV": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "margin": {
+              "x": 0.01101,
+              "y": 0.01101
+            },
+            "sampledArea": 1
+          }
+        ],
+        "fallbacks": {
+          "full sampled target": 1
+        },
+        "skippedPasses": 1,
+        "skippedCalls": 0,
+        "skippedTriangles": 0,
+        "trimmedTriangles": 0,
+        "scope": "Conservative CPU reflection sample footprint / exact source range only. No raster camera or shader changes; counts are suppressed source submissions, not hardware timings."
+      }
+    },
+    {
+      "name": "nanjingMid free-look 80/30",
+      "mode": "dusk",
+      "pose": [
+        -118.06163622111475,
+        -128.04055570477962,
+        1.5380000039935093,
+        80,
+        30
+      ],
+      "source": "exact same walking eye, alternate authored heading",
+      "waterGeoTriangles": 93,
+      "mirrorGeoTriangles": 5760,
+      "mirrorState": {
+        "active": true,
+        "inside": true,
+        "planeY": -0.1089999960064888,
+        "nativeFloorRange": [
+          -0.1119999960064888,
+          -0.1119999960064888
+        ],
+        "baselineY": 0.018,
+        "fade": 1,
+        "geometryUnchanged": true,
+        "sharedReflector": true,
+        "triangleCount": 5760
+      },
+      "mockNestedCalls": 0,
+      "proof": {
+        "enabled": true,
+        "shaderPins": [
+          "waterV44",
+          "wetV35"
+        ],
+        "rangeSourceMeshes": 0,
+        "passes": [
+          {
+            "profile": "waterV44",
+            "receiver": "actual root Water V44",
+            "triangleCount": 93,
+            "clippedTriangles": 0,
+            "clippedVertices": 0,
+            "minDistance": null,
+            "uv": null,
+            "skippedCalls": 0,
+            "skippedTriangles": 0,
+            "trimmedTriangles": 0,
+            "rangeCalls": 0,
+            "skippedPass": true
+          },
+          {
+            "profile": "wetV35",
+            "receiver": "wet-ground-actual-mirrored-view",
+            "triangleCount": 5760,
+            "clippedTriangles": 0,
+            "clippedVertices": 0,
+            "minDistance": null,
+            "uv": null,
+            "skippedCalls": 0,
+            "skippedTriangles": 0,
+            "trimmedTriangles": 0,
+            "rangeCalls": 0,
+            "skippedPass": true
+          }
+        ],
+        "fallbacks": {},
+        "skippedPasses": 2,
+        "skippedCalls": 0,
+        "skippedTriangles": 0,
+        "trimmedTriangles": 0,
+        "scope": "Conservative CPU reflection sample footprint / exact source range only. No raster camera or shader changes; counts are suppressed source submissions, not hardware timings."
+      }
+    },
+    {
+      "name": "reveal",
+      "mode": "dusk",
+      "pose": [
+        12.550708083330177,
+        -132.5943499999389,
+        1.65,
+        95,
+        6
+      ],
+      "source": "root exact terrain center and native floor ray",
+      "waterGeoTriangles": 93,
+      "mirrorGeoTriangles": 256,
+      "mirrorState": {
+        "active": true,
+        "inside": false,
+        "planeY": -0.1089999960064888,
+        "nativeFloorRange": [
+          -0.1119999960064888,
+          -0.1119999960064888
+        ],
+        "baselineY": 0.018,
+        "fade": 0,
+        "geometryUnchanged": true,
+        "sharedReflector": true,
+        "triangleCount": 5760
+      },
+      "mockNestedCalls": 1,
+      "proof": {
+        "enabled": true,
+        "shaderPins": [
+          "waterV44",
+          "wetV35"
+        ],
+        "rangeSourceMeshes": 0,
+        "passes": [
+          {
+            "profile": "waterV44",
+            "receiver": "actual root Water V44",
+            "triangleCount": 93,
+            "clippedTriangles": 7,
+            "clippedVertices": 28,
+            "minDistance": 14.88434917618514,
+            "uv": [
+              -5.000000030573241e-7,
+              -4.999999983775122e-7,
+              1.0000004999999983,
+              0.3884678234876227
+            ],
+            "skippedCalls": 0,
+            "skippedTriangles": 0,
+            "trimmedTriangles": 0,
+            "rangeCalls": 0,
+            "expandedUV": [
+              0,
+              0,
+              1,
+              0.5453783887256678
+            ],
+            "margin": {
+              "x": 0.07476861792327975,
+              "y": 0.14909806523804503
+            },
+            "sampledArea": 0.5453783887256678
+          },
+          {
+            "profile": "wetV35",
+            "receiver": "wet-ground-actual-mirrored-view",
+            "triangleCount": 256,
+            "clippedTriangles": 0,
+            "clippedVertices": 0,
+            "minDistance": null,
+            "uv": null,
+            "skippedCalls": 0,
+            "skippedTriangles": 0,
+            "trimmedTriangles": 0,
+            "rangeCalls": 0,
+            "skippedPass": true
+          }
+        ],
+        "fallbacks": {},
+        "skippedPasses": 1,
+        "skippedCalls": 0,
+        "skippedTriangles": 0,
+        "trimmedTriangles": 0,
+        "scope": "Conservative CPU reflection sample footprint / exact source range only. No raster camera or shader changes; counts are suppressed source submissions, not hardware timings."
+      }
+    },
+    {
+      "name": "centralWest",
+      "mode": "dusk",
+      "pose": [
+        14.216666666666669,
+        7,
+        1.65,
+        270,
+        7
+      ],
+      "source": "root exact terrain center and native floor ray",
+      "waterGeoTriangles": 93,
+      "mirrorGeoTriangles": 256,
+      "mirrorState": {
+        "active": true,
+        "inside": false,
+        "planeY": -0.1089999960064888,
+        "nativeFloorRange": [
+          -0.1119999960064888,
+          -0.1119999960064888
+        ],
+        "baselineY": 0.018,
+        "fade": 0,
+        "geometryUnchanged": true,
+        "sharedReflector": true,
+        "triangleCount": 5760
+      },
+      "mockNestedCalls": 2,
+      "proof": {
+        "enabled": true,
+        "shaderPins": [
+          "waterV44",
+          "wetV35"
+        ],
+        "rangeSourceMeshes": 0,
+        "passes": [
+          {
+            "profile": "waterV44",
+            "receiver": "actual root Water V44",
+            "triangleCount": 93,
+            "clippedTriangles": 5,
+            "clippedVertices": 18,
+            "minDistance": 426.2392115005655,
+            "uv": [
+              -5.000000005840441e-7,
+              0.35487762580858734,
+              1.0000004999999992,
+              0.36916910081203963
+            ],
+            "skippedCalls": 0,
+            "skippedTriangles": 0,
+            "trimmedTriangles": 0,
+            "rangeCalls": 0,
+            "expandedUV": [
+              0,
+              0.22418518782402658,
+              1,
+              0.4998615387966004
+            ],
+            "margin": {
+              "x": 0.04126767754382766,
+              "y": 0.12287993798456077
+            },
+            "sampledArea": 0.2756763509725738
+          },
+          {
+            "profile": "wetV35",
+            "receiver": "wet-ground-actual-mirrored-view",
+            "triangleCount": 256,
+            "clippedTriangles": 16,
+            "clippedVertices": 55,
+            "minDistance": 5.133315963952368,
+            "uv": [
+              -5.000000246596687e-7,
+              -4.999999866515126e-7,
+              1.0000004999999916,
+              0.3346204889435048
+            ],
+            "skippedCalls": 0,
+            "skippedTriangles": 0,
+            "trimmedTriangles": 0,
+            "rangeCalls": 0,
+            "expandedUV": [
+              0,
+              0,
+              1,
+              0.3560471556101715
+            ],
+            "margin": {
+              "x": 0.01101,
+              "y": 0.01101
+            },
+            "sampledArea": 0.3560471556101715
+          }
+        ],
+        "fallbacks": {},
+        "skippedPasses": 0,
+        "skippedCalls": 0,
+        "skippedTriangles": 0,
+        "trimmedTriangles": 0,
+        "scope": "Conservative CPU reflection sample footprint / exact source range only. No raster camera or shader changes; counts are suppressed source submissions, not hardware timings."
+      }
+    },
+    {
+      "name": "centralEast",
+      "mode": "dusk",
+      "pose": [
+        14.216666666666669,
+        7,
+        1.65,
+        95,
+        5
+      ],
+      "source": "root exact terrain center and native floor ray",
+      "waterGeoTriangles": 93,
+      "mirrorGeoTriangles": 256,
+      "mirrorState": {
+        "active": true,
+        "inside": false,
+        "planeY": -0.1089999960064888,
+        "nativeFloorRange": [
+          -0.1119999960064888,
+          -0.1119999960064888
+        ],
+        "baselineY": 0.018,
+        "fade": 0,
+        "geometryUnchanged": true,
+        "sharedReflector": true,
+        "triangleCount": 5760
+      },
+      "mockNestedCalls": 1,
+      "proof": {
+        "enabled": true,
+        "shaderPins": [
+          "waterV44",
+          "wetV35"
+        ],
+        "rangeSourceMeshes": 0,
+        "passes": [
+          {
+            "profile": "waterV44",
+            "receiver": "actual root Water V44",
+            "triangleCount": 93,
+            "clippedTriangles": 7,
+            "clippedVertices": 29,
+            "minDistance": 14.193091851665232,
+            "uv": [
+              -4.999999964255258e-7,
+              -5.0000001099965e-7,
+              1.0000005000000074,
+              0.4069344039912927
+            ],
+            "skippedCalls": 0,
+            "skippedTriangles": 0,
+            "trimmedTriangles": 0,
+            "rangeCalls": 0,
+            "expandedUV": [
+              0,
+              0,
+              1,
+              0.5651680951099088
+            ],
+            "margin": {
+              "x": 0.07645927877067618,
+              "y": 0.15042119111861613
+            },
+            "sampledArea": 0.5651680951099088
+          },
+          {
+            "profile": "wetV35",
+            "receiver": "wet-ground-actual-mirrored-view",
+            "triangleCount": 256,
+            "clippedTriangles": 0,
+            "clippedVertices": 0,
+            "minDistance": null,
+            "uv": null,
+            "skippedCalls": 0,
+            "skippedTriangles": 0,
+            "trimmedTriangles": 0,
+            "rangeCalls": 0,
+            "skippedPass": true
+          }
+        ],
+        "fallbacks": {},
+        "skippedPasses": 1,
+        "skippedCalls": 0,
+        "skippedTriangles": 0,
+        "trimmedTriangles": 0,
+        "scope": "Conservative CPU reflection sample footprint / exact source range only. No raster camera or shader changes; counts are suppressed source submissions, not hardware timings."
+      }
+    },
+    {
+      "name": "ferryEast",
+      "mode": "dusk",
+      "pose": [
+        827.2805979177112,
+        758.4195332682514,
+        1.52,
+        80,
+        5
+      ],
+      "source": "exact current F05 crossing pose upper-deck local eye",
+      "waterGeoTriangles": 93,
+      "mirrorGeoTriangles": 256,
+      "mirrorState": {
+        "active": true,
+        "inside": false,
+        "planeY": -0.1089999960064888,
+        "nativeFloorRange": [
+          -0.1119999960064888,
+          -0.1119999960064888
+        ],
+        "baselineY": 0.018,
+        "fade": 0,
+        "geometryUnchanged": true,
+        "sharedReflector": true,
+        "triangleCount": 5760
+      },
+      "mockNestedCalls": 1,
+      "proof": {
+        "enabled": true,
+        "shaderPins": [
+          "waterV44",
+          "wetV35"
+        ],
+        "rangeSourceMeshes": 0,
+        "passes": [
+          {
+            "profile": "waterV44",
+            "receiver": "actual root Water V44",
+            "triangleCount": 93,
+            "clippedTriangles": 1,
+            "clippedVertices": 4,
+            "minDistance": 12.909767624678452,
+            "uv": [
+              -4.999999998555977e-7,
+              -4.999999822632658e-7,
+              1.0000005000000507,
+              0.4067537038838373
+            ],
+            "skippedCalls": 0,
+            "skippedTriangles": 0,
+            "trimmedTriangles": 0,
+            "rangeCalls": 0,
+            "expandedUV": [
+              0,
+              0,
+              1,
+              0.567819499254505
+            ],
+            "margin": {
+              "x": 0.08007807864829766,
+              "y": 0.15325329537066773
+            },
+            "sampledArea": 0.567819499254505
+          },
+          {
+            "profile": "wetV35",
+            "receiver": "wet-ground-actual-mirrored-view",
+            "triangleCount": 256,
+            "clippedTriangles": 0,
+            "clippedVertices": 0,
+            "minDistance": null,
+            "uv": null,
+            "skippedCalls": 0,
+            "skippedTriangles": 0,
+            "trimmedTriangles": 0,
+            "rangeCalls": 0,
+            "skippedPass": true
+          }
+        ],
+        "fallbacks": {},
+        "skippedPasses": 1,
+        "skippedCalls": 0,
+        "skippedTriangles": 0,
+        "trimmedTriangles": 0,
+        "scope": "Conservative CPU reflection sample footprint / exact source range only. No raster camera or shader changes; counts are suppressed source submissions, not hardware timings."
+      }
+    }
+  ]
+}

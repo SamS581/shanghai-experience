@@ -1,0 +1,17 @@
+{
+  "waterV44": {
+    "fragmentSHA256": "600609b20d61eb6962d4b9e86aabff2d82482b87dfae356c7f63b4a4bb67a6a6",
+    "vertexSHA256": "4008bcd3f71a82bfb0bcbe78c267ce23bf954c3d225d79c6ba456bbbdfe31ca3",
+    "fragmentChars": 17930,
+    "vertexChars": 670,
+    "sourceSnippetSHA256": "c9dee49b38cd552337c3a8b8f493823552b7731fc83d1729564b727cd95160b7"
+  },
+  "wetV35": {
+    "fragmentSHA256": "ae7e789d3b73a62d5d905a9d9a17f02e722b23b28b64e1b15333bed9548c5a0a",
+    "vertexSHA256": "26635a7f9a4549b5a877b483052e01d17cf2c08e25c58073fd1295777c344986",
+    "fragmentChars": 2149,
+    "vertexChars": 274,
+    "sourceSnippetSHA256": "12d0d033a995e3ba26c2968330239120d0fbb2430c644ba09f7a46c8a3ffc1fe"
+  },
+  "limits": "Exact source-derived shader text only. Dummy native textures, no WebGL or visual claim. Runtime shader byte hash must match, target uniform/settings gated separately."
+}
