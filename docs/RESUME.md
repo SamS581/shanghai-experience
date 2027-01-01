@@ -205,3 +205,7 @@ source evidence; build ESM act34-roam-v38.js and pack with V38 tool.
 Run node --test peace-palace-v38.test.mjs. `upper=hr3` opt-in atop
 hotel=hr2b&palace=v37, full actual tools/verify_act34_v38_joined.py.
 V37 root pending material tracking repair applied to both. No selection.
+V39: V38 exact runtime assets unchanged, revised source-only glazing/
+ornamental illumination on same geometry. Build ESM act34-roam-v39.js,
+node --test peace-palace-v39.test.mjs; verify tools/verify_act34_v39_joined.py
+and new root actual before any selection. 

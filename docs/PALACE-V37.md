@@ -9,3 +9,28 @@ Source: primary modern hotel owner [building](https://www.swatch-art-peace-hotel
 - V36 root earlier shared environment was actually null; bounded Palace and HR2 glass receive already verified source-conditioned linear HDR mode PMREMs (not a live extra scene reflection, nor exact close street reflection). No change to global scene lighting, water, sky, or controls. Three modes preloaded once; root fallback and separate V36 remain. 
 ## Exact native gate
 All 1,092,048 triangles outside the predeclared Palace upper target envelope preserved byte-for-byte, per-material ordered content hash then sorted material records: a1bdff79e45d685c51aed807db0dd9fe98cf021396360d39489d1fdc18d1a97a. Initial digest in global material sequence mismatched because geometry batch ordering changed; stable per-material exact digest proved equality. Initial far west axis 11 already has unresolved neighboring frontage obstruction, withheld from candidate geometry along with axis 10 and irregular axis6/7; no aperture claims for them. All 24 profiled window ray hits still original recessed native geometry z -0.502502 to -0.502492; 72 existing upper apertures retained in plan. Three native CPU tests pass. Real translated browser proof pending. Optional `hotel=hr2b&palace=v37`; `palaceProbe=0` disables directional environment for isolation. V36 retains exact baseline.
+
+## Actual full V37b proof
+First integrated root attempt timed out waiting on material readiness,
+112 declared local responses, no browser/HTTP errors. Repair tracks only
+managed outstanding URL starts (ignores ends that predate interception),
+rather than count-only ledger; timeout and trace preserved. Retried
+full, no hidden-scene scope with 3 actual V36-matched eye-height views:
+NanjingStart dusk, NanjingMid dusk and day. All native route checks passed
+(3,672 connector/1,641 terminal/162 Nanjing), candidate actual 3 source
+directional HDR environment maps, 24 profiled returns and KTX2 glazing.
+No browser/failed/external requests. 6,778,357/956, 6,656,791/851,
+6,656,778/838 submitted triangles/calls; actual local HTTP declared
+37,489,730 bytes including probe maps and checksum requests. Not device FPS.
+
+At start dusk, 20.3% of pixels changed >8 code values compared with V36
+(change measure, not photoreal score). Authentic lit terracotta cornice
+rhythm is substantially closer than bare dark-red façade; formerly flat
+large cream panels now have muted actual material variation and glaze
+reflects source direction. At mid views the Palace is partly outside
+frame. The new thin orange lines are overly saturated and too uniformly
+bright; source shows wider, warmer and more varied light across vertical
+pilasters and cornices. Upper Peace remains coarse, people absent,
+skyline and context still visibly CG. Keep V37b optional reference and
+proceed to V39 combined upper HR3 with more natural amber/uplight profile;
+no claim of finished realism.

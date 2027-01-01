@@ -535,3 +535,8 @@ independent verified eight actual views. V37 first root actual interrupted
 by pending material readiness timeout without browser/HTTP errors; native
 loading manager now tracks own URL counts and retains diagnostic.
 Combined root visual proof is still pending.
+V37b retry full native actual proof completed (3 matched scenes, root
+source HDR glazed materials and 24 window profiles, zero errors).
+Lifelike source light rhythm visibly closer but thin orange oversaturated
+lines remain. V39 combined HR3 and V37 actual-based refined warm wall
+wash, native geometry unchanged; upcoming full integrated root test.
