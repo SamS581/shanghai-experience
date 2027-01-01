@@ -1,0 +1,87 @@
+[
+  {
+    "name": "Pudong skyline at night from Huangpu River 20260417 (1).jpg",
+    "role": "train-night",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Pudong_skyline_at_night_from_Huangpu_River_20260417_(1).jpg",
+    "imageURL": "https://upload.wikimedia.org/wikipedia/commons/b/b5/Pudong_skyline_at_night_from_Huangpu_River_20260417_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "license": "CC0",
+    "author": "DvTor8303",
+    "width": 8192,
+    "height": 4915,
+    "bytes": 14634855,
+    "sha256": "ce60d155982685d5f2d2afe3bb3bd4c41f0fc129debe067d15d462da98454284",
+    "cameraGeotagWGS84": [
+      31.23695,
+      121.492703
+    ],
+    "calibrationStatus": "geotag only; pose/crop not calibrated"
+  },
+  {
+    "name": "Pudong skyline at night from Huangpu River 20260417 (2).jpg",
+    "role": "train-night",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Pudong_skyline_at_night_from_Huangpu_River_20260417_(2).jpg",
+    "imageURL": "https://upload.wikimedia.org/wikipedia/commons/e/ec/Pudong_skyline_at_night_from_Huangpu_River_20260417_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "license": "CC0",
+    "author": "DvTor8303",
+    "width": 8192,
+    "height": 5114,
+    "bytes": 12795690,
+    "sha256": "8f8e3f708113c9de77c909881994006e72e2b38debd144df6be52904c4e9aa51",
+    "cameraGeotagWGS84": [
+      31.241667,
+      121.486208
+    ],
+    "calibrationStatus": "geotag only; pose/crop not calibrated"
+  },
+  {
+    "name": "Pudong skyline at night from Huangpu River 20260417 (3).jpg",
+    "role": "train-night",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Pudong_skyline_at_night_from_Huangpu_River_20260417_(3).jpg",
+    "imageURL": "https://upload.wikimedia.org/wikipedia/commons/7/79/Pudong_skyline_at_night_from_Huangpu_River_20260417_%283%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "license": "CC0",
+    "author": "DvTor8303",
+    "width": 4080,
+    "height": 2503,
+    "bytes": 2892375,
+    "sha256": "5b4b23998d64c376d7f5fa9645acfe158ba29ca8d43bf10e928f6ba634e6e5ef",
+    "cameraGeotagWGS84": [
+      31.240483,
+      121.494114
+    ],
+    "calibrationStatus": "geotag only; pose/crop not calibrated"
+  },
+  {
+    "name": "Pudong skyline at night from Huangpu River 20260417 (4).jpg",
+    "role": "reserve-night",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Pudong_skyline_at_night_from_Huangpu_River_20260417_(4).jpg",
+    "imageURL": "https://upload.wikimedia.org/wikipedia/commons/6/65/Pudong_skyline_at_night_from_Huangpu_River_20260417_%284%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "license": "CC0",
+    "author": "DvTor8303",
+    "width": 8160,
+    "height": 4575,
+    "bytes": 7837895,
+    "sha256": "e109a321c8c64232bf5e5b36c187f16217a5e6541f2ab807f1fa63bc5df8ebb7",
+    "cameraGeotagWGS84": [
+      31.240811,
+      121.497583
+    ],
+    "calibrationStatus": "geotag only; pose/crop not calibrated"
+  },
+  {
+    "name": "Pudong Skyline from The Bund 20260417.jpg",
+    "role": "reserve-day",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Pudong_Skyline_from_The_Bund_20260417.jpg",
+    "imageURL": "https://upload.wikimedia.org/wikipedia/commons/0/05/Pudong_Skyline_from_The_Bund_20260417.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "license": "CC0",
+    "author": "DvTor8303",
+    "width": 8192,
+    "height": 3645,
+    "bytes": 3968408,
+    "sha256": "e42bd635f209f143c0f0d1e8cf6a9ea0d9f219a87b5614733f74a18fca7d53eb",
+    "cameraGeotagWGS84": [
+      31.241489,
+      121.486131
+    ],
+    "calibrationStatus": "geotag only; pose/crop not calibrated"
+  }
+]
