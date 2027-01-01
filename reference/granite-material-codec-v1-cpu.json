@@ -1,0 +1,218 @@
+[
+  {
+    "source": "bank12-stone/stone.webp",
+    "sourceSha256": "2dd896d106b4108cd1be043df1713f70c08b7738974d8ff0886cb91572233154",
+    "sourceBytes": 1703748,
+    "candidate": "bank12-color.ktx2",
+    "candidateSha256": "8eb0d0ab4f9b1b70917e177eac38f3bdeab93e27d07414a4ee7cd3f9882269ea",
+    "candidateBytes": 781022,
+    "size": [
+      2048,
+      2048
+    ],
+    "role": "color",
+    "encoding": [
+      "--t2",
+      "--genmipmap",
+      "--lower_left_maps_to_s0t0",
+      "--assign_oetf",
+      "srgb",
+      "--threads",
+      "1",
+      "--encode",
+      "etc1s",
+      "--qlevel",
+      "255"
+    ],
+    "metrics": {
+      "rgbMAE": 4.5585503578186035,
+      "p95MaxChannel": 14.0,
+      "rowOrientation": "flipped comparison"
+    }
+  },
+  {
+    "source": "bank12-stone/normal.webp",
+    "sourceSha256": "9979b02b4c2d0149d1a98c4f4c9d73ce139689abf5b42aace56e181f9fd8b172",
+    "sourceBytes": 761932,
+    "candidate": "bank12-normal.ktx2",
+    "candidateSha256": "15b1c91e7f85a1c2d806a0c8ddc20190bb6935b322168bb6720add99a38f7253",
+    "candidateBytes": 2664587,
+    "size": [
+      2048,
+      2048
+    ],
+    "role": "normal",
+    "encoding": [
+      "--t2",
+      "--genmipmap",
+      "--lower_left_maps_to_s0t0",
+      "--assign_oetf",
+      "linear",
+      "--threads",
+      "1",
+      "--normal_mode",
+      "--input_swizzle",
+      "rgb1",
+      "--encode",
+      "uastc",
+      "--uastc_quality",
+      "2",
+      "--uastc_rdo_l",
+      "0.75",
+      "--zcmp",
+      "18"
+    ],
+    "metrics": {
+      "rgbMAE": 1.0294114351272583,
+      "p95MaxChannel": 4.0,
+      "rowOrientation": "flipped comparison",
+      "angleMeanDeg": 0.8261322975158691,
+      "angleP95Deg": 2.004962205886841
+    }
+  },
+  {
+    "source": "bank12-stone/rough.webp",
+    "sourceSha256": "b2fcf905ec343378f697589f56109dd6d6eb636a28ce6ba3885bc98233cdd7aa",
+    "sourceBytes": 1358408,
+    "candidate": "bank12-rough.ktx2",
+    "candidateSha256": "8c1f7c3b93ac39d7feb4676059892d437f731f256582017ce137dbdf62f0f6dc",
+    "candidateBytes": 3578529,
+    "size": [
+      2048,
+      2048
+    ],
+    "role": "roughness",
+    "encoding": [
+      "--t2",
+      "--genmipmap",
+      "--lower_left_maps_to_s0t0",
+      "--assign_oetf",
+      "linear",
+      "--threads",
+      "1",
+      "--encode",
+      "uastc",
+      "--uastc_quality",
+      "2",
+      "--uastc_rdo_l",
+      "0.75",
+      "--zcmp",
+      "18"
+    ],
+    "metrics": {
+      "rgbMAE": 0.29827880859375,
+      "p95MaxChannel": 1.0,
+      "rowOrientation": "flipped comparison",
+      "roughnessGMAE": 0.0011697360314428806,
+      "roughnessGp95": 0.003921568859368563
+    }
+  },
+  {
+    "source": "heritage-v12-assets/bund-granite-diff.webp",
+    "sourceSha256": "85edad033b9dd8ec8a4b7e7486055cd1255f6f3cf0d2fa4edd649d1e13426e97",
+    "sourceBytes": 1632288,
+    "candidate": "bund-granite-color.ktx2",
+    "candidateSha256": "bce652b18b660459849081e0c67ce8a5f8b415047cbd24ef242fb5503420b5dc",
+    "candidateBytes": 884460,
+    "size": [
+      2048,
+      2048
+    ],
+    "role": "color",
+    "encoding": [
+      "--t2",
+      "--genmipmap",
+      "--lower_left_maps_to_s0t0",
+      "--assign_oetf",
+      "srgb",
+      "--threads",
+      "1",
+      "--encode",
+      "etc1s",
+      "--qlevel",
+      "255"
+    ],
+    "metrics": {
+      "rgbMAE": 6.79553747177124,
+      "p95MaxChannel": 21.0,
+      "rowOrientation": "flipped comparison"
+    }
+  },
+  {
+    "source": "heritage-v12-assets/bund-granite-nor_gl.webp",
+    "sourceSha256": "620507d8e2e8eedaed48c6b5a0f8c99487d4bcdf130c6dd76feeb01410ab7329",
+    "sourceBytes": 775096,
+    "candidate": "bund-granite-normal.ktx2",
+    "candidateSha256": "36b22675be15e31428d4de1a80ae2bdb25ba31f087ddb79cb63375c3941a2061",
+    "candidateBytes": 3054376,
+    "size": [
+      2048,
+      2048
+    ],
+    "role": "normal",
+    "encoding": [
+      "--t2",
+      "--genmipmap",
+      "--lower_left_maps_to_s0t0",
+      "--assign_oetf",
+      "linear",
+      "--threads",
+      "1",
+      "--normal_mode",
+      "--input_swizzle",
+      "rgb1",
+      "--encode",
+      "uastc",
+      "--uastc_quality",
+      "2",
+      "--uastc_rdo_l",
+      "0.75",
+      "--zcmp",
+      "18"
+    ],
+    "metrics": {
+      "rgbMAE": 1.1178876161575317,
+      "p95MaxChannel": 4.0,
+      "rowOrientation": "flipped comparison",
+      "angleMeanDeg": 0.9195734262466431,
+      "angleP95Deg": 2.2879862785339355
+    }
+  },
+  {
+    "source": "heritage-v12-assets/bund-granite-rough.webp",
+    "sourceSha256": "e9a443bb24d727054d36bfe4f1127382fe81bf76b62a8a8c297c65960ee555d4",
+    "sourceBytes": 1697238,
+    "candidate": "bund-granite-rough.ktx2",
+    "candidateSha256": "3c004daabc80e8c535d0c0f985bc547ff57087bd86a169a9a73e4dab6eb1ef91",
+    "candidateBytes": 3873265,
+    "size": [
+      2048,
+      2048
+    ],
+    "role": "roughness",
+    "encoding": [
+      "--t2",
+      "--genmipmap",
+      "--lower_left_maps_to_s0t0",
+      "--assign_oetf",
+      "linear",
+      "--threads",
+      "1",
+      "--encode",
+      "uastc",
+      "--uastc_quality",
+      "2",
+      "--uastc_rdo_l",
+      "0.75",
+      "--zcmp",
+      "18"
+    ],
+    "metrics": {
+      "rgbMAE": 0.6547977328300476,
+      "p95MaxChannel": 2.0,
+      "rowOrientation": "flipped comparison",
+      "roughnessGMAE": 0.002571668941527605,
+      "roughnessGp95": 0.007843137718737125
+    }
+  }
+]

@@ -9,6 +9,9 @@ from PIL import Image
 ap=argparse.ArgumentParser()
 ap.add_argument('--out',type=Path,required=True)
 ap.add_argument('--native-only',action='store_true')
+ap.add_argument('--variant',choices=['pair','physical','ibl','ao'],default='pair',help='One physical-only variant, or original matched pair')
+ap.add_argument('--station',default='nanjingMid')
+ap.add_argument('--mode',choices=['day','dusk','night'],default='dusk')
 ap.add_argument('--one',action='store_true',help='Only fixed initial NanjingMid dusk, then same after full upgrade')
 ap.add_argument('--initial-only',action='store_true',help='Boot and capture fixed initial view(s); no full atlas upgrade')
 ap.add_argument('--fault',choices=['none','proxy','atlas'],default='none')
@@ -101,24 +104,28 @@ try:
    assert p.evaluate('act34Review.prepareSkyline()')
    out['skylineAfter']=p.evaluate('act34Review.skylineAudit()');assert out['skylineAfter']['stage']['ready']
    save()
-   modes=[('nanjingMid','dusk')] if a.one else [('nanjingMid','dusk'),('nanjingMid','day')]
+   modes=[(a.station,a.mode)] if a.one else [('nanjingMid','dusk'),('nanjingMid','day')]
    if not a.native_only:
     for station,mode in modes:
      p.evaluate('mode=>act34Review.prepareAppearanceMode(mode)',mode)
      # Same camera, scene, material state and exposure. V44 full atlas baseline
      # is kept as independent reference for the dusk view.
-     for tag,options in [('rig-baseline',{'ibl':False,'ao':False,'sun':False,'bloom':True}),('physical',{'ibl':True,'ao':True,'sun':False,'bloom':True})]:
+     baseline_options={'ibl':False,'ao':False,'sun':False,'bloom':True}
+     opts={'physical':{'ibl':True,'ao':True,'sun':False,'bloom':True},'ibl':{'ibl':True,'ao':False,'sun':False,'bloom':True},'ao':{'ibl':False,'ao':True,'sun':False,'bloom':True}}
+     variants=[('rig-baseline',baseline_options),('physical',opts['physical'])] if a.variant=='pair' else [(a.variant,opts[a.variant])]
+     for tag,options in variants:
       t=time.monotonic()
       row=p.evaluate('([n,m,o])=>{const R=pudongReview,A=act34Review;R.physicalLighting30.setOptions(o);A.resetExactRange();const view=A.select(n,m);return {view,rig:R.physicalLighting30.audit(),range:A.exactRangeAudit()};}',[station,mode,options])
       row['stage']=tag;row['softwareWallSeconds']=time.monotonic()-t
       assert row['rig']['environmentBinding']['owner']=='shared-scene' and row['rig']['options']['sun']==False
-      if tag=='physical':assert row['rig']['activeMaterials']>0 and row['rig']['ao']
+      if options['ibl']:assert row['rig']['activeMaterials']>0
       else:assert row['rig']['activeMaterials']==0
+      assert bool(row['rig']['ao'])==options['ao']
       name=f'{station}-{mode}-{tag}.jpg'
       (a.out/name).write_bytes(base64.b64decode(p.evaluate("document.querySelector('canvas').toDataURL('image/jpeg',.96).split(',')[1]")))
       ref=a.baseline/f'{station}-{mode}.jpg'
       if ref.exists():row['baselineImage']=image_stats(a.out/name,ref)
-      if tag=='physical':row['physicalDifference']=image_stats(a.out/name,a.out/f'{station}-{mode}-rig-baseline.jpg')
+      if tag!='rig-baseline' and (a.out/f'{station}-{mode}-rig-baseline.jpg').exists():row['physicalDifference']=image_stats(a.out/name,a.out/f'{station}-{mode}-rig-baseline.jpg')
       out['frames'].append(row);save();print('V45',station,mode,tag,row['view']['triangles'],row['view']['calls'],flush=True)
    p.evaluate('pudongReview.physicalLighting30.setOptions({ibl:false,ao:false,sun:false,bloom:true})')
    out['restored']=p.evaluate('pudongReview.physicalLighting30.audit()');assert out['restored']['activeMaterials']==0
