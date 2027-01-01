@@ -1,0 +1,191 @@
+{
+  "pilot": {
+    "triangles": 9936,
+    "drawCalls": 5,
+    "aoMaterials": 5,
+    "boundsMin": [
+      2.930537068568384e-05,
+      -2.9802322387695312e-08,
+      -0.1900547320077125
+    ],
+    "boundsMax": [
+      7.1076042853275565,
+      8.10714340209961,
+      0.01505473498794474
+    ],
+    "materials": [
+      {
+        "name": "Mirae glass-faced opaque frit spandrel inferred",
+        "aoChannel": 1,
+        "aoColorSpace": "",
+        "mapChannel": 0,
+        "mapColorSpace": "srgb",
+        "roughnessChannel": 0,
+        "roughnessColorSpace": ""
+      },
+      {
+        "name": "Mirae clear-tone dark backed green-blue glazing",
+        "aoChannel": 1,
+        "aoColorSpace": "",
+        "mapChannel": null,
+        "mapColorSpace": null,
+        "roughnessChannel": null,
+        "roughnessColorSpace": null
+      },
+      {
+        "name": "Mirae recessed black EPDM gasket and transom",
+        "aoChannel": 1,
+        "aoColorSpace": "",
+        "mapChannel": null,
+        "mapColorSpace": null,
+        "roughnessChannel": null,
+        "roughnessColorSpace": null
+      },
+      {
+        "name": "Mirae sealed non-visible backing",
+        "aoChannel": 1,
+        "aoColorSpace": "",
+        "mapChannel": null,
+        "mapColorSpace": null,
+        "roughnessChannel": null,
+        "roughnessColorSpace": null
+      },
+      {
+        "name": "Mirae stainless outrigger brushed",
+        "aoChannel": 1,
+        "aoColorSpace": "",
+        "mapChannel": 0,
+        "mapColorSpace": "srgb",
+        "roughnessChannel": 0,
+        "roughnessColorSpace": ""
+      }
+    ],
+    "sourceEdge": 36
+  },
+  "worldMatrix": [
+    -0.06651901052375694,
+    0,
+    -0.9977851578566101,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0.9977851578566101,
+    0,
+    -0.06651901052375694,
+    0,
+    -869.5768580191766,
+    125.73214285714286,
+    -713.4302367152319,
+    1
+  ],
+  "syntheticEnvironment": {
+    "resolution": [
+      256,
+      128
+    ],
+    "type": "analytic controlled outdoor hemisphere",
+    "notActualShanghaiHDR": true
+  },
+  "revision": "188",
+  "cases": [
+    {
+      "variant": "prior",
+      "view": "front",
+      "ao": true,
+      "position": [
+        3.5538167591441074,
+        4.053571428571429,
+        13
+      ],
+      "triangles": 93,
+      "calls": 5
+    },
+    {
+      "variant": "blender",
+      "view": "front",
+      "ao": true,
+      "position": [
+        3.5538167591441074,
+        4.053571428571429,
+        13
+      ],
+      "triangles": 9937,
+      "calls": 6
+    },
+    {
+      "variant": "prior",
+      "view": "grazing",
+      "ao": true,
+      "position": [
+        -6.446183240855893,
+        4.458928571428572,
+        6.1
+      ],
+      "triangles": 93,
+      "calls": 5
+    },
+    {
+      "variant": "blender",
+      "view": "grazing",
+      "ao": true,
+      "position": [
+        -6.446183240855893,
+        4.458928571428572,
+        6.1
+      ],
+      "triangles": 9937,
+      "calls": 6
+    },
+    {
+      "variant": "prior",
+      "view": "detail",
+      "ao": true,
+      "position": [
+        0.7692111727627382,
+        4.538928571428572,
+        1.45
+      ],
+      "triangles": 93,
+      "calls": 5
+    },
+    {
+      "variant": "blender",
+      "view": "detail",
+      "ao": true,
+      "position": [
+        0.7692111727627382,
+        4.538928571428572,
+        1.45
+      ],
+      "triangles": 9937,
+      "calls": 6
+    },
+    {
+      "variant": "blender",
+      "view": "detail",
+      "ao": false,
+      "position": [
+        0.7692111727627382,
+        4.538928571428572,
+        1.45
+      ],
+      "triangles": 9937,
+      "calls": 6
+    }
+  ],
+  "browser": {
+    "errors": [],
+    "failed": [],
+    "external": [],
+    "warnings": []
+  },
+  "aoActualComparison": {
+    "sameCamera": true,
+    "meanAbsDisplayCode": 3.302222839506173,
+    "maxDisplayCode": 191,
+    "pixelFractionMaxChannelAbove8": 0.1245037037037037,
+    "pixelFractionMaxChannelAbove2": 0.28580555555555553
+  }
+}
