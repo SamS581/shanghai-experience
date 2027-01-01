@@ -1,0 +1,175 @@
+{
+  "scope": "Exact own/private source PNG decoded pixel native comparisons only; preserve calibrated depth files and metadata; not selected until browser actual texture decode and framebuffer parity.",
+  "rows": [
+    {
+      "path": "private-assets/pudong-waterfront-globes-v3.png",
+      "sha256": "61b45f1b6680b65d104941201859c5479ec3b8e3100038e2a41c461f16d15322",
+      "bytes": 1296967,
+      "mode": "RGBA",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "decodedPixelSHA256": "8bac10a4ea0afe3408b09575cd71ab7adaa6b35097510e01257a9bcd1fce2ff0",
+      "candidateBytes": 818714,
+      "candidateSHA256": "ee7a16562cacf4fb01fcf80cf0630584fd448f78ec13a1f6cb996e78da9c9a53",
+      "savingBytes": 478253,
+      "infoKeys": [],
+      "status": "native exact decoded pixels candidate; browser color/alpha/decode proof required",
+      "candidate": "lossless-png-candidates/pudong-waterfront-globes-v3.webp"
+    },
+    {
+      "path": "private-assets/pudong-vent-sign-mask-v4.png",
+      "sha256": "68840ad1b5ec2be59492849a3162da08991347bff481983bfcb20764a4e7e0ef",
+      "bytes": 44648,
+      "mode": "RGB",
+      "dimensions": [
+        1024,
+        256
+      ],
+      "decodedPixelSHA256": "9d1b7a7453e221ddc62fd30eea7a8452234d8d2b78503aba38c5573ce5fa549b",
+      "candidateBytes": 17286,
+      "candidateSHA256": "a379229d804f3fda972fc805b20d5c652cb2711d82654f39918618ff86664d66",
+      "savingBytes": 27362,
+      "infoKeys": [],
+      "status": "native exact decoded pixels candidate; browser color/alpha/decode proof required",
+      "candidate": "lossless-png-candidates/pudong-vent-sign-mask-v4.webp"
+    },
+    {
+      "path": "private-assets/pudong-superbrand-sign-v5.png",
+      "sha256": "7f529ac8c575c9f310e722a157249ccb1a397b135fa19b24813def17f84a5414",
+      "bytes": 14190,
+      "mode": "RGBA",
+      "dimensions": [
+        1024,
+        256
+      ],
+      "decodedPixelSHA256": "4116c2490e52305ff5b3e3087b347f561bc9ecb0cd4fb99ca4d85e90a0cbb430",
+      "candidateBytes": 7438,
+      "candidateSHA256": "3c2c1698182b72bfab30b030cb9837d0d83e4908ce4f20a2ea7adc46a20c8ad0",
+      "savingBytes": 6752,
+      "infoKeys": [],
+      "status": "native exact decoded pixels candidate; browser color/alpha/decode proof required",
+      "candidate": "lossless-png-candidates/pudong-superbrand-sign-v5.webp"
+    },
+    {
+      "path": "private-assets/pudong-riverwing-sign-v8.png",
+      "sha256": "4664863f09aae36e8dc6d5fb564707e97eaa94b97a3bf1e1bdbcadbb18b83e44",
+      "bytes": 25849,
+      "mode": "RGBA",
+      "dimensions": [
+        1024,
+        512
+      ],
+      "decodedPixelSHA256": "cb3c7c37e38c3427f14d681ac7999f59ab1cce90feafea86785ddf01ceebaa31",
+      "candidateBytes": 8742,
+      "candidateSHA256": "6938d9fadef17781fd62072a8ce77e417da8bdcec4fba4113bfa1417b3585bff",
+      "savingBytes": 17107,
+      "infoKeys": [],
+      "status": "native exact decoded pixels candidate; browser color/alpha/decode proof required",
+      "candidate": "lossless-png-candidates/pudong-riverwing-sign-v8.webp"
+    },
+    {
+      "path": "heritage-v10-assets/aia-hanzi.png",
+      "sha256": "a4c60063f0027c016621f451bce4cd017cc7a643c99993975bbe7a57782fc223",
+      "bytes": 9689,
+      "mode": "RGBA",
+      "dimensions": [
+        364,
+        97
+      ],
+      "decodedPixelSHA256": "3ece110e4b90ce07f19504f939a7cc434bf35e107d25961e981e37650bfdf445",
+      "candidateBytes": 4446,
+      "candidateSHA256": "64fba6f2c75ccbdb30b23024b9e0743d3c0ec93e7f7e67bd4c6da7892bcef55b",
+      "savingBytes": 5243,
+      "infoKeys": [],
+      "status": "native exact decoded pixels candidate; browser color/alpha/decode proof required",
+      "candidate": "lossless-png-candidates/aia-hanzi.webp"
+    },
+    {
+      "path": "heritage-v10-assets/cmb-hanzi.png",
+      "sha256": "dfde6b0efbbb5c9ed2e2d8ff3e3a21d30fbdc1a535bf0c70bb69fe0f836a7563",
+      "bytes": 11568,
+      "mode": "RGBA",
+      "dimensions": [
+        484,
+        126
+      ],
+      "decodedPixelSHA256": "50276d56873c10dbfc4ce2ae9ab421ecea1c495a1484d28fb6bd8a2805117027",
+      "candidateBytes": 5032,
+      "candidateSHA256": "029acd9f8679e145cd73139bfc2d1944ca2c0da69cdb11c0894a32a7a6b6017e",
+      "savingBytes": 6536,
+      "infoKeys": [],
+      "status": "native exact decoded pixels candidate; browser color/alpha/decode proof required",
+      "candidate": "lossless-png-candidates/cmb-hanzi.webp"
+    },
+    {
+      "path": "heritage-v10-assets/cmb-english.png",
+      "sha256": "de762045073a9c4e661bdf639515603f7634828723ee8ef0658317bc497ffcdd",
+      "bytes": 5224,
+      "mode": "RGBA",
+      "dimensions": [
+        750,
+        51
+      ],
+      "decodedPixelSHA256": "725295ddc140d22379f076c53d6594857f11f3f694dbc85a4691f932245a030b",
+      "candidateBytes": 2626,
+      "candidateSHA256": "859832ce02c874054a885beb57c3d872a3f2b2c56d853f75568acec9461fc1ec",
+      "savingBytes": 2598,
+      "infoKeys": [],
+      "status": "native exact decoded pixels candidate; browser color/alpha/decode proof required",
+      "candidate": "lossless-png-candidates/cmb-english.webp"
+    },
+    {
+      "path": "f10-assets/gravity.png",
+      "sha256": "f065b9cb894107a63a467b46fd13ed5027efd8209cb48bbe7197444abacae03b",
+      "bytes": 274820,
+      "mode": "RGBA",
+      "dimensions": [
+        512,
+        512
+      ],
+      "decodedPixelSHA256": "c5fab50e48da525920f392d4a24a7985138982ae6add3d7f40e2584750275ef1",
+      "candidateBytes": 170812,
+      "candidateSHA256": "f83f3a5dc20adb4eec9ad90df18a9116f917ca0d861345ca31841481a95bdf80",
+      "savingBytes": 104008,
+      "infoKeys": [],
+      "status": "native exact decoded pixels candidate; browser color/alpha/decode proof required",
+      "candidate": "lossless-png-candidates/gravity.webp"
+    },
+    {
+      "path": "f10-assets/chop.png",
+      "sha256": "ebf98381981075af09e056de84e43b91fdd99531bbce4024023ac6f5788a6aa0",
+      "bytes": 462151,
+      "mode": "RGBA",
+      "dimensions": [
+        512,
+        512
+      ],
+      "decodedPixelSHA256": "c29ef9413ea36bb49895b65fc375650b26336e778420662305460e4d602453ac",
+      "candidateBytes": 307596,
+      "candidateSHA256": "c5a89c3a20c1b103424c35c6bba69115d10dc493552e7271548c2a26aedc15e9",
+      "savingBytes": 154555,
+      "infoKeys": [],
+      "status": "native exact decoded pixels candidate; browser color/alpha/decode proof required",
+      "candidate": "lossless-png-candidates/chop.webp"
+    },
+    {
+      "path": "f10-assets/capillary.png",
+      "sha256": "f1286970d5f6a7a6df594eba4198c6854b08da42779e43e74a29198bcc78cc89",
+      "bytes": 383258,
+      "mode": "RGBA",
+      "dimensions": [
+        512,
+        512
+      ],
+      "decodedPixelSHA256": "773148702366407b5e0d53bc32388adb194a49d6e0dcac7959619dfec2674a98",
+      "candidateBytes": 257066,
+      "candidateSHA256": "21abed79cdb80340609540275caac6d995bed0de33042f2801d8ece3967c9081",
+      "savingBytes": 126192,
+      "infoKeys": [],
+      "status": "native exact decoded pixels candidate; browser color/alpha/decode proof required",
+      "candidate": "lossless-png-candidates/capillary.webp"
+    }
+  ]
+}
