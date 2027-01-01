@@ -4,6 +4,7 @@ import {createHeritageGround} from './heritage-ground.js';
 import {createStreetProfile,addHeritageStreet} from './heritage-street.js';
 import {addCapturedPlazaFeature} from './heritage-plaza.js';
 import poses from './reference/heritage-camera-calibration.json' with {type:'json'};
+import road3 from './reference/bund-heritage-road-v3.json' with {type:'json'};
 async function preview(){
 const P=new URLSearchParams(location.search),site=P.get('site')||'peace',baseline=P.get('baseline')==='1',eye=P.get('eye')||'0',street6=P.get('variant')==='6',street5=P.get('variant')==='5'||street6,street4=P.get('variant')==='4'||street5,block3=P.get('variant')==='3'||street4,detail=P.get('variant')==='2'||block3;
 const controls=street4?await (await fetch('/private/v4-sources/street-controls.json')).json():null;
@@ -60,12 +61,21 @@ const e=Number(eye);
 let start,target;
 if(site==='streetcentral'){start=[9.4-e*2,7+e*5];target=[-40,-4,8];camera.fov=75;camera.updateProjectionMatrix();}
 else if(site==='plaza'){start=[50.4-e*2,207+e*5];target=[-35,207,6];camera.fov=75;camera.updateProjectionMatrix();}
-else if(site==='streetsouth'){start=[45.4-e*2.2,194+e*5.2];target=[-56,186,8];camera.fov=75;camera.updateProjectionMatrix();}
+else if(site==='streetsouth'){start=[45.4+e*(P.get('legacy')==='1'?-2.2:1.0),194+e*5.2];target=[-56,186,8];camera.fov=75;camera.updateProjectionMatrix();}
 else if(site==='customs'){start=[12-e*3,113+e*5];target=[-65,120,27];}
 else if(site==='block'){start=[27-e*2,146+e*5];target=[-55,148,19];camera.fov=73;camera.updateProjectionMatrix();}
 else if(site==='hsbc'){start=[38-e*3,188+e*5];target=[-54,184,20];camera.fov=70;camera.updateProjectionMatrix();}
 else if(site==='corner'){start=[-43-e*3,-130+e*4];target=[-82,-155,27];}
 else {start=[12.55-e*3,-132.594+e*4];target=[-77,-153,25];}
+let walkClearance=null;
+if(site==='streetcentral'||site==='streetsouth'||site==='plaza'){
+ const rows=road3.rows.filter(r=>r.slice(1).every(Number.isFinite));
+ let j=rows.findIndex(x=>x[0]>=start[1]);j=Math.min(rows.length-1,Math.max(1,j));const a=rows[j-1],b=rows[j],t=(start[1]-a[0])/(b[0]-a[0]),edge=r=>street?street.edge(r[0],r[3],r[4]):r[3],west=edge(a)*(1-t)+edge(b)*t,east=a[4]*(1-t)+b[4]*t,margin=Math.min(start[0]-west,east-start[0]);
+ let footWest=west;if(street5&&start[1]>=-10&&start[1]<=76){const p=controls.seatProfile;let k=p.findIndex(r=>r[0]>=start[1]);k=Math.min(p.length-1,Math.max(k,1));let a=p[k-1],b=p[k],q=(start[1]-a[0])/(b[0]-a[0]);footWest=Math.max(west,a[1]+q*(b[1]-a[1]));}else if(street6&&start[1]>=164&&start[1]<=261)footWest=west+.36;
+ const footMargin=Math.min(start[0]-footWest,east-start[0]);
+ walkClearance={west,east,footWest,marginM:margin,footMarginM:footMargin,valid:footMargin>=.6,southM:start[1],eastM:start[0],provisional:true};
+ if(P.get('legacy')!=='1'&&footMargin<.6)throw Error('diagnostic pose outside provisional upper deck clearance');
+}
 camera.position.copy(worldEN(start[0],start[1],1.65));camera.lookAt(worldEN(target[0],target[1],target[2]));
 const poseName=P.get('pose');const pose=poses.photos.find(x=>x.name===poseName);
 if(pose){
@@ -76,7 +86,7 @@ if(pose){
 
 const manager=T.DefaultLoadingManager;let done=false;manager.onLoad=()=>{r.render(scene,camera);done=true;window.renderOK=true;};
 window.setTimeout(()=>{if(!done){r.render(scene,camera);done=true;window.renderOK=true;}},4000);
-window.stats={detail,block3,street4,street6,plaza:plaza?.stats||null,planting:planting?.stats||null,poseStatus:pose?.status||null,draws:group.children.length,tris:group.children.reduce((a,b)=>a+b.geometry.attributes.position.count/3,0),eye:camera.position.toArray(),target:pose?null:worldEN(...target).toArray(),direction:camera.getWorldDirection(new T.Vector3()).toArray(),fov:camera.fov,baseline};
+window.stats={detail,block3,street4,street6,walkClearance,plaza:plaza?.stats||null,planting:planting?.stats||null,poseStatus:pose?.status||null,draws:group.children.length,tris:group.children.reduce((a,b)=>a+b.geometry.attributes.position.count/3,0),eye:camera.position.toArray(),target:pose?null:worldEN(...target).toArray(),direction:camera.getWorldDirection(new T.Vector3()).toArray(),fov:camera.fov,baseline};
 
 }
 preview().catch(error=>{console.error(error);throw error;});

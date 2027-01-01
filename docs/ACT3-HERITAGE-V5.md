@@ -48,3 +48,6 @@ python scripts/heritage-render-v4.py --browser /path/to/chromium --variants 3 5
 ```
 
 19 repository tests pass including the two new terrain/edge unit tests. Test camera selection in actual render proof is not a full walking collision test. Before selecting or merging, reconcile actual metric upper deck and root shoreline, independently check plant/seat volumes against whole route clearance, inspect lower terrace transitions, street vehicle and crowd scale and final lighting. Visually V5 improves the entire ground-to-facade gap, but the stage still reads as a synthetic scene because of uniform simplified buildings, cutout foliage and lack of pedestrians/road traffic. Do not call it final photorealism.
+
+### Subsequent V6 clearance correction
+The V5 southern translated original pose EN(43.2,199.2) is **not a valid walking pose**: it falls 0.332 m landward of the provisional corrected edge, although the eye Y=1.65 m. Preserve the earlier archive as historical diagnostic only. V6 proof archive supersedes that one V5 comparison with a rerender at EN(46.4,199.2), which has adequate modeled clearance; see `ACT3-HERITAGE-V6.md`. The other three V5 matched eye-height poses pass the local modeled boundary. The original V5 artifact hashes and rendered images remain unchanged.

@@ -37,3 +37,31 @@ Source archive CP587–588 remains private. The manifest in Shanghai Experience 
 - 20 tests include the old terrain/edge checks, actual analytic rim separation and optional-disabled test.
 - Initial V6 central actual native matched view verified cleaner physical seat grain, but blue-gray stripe was too bright. Saved the initial proof explicitly; after cloud reconnect, corrected that issue rather than select the first image. Final full-frame proof under separate check, no main integration.
 - The artistic quality gate is full city-facing 1.65 m translated views from central and southern promenade. Current architecture, sparse foliage/far traffic and people are still synthetic and cannot be claimed lifelike.
+
+## Final visual checkpoint: corrected matched poses and optional ablation
+
+All **four V5→V6 native 1024×768 eye-height pairs**, plus the optional-feature-off same-pose comparison, finished without browser errors after cloud recovery. The legacy southern translated EN(43.2,199.2) pose was found to lie 0.332 m landward of the adjusted upper deck boundary (0.692 m landward of the modeled seat front). It is preserved in the private proof ZIP labeled `outside-edge`; not included in the corrected contact sheet. No walkability claim for that old V5/V6 frame. We rerendered both V5 and V6 at EN(46.4,199.2) instead (translation 5.295 m from EN(45.4,194)). Native source preview includes explicit provisional edge/seat clearance checks and rejects invalid poses except the named legacy diagnostic. The stricter after-the-fact local audit yields:
+
+| Case | E,S (m) | Minimum edge/seat margin (m) | Gate |
+|---|---:|---:|---|
+| central 0 | 9.4,7 | 7.817 | pass |
+| central translated | 7.4,12 | 6.604 | pass |
+| southern 0 | 45.4,194 | 3.068 | pass |
+| southern translated | 46.4,199.2 | 2.508 | pass |
+| rejected legacy | 43.2,199.2 | -0.692 | fail |
+
+These are provisional modeled margins, not an actual navigation/collision test or survey. The optional feature on/off render differs over 23,332 pixels (2.967% of 786,432 at max RGB channel difference >8), bounding x0–353,y442–595. Upper 400 rows are byte-identical. This verifies the actual feature and local light are removable without altering the historic skyline, not photorealism.
+
+**Visual decision:** retain V6 stone texture and hedge/seat morphology in optional near-field studies over streaked V5 ledge and empty V3/V5 foreground. The native stone reads materially cleaner in both translated views and the narrow dark paved strips now match the source-observed contrast better than rejected pale stripes. Keep capture-era installation off by default because it was not confirmed current and is too bright/polished in this diagnostic. Even with it enabled, lower plaza traffic/life and larger architecture remain distinctly CG and empty. No main integration or final photorealism claim; next quality gate is actual root-integrated eye-height context and surveyed/source-aligned terrain reconciliation.
+
+Verified private packages in Shanghai Experience:
+- `act3-heritage-v6-source-controls.zip` 10,275,224 B SHA256 a0b545348579943a31cd1f9ad125ace3c34033650b1de5d678e012576beabb20
+- `act3-heritage-v6-seat-materials.zip` 150,975 B SHA256 619a3a6065ab78f66729535e95065a610f7c93c73912c624069dcab3585d484a
+- `act3-heritage-v6-proof-grid.jpg` 897,062 B SHA256 45ace75b69ab1ef687553dd54cf9467ba468d81b61f583a7973439ea1b292a7a
+- `act3-heritage-v6-proofs.zip` 9,894,216 B SHA256 891870c2568a35d920949e74d7069c1db9f52c80805c5394cc0f17a9b67b29b4
+
+The proof ZIP includes original V6-initial muted-material comparison, rejected legacy frames and the corrected V5/V6 files, native JSON render stats and clearance/locality audit. `act3-heritage-v6-manifest.json` in the private manifest folder references these checksums and commit. To reproduce optional ablation and the source-bounded diagnostic audit:
+```bash
+python scripts/heritage-render-v4.py --browser /tmp/chromium --sites streetsouth --variants 6 --eyes 0 --installation 0
+python scripts/heritage-street-audit.py
+```
