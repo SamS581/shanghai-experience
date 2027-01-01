@@ -1,0 +1,185 @@
+{
+  "schema": "mirae-hybrid-v93-source-disjoint",
+  "sourceNativeGLBSHA256": "71679a273d76b28579a76ca2bfc6210081ef79c0393b024e551892ec0791a4ef",
+  "sourceEmbeddedDaySHA256": "a3c29347970faf48d121c514bfab4d743d3d829bb1169a1a5a29db8d1e2651d2",
+  "sourceNight1SHA256": "ce60d155982685d5f2d2afe3bb3bd4c41f0fc129debe067d15d462da98454284",
+  "dayChartSize": [
+    5712,
+    4284
+  ],
+  "physicalPanes": 2744,
+  "observedDayPaneColors": 494,
+  "observedDaySpandrelColors": 518,
+  "observedDayCrownEdges": 14,
+  "observedNativeEdges": 18,
+  "dayMaskPolygons": [
+    [
+      [
+        3735,
+        2245
+      ],
+      [
+        3944,
+        2245
+      ],
+      [
+        3953,
+        2360
+      ],
+      [
+        3925,
+        2360
+      ],
+      [
+        3860,
+        2366
+      ],
+      [
+        3820,
+        2384
+      ],
+      [
+        3802,
+        2403
+      ],
+      [
+        3791,
+        2440
+      ],
+      [
+        3784,
+        2490
+      ],
+      [
+        3780,
+        2570
+      ],
+      [
+        3770,
+        2618
+      ],
+      [
+        3734,
+        2615
+      ],
+      [
+        3730,
+        2450
+      ]
+    ]
+  ],
+  "crownMaskPolygons": [
+    [
+      [
+        3731,
+        2184
+      ],
+      [
+        3760,
+        2171
+      ],
+      [
+        3822,
+        2158
+      ],
+      [
+        3890,
+        2159
+      ],
+      [
+        3940,
+        2171
+      ],
+      [
+        3939,
+        2185
+      ],
+      [
+        3885,
+        2184
+      ],
+      [
+        3850,
+        2181
+      ],
+      [
+        3790,
+        2189
+      ],
+      [
+        3739,
+        2204
+      ]
+    ],
+    [
+      [
+        3733,
+        2230
+      ],
+      [
+        3943,
+        2227
+      ],
+      [
+        3944,
+        2243
+      ],
+      [
+        3734,
+        2248
+      ]
+    ]
+  ],
+  "observedDayMedianRGB": [
+    80,
+    94,
+    101
+  ],
+  "observedSpandrelMedianRGB": [
+    81,
+    94,
+    101
+  ],
+  "observedCrownMedianRGB": [
+    85,
+    100,
+    107
+  ],
+  "sourceDayTargetMedianRGB": [
+    80,
+    94,
+    101
+  ],
+  "globalDayGain": [
+    1,
+    1,
+    1
+  ],
+  "sourceNightCrownStats": {
+    "pixels": 32240,
+    "medianRGB": [
+      163,
+      52,
+      82
+    ],
+    "brightRGB": [
+      246,
+      137,
+      170
+    ],
+    "darkRGB": [
+      128,
+      24,
+      58
+    ],
+    "brightRedFraction220": 0.2529
+  },
+  "nightCellsMeasured": 504,
+  "nightOccupiedPanes": 1595,
+  "nightLocalApproxPanes": 1372,
+  "limitations": "Exact native original day RGB, no DvTor day global gain. Hidden sides source priors; night source1 regional statistics retained, not independently calibrated. Reference atmospheric path is mapped proxy, not surveyed source camera.",
+  "rawDayCalibrationOnly": true,
+  "priorPrivateSHA256": "1c80cb298ecb91db59bf7e5103fc7566d37010842bcbba4c1743f1a8fa42ece0",
+  "privateMeasurementRecordSHA256": "5fdfa3bb345693ce3a8d3a07f1230a75aea78a14dd14841e82082a2b4bd8dd98",
+  "validationDaySourceExcludedSHA256": "e42bd635f209f143c0f0d1e8cf6a9ea0d9f219a87b5614733f74a18fca7d53eb"
+}

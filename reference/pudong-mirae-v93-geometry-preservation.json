@@ -1,0 +1,77 @@
+{
+  "v92": {
+    "triangles": 54125,
+    "positionNormalUVIndexMaterialHash": "e4bbf18c8cf476563d2d826fcdede19d8ca23a689d2fac3e540fdbe7eb6c2bf2",
+    "area": 44043.009759722765,
+    "areas": {
+      "Mirae low horizontal podium limestone and metal cladding": 6937.675235218116,
+      "Mirae thin podium joint lines": 268.0842286717028,
+      "Mirae dark continuous floor spandrels": 11108.479383310916,
+      "Mirae narrow physical curtain wall mullions": 1061.6866653039888,
+      "Mirae dark recessed glazing reveal": 2798.849462039136,
+      "Mirae exact curved dark blue-green curtain wall recessed glazing": 12379.63844918992,
+      "Mirae dark curved crown panel": 3097.042427174317,
+      "Mirae crown light-backed dark physical panel": 2942.860500836397,
+      "Mirae narrow red crown light bars": 480.48177125099454,
+      "Mirae Asset factual Chinese roof letters": 120.40031596882278,
+      "Mirae Asset factual English roof letters": 134.39993317520992,
+      "Mirae dark roof cap": 2713.411387583241
+    },
+    "vertices": 108289,
+    "outside": 0,
+    "minY": -1.3671777248382568,
+    "maxY": 178.53045654296875,
+    "attrCount": 108289,
+    "scope": {
+      "id": "448242492",
+      "uniqueTriangles": 36,
+      "sharedTrianglesRemoved": 85,
+      "sharedOriginal": 17089,
+      "sharedRetained": 17004,
+      "partial": 0,
+      "untouchedAttributes": true,
+      "exactPlanVertices": 41,
+      "exactNativeVertexMaxErrorM": 0,
+      "worldHeight": 178.53046313745017,
+      "ground": -1.3671777817673387
+    }
+  },
+  "v93": {
+    "triangles": 54125,
+    "positionNormalUVIndexMaterialHash": "e4bbf18c8cf476563d2d826fcdede19d8ca23a689d2fac3e540fdbe7eb6c2bf2",
+    "area": 44043.009759722765,
+    "areas": {
+      "Mirae low horizontal podium limestone and metal cladding": 6937.675235218116,
+      "Mirae thin podium joint lines": 268.0842286717028,
+      "Mirae dark continuous floor spandrels": 11108.479383310916,
+      "Mirae narrow physical curtain wall mullions": 1061.6866653039888,
+      "Mirae dark recessed glazing reveal": 2798.849462039136,
+      "Mirae exact curved dark blue-green curtain wall recessed glazing": 12379.63844918992,
+      "Mirae dark curved crown panel": 3097.042427174317,
+      "Mirae crown light-backed dark physical panel": 2942.860500836397,
+      "Mirae narrow red crown light bars": 480.48177125099454,
+      "Mirae Asset factual Chinese roof letters": 120.40031596882278,
+      "Mirae Asset factual English roof letters": 134.39993317520992,
+      "Mirae dark roof cap": 2713.411387583241
+    },
+    "vertices": 108289,
+    "outside": 0,
+    "minY": -1.3671777248382568,
+    "maxY": 178.53045654296875,
+    "attrCount": 108289,
+    "scope": {
+      "id": "448242492",
+      "uniqueTriangles": 36,
+      "sharedTrianglesRemoved": 85,
+      "sharedOriginal": 17089,
+      "sharedRetained": 17004,
+      "partial": 0,
+      "untouchedAttributes": true,
+      "exactPlanVertices": 41,
+      "exactNativeVertexMaxErrorM": 0,
+      "worldHeight": 178.53046313745017,
+      "ground": -1.3671777817673387
+    }
+  },
+  "geometryExact": true
+}
