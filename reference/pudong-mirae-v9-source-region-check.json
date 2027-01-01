@@ -1,0 +1,48 @@
+{
+  "source": "same conditional source camera; no independent metric",
+  "pixels": 1754,
+  "maskPolygon": [
+    [
+      981,
+      421
+    ],
+    [
+      1023,
+      416
+    ],
+    [
+      1023,
+      451
+    ],
+    [
+      1007,
+      456
+    ],
+    [
+      988,
+      466
+    ],
+    [
+      981,
+      466
+    ]
+  ],
+  "baselineMAE": 0.03432900336113161,
+  "baselineMedianRGB": [
+    74.0,
+    97.0,
+    107.0
+  ],
+  "candidateMAE": 0.06412979482937227,
+  "candidateMedianRGB": [
+    80.0,
+    98.0,
+    113.0
+  ],
+  "sourceMedianRGB": [
+    72.0,
+    86.0,
+    100.0
+  ],
+  "relativeChange": 0.868093697761761
+}

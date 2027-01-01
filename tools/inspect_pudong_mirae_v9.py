@@ -20,4 +20,13 @@ for i,(label,img) in enumerate([('source (conditional day)',s),('native V8.1 bef
 canvas.save(d/'mirae-v9-day-source-compare.jpg',quality=95)
 for name in ['mirae-ferry-dusk','mirae-ferry-night']:
  old=Image.open(d/f'baseline-{name}.png').convert('RGB');new=Image.open(d/f'candidate-{name}.png').convert('RGB');w,h=old.size;canvas=Image.new('RGB',(w*2,h+30),'#151922');canvas.paste(old,(0,30));canvas.paste(new,(w,30));draw=ImageDraw.Draw(canvas);draw.text((8,8),'native V8.1 / eye height 1.65m',fill='white');draw.text((w+8,8),'V9 physical Mirae / same actual view',fill='white');canvas.thumbnail((1450,900));canvas.save(d/f'mirae-v9-{name}-AB.jpg',quality=94)
+# Close night1 photographic source is an independent appearance cue, not a
+# position-matched frame. Compare physical actual render crops from the two
+# byte-identical tested cameras; retain full frames separately.
+p=a.sources/'Pudong skyline at night from Huangpu River 20260417 (1).jpg';photo=Image.open(p).convert('RGB');scale=photo.width/1167;photo=photo.crop(tuple(round(v*scale) for v in (630,192,760,537)))
+old=Image.open(d/'baseline-mirae-ferry-night.png').convert('RGB').crop((357,125,478,350));new=Image.open(d/'candidate-mirae-ferry-night.png').convert('RGB').crop((357,125,478,350));
+canvas=Image.new('RGB',(960,665),'#141920');draw=ImageDraw.Draw(canvas)
+for i,(label,img) in enumerate([('source night1: different camera',photo),('native baseline: actual ferry',old),('V9: same actual ferry camera',new)]):
+ img.thumbnail((308,620));sz=(int(img.width*620/img.height),620);img=img.resize(sz,Image.Resampling.LANCZOS);canvas.paste(img,(i*320+(320-img.width)//2,36));draw.text((i*320+7,10),label,fill='white')
+canvas.save(d/'mirae-v9-night-source-appearance.jpg',quality=95)
 a.report.write_text(json.dumps(r,indent=2));print(r)

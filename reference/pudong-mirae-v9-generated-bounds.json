@@ -1,0 +1,24 @@
+{
+  "vertices": 95521,
+  "outside": 0,
+  "minY": -1.3671777248382568,
+  "maxY": 178.53045654296875,
+  "roofArea": 2713.411387583241,
+  "sourceArea": 2713.411001274333,
+  "relativeRoofError": 1.4237021504763023e-7,
+  "roofTris": 39,
+  "minNormal": 0.9999999999999999,
+  "scope": {
+    "id": "448242492",
+    "uniqueTriangles": 36,
+    "sharedTrianglesRemoved": 85,
+    "sharedOriginal": 17089,
+    "sharedRetained": 17004,
+    "partial": 0,
+    "untouchedAttributes": true,
+    "exactPlanVertices": 41,
+    "exactNativeVertexMaxErrorM": 0,
+    "worldHeight": 178.53046313745017,
+    "ground": -1.3671777817673387
+  }
+}
