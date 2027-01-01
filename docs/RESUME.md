@@ -28,3 +28,11 @@ wc -c < path/to/downloaded-artifact
 The manifest is intentionally not public Git content. Unverified or missing assets must stop dependent steps but not unrelated work. Existing CP01/CP02 artifacts remain at the Drive root to avoid disturbing the current Work session; their private manifest contains their original identifiers and proposed relative restore paths. Opening the existing HTML build on desktop should not need an internet connection to fetch assets. When the main source has advanced, make a fresh versioned build and archive with exact Git revision. Do not overwrite or delete prior user files. Record visual proof, comparison, and known limitations in PROGRESS before selecting any default changes.
 
 For the private east skyline candidate, follow `docs/PUDONG-WEB-PORT-01.md`. Restore the exact `.blend` and meshopt GLB from the manifest into `private-assets/` (ignored). The offline checkpoint HTML is kept in Drive; never add it to Git because it embeds an owner photo derivative. The standalone preview is a diagnostic independent of the playable main.
+
+For the physical waterfront/night v3 candidate, restore
+`Checkpoint-Pudong-physical-waterfront-v3.json` and follow
+`docs/PUDONG-PHYSICAL-WATERFRONT-V3.md`. Its two new local source assets and
+the previous meshopt GLB are sufficient for the diagnostic. The full source
+photo and original Blender file are necessary only for regeneration. Check
+actual Drive SHA before using any candidate. Earlier v1/v2 archives remain
+available unchanged.

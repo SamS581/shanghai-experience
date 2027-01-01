@@ -26,3 +26,20 @@ Reused the owner's detailed CP1424 geometric east bank as a separate private, me
 ### Actual night sources and material trial
 
 Five CC0 original source photos acquired/verified, three train and two whole-photo reserves. Pose fitting failed physical plausibility, so no whole-photo projection was selected. Source-color emissive material trial and actual source Citi panel applied to the metric geometry; still a visibly synthetic night scene. See [night-source register](PUDONG-NIGHT-SOURCES-01.md) and [material experiment](PUDONG-NIGHT-MATERIAL-TRIAL-01.md). This remains separate from playable main. Continue using actual whole-scene view comparisons and source-supported close-detail assets.
+
+### Physical waterfront + blue-hour/night v3
+
+Six source-specific facade charts replace generic windows on the four distinctive
+south-bank towers; the museum's published mirror-hall dimensions and mapped
+Convention Centre globe arcs now have actual physical 3D geometry. Source
+preserved 92-tree layout with instanced finer foliage; Pearl shaft treatment,
+new wave normal field and real reflection with controlled bloom. Five actual
+night views and four offline day/dusk/night/translated views worked without
+browser/network errors. Visual progress is clear relative to earlier trial but
+the wider skyline and nearby environment remain synthetic. See
+[Pudong physical waterfront v3](PUDONG-PHYSICAL-WATERFRONT-V3.md) and private
+`Checkpoint-Pudong-physical-waterfront-v3.json`. This is diagnostic only,
+not the integrated tour. Independently verified heritage v2
+`816bd93b6c6ed43305e19b347f44d0aee7134d85` materially differentiates Peace/Bank/
+Palace with source-based geometry and wet-stone reflection; keep its main
+unchanged and continue the source-supported Customs/adjacent frontage.
