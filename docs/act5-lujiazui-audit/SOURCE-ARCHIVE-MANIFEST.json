@@ -1,0 +1,99 @@
+{
+  "title": "Act5 Lujiazui owner-private source artifact manifest",
+  "artifact_filename": "Lujiazui-Act5-20270101-private-source.zip",
+  "archive_bytes": 37955769,
+  "sha256": "47ac431315cf4769d8e6c5dfe62c51ab0093a9707c8d7ac5936020324abe2bd2",
+  "internal_files": [
+    {
+      "path": "private/photo-00.jpg",
+      "bytes": 6428132,
+      "sha256": "d6670f6d6c098c7b0e007f21042323e6e6d5b4720db5c27eae715cd81d3610e9"
+    },
+    {
+      "path": "private/photo-01.jpg",
+      "bytes": 1318750,
+      "sha256": "e88b288c853be12d1ec51dbfbe6198acb4ed4bd9b816b75a0b0007397eb53a8b"
+    },
+    {
+      "path": "private/photo-02.jpg",
+      "bytes": 7190002,
+      "sha256": "4d66c574772336e6c7ab8f85620d90c62d6aba208b290324164d5b579c270a00"
+    },
+    {
+      "path": "private/photo-03.jpg",
+      "bytes": 1227068,
+      "sha256": "227a5232947b58102ac4af6ac8cd520a312b2e1b5c14b64ac9bbe185a1ced4e8"
+    },
+    {
+      "path": "private/photo-04.jpg",
+      "bytes": 4590863,
+      "sha256": "04066b27ec6811e06321193e5761bdf550d78e05dff635e05c1f300bca477d7f"
+    },
+    {
+      "path": "private/photo-05.jpg",
+      "bytes": 4251575,
+      "sha256": "3ea0dc198b56e5a3d6244def8c045d3be6bceaeafdd0a5c50cae4c841aef55d6"
+    },
+    {
+      "path": "private/photo-06.jpg",
+      "bytes": 3489749,
+      "sha256": "86880684b7628d8c74f0ad53f1cddc6b2dd236f7ccca9a71409d9d54fe46f23b"
+    },
+    {
+      "path": "private/photo-07.jpg",
+      "bytes": 1952359,
+      "sha256": "65243dba003f66aa42701457bb648adf520782c109ac3c79cb58b4642fbec5c2"
+    },
+    {
+      "path": "private/photo-08.jpg",
+      "bytes": 3531575,
+      "sha256": "2394cfd20718884df72843c8fecc133f5f11a2a37b4611505dfa08802553764c"
+    },
+    {
+      "path": "private/photo-09.jpg",
+      "bytes": 3493425,
+      "sha256": "60023f63b11d20f1a732a8511e47bbc33b18803b36630322fbdc2a97707a37b1"
+    },
+    {
+      "path": "private/osm-area.xml",
+      "bytes": 2947255,
+      "sha256": "388803b13b3c21d16c4099fe8c06b7db616d6a891e684be8d80ebd1fe7076036"
+    },
+    {
+      "path": "private/osm-ring.xml",
+      "bytes": 1324951,
+      "sha256": "f7518c24f695569b99db5afc030b9f8aa55798aade442a20099318cccfbb86d6"
+    },
+    {
+      "path": "private/photo-register-private.json",
+      "bytes": 14465,
+      "sha256": "58dbe60f07307bcde582895d9bfbb56151f732eb818497e9d6be980987dbb0ec"
+    },
+    {
+      "path": "acquire.py",
+      "bytes": 3545,
+      "sha256": "f187b929179f2defad9ee90d9dcc27a2d7ce88c682cff9f3e69004ec901ff4a8"
+    },
+    {
+      "path": "photo-source-register.json",
+      "bytes": 12731,
+      "sha256": "c44ced2152430bf9aa56686e0f360624a038075c21cb981cdc90fb7598e913db"
+    },
+    {
+      "path": "ACT5-LUJIAZUI-SOURCE-AUDIT.md",
+      "bytes": 16982,
+      "sha256": "5d94f77f1b0dce1427a55cad9fc21312a16aaa1b52692271f000857d1bc6a974"
+    },
+    {
+      "path": "map_audit.py",
+      "bytes": 4899,
+      "sha256": "50b69cfd02c5ff3ceb224899423c6b3b9eaf7a6317c2ef6c5107a2467a339b37"
+    },
+    {
+      "path": "lujiazui-map-evidence.json",
+      "bytes": 53594,
+      "sha256": "15a538ca7d2977e1597f404431bcb066b6ae86a2cd67c7f46fa4f510ec46a13b"
+    }
+  ],
+  "rights": "Photographer licenses: five CC0, three CC BY4, two CC BY-SA4.0 originals. Exact credit/rights and holdout roles documented. Maps \u00a9 OpenStreetMap contributors ODbL 1.0; raw image/map snapshots private. Four additional licensed images metadata-only due HTTP429; no acquired bytes, not in evaluation."
+}
