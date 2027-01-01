@@ -1,3 +1,4 @@
+import {storefronts} from './storefronts.js'
 import {surface as scannedMaterial} from './materials.js'
 import {bicycles} from './cyclists.js'
 import {trees} from './plane-trees.js'
@@ -76,13 +77,7 @@ function street(s,n,w){
 street(100,12,4);street(168,72,4);street(320,160,4)
 gate(100);gate(177)
 mansion({box,part,mat,tex,brick,iron,pole})
-for(let i=0;i<14;i++){
- const s=6*i
- box(i%2?0xb7a58d:0x988675,14,7,s,6,14,6)
- for(let j=0;j<4;j++)for(let k of [-1,1])box(glass,10.95,2+j*3.3,s+k*1.45,.16,2.1,1.6)
- box(wood,10,3.7,s,2.6,.15,5.94,0,.19)
-}
-sign('CAFÉ  武康',9,3.8,14,-Math.PI/2,5,1)
+storefronts({box,pole,oval,part,beam,tex,mat})
 const {planeTree,leaf,depth,wind}=trees({mat,part,tex,box,pole})
 box(0x95836b,0,9,-23,95,18,6)
 for(let s=-6;s<97;s+=12){planeTree(3.55,s===6?10:s);if(s!==6&&s!==18&&s!==30)planeTree(-3.55,s+2)}
@@ -277,7 +272,7 @@ for(let side of [-1,1]){
 for(const {geo,color,parent,items,tints} of batches.values()){
  const m=new T.InstancedMesh(geo,color.isMaterial?color:mat(0xffffff),items.length)
  if(color===leaf)m.customDepthMaterial=depth
- m.userData.zone=Math.floor(-items[0].elements[14]/60);items.forEach((v,i)=>{m.setMatrixAt(i,v);if(tints.length)m.setColorAt(i,new T.Color(tints[i]))});m.castShadow=true;m.receiveShadow=true;parent.add(m)
+ m.userData.zone=Math.floor(-items[0].elements[14]/60);items.forEach((v,i)=>{m.setMatrixAt(i,v);if(tints.length)m.setColorAt(i,new T.Color(tints[i]))});m.castShadow=!m.material.transparent;m.receiveShadow=true;parent.add(m)
 }
 function craft(scale){
  const group=new T.Group()
