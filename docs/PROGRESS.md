@@ -121,3 +121,16 @@ validated geometry imported with exact asset hash. Private V11 compiled
 zip and proof archive are recorded by filename in the recovery manifest.
 The Bund-to-pier connection and a real contemporary vessel remain separate
 work, and photorealism is still unmet.
+
+V11 was independently extracted from the 33,735,454-byte private ZIP
+and replayed; all six PNGs and the full JSON report are byte-identical.
+All 19 root unit tests passed. Exact checksum manifest:
+`Checkpoint-Act34-Roam-V11.json`.
+
+### Optional blue-hour tower material study
+The independent reference from 2026-04-18 confirms the wide mechanical
+zone rings and continuous curtain wall. The new physical shading shows
+clearer floors and zone structure, not a projected photo. Three actual
+960×600 comparisons pass; day and night controls remain bit-exact.
+This remains an opt-in study. Reference and proof packages are recorded
+in `Checkpoint-Blueglass-V2.json`; see PUDONG-BLUEGLASS-V2.md.
