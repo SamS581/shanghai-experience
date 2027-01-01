@@ -46,3 +46,12 @@ runtime native audit and initial gaze passed, but first real keyboard
 smoke observed no displacement within the short software test interval.
 A longer event-driven displacement check is underway: do not claim
 final extracted input pass until its report exists.
+
+Final exact extracted V8 input audit PASS: the second test waits for
+observed displacement rather than a fixed 900 ms software-WebGL frame
+timer. Actual WASD displacement 0.956205 m, yaw 90° and pitch 4°
+unchanged on entry and after walking. Native support/shore seam audit
+passed; pointer lock released; zero browser errors, failed or external
+requests. This is a local executable prototype check, not hardware
+performance or a complete real route. Private proof archive includes
+six paired original frames and both actual browser reports.
