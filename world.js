@@ -1,3 +1,4 @@
+import {surface as scannedMaterial} from './materials.js'
 import {bicycles} from './cyclists.js'
 import {trees} from './plane-trees.js'
 import {streetscape} from './corner.js'
@@ -28,16 +29,16 @@ function masonry(brick){
  for(let i=0;i<140000;i++){g.fillStyle=rand()<.5?'#12090022':'#fff4d422';g.fillRect(rand()*w,rand()*h,rand()*4,rand()*3)}
  })
 }
-const stone=mat(0xffffff,{map:masonry(false)}),brick=mat(0xffffff,{map:masonry(true)})
+const stone=mat(0xffffff,{map:masonry(false)}),brick=scannedMaterial('red_brick',1.4,0xe8c5b9,.65)
 const lamp=new T.MeshBasicMaterial({color:0xffd697}),eaves=mat(0xd38c40),red=mat(0xa32a19)
 const glass=mat(0x293d49,{roughness:.21,metalness:.32}),cream=0xd4bfa2,iron=0x26272a,wood=0x692c20
 const deck=new T.Group(),lift=new T.Group();scene.add(deck,lift)
 let parent=scene
 function part(geo,color,x,y,s,w,h,d,ry=0,rz=0,rx=0){
  const obj=new T.Object3D();obj.position.set(x,y,-s);obj.rotation.set(rx,ry,rz,'YXZ');obj.scale.set(w,h,d);obj.updateMatrix()
- const key=[geo.uuid,color.uuid||color,parent.id,parent===scene?Math.floor(s/60):0].join('/')
- if(!batches.has(key))batches.set(key,{geo,color,parent,items:[]})
- batches.get(key).items.push(obj.matrix)
+ const key=[geo.uuid,color.uuid||"tinted",parent.id,parent===scene?Math.floor(s/60):0].join('/')
+ if(!batches.has(key))batches.set(key,{geo,color,parent,items:[],tints:[]})
+ const batch=batches.get(key);batch.items.push(obj.matrix);if(!color.isMaterial)batch.tints.push(color)
 }
 const box=(...a)=>part(boxG,...a),pole=(...a)=>part(pipeG,...a),oval=(...a)=>part(ballG,...a)
 function beam(c,a,b,r){
@@ -273,10 +274,10 @@ for(let side of [-1,1]){
  box(lamp,side*11,547,1262,.07,.07,21)
  box(lamp,0,547,1262+side*10,22,.07,.07)
 }
-for(const {geo,color,parent,items} of batches.values()){
- const m=new T.InstancedMesh(geo,color.isMaterial?color:mat(color),items.length)
+for(const {geo,color,parent,items,tints} of batches.values()){
+ const m=new T.InstancedMesh(geo,color.isMaterial?color:mat(0xffffff),items.length)
  if(color===leaf)m.customDepthMaterial=depth
- m.userData.zone=Math.floor(-items[0].elements[14]/60);items.forEach((v,i)=>m.setMatrixAt(i,v));m.castShadow=true;m.receiveShadow=true;parent.add(m)
+ m.userData.zone=Math.floor(-items[0].elements[14]/60);items.forEach((v,i)=>{m.setMatrixAt(i,v);if(tints.length)m.setColorAt(i,new T.Color(tints[i]))});m.castShadow=true;m.receiveShadow=true;parent.add(m)
 }
 function craft(scale){
  const group=new T.Group()

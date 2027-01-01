@@ -28,6 +28,8 @@ with sync_playwright() as pw:
     page = browser.new_page(viewport={'width':w,'height':h})
     page.on('pageerror',lambda e: errors.append(str(e)))
     page.on('console',lambda m:errors.append(m.text) if m.type=='error' else None)
+    page.on('console',lambda m: print(m.text[:550],flush=True) if m.type=='error' else None)
+    page.on('pageerror',lambda e: print(e,flush=True))
     page.goto('http://127.0.0.1:%s/?review'%server.server_port)
     page.wait_for_function('!!window.review',timeout=20000)
     page.evaluate('review.start()')

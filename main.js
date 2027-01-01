@@ -1,13 +1,20 @@
+import {surfacesReady} from './materials.js'
 import * as T from 'three'
 import {world} from './world.js'
 import {act,advance,center,height,ease,clamp,drift,stops,times} from './route.js'
+surfacesReady.then(startTour).catch(error=>{
+ const message=document.querySelector('#intro p')
+ message.textContent='The tour could not load its textures. Please reopen the downloaded file.'
+ console.error(error)
+})
+function startTour(){
 const $=id=>document.getElementById(id),canvas=document.querySelector('canvas')
 const renderer=new T.WebGLRenderer({canvas,antialias:true,preserveDrawingBuffer:true})
 renderer.toneMapping=T.ACESFilmicToneMapping
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFShadowMap
 const scene=new T.Scene(),cam=new T.PerspectiveCamera(64,1,.05,3500)
 function resize(){renderer.setPixelRatio(Math.min(1.5,devicePixelRatio));renderer.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()}
-onresize=resize;resize();cam.layers.enable(1)
+window.onresize=resize;resize();cam.layers.enable(1)
 const env=world(scene),sun=new T.DirectionalLight(0xffdb9f,3),sky=new T.HemisphereLight(0xe4efff,0xae8773,1.58)
 scene.add(sky,sun,sun.target);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048)
 Object.assign(sun.shadow.camera,{left:-36,right:36,top:36,bottom:-36,near:.1,far:170})
@@ -89,8 +96,8 @@ $('joy').onpointermove=e=>{if(!$('joy').hasPointerCapture(e.pointerId))return
  const r=$('joy').getBoundingClientRect();joy=[clamp((e.clientX-r.left-50)/40,-1,1),clamp((50-e.clientY+r.top)/40,-1,1)]
  $('joy').firstChild.style.transform='translate('+joy[0]*32+'px,'+(-joy[1]*32)+'px)'}
 $('joy').onlostpointercapture=()=>{joy=[0,0];$('joy').firstChild.style.transform=''}
-onkeydown=e=>{keys.add(e.code);if(/^Key[WASD]$/.test(e.code))setGuide(false);if(e.code==='KeyG'&&!e.repeat)setGuide(!guide);if(e.code==='KeyB'&&!e.repeat)$('thread').click()}
-onkeyup=e=>keys.delete(e.code);onblur=()=>{keys.clear();drag=null}
+window.onkeydown=e=>{keys.add(e.code);if(/^Key[WASD]$/.test(e.code))setGuide(false);if(e.code==='KeyG'&&!e.repeat)setGuide(!guide);if(e.code==='KeyB'&&!e.repeat)$('thread').click()}
+window.onkeyup=e=>keys.delete(e.code);window.onblur=()=>{keys.clear();drag=null}
 const ribbon=new T.Mesh(new T.PlaneGeometry(1,1,1,65),new T.MeshBasicMaterial({color:0xffce81,transparent:true,opacity:.48,side:T.DoubleSide}))
 ribbon.frustumCulled=false;scene.add(ribbon)
 function thread(){
@@ -191,3 +198,5 @@ function draw(now){
 }
 if(location.search.includes('review'))window.review={manual:true,draw:()=>draw(performance.now()),p,goto,cam,renderer,look:(a,b)=>{yaw=a;pitch=b},start:()=>{started=true;$('intro').hidden=true;audio=false}}
 requestAnimationFrame(draw)
+
+}

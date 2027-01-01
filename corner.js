@@ -1,39 +1,12 @@
+import {surface} from './materials.js'
 import * as T from 'three'
 import {frame,R,left,right} from './wukang.js'
 export function streetscape({box,pole,oval,mat,tex,part,beam,planeTree}){
  const steel=0x323638,cream=0xd2c5ad,yellow=0xe1b13b
  let seed=127
  const random=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296)
- function paving(road){
- return tex(1024,1024,(g,w,h)=>{
- g.fillStyle=road?'#4b4d51':'#746f68';g.fillRect(0,0,w,h)
- if(!road)for(let y=0;y<16;y++)for(let x=-1;x<8;x++){
- const a=x*128+64*(y%2),b=y*64
- g.fillStyle='hsl(35 6% '+(51+random()*11)+'%)';g.fillRect(a+1,b+1,126,62)
- g.fillStyle='#eee6d478';g.fillRect(a+1,b+1,126,1)
- }
- let pixels=g.getImageData(0,0,w,h)
- for(let i=0;i<pixels.data.length;i+=4){
- const n=(random()+random()-1)*(road?53:33)
- for(let j=0;j<3;j++)pixels.data[i+j]+=n
- }
- g.putImageData(pixels,0,0)
- if(road){
- for(let j=0;j<32;j++){
- let x=random()*w,y=random()*h
- g.strokeStyle='#19191948';g.beginPath();g.moveTo(x,y)
- for(let k=0;k<14;k++){x+=random()*10-4;y+=random()*9;g.lineTo(x,y)}
- g.stroke()
- }
- for(let x of [159,361,670,864]){
- const gradient=g.createLinearGradient(x-62,0,x+62,0)
- gradient.addColorStop(0,'#00000000');gradient.addColorStop(.5,'#00000022');gradient.addColorStop(1,'#00000000')
- g.fillStyle=gradient;g.fillRect(x-62,0,124,h)
- }
- }
- })
- }
- const road=mat(0xffffff,{map:paving(true),roughness:.88}),slabs=mat(0xffffff,{map:paving(false)})
+ const road=surface('clean_asphalt',2.1,0xffffff,.64,true)
+ const slabs=surface('pavement_03',2,0xe0e2e5,.72,true)
  const curb=mat(0xb5aa98),paint=mat(0xe4ddca)
  for(let x=-76;x<62;x+=8)for(let s=-32;s<105;s+=8)box(road,x,-.224,s,8,.208,8)
  for(let i=-20;i<=99;i+=8)box(slabs,0,-.1,i,8,.2,8)
