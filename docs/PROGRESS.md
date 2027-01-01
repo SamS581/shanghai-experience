@@ -76,3 +76,8 @@ The broad scene still CG, especially northern geometry and foreground, and
 all modes remain optional pending independent visual validation. See
 [Pudong source-light study](PUDONG-SOURCE-LIGHT-AND-ATMOSPHERE.md). Private
 manifest Checkpoint-Pudong-source-light-atmosphere-01.json.
+
+Independent clear-sky 2025 daytime reference (Ernest Jourdier, CC BY 4.0)
+original hash verified, reserved from the 2024 material fit. Pose not fitted.
+Source register and private Checkpoint-Pudong-independent-day-01.json support
+the next independent color/geometry validation; no render improvement claimed.

@@ -1,16 +1,40 @@
 {
-  "name":"Shanghai-China-skyline-Quintin-Soloviev-20240407.jpg",
-  "author":"Quintin Soloviev",
-  "sourcePage":"https://commons.wikimedia.org/wiki/File:Shanghai,_China_skyline.jpg",
-  "imageURL":"https://upload.wikimedia.org/wikipedia/commons/d/d2/Shanghai%2C_China_skyline.jpg",
-  "license":"CC BY 4.0",
-  "licenseURL":"https://creativecommons.org/licenses/by/4.0/",
-  "bytes":1767475,
-  "sha256":"538e9384e2aacfc4c462005c0e876a6b06bf94fdce41c5ba8717f91c5bd38d6c",
-  "capture":"2024-04-07T15:46:12+08:00",
-  "gpsWGS84":[31.236828,121.487136],
-  "gpsHeadingTrue":102.84992987377,
-  "gpsAltitudeM":9.525,
-  "outputDimensions":[5319,3546],
-  "role":"Geotag-constrained geometry evaluation; local day appearance calibration of already visible materials. Source photo not embedded. Heading and edited crop uncertain; conditional camera only."
+  "name": "Shanghai-China-skyline-Quintin-Soloviev-20240407.jpg",
+  "author": "Quintin Soloviev",
+  "sourcePage": "https://commons.wikimedia.org/wiki/File:Shanghai,_China_skyline.jpg",
+  "imageURL": "https://upload.wikimedia.org/wikipedia/commons/d/d2/Shanghai%2C_China_skyline.jpg",
+  "license": "CC BY 4.0",
+  "licenseURL": "https://creativecommons.org/licenses/by/4.0/",
+  "bytes": 1767475,
+  "sha256": "538e9384e2aacfc4c462005c0e876a6b06bf94fdce41c5ba8717f91c5bd38d6c",
+  "capture": "2024-04-07T15:46:12+08:00",
+  "gpsWGS84": [
+    31.236828,
+    121.487136
+  ],
+  "gpsHeadingTrue": 102.84992987377,
+  "gpsAltitudeM": 9.525,
+  "outputDimensions": [
+    5319,
+    3546
+  ],
+  "role": "Geotag-constrained geometry evaluation; local day appearance calibration of already visible materials. Source photo not embedded. Heading and edited crop uncertain; conditional camera only.",
+  "independentValidationReference": {
+    "name": "Shanghai-skyline-Pudong-Ernest-Jourdier-20250618.jpg",
+    "author": "Ernest Jourdier",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Shanghai_skyline_Pudong.jpg",
+    "imageURL": "https://upload.wikimedia.org/wikipedia/commons/c/ce/Shanghai_skyline_Pudong.jpg",
+    "license": "CC BY 4.0",
+    "licenseURL": "https://creativecommons.org/licenses/by/4.0/",
+    "bytes": 5368902,
+    "sha256": "a2680d96fd05c6f4c49f4cc6ab910cbecb51a88330390e238908f9b2f3db98da",
+    "capture": "2025-06-18 12:34:40 camera clock; timezone not established",
+    "camera": "Nikon D3100, 16 mm/24 mm equivalent, ISO400, f10, 1/320s",
+    "dimensions": [
+      4608,
+      3072
+    ],
+    "gps": "not available in published metadata",
+    "role": "independent clear-sky daytime photo. Reserved from day material calibration, pose not yet fitted; use for validation before adjusting any material."
+  }
 }
