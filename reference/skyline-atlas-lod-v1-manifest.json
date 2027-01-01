@@ -1,0 +1,94 @@
+{
+  "sourceSha256": "71679a273d76b28579a76ca2bfc6210081ef79c0393b024e551892ec0791a4ef",
+  "sourceBytes": 9795672,
+  "sourceAtlas": {
+    "imageIndex": 3,
+    "bufferView": 3,
+    "dimensions": [
+      5712,
+      4284
+    ],
+    "bytes": 6939478,
+    "sha256": "a3c29347970faf48d121c514bfab4d743d3d829bb1169a1a5a29db8d1e2651d2",
+    "iccSha256": "20789fdbea9835251a4f0796c8bf45cbd964896044886540da21ffc7457af0ab",
+    "iccProfile": "Display P3"
+  },
+  "sourcePrimitives": 107,
+  "sourceTriangles": 255894,
+  "sourcePositionsByPrimitive": 427233,
+  "nonAtlasPayloadBytes": 2666111,
+  "candidates": [
+    {
+      "file": "skyline-atlas-lod-1536.glb",
+      "sha256": "80023e3c1c254fa7ab9db4fece355298db608961e6f749b56dcf37e2ecfb1dc2",
+      "bytes": 3252616,
+      "transferReductionBytes": 6543056,
+      "atlasDimensions": [
+        1536,
+        1152
+      ],
+      "atlasBytes": 396489,
+      "atlasSha256": "dde04d3ea83f4d7197cd96e1d6c791d84f67daaec9db641574370de0a8dda246",
+      "iccExact": true,
+      "exactOtherPayloads": 421,
+      "exactGeometry": true,
+      "nativeAtlasMipRGBAEstimateBytes": 9437184,
+      "sameSizeEncodingMAE": 0.9008011221885681,
+      "sameSizeEncodingPSNR": 45.18865203857422
+    },
+    {
+      "file": "skyline-atlas-lod-2048.glb",
+      "sha256": "274f9b220fcca94f222e5ca17c3fc0a82b37a6f334d5edc8ae535f831ee52ee9",
+      "bytes": 3565992,
+      "transferReductionBytes": 6229680,
+      "atlasDimensions": [
+        2048,
+        1536
+      ],
+      "atlasBytes": 709868,
+      "atlasSha256": "92be701c2cadf29a2f9f4a0d2356449115eb3501021f260ff8f2480bd2564659",
+      "iccExact": true,
+      "exactOtherPayloads": 421,
+      "exactGeometry": true,
+      "nativeAtlasMipRGBAEstimateBytes": 16777216,
+      "sameSizeEncodingMAE": 0.9214826226234436,
+      "sameSizeEncodingPSNR": 45.288002014160156
+    },
+    {
+      "file": "skyline-atlas-lod-2560.glb",
+      "sha256": "f626239aa543dc03b59f1804838ea5be2bcf9806401ce056eb906071c76fac12",
+      "bytes": 3965244,
+      "transferReductionBytes": 5830428,
+      "atlasDimensions": [
+        2560,
+        1920
+      ],
+      "atlasBytes": 1109049,
+      "atlasSha256": "1ddc71ce254a7c3b554573900dccc0107d77866e7042cec83cd52f9ebb961614",
+      "iccExact": true,
+      "exactOtherPayloads": 421,
+      "exactGeometry": true,
+      "nativeAtlasMipRGBAEstimateBytes": 26214400,
+      "sameSizeEncodingMAE": 0.9135826230049133,
+      "sameSizeEncodingPSNR": 45.531410217285156
+    },
+    {
+      "file": "skyline-atlas-lod-3072.glb",
+      "sha256": "27eaf6625986b4290eb83d7377e15df38140be5b0bbbc9acd8c71ba992f71d3d",
+      "bytes": 4439992,
+      "transferReductionBytes": 5355680,
+      "atlasDimensions": [
+        3072,
+        2304
+      ],
+      "atlasBytes": 1583799,
+      "atlasSha256": "4742c64131fef00325b9004922075125f1f1de4f63cd027308ac6c2dfb18656b",
+      "iccExact": true,
+      "exactOtherPayloads": 421,
+      "exactGeometry": true,
+      "nativeAtlasMipRGBAEstimateBytes": 37748736,
+      "sameSizeEncodingMAE": 0.8993543386459351,
+      "sameSizeEncodingPSNR": 45.84825897216797
+    }
+  ]
+}

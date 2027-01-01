@@ -1,0 +1,279 @@
+{
+  "scope": "Actual emitted ESM module graph registry, not integrated scene runtime. Compression of exact files measured locally; production HTTP headers unverified.",
+  "files": {
+    "artifacts/esm-split-final/streaming-shell.js": {
+      "bytes": 8113,
+      "sha256": "1b92c1b422c5caf2f1bd6c6612ea16ef7b9c5afabb3d9617e3e057cf8cb36d5b",
+      "gzipBytes": 3682,
+      "brotliBytes": 3347,
+      "imports": [
+        {
+          "path": "artifacts/esm-split-final/chunk-GBCGAJZE.js",
+          "kind": "import-statement"
+        },
+        {
+          "path": "artifacts/esm-split-final/streaming-skyline-modules-K2HBRY3F.js",
+          "kind": "dynamic-import"
+        },
+        {
+          "path": "artifacts/esm-split-final/streaming-west-modules-SSSOHV2C.js",
+          "kind": "dynamic-import"
+        },
+        {
+          "path": "artifacts/esm-split-final/streaming-ferry-modules-RFP7P65W.js",
+          "kind": "dynamic-import"
+        },
+        {
+          "path": "artifacts/esm-split-final/streaming-people-modules-X7O36KDH.js",
+          "kind": "dynamic-import"
+        }
+      ],
+      "entryPoint": "streaming-shell.js"
+    },
+    "artifacts/esm-split-final/pudong-preview-v31-JWZBSYVM.js": {
+      "bytes": 405237,
+      "sha256": "ffe0d918db103fe83f3ace7cafe74f6231d9585be791a0b388802020fa5f0109",
+      "gzipBytes": 175469,
+      "brotliBytes": 155662,
+      "imports": [
+        {
+          "path": "artifacts/esm-split-final/chunk-7SBPDHWS.js",
+          "kind": "import-statement"
+        },
+        {
+          "path": "artifacts/esm-split-final/chunk-GBCGAJZE.js",
+          "kind": "import-statement"
+        },
+        {
+          "path": "artifacts/esm-split-final/chunk-V5XKIGNV.js",
+          "kind": "import-statement"
+        },
+        {
+          "path": "artifacts/esm-split-final/chunk-SI6WWZXB.js",
+          "kind": "import-statement"
+        }
+      ],
+      "entryPoint": "pudong-preview-v31.js"
+    },
+    "artifacts/esm-split-final/streaming-skyline-modules-K2HBRY3F.js": {
+      "bytes": 2584,
+      "sha256": "c349880ad4bd82052d3b868381fa93bcc109b499f341417584fc71b3cd1bd8ef",
+      "gzipBytes": 1446,
+      "brotliBytes": 1304,
+      "imports": [
+        {
+          "path": "artifacts/esm-split-final/chunk-QVOTHIZM.js",
+          "kind": "import-statement"
+        },
+        {
+          "path": "artifacts/esm-split-final/chunk-GBCGAJZE.js",
+          "kind": "import-statement"
+        },
+        {
+          "path": "artifacts/esm-split-final/pudong-preview-v31-JWZBSYVM.js",
+          "kind": "dynamic-import"
+        }
+      ],
+      "entryPoint": "streaming-skyline-modules.js"
+    },
+    "artifacts/esm-split-final/streaming-west-modules-SSSOHV2C.js": {
+      "bytes": 508576,
+      "sha256": "829bbc16f6aa57cc5e03f56e7c5e526929deda3a42910e4819f05ebe5424ce82",
+      "gzipBytes": 161915,
+      "brotliBytes": 119861,
+      "imports": [
+        {
+          "path": "artifacts/esm-split-final/chunk-7SBPDHWS.js",
+          "kind": "import-statement"
+        },
+        {
+          "path": "artifacts/esm-split-final/chunk-GBCGAJZE.js",
+          "kind": "import-statement"
+        },
+        {
+          "path": "artifacts/esm-split-final/chunk-V5XKIGNV.js",
+          "kind": "import-statement"
+        },
+        {
+          "path": "artifacts/esm-split-final/chunk-SI6WWZXB.js",
+          "kind": "import-statement"
+        }
+      ],
+      "entryPoint": "streaming-west-modules.js"
+    },
+    "artifacts/esm-split-final/chunk-7SBPDHWS.js": {
+      "bytes": 134864,
+      "sha256": "12c89a791ec505c1996db5ff1a487f526a1d46eb211a6049d93c3d3bef045a56",
+      "gzipBytes": 49183,
+      "brotliBytes": 41147,
+      "imports": [
+        {
+          "path": "artifacts/esm-split-final/chunk-V5XKIGNV.js",
+          "kind": "import-statement"
+        },
+        {
+          "path": "artifacts/esm-split-final/chunk-SI6WWZXB.js",
+          "kind": "import-statement"
+        }
+      ],
+      "entryPoint": null
+    },
+    "artifacts/esm-split-final/streaming-ferry-modules-RFP7P65W.js": {
+      "bytes": 1028702,
+      "sha256": "87d03eb3d5e51abf21d70467af51bdaf29cad4a137b22c34149ec2e789d63895",
+      "gzipBytes": 381022,
+      "brotliBytes": 254252,
+      "imports": [
+        {
+          "path": "artifacts/esm-split-final/chunk-QVOTHIZM.js",
+          "kind": "import-statement"
+        },
+        {
+          "path": "artifacts/esm-split-final/chunk-GBCGAJZE.js",
+          "kind": "import-statement"
+        },
+        {
+          "path": "artifacts/esm-split-final/chunk-72BPTC4S.js",
+          "kind": "import-statement"
+        },
+        {
+          "path": "artifacts/esm-split-final/chunk-SI6WWZXB.js",
+          "kind": "import-statement"
+        }
+      ],
+      "entryPoint": "streaming-ferry-modules.js"
+    },
+    "artifacts/esm-split-final/chunk-QVOTHIZM.js": {
+      "bytes": 14262,
+      "sha256": "b4eae8f0afccbc7fd5152e6963c5741801d3bdd69027d24141c33a8f64bccc12",
+      "gzipBytes": 5775,
+      "brotliBytes": 4593,
+      "imports": [
+        {
+          "path": "artifacts/esm-split-final/chunk-GBCGAJZE.js",
+          "kind": "import-statement"
+        }
+      ],
+      "entryPoint": null
+    },
+    "artifacts/esm-split-final/chunk-GBCGAJZE.js": {
+      "bytes": 102889,
+      "sha256": "3479bb525e9b96057b163e8552bf326b521e3b2c2b977369f84fe01ea5600378",
+      "gzipBytes": 34102,
+      "brotliBytes": 26843,
+      "imports": [],
+      "entryPoint": null
+    },
+    "artifacts/esm-split-final/streaming-people-modules-X7O36KDH.js": {
+      "bytes": 20439,
+      "sha256": "80944bf73cb1e239e63aa0b4e8ff4e6be0facecfe1386218768a2e8a45390c8a",
+      "gzipBytes": 8647,
+      "brotliBytes": 7533,
+      "imports": [
+        {
+          "path": "artifacts/esm-split-final/chunk-V5XKIGNV.js",
+          "kind": "import-statement"
+        },
+        {
+          "path": "artifacts/esm-split-final/chunk-72BPTC4S.js",
+          "kind": "import-statement"
+        },
+        {
+          "path": "artifacts/esm-split-final/chunk-SI6WWZXB.js",
+          "kind": "import-statement"
+        }
+      ],
+      "entryPoint": "streaming-people-modules.js"
+    },
+    "artifacts/esm-split-final/chunk-V5XKIGNV.js": {
+      "bytes": 45745,
+      "sha256": "0ab0214bdbfeb0fa88645dad5630f7ea3cccfa9b6b3fbace7e80f42f8c46eaaa",
+      "gzipBytes": 13651,
+      "brotliBytes": 12302,
+      "imports": [
+        {
+          "path": "artifacts/esm-split-final/chunk-SI6WWZXB.js",
+          "kind": "import-statement"
+        }
+      ],
+      "entryPoint": null
+    },
+    "artifacts/esm-split-final/chunk-72BPTC4S.js": {
+      "bytes": 1838,
+      "sha256": "999b23f348017eae9252f841d75ecec81b8ec767c9340ee0374447d188342300",
+      "gzipBytes": 945,
+      "brotliBytes": 876,
+      "imports": [],
+      "entryPoint": null
+    },
+    "artifacts/esm-split-final/chunk-SI6WWZXB.js": {
+      "bytes": 673631,
+      "sha256": "b2bdd7bc3a6c24731a63f5fbe51fa71f62bb68e6c5d56e9184cee00c324aebf7",
+      "gzipBytes": 171713,
+      "brotliBytes": 140988,
+      "imports": [],
+      "entryPoint": null
+    }
+  },
+  "stage0Shell": {
+    "files": [
+      "artifacts/esm-split-final/streaming-shell.js",
+      "artifacts/esm-split-final/chunk-GBCGAJZE.js"
+    ],
+    "rawBytes": 111002,
+    "gzipBytes": 37784,
+    "brotliBytes": 30190
+  },
+  "stage1SkylineWest": {
+    "files": [
+      "artifacts/esm-split-final/streaming-shell.js",
+      "artifacts/esm-split-final/chunk-GBCGAJZE.js",
+      "artifacts/esm-split-final/streaming-skyline-modules-K2HBRY3F.js",
+      "artifacts/esm-split-final/chunk-QVOTHIZM.js",
+      "artifacts/esm-split-final/pudong-preview-v31-JWZBSYVM.js",
+      "artifacts/esm-split-final/chunk-7SBPDHWS.js",
+      "artifacts/esm-split-final/chunk-V5XKIGNV.js",
+      "artifacts/esm-split-final/chunk-SI6WWZXB.js",
+      "artifacts/esm-split-final/streaming-west-modules-SSSOHV2C.js"
+    ],
+    "rawBytes": 1895901,
+    "gzipBytes": 616936,
+    "brotliBytes": 506047
+  },
+  "stage2FerryIncremental": {
+    "files": [
+      "artifacts/esm-split-final/streaming-ferry-modules-RFP7P65W.js",
+      "artifacts/esm-split-final/chunk-72BPTC4S.js"
+    ],
+    "rawBytes": 1030540,
+    "gzipBytes": 381967,
+    "brotliBytes": 255128
+  },
+  "stage3PeopleIncremental": {
+    "files": [
+      "artifacts/esm-split-final/streaming-people-modules-X7O36KDH.js"
+    ],
+    "rawBytes": 20439,
+    "gzipBytes": 8647,
+    "brotliBytes": 7533
+  },
+  "allCode": {
+    "files": [
+      "artifacts/esm-split-final/streaming-shell.js",
+      "artifacts/esm-split-final/chunk-GBCGAJZE.js",
+      "artifacts/esm-split-final/streaming-skyline-modules-K2HBRY3F.js",
+      "artifacts/esm-split-final/chunk-QVOTHIZM.js",
+      "artifacts/esm-split-final/pudong-preview-v31-JWZBSYVM.js",
+      "artifacts/esm-split-final/chunk-7SBPDHWS.js",
+      "artifacts/esm-split-final/chunk-V5XKIGNV.js",
+      "artifacts/esm-split-final/chunk-SI6WWZXB.js",
+      "artifacts/esm-split-final/streaming-west-modules-SSSOHV2C.js",
+      "artifacts/esm-split-final/streaming-ferry-modules-RFP7P65W.js",
+      "artifacts/esm-split-final/chunk-72BPTC4S.js",
+      "artifacts/esm-split-final/streaming-people-modules-X7O36KDH.js"
+    ],
+    "rawBytes": 2946880,
+    "gzipBytes": 1007550,
+    "brotliBytes": 768708
+  }
+}
