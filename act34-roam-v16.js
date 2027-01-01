@@ -55,7 +55,7 @@ window.PUDONG_CONTEXT_FALLBACK=eastEnhanced&&query.has('contextfallback');window
 window.PUDONG_PRIVATE_GLB_URL=eastNew?'./private-assets/pudong-architectural-heroes-meshopt.glb':'./private-assets/pudong-CP1424-web-meshopt.glb';
 window.PUDONG_NIGHT_PANELS_URL='./private-assets/pudong-night-panels.jpg';
 window.PUDONG_BANK_PLANTING_URL='./private-assets/bank-tree-components.json';
-await import('./pudong-preview.js');
+window.act34BootTrace=['before preview import']; await import('./pudong-preview.js'); window.act34BootTrace.push('preview imported');
 const R=window.pudongReview,scene=R.scene;
 const frontage7=useV6&&new URLSearchParams(location.search).get('frontage')!=='v6';
 const textures=frontage7?'./private-assets/heritage-v7/texture':useV6?'./private-assets/heritage-v6/texture':'./private-assets/heritage/texture';
@@ -243,7 +243,7 @@ function select(name,mode='dusk',progress=.35,look=null){
  const x=drawWithProbe(...coords.slice(0,3),...(look||coords.slice(3)),mode,51);
  const floor=vesselEye?deckY:groundHit(coords[0],coords[1])?.point.y;return {...x,name,mode,progress,deckY,eyeHeight:coords[2]-floor,worldEN:coords.slice(0,3),vesselPose:pose,variant:useV6?'v6':'baseline'}
 }
-await materialsReady;if(materialError)throw Error('Missing local material: '+materialError);
+window.act34BootTrace.push('before materialsReady'); await materialsReady;window.act34BootTrace.push('materials ready');if(materialError)throw Error('Missing local material: '+materialError);
 // Provisional continuous first-person controller on the locally verified
 // source-aligned walking strip. No teleport from Bund to the distant pier.
 const routePath=[];
@@ -509,6 +509,6 @@ function auditConnectorOverlap(){
  }
  return {rootY,rootStart:rootConnectorStart,length:CONNECTOR_LENGTH,routeEnd:terrainPlan.routeEnd,pathEnd:routePath.at(-1),firstGap:rec.find(x=>!x.valid),lastSupport:rec.findLast(x=>x.valid),rec};
 }
-window.act34Review={modern,modernMapAudit:()=>modern?f05MapAudit():null,modernBerth:bank=>modern?berthFrame(bank):null,modernDeckFloor:(level,x,z)=>{if(!modern)return null;const p=modernDeckFloor(level,x,z);return {valid:p.valid,y:p.hit?.point.y};},auditHeritageLight:()=>heritageLight.audit(),auditConnectorProjection,auditConnectorNative,auditConnectorOverlap,auditTerminalIntegration,auditTraffic:()=>traffic.audit(),trafficProbe:seconds=>{traffic.update(seconds,lastSelection.mode);const coords=landStations[lastSelection.name];return coords?drawWithProbe(...coords.slice(0,3),...coords.slice(3),lastSelection.mode,51,seconds):null;},select,landStations,deckY,auditJoinedRoute,variant:useV6?'v6':'baseline',eastVariant:eastEnhanced?'context-architecture-river-life':eastNew?'source-light':'baseline',roam:{startTerminalRoam,terminalState,terminalDepart:()=>terminalTraversal.depart(),startLandRoam,startDeckRoam,drawRoam,advanceRoam,look:lookRoam,setGuide:setUnifiedGuide,setThread:controller.setThread,cruise:controller.cruise,state:()=>connectorActive?connectorState():terminalActive?terminalState():({...controller.state}),chooseTarget,endLoop,nativeDeckSupported,routePath}};select('streetApproach','dusk');
+window.act34BootTrace.push('review exposed');window.act34Review={modern,modernMapAudit:()=>modern?f05MapAudit():null,modernBerth:bank=>modern?berthFrame(bank):null,modernDeckFloor:(level,x,z)=>{if(!modern)return null;const p=modernDeckFloor(level,x,z);return {valid:p.valid,y:p.hit?.point.y};},auditHeritageLight:()=>heritageLight.audit(),auditConnectorProjection,auditConnectorNative,auditConnectorOverlap,auditTerminalIntegration,auditTraffic:()=>traffic.audit(),trafficProbe:seconds=>{traffic.update(seconds,lastSelection.mode);const coords=landStations[lastSelection.name];return coords?drawWithProbe(...coords.slice(0,3),...coords.slice(3),lastSelection.mode,51,seconds):null;},select,landStations,deckY,auditJoinedRoute,variant:useV6?'v6':'baseline',eastVariant:eastEnhanced?'context-architecture-river-life':eastNew?'source-light':'baseline',roam:{startTerminalRoam,terminalState,terminalDepart:()=>terminalTraversal.depart(),startLandRoam,startDeckRoam,drawRoam,advanceRoam,look:lookRoam,setGuide:setUnifiedGuide,setThread:controller.setThread,cruise:controller.cruise,state:()=>connectorActive?connectorState():terminalActive?terminalState():({...controller.state}),chooseTarget,endLoop,nativeDeckSupported,routePath}};select('streetApproach','dusk');
 document.querySelector('#hint').textContent='Click to explore · G Guide Me · B Breeze Thread';
 addEventListener('keydown',e=>{const names={'1':'reveal','2':'heritage','3':'streetApproach','4':'ferryWest','5':'ferryEast','6':'centralWest','7':'centralEast','8':'end',...(terminals?{'9':'terminalWest','0':'terminalEast'}:{})};if(names[e.key]&&!roaming)select(names[e.key]);});
