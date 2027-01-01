@@ -2,7 +2,7 @@
 Run blender -b -t 6 --python ... -- --output PATH --samples 64 --resolution 1024.
 No private source pixels in asset. X along facade, Blender Y points inward, Z up.
 """
-import bpy,math,sys,json,os
+import bpy,bmesh,math,sys,json,os
 from pathlib import Path
 from mathutils import Vector
 import argparse
@@ -50,7 +50,9 @@ def extrude(name,m,poly,d0,d1,b=.008):
     return attach(o,m,name,b)
 def tube(name,m,points,r=.018,segments=3):
     cu=bpy.data.curves.new(name,'CURVE');cu.dimensions='3D';cu.resolution_u=1;cu.bevel_depth=r;cu.bevel_resolution=segments;cu.use_fill_caps=True
-    sp=cu.splines.new('POLY');sp.points.add(len(points)-1)
+    closed=math.dist(points[0],points[-1])<1e-7
+    if closed:points=points[:-1]
+    sp=cu.splines.new('POLY');sp.points.add(len(points)-1);sp.use_cyclic_u=closed
     for pt,(x,h,d) in zip(sp.points,points):pt.co=(*xyz(x,h,d),1)
     o=bpy.data.objects.new(name,cu);scene.collection.objects.link(o);o.data.materials.append(m)
     bpy.ops.object.select_all(action='DESELECT');o.select_set(True);bpy.context.view_layer.objects.active=o;bpy.ops.object.convert(target='MESH');objs.append(bpy.context.object);return bpy.context.object
@@ -161,6 +163,8 @@ for o in objs:
 bpy.context.view_layer.objects.active=objs[0];bpy.ops.object.join();o=bpy.context.object;o.name='HB1 source-conditioned central portal'
 bpy.ops.object.transform_apply(location=True,rotation=True,scale=True)
 mesh=o.data
+# Dissolve collapsed bevel/cap edges before unique UV generation; 10µm threshold, no alteration of intact detail.
+bm=bmesh.new();bm.from_mesh(mesh);bmesh.ops.dissolve_degenerate(bm,dist=.00001,edges=list(bm.edges));bm.to_mesh(mesh);bm.free();mesh.update()
 while len(mesh.uv_layers):mesh.uv_layers.remove(mesh.uv_layers[0])
 uv0=mesh.uv_layers.new(name='UV0_metric')
 for poly in mesh.polygons:
