@@ -9,7 +9,10 @@ from playwright.sync_api import sync_playwright
 
 corner = '--corner' in sys.argv
 views = [(0,0,.51,.342)]
-if corner:
+shops = '--shops' in sys.argv
+if shops:
+    views = [(0,6,-1.03,.12),(0,12,-1.57,.14),(0,29,-1.9,.05),(0,50,-.97,.18),(0,16,.22,-.38)]
+elif corner:
     views.extend([(0,14,.91,.41),(0,31,1.53,.32),(0,4,.02,.1)])
 else:
     views.extend([(1,132,-.49,.12),(2,260,0,.2),(2,353,-.87,.17),
@@ -21,7 +24,7 @@ errors = []
 with sync_playwright() as pw:
     browser = pw.chromium.launch(executable_path=os.getenv('CHROME','/tmp/chromium'),
                                  args=['--no-sandbox','--enable-unsafe-swiftshader'])
-    w,h = (1040,585) if corner else (800,450)
+    w,h = (1040,585) if corner or shops else (800,450)
     page = browser.new_page(viewport={'width':w,'height':h})
     page.on('pageerror',lambda e: errors.append(str(e)))
     page.on('console',lambda m:errors.append(m.text) if m.type=='error' else None)
@@ -39,7 +42,7 @@ with sync_playwright() as pw:
         print(s,counts,flush=True)
         assert counts['triangles']>0
         data=page.evaluate("document.querySelector('canvas').toDataURL('image/jpeg',.94).split(',')[1]")
-        prefix='corner' if corner else 'route'
+        prefix='shop' if shops else 'corner' if corner else 'route'
         Path(f'review/{prefix}-{s}.jpg').write_bytes(base64.b64decode(data))
     browser.close()
 server.shutdown()

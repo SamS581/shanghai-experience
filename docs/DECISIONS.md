@@ -10,3 +10,6 @@ Public code and reproducible scripts on GitHub. Keep source captures and review 
 
 ## 005 · 2027-01-01 · Corner geometry
 Use a shared tangent frame for the wings and the circular nose at Wukang. Sweep the slabs and trim along the outside edge so each layer closes irrespective of projection. Leave the openings and balcony rails as geometry for silhouette and near-field shadows. See [measurements and remaining assumptions](WUKANG.md).
+
+## 006 · 2027-01-01 · Calibrated surface scans
+Adopt four CC0 scans for the first district. The same geometry is reused across instances with different dimensions. Calculate planar texture coordinates in metres so scaling a panel does not change brick dimensions. Integrate offline via a checksummed manifest and embedded WebP derivative. See [sources and memory cost](MATERIALS.md).

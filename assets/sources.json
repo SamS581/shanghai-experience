@@ -1,0 +1,62 @@
+{
+  "red_brick_Diffuse": {
+    "size": 766044,
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/red_brick/red_brick_diff_1k.jpg",
+    "md5": "269e69449755abd1ede473e634b670e7"
+  },
+  "red_brick_nor_gl": {
+    "size": 1052038,
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/red_brick/red_brick_nor_gl_1k.jpg",
+    "md5": "3a49f27fb909b2db794f60bf1ce6659f"
+  },
+  "red_brick_Rough": {
+    "size": 178614,
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/red_brick/red_brick_rough_1k.jpg",
+    "md5": "7ffbf7a7d2e0cff0a9c5f8848f9fada2"
+  },
+  "pavement_03_Diffuse": {
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/pavement_03/pavement_03_diff_1k.jpg",
+    "md5": "0d9a1252685f9ecc2fca7b4d2ea5a9da",
+    "size": 1119611
+  },
+  "pavement_03_nor_gl": {
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/pavement_03/pavement_03_nor_gl_1k.jpg",
+    "md5": "b00aced2598cfe14d6b8d5067b8c0b58",
+    "size": 1180142
+  },
+  "pavement_03_Rough": {
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/pavement_03/pavement_03_rough_1k.jpg",
+    "md5": "f6b3512e033dbcf2b46e68b7182320c2",
+    "size": 498023
+  },
+  "clean_asphalt_Diffuse": {
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/clean_asphalt/clean_asphalt_diff_1k.jpg",
+    "md5": "7edccb95cbf72e63889baade8455f9e5",
+    "size": 697630
+  },
+  "clean_asphalt_nor_gl": {
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/clean_asphalt/clean_asphalt_nor_gl_1k.jpg",
+    "md5": "24dadd366637a722b59c19a672cbbcf6",
+    "size": 776360
+  },
+  "clean_asphalt_Rough": {
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/clean_asphalt/clean_asphalt_rough_1k.jpg",
+    "md5": "4238f2eab76530f4b0c66ddb929b142d",
+    "size": 641634
+  },
+  "white_plaster_02_Diffuse": {
+    "size": 527219,
+    "md5": "7b10c2686bcfd76d1f309a20fd06b57e",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/white_plaster_02/white_plaster_02_diff_1k.jpg"
+  },
+  "white_plaster_02_nor_gl": {
+    "size": 652310,
+    "md5": "55fc03203ebf1dc703a380fde93ff502",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/white_plaster_02/white_plaster_02_nor_gl_1k.jpg"
+  },
+  "white_plaster_02_Rough": {
+    "size": 295900,
+    "md5": "8b28f263360b8c4ddbdc4f7c650c4eeb",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/white_plaster_02/white_plaster_02_rough_1k.jpg"
+  }
+}

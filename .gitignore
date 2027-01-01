@@ -1,3 +1,6 @@
 node_modules/
 dist/
 review/
+
+assets/cache/
+assets/maps.js
