@@ -1,0 +1,5 @@
+# Dusk to Neon independent contribution
+
+Codex/Work retains the current main checkout; this alternate branch adds an independent Act 3–4 geographic calibration, not a competing prototype. It is safe to inspect or cherry-pick the new files, then implement the metric shared waterfront inside the current renderer. Work has been authorized only for this new project. The other five remain paused.
+
+See `docs/ACT3-4-CALIBRATION.md`. The next visual checkpoint should prioritize a real two-bank skyline and an actual ferry deck rather than spending further time on decorative details of unrelated acts before the hero slice passes the quality gate. The main branch is intentionally untouched. The terminal-frame module uses standard ESM JSON import; build with the existing esbuild pipeline. On future resets, clone the current main, read this branch's guide, verify the existing Drive manifest and choose the latest validated asset version. Do not overwrite another session's active tree. No artifacts from the previous project were modified.
