@@ -69,3 +69,36 @@ export function emitPalaceCornerPC1({worldEN,append,materials,h=28.7}){
  for(let [mat,v] of batches){if(!v.pos.length)continue;const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(v.pos,3));g.setAttribute('uv',new T.Float32BufferAttribute(v.uv,2));g.computeVertexNormals();append(mat,g,I);stats.materials[mat.name||mat.type]=(stats.materials[mat.name||mat.type]||0)+v.pos.length/9;}
  return {edges:[17,26],pathM:p.L,groundArches:plan.ground.length,upperOpenings:plan.upper.length,stats,joinVertices:[p.at(0,0,0).toArray(),p.at(p.L,0,0).toArray()],limits:'Primary operator plan & independent oblique photographs, 3-bay pattern dimensioned to mapped footprint only; existing roof retained.'};
 }
+/** Correct exact native unsupported protruding Palace shadow core vertices.
+ * These five vertices belong to the existing closed centroid-shrunk (.89)
+ * solid. Preserve every other backing vertex and every other material. */
+export function pc1CorePlan(worldEN){
+ const R=evidence.building.sourceRingEN.map(([e,s])=>worldEN(e,s)),center=R.reduce((a,b)=>a.add(b),V(0,0,0)).multiplyScalar(1/R.length),A=R[27],B=R[28],u=B.clone().sub(A).normalize(),n=u.clone().cross(UP),inset=center.clone().lerp(A,.89).sub(A).dot(n);
+ if(Math.abs(inset-evidence.coreCorrection.originalAdjacentInsetM)>1e-8)throw Error('PC1 original inset pin mismatch');
+ const original=idx=>center.clone().lerp(R[idx],.89);
+ return evidence.coreCorrection.matchedRingIndices.map((idx,j)=>{const a=original(idx),z=a.clone().sub(A).dot(n),x=a.clone().sub(A).dot(u);if(!(z>inset+.1&&x>=0&&x<5.0))throw Error('PC1 offending vertex changed');
+ // Constrained linear cap-winding fit from exact native polygon triangulation;
+ // no exterior material or unrelated core altered.
+ const target=evidence.coreCorrection.fitTargetZM[j];
+ if(!(target<inset-.001&&target>inset-.06))throw Error('PC1 source constrained inset invalid');
+ const b=a.clone().addScaledVector(n,target-z);
+ return {idx,old:V(Math.fround(a.x),0,Math.fround(a.z)),next:V(Math.fround(b.x),0,Math.fround(b.z)),oldZ:z,newZ:target,x};});
+}
+export function applyPalaceCornerPC1Core(group,{worldEN,apply=true,grade=0,h=28.7}={}){
+ const p=pc1CorePlan(worldEN),meshes=group.children.filter(o=>o.isMesh&&o.material?.userData?.heritageMaterial==='shadow');if(meshes.length!==1)throw Error('PC1 expected one exact shadow material batch');const mesh=meshes[0],g=mesh.geometry,position=g.attributes.position,normal=g.attributes.normal;
+ if(g.index||!position||!normal||position.itemSize!==3)throw Error('PC1 exact unindexed native core required');
+ const a=position.array,changed=new Map(),counts=new Map(p.map(q=>[q.idx,0])),tol=2e-5;
+ for(let i=0;i<position.count;i++){let x=a[i*3],y=a[i*3+1],z=a[i*3+2];if(Math.min(Math.abs(y-grade),Math.abs(y-(grade+h-.05)))>4e-5)continue;
+  const q=p.find(q=>Math.abs(x-q.old.x)<tol&&Math.abs(z-q.old.z)<tol);if(!q)continue;changed.set(i,q);counts.set(q.idx,counts.get(q.idx)+1);}
+ if([...counts.values()].some(n=>n<4||n>40))throw Error('PC1 native exact core vertex match counts '+JSON.stringify([...counts]));
+ const faceIds=[...new Set([...changed.keys()].map(i=>Math.floor(i/3)))].sort((a,b)=>a-b),norms=new Map(),topIssues=[];
+ for(let f of faceIds){let old=[],next=[];for(let j=0;j<3;j++){let i=f*3+j,v=V(a[i*3],a[i*3+1],a[i*3+2]),q=changed.get(i);old.push(v);next.push(q?V(q.next.x,v.y,q.next.z):v.clone());}
+  let n0=old[1].clone().sub(old[0]).cross(old[2].clone().sub(old[0])),n1=next[1].clone().sub(next[0]).cross(next[2].clone().sub(next[0]));
+  if(n1.length()<1e-8)topIssues.push({f,why:'degenerate',old:n0.length(),next:n1.length()});
+  else if(Math.abs(n0.clone().normalize().y)>.90&&n0.dot(n1)<=0)topIssues.push({f,why:'cap orientation inverted',old:n0.y,next:n1.y});
+  norms.set(f,n1.normalize());
+ }
+ if(topIssues.length)throw Error('PC1 physical shadow core topology needs correction '+JSON.stringify(topIssues));
+ if(apply){for(let [i,q] of changed){position.setX(i,q.next.x);position.setZ(i,q.next.z);}for(let [f,n] of norms)for(let j=0;j<3;j++)normal.setXYZ(f*3+j,n.x,n.y,n.z);position.needsUpdate=true;normal.needsUpdate=true;g.computeBoundingBox();g.computeBoundingSphere();}
+ return {applied:apply,changedVertices:changed.size,faces:faceIds,counts:[...counts],positions:p.map(q=>({idx:q.idx,old:q.old.toArray(),next:q.next.toArray(),x:q.x,oldZ:q.oldZ,newZ:q.newZ})),limits:'Exact existing shadow material batch only; five unsupported Palace core locations inset to unchanged adjacent backing plane. No physical facade or neighboring solid removed.'};
+}

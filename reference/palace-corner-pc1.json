@@ -70,7 +70,149 @@
     "arcLengthM": 13.636128288659249,
     "joinEastEdge": 16,
     "joinNanjingEdge": 27,
-    "nominalH": 28.7
+    "nominalH": 28.7,
+    "sourceRingEN": [
+      [
+        -161.14,
+        -102.74
+      ],
+      [
+        -168.0,
+        -101.19
+      ],
+      [
+        -167.59,
+        -99.28
+      ],
+      [
+        -164.93,
+        -87.36
+      ],
+      [
+        -158.38,
+        -88.8
+      ],
+      [
+        -157.64,
+        -86.0
+      ],
+      [
+        -151.76,
+        -87.32
+      ],
+      [
+        -150.72,
+        -84.11
+      ],
+      [
+        -148.51,
+        -81.93
+      ],
+      [
+        -145.23,
+        -80.94
+      ],
+      [
+        -141.78,
+        -81.19
+      ],
+      [
+        -139.08,
+        -82.39
+      ],
+      [
+        -136.41,
+        -84.88
+      ],
+      [
+        -135.33,
+        -87.94
+      ],
+      [
+        -135.8,
+        -90.68
+      ],
+      [
+        -115.77,
+        -95.22
+      ],
+      [
+        -79.38,
+        -103.28
+      ],
+      [
+        -79.67,
+        -115.31
+      ],
+      [
+        -78.93,
+        -116.43
+      ],
+      [
+        -78.76,
+        -117.6
+      ],
+      [
+        -79.25,
+        -119.29
+      ],
+      [
+        -80.02,
+        -120.56
+      ],
+      [
+        -81.3,
+        -121.64
+      ],
+      [
+        -82.72,
+        -121.98
+      ],
+      [
+        -84.38,
+        -121.79
+      ],
+      [
+        -85.31,
+        -121.24
+      ],
+      [
+        -85.94,
+        -120.35
+      ],
+      [
+        -85.93,
+        -119.46
+      ],
+      [
+        -154.2,
+        -104.14
+      ],
+      [
+        -155.15,
+        -105.08
+      ],
+      [
+        -156.29,
+        -105.7
+      ],
+      [
+        -157.68,
+        -105.99
+      ],
+      [
+        -159.22,
+        -105.51
+      ],
+      [
+        -160.38,
+        -104.69
+      ],
+      [
+        -161.05,
+        -103.67
+      ]
+    ]
   },
   "pose": {
     "width": 640,
@@ -125,5 +267,25 @@
     "upper": "white narrow brick infill, red-brown framed projecting bays and continuous five strong horizontal cornice bands",
     "crown": "octagonal pale-brick lantern, arched window per face, blue-green standing-seam dome; existing crown preserved for this candidate"
   },
-  "uncertainty": "Operator plan and independent current photos verify motif/layout but not exact dimensions; 13.636m arc is mapped footprint, source dimensions authored bounded against mapped edge. No photo textures; no added building."
+  "uncertainty": "Operator plan and independent current photos verify motif/layout but not exact dimensions; 13.636m arc is mapped footprint, source dimensions authored bounded against mapped edge. No photo textures; no added building.",
+  "coreCorrection": {
+    "matchedRingIndices": [
+      22,
+      23,
+      24,
+      25,
+      26
+    ],
+    "originalShrink": 0.89,
+    "originalAdjacentInsetM": -0.854571092200278,
+    "rule": "Correct only exact Palace inner shadow core vertices 22\u201326 outside adjacent core inset; project to adjacent original inset plane at same along-face x. Closed original backing topology preserved; bounded native vertex match and horizontal-face validation mandatory. Original actual facade geometry unchanged.",
+    "fitTargetZM": [
+      -0.857,
+      -0.857,
+      -0.857,
+      -0.8865,
+      -0.857
+    ],
+    "fitMethod": "Linear cap-winding constraints from original native ring triangulation with fixed x, all target vertices behind original adjacent core plane (z<=-.857), maximize sum z, oriented double-area floor .003m\u00b2; rounded conservatively to nearest .5mm. No original exterior wall altered."
+  }
 }

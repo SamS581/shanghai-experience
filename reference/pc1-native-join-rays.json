@@ -1,0 +1,182 @@
+[
+  {
+    "label": "east-before",
+    "y": 0.65,
+    "delta": -0.000002974708384167397,
+    "m": "bankStone"
+  },
+  {
+    "label": "east-before",
+    "y": 2.9,
+    "delta": -0.000002974708384167397,
+    "m": "bankStone"
+  },
+  {
+    "label": "east-before",
+    "y": 7.5,
+    "delta": 0.28499924360518797,
+    "m": "terracotta"
+  },
+  {
+    "label": "east-before",
+    "y": 15.8,
+    "delta": 0.28499924360518797,
+    "m": "terracotta"
+  },
+  {
+    "label": "east-before",
+    "y": 25.1,
+    "delta": 0.28499924360518797,
+    "m": "terracotta"
+  },
+  {
+    "label": "arc-east",
+    "y": 0.65,
+    "delta": 0.0000041513534228039516,
+    "m": "MeshStandardMaterial"
+  },
+  {
+    "label": "arc-east",
+    "y": 2.9,
+    "delta": 0.0000041513534228039516,
+    "m": "MeshStandardMaterial"
+  },
+  {
+    "label": "arc-east",
+    "y": 7.5,
+    "delta": 0.22738784373070073,
+    "m": "terracotta"
+  },
+  {
+    "label": "arc-east",
+    "y": 15.8,
+    "delta": 0.22738784373070073,
+    "m": "terracotta"
+  },
+  {
+    "label": "arc-east",
+    "y": 25.1,
+    "delta": 0.22738784373070073,
+    "m": "terracotta"
+  },
+  {
+    "label": "arc-north",
+    "y": 0.65,
+    "delta": -0.000003291565155581321,
+    "m": "MeshStandardMaterial"
+  },
+  {
+    "label": "arc-north",
+    "y": 2.9,
+    "delta": -0.000003291565155581321,
+    "m": "MeshStandardMaterial"
+  },
+  {
+    "label": "arc-north",
+    "y": 7.5,
+    "delta": 0.2243852402175885,
+    "m": "MeshStandardMaterial"
+  },
+  {
+    "label": "arc-north",
+    "y": 15.8,
+    "delta": 0.2243852402175885,
+    "m": "MeshStandardMaterial"
+  },
+  {
+    "label": "arc-north",
+    "y": 25.1,
+    "delta": 0.2243852402175885,
+    "m": "MeshStandardMaterial"
+  },
+  {
+    "label": "north-after",
+    "y": 0.65,
+    "delta": 0.000010286660354110057,
+    "m": "MeshStandardMaterial"
+  },
+  {
+    "label": "north-after",
+    "y": 2.9,
+    "delta": 0.000010286660354110057,
+    "m": "MeshStandardMaterial"
+  },
+  {
+    "label": "north-after",
+    "y": 7.5,
+    "delta": 0.301113118408155,
+    "m": "MeshStandardMaterial"
+  },
+  {
+    "label": "north-after",
+    "y": 15.8,
+    "delta": 0.301113118408155,
+    "m": "MeshStandardMaterial"
+  },
+  {
+    "label": "north-after",
+    "y": 25.1,
+    "delta": 0.301113118408155,
+    "m": "MeshStandardMaterial"
+  },
+  {
+    "label": "north-pier1",
+    "y": 0.65,
+    "delta": 0.000005290598243141204,
+    "m": "MeshStandardMaterial"
+  },
+  {
+    "label": "north-pier1",
+    "y": 2.9,
+    "delta": 0.000005290598243141204,
+    "m": "MeshStandardMaterial"
+  },
+  {
+    "label": "north-pier1",
+    "y": 7.5,
+    "delta": 0.000004579918025336632,
+    "m": "MeshStandardMaterial"
+  },
+  {
+    "label": "north-pier1",
+    "y": 15.8,
+    "delta": 0.000004579918025336632,
+    "m": "MeshStandardMaterial"
+  },
+  {
+    "label": "north-pier1",
+    "y": 25.1,
+    "delta": 0.0000052873485494142914,
+    "m": "MeshStandardMaterial"
+  },
+  {
+    "label": "north-pier2",
+    "y": 0.65,
+    "delta": 0.0000020322969252686125,
+    "m": "MeshStandardMaterial"
+  },
+  {
+    "label": "north-pier2",
+    "y": 2.9,
+    "delta": 0.0000020322969252686125,
+    "m": "MeshStandardMaterial"
+  },
+  {
+    "label": "north-pier2",
+    "y": 7.5,
+    "delta": 8.952100583797194e-7,
+    "m": "MeshStandardMaterial"
+  },
+  {
+    "label": "north-pier2",
+    "y": 15.8,
+    "delta": 8.952100583797194e-7,
+    "m": "MeshStandardMaterial"
+  },
+  {
+    "label": "north-pier2",
+    "y": 25.1,
+    "delta": 0.0000020270974818624423,
+    "m": "MeshStandardMaterial"
+  }
+]
