@@ -1,0 +1,7 @@
+import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs/promises';import * as T from 'three';import {auditSkylineBitmap} from './skyline-bitmap-audit.js';
+test('exact proxy GLB image mapping and retained Three texture caches stay fail closed',async()=>{
+ const b=await fs.readFile((process.env.HDR_NATIVE_ROOT||'../dusk-combined')+'/staged-skyline-assets/skyline-atlas-lod-2048.glb'),j=JSON.parse(b.subarray(20,20+b.readUInt32LE(12)).toString());assert.equal(j.textures[3].source,3);assert.equal(j.images[3].bufferView,3);
+ let closes=0;const image={width:2048,height:1536,close(){closes++}},proxyTexture=new T.Texture(image);const clone=proxyTexture.clone(),independent=new T.Texture(image),other=new T.Texture({});const parser={json:j,cache:{get:k=>k==='texture:3'?Promise.resolve(proxyTexture):null},sourceCache:{3:Promise.resolve(proxyTexture)},textureCache:{'3:0':Promise.resolve(clone)}};
+ const a=await auditSkylineBitmap({gltf:{parser},proxyTexture,materials:[{map:clone},{uniforms:{atlas:{value:independent}}},{map:other}],renderer:{getContext:()=>({isContextLost:()=>false})}});assert.equal(a.exactSlot,true);assert.equal(a.materialBindings.length,2);assert.equal(a.parserHoldPaths.length,3);assert.equal(a.safeToClose,false);assert.equal(closes,0);
+ const b2=await auditSkylineBitmap({gltf:{parser},proxyTexture,materials:[{map:other}]});assert.equal(b2.materialBindings.length,0);assert.equal(b2.safeToClose,false);assert.equal(closes,0);
+});
