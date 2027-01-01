@@ -1,0 +1,109 @@
+{
+  "sourceSHA256": "71679a273d76b28579a76ca2bfc6210081ef79c0393b024e551892ec0791a4ef",
+  "meshoptimizer": "1.0.1 MIT",
+  "scope": "candidate index only, all vertex attributes reused, no measured/near source mutation",
+  "settings": {
+    "mode": "shanghai-v2 high UV-weight (train-only correction)",
+    "errorM": [
+      0.12,
+      0.16,
+      0.22
+    ],
+    "targetRatio": 0.18,
+    "flags": [
+      "LockBorder",
+      "ErrorAbsolute"
+    ],
+    "attributeWeights": [
+      3,
+      3,
+      3,
+      80,
+      80,
+      10,
+      10
+    ]
+  },
+  "meshes": [
+    {
+      "slug": "shanghai-tower-shell",
+      "sourceMesh": "measured_upperLandmarks001_106",
+      "sourceMaterial": "Shanghai Tower parametric curtain wall",
+      "sourceIndexHash": "8b7ffe7204f8581c1b38f0cc2d9f39940085712cc68748183c7b4302a7e1a3eb",
+      "sourceAttributes": {
+        "normal": {
+          "sha": "f671a688e2fa26dc8fe421009730c29c5f46915ef32e94d825c78868cfa49c77",
+          "type": "Int8Array",
+          "normalized": true,
+          "itemSize": 3,
+          "count": 20153
+        },
+        "position": {
+          "sha": "21a61682f81d8bed3e5518c63afe2180475262da93168c8cea70846b5bed6ef9",
+          "type": "Int16Array",
+          "normalized": true,
+          "itemSize": 3,
+          "count": 20153
+        },
+        "uv": {
+          "sha": "b406d6d456bdc852a79f20c4574936d7cd4099e487a1ee4803926ecc375f3521",
+          "type": "Uint16Array",
+          "normalized": true,
+          "itemSize": 2,
+          "count": 20153
+        },
+        "uv1": {
+          "sha": "b406d6d456bdc852a79f20c4574936d7cd4099e487a1ee4803926ecc375f3521",
+          "type": "Uint16Array",
+          "normalized": true,
+          "itemSize": 2,
+          "count": 20153
+        }
+      },
+      "sourceTriangles": 39452,
+      "vertexCount": 20153,
+      "lockedExtrema": 292,
+      "boundsWorld": [
+        [
+          -1479.5977021611486,
+          -2.076366904970598,
+          -954.0817458555255
+        ],
+        [
+          -1376.706180203081,
+          630.047538243502,
+          -858.3412142230904
+        ]
+      ],
+      "variants": [
+        {
+          "errorLimitM": 0.12,
+          "reportedCombinedErrorM": 0.11896520853042603,
+          "triangles": 34440,
+          "reduction": 0.12704045422285304,
+          "filename": "shanghai-tower-shell-e012.uint32",
+          "bytes": 413280,
+          "sha256": "f6ecdcfc3689b1707c3925c99a38874ddbd2eb27bf07e7713c60627cc78f4882"
+        },
+        {
+          "errorLimitM": 0.16,
+          "reportedCombinedErrorM": 0.15905143320560455,
+          "triangles": 31062,
+          "reduction": 0.2126634898104025,
+          "filename": "shanghai-tower-shell-e016.uint32",
+          "bytes": 372744,
+          "sha256": "e74c0ba0494e5f18c9d88ec21fac4d4104a3f54114613683a9b538f59e2475a7"
+        },
+        {
+          "errorLimitM": 0.22,
+          "reportedCombinedErrorM": 0.2182430624961853,
+          "triangles": 25292,
+          "reduction": 0.3589171651627294,
+          "filename": "shanghai-tower-shell-e022.uint32",
+          "bytes": 303504,
+          "sha256": "dbefde7327f9b93f5d95738a8b69c2003172fad9e174cf7f1404377688f667e2"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,304 @@
+{
+  "sourceSHA256": "71679a273d76b28579a76ca2bfc6210081ef79c0393b024e551892ec0791a4ef",
+  "scope": "actual native CPU geometric raster masks/depth/UV/normal, not WebGL/shaded screenshots; no runtime promotion",
+  "resolution": [
+    1280,
+    720
+  ],
+  "fov": 51,
+  "gates": {
+    "minReduction": 0.15,
+    "minIoU": 0.998,
+    "maxChangedInteriorPixels": 0,
+    "depthP95M": 0.18,
+    "depthP99M": 0.4,
+    "uvP95": 0.00035,
+    "normalOneMinusDotP95": 0.001,
+    "minimumCameraDistanceM": 650
+  },
+  "cameraDefinitions": [
+    {
+      "id": "reveal",
+      "en": [
+        12.550708083330177,
+        -132.5943499999389
+      ],
+      "y": 1.65,
+      "role": "train"
+    },
+    {
+      "id": "ferry_midpoint",
+      "en": [
+        728.439497131348,
+        712.7835312498717
+      ],
+      "y": 1.65,
+      "role": "train"
+    },
+    {
+      "id": "south_walk",
+      "en": [
+        14.80632016667013,
+        17.405650000061087
+      ],
+      "y": 1.65,
+      "role": "withheld"
+    },
+    {
+      "id": "jinling_terminal",
+      "en": [
+        269.49030060999286,
+        559.9810999998667
+      ],
+      "y": 1.65,
+      "role": "withheld"
+    },
+    {
+      "id": "reveal-translated-12m",
+      "en": [
+        12.550708083330177,
+        -120.59434999993891
+      ],
+      "y": 1.65,
+      "role": "withheld"
+    },
+    {
+      "id": "dongchang_terminal",
+      "en": [
+        1187.3886936527033,
+        865.5859624998765
+      ],
+      "y": 1.65,
+      "role": "withheld"
+    },
+    {
+      "id": "ferry-0.25",
+      "en": [
+        498.9648988706705,
+        636.3823156248692
+      ],
+      "y": 1.65,
+      "role": "withheld"
+    },
+    {
+      "id": "ferry-0.75",
+      "en": [
+        957.9140953920257,
+        789.184746874874
+      ],
+      "y": 1.65,
+      "role": "withheld"
+    },
+    {
+      "id": "reveal-water-reflection",
+      "en": [
+        12.550708083330177,
+        -132.5943499999389
+      ],
+      "y": -8.91,
+      "role": "withheld"
+    }
+  ],
+  "meshes": [
+    {
+      "slug": "shanghai-tower-shell",
+      "sourceTriangles": 39452,
+      "status": "qualified CPU candidate; actual visual gate pending",
+      "variants": [
+        {
+          "errorLimitM": 0.16,
+          "reportedCombinedErrorM": 0.15905143320560455,
+          "triangles": 31062,
+          "reduction": 0.2126634898104025,
+          "filename": "shanghai-tower-shell-e016.uint32",
+          "bytes": 372744,
+          "sha256": "e74c0ba0494e5f18c9d88ec21fac4d4104a3f54114613683a9b538f59e2475a7",
+          "train": [
+            {
+              "view": "reveal",
+              "dist": 1478.218918002523,
+              "nativePixels": 10139,
+              "candidatePixels": 10139,
+              "overlapPixels": 10138,
+              "unionPixels": 10140,
+              "changedPixels": 2,
+              "iou": 0.9998027613412229,
+              "interiorChanged": 0,
+              "metricSamples": 9441,
+              "depthP95M": 0.051025390625,
+              "depthP99M": 0.1109619140625,
+              "uvP95": 0.00018628931834062496,
+              "normalOneMinusDotP95": 0.00001088381753799883,
+              "pass": true
+            },
+            {
+              "view": "ferry_midpoint",
+              "dist": 693.7763914155221,
+              "nativePixels": 37842,
+              "candidatePixels": 37844,
+              "overlapPixels": 37841,
+              "unionPixels": 37845,
+              "changedPixels": 4,
+              "iou": 0.9998943057207028,
+              "interiorChanged": 0,
+              "metricSamples": 36539,
+              "depthP95M": 0.0546875,
+              "depthP99M": 0.130126953125,
+              "uvP95": 0.00017018303521436717,
+              "normalOneMinusDotP95": 0.000009481848923242886,
+              "pass": true
+            }
+          ],
+          "trainPass": true,
+          "withheld": [
+            {
+              "view": "south_walk",
+              "dist": 1428.2588220868595,
+              "nativePixels": 10785,
+              "candidatePixels": 10787,
+              "overlapPixels": 10785,
+              "unionPixels": 10787,
+              "changedPixels": 2,
+              "iou": 0.9998145916380828,
+              "interiorChanged": 0,
+              "metricSamples": 10067,
+              "depthP95M": 0.052978515625,
+              "depthP99M": 0.10498046875,
+              "uvP95": 0.00017280549172772136,
+              "normalOneMinusDotP95": 0.000010801214980205032,
+              "pass": true
+            },
+            {
+              "view": "jinling_terminal",
+              "dist": 1121.2933266103962,
+              "nativePixels": 16805,
+              "candidatePixels": 16806,
+              "overlapPixels": 16805,
+              "unionPixels": 16806,
+              "changedPixels": 1,
+              "iou": 0.99994049744139,
+              "interiorChanged": 0,
+              "metricSamples": 15919,
+              "depthP95M": 0.0543212890625,
+              "depthP99M": 0.1121826171875,
+              "uvP95": 0.00014350388887928461,
+              "normalOneMinusDotP95": 0.000010133677018520082,
+              "pass": true
+            },
+            {
+              "view": "reveal-translated-12m",
+              "dist": 1473.8911019472216,
+              "nativePixels": 10179,
+              "candidatePixels": 10178,
+              "overlapPixels": 10178,
+              "unionPixels": 10179,
+              "changedPixels": 1,
+              "iou": 0.9999017585224482,
+              "interiorChanged": 0,
+              "metricSamples": 9482,
+              "depthP95M": 0.0509033203125,
+              "depthP99M": 0.111572265625,
+              "uvP95": 0.00018066190446168045,
+              "normalOneMinusDotP95": 0.000010417704945142603,
+              "pass": true
+            },
+            {
+              "view": "dongchang_terminal",
+              "dist": 416.3154263741605,
+              "fallbackExact": true,
+              "pass": true
+            },
+            {
+              "view": "ferry-0.25",
+              "dist": 900.4534778640141,
+              "nativePixels": 24510,
+              "candidatePixels": 24512,
+              "overlapPixels": 24510,
+              "unionPixels": 24512,
+              "changedPixels": 2,
+              "iou": 0.9999184073107049,
+              "interiorChanged": 0,
+              "metricSamples": 23446,
+              "depthP95M": 0.05572509765625,
+              "depthP99M": 0.12249755859375,
+              "uvP95": 0.00015090804398714409,
+              "normalOneMinusDotP95": 0.000009466788105094714,
+              "pass": true
+            },
+            {
+              "view": "ferry-0.75",
+              "dist": 518.4846871079644,
+              "fallbackExact": true,
+              "pass": true
+            },
+            {
+              "view": "reveal-water-reflection",
+              "dist": 1478.2347134612373,
+              "nativePixels": 10075,
+              "candidatePixels": 10077,
+              "overlapPixels": 10074,
+              "unionPixels": 10078,
+              "changedPixels": 4,
+              "iou": 0.9996030958523516,
+              "interiorChanged": 0,
+              "metricSamples": 9379,
+              "depthP95M": 0.0504150390625,
+              "depthP99M": 0.1103515625,
+              "uvP95": 0.00018804207733250802,
+              "normalOneMinusDotP95": 0.00001096543063650035,
+              "pass": true
+            }
+          ]
+        },
+        {
+          "errorLimitM": 0.22,
+          "reportedCombinedErrorM": 0.2182430624961853,
+          "triangles": 25292,
+          "reduction": 0.3589171651627294,
+          "filename": "shanghai-tower-shell-e022.uint32",
+          "bytes": 303504,
+          "sha256": "dbefde7327f9b93f5d95738a8b69c2003172fad9e174cf7f1404377688f667e2",
+          "train": [
+            {
+              "view": "reveal",
+              "dist": 1478.218918002523,
+              "nativePixels": 10139,
+              "candidatePixels": 10139,
+              "overlapPixels": 10137,
+              "unionPixels": 10141,
+              "changedPixels": 4,
+              "iou": 0.9996055615816981,
+              "interiorChanged": 0,
+              "metricSamples": 9440,
+              "depthP95M": 0.095703125,
+              "depthP99M": 0.1614990234375,
+              "uvP95": 0.00032461654721510603,
+              "normalOneMinusDotP95": 0.000018251395091706257,
+              "pass": true
+            },
+            {
+              "view": "ferry_midpoint",
+              "dist": 693.7763914155221,
+              "nativePixels": 37842,
+              "candidatePixels": 37841,
+              "overlapPixels": 37838,
+              "unionPixels": 37845,
+              "changedPixels": 7,
+              "iou": 0.99981503501123,
+              "interiorChanged": 0,
+              "metricSamples": 36536,
+              "depthP95M": 0.1085205078125,
+              "depthP99M": 0.20477294921875,
+              "uvP95": 0.00037091375278479083,
+              "normalOneMinusDotP95": 0.000016971516491048888,
+              "pass": false
+            }
+          ],
+          "trainPass": false
+        }
+      ],
+      "predeclaredTrainSelection": "shanghai-tower-shell-e016.uint32",
+      "optInIndexCandidate": "shanghai-tower-shell-e016.uint32"
+    }
+  ]
+}

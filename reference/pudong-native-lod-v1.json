@@ -1,0 +1,51 @@
+{
+  "schema": "pudong-native-index-lod-v1",
+  "sourceSHA256": "71679a273d76b28579a76ca2bfc6210081ef79c0393b024e551892ec0791a4ef",
+  "bytes": 274128,
+  "sha256": "dd3d56fe8219b37493e27c0d2627abd4545bc554ff9751965b010df0cd8f8c24",
+  "referenceCameraFovDeg": 51,
+  "referenceViewportHeightPx": 720,
+  "note": "Private index-only exact source vertex IDs, no new positions/textures. CPU projection qualified; actual visual gate pending. Near/dense view fallback exact.",
+  "entries": [
+    {
+      "meshName": "measured_upperLandmarks001_98",
+      "materialName": "Pearl observed lattice",
+      "slug": "pearl-lattice",
+      "sourceTriangles": 21112,
+      "sourceIndexSHA256": "f6bbc5ac66ef22719c22a1189e18247d1e48a184f19a9ef503e25d40a1be2afa",
+      "sourceAttributeSHA256": {
+        "normal": "8fdec91fff1d2855e7fe5773b16e56ed28ad912b7969d8fbdbabcecf367dac93",
+        "position": "6e10def2682eebf1b5ec132ffe49a2ce01bfe29d22be941d97b8a6820ac5430a",
+        "uv": "03fa1998dea759dd6915b1611712ffc943d78d8f38daf4427e420ccdcfed619e",
+        "uv1": "aff68674bf28619c92ecb6c8388aaf982d09c7240a5ee3a17db58b8013eb16b6"
+      },
+      "vertexCount": 10944,
+      "candidateTriangles": 14626,
+      "offsetBytes": 0,
+      "byteLength": 87756,
+      "sha256": "eab9c671f07dbb6611763370d9f01807f8341322c6737fc804254a9d0bfe5cb3",
+      "minimumDistanceM": 650,
+      "sourceGeometryErrorM": 0.07998818159103394
+    },
+    {
+      "meshName": "measured_upperLandmarks001_106",
+      "materialName": "Shanghai Tower parametric curtain wall",
+      "slug": "shanghai-tower-shell",
+      "sourceTriangles": 39452,
+      "sourceIndexSHA256": "8b7ffe7204f8581c1b38f0cc2d9f39940085712cc68748183c7b4302a7e1a3eb",
+      "sourceAttributeSHA256": {
+        "normal": "f671a688e2fa26dc8fe421009730c29c5f46915ef32e94d825c78868cfa49c77",
+        "position": "21a61682f81d8bed3e5518c63afe2180475262da93168c8cea70846b5bed6ef9",
+        "uv": "b406d6d456bdc852a79f20c4574936d7cd4099e487a1ee4803926ecc375f3521",
+        "uv1": "b406d6d456bdc852a79f20c4574936d7cd4099e487a1ee4803926ecc375f3521"
+      },
+      "vertexCount": 20153,
+      "candidateTriangles": 31062,
+      "offsetBytes": 87756,
+      "byteLength": 186372,
+      "sha256": "b103bd90305fbf7dc8e10502770ef9691e33abdfe6f1ace45588d5fb91781321",
+      "minimumDistanceM": 650,
+      "sourceGeometryErrorM": 0.15905143320560455
+    }
+  ]
+}

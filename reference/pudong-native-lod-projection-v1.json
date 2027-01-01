@@ -1,0 +1,573 @@
+{
+  "sourceSHA256": "71679a273d76b28579a76ca2bfc6210081ef79c0393b024e551892ec0791a4ef",
+  "scope": "actual native CPU geometric raster masks/depth/UV/normal, not WebGL/shaded screenshots; no runtime promotion",
+  "resolution": [
+    1280,
+    720
+  ],
+  "fov": 51,
+  "gates": {
+    "minReduction": 0.15,
+    "minIoU": 0.998,
+    "maxChangedInteriorPixels": 0,
+    "depthP95M": 0.18,
+    "depthP99M": 0.4,
+    "uvP95": 0.00035,
+    "normalOneMinusDotP95": 0.001,
+    "minimumCameraDistanceM": 650
+  },
+  "cameraDefinitions": [
+    {
+      "id": "reveal",
+      "en": [
+        12.550708083330177,
+        -132.5943499999389
+      ],
+      "y": 1.65,
+      "role": "train"
+    },
+    {
+      "id": "ferry_midpoint",
+      "en": [
+        728.439497131348,
+        712.7835312498717
+      ],
+      "y": 1.65,
+      "role": "train"
+    },
+    {
+      "id": "south_walk",
+      "en": [
+        14.80632016667013,
+        17.405650000061087
+      ],
+      "y": 1.65,
+      "role": "withheld"
+    },
+    {
+      "id": "jinling_terminal",
+      "en": [
+        269.49030060999286,
+        559.9810999998667
+      ],
+      "y": 1.65,
+      "role": "withheld"
+    },
+    {
+      "id": "reveal-translated-12m",
+      "en": [
+        12.550708083330177,
+        -120.59434999993891
+      ],
+      "y": 1.65,
+      "role": "withheld"
+    },
+    {
+      "id": "dongchang_terminal",
+      "en": [
+        1187.3886936527033,
+        865.5859624998765
+      ],
+      "y": 1.65,
+      "role": "withheld"
+    },
+    {
+      "id": "ferry-0.25",
+      "en": [
+        498.9648988706705,
+        636.3823156248692
+      ],
+      "y": 1.65,
+      "role": "withheld"
+    },
+    {
+      "id": "ferry-0.75",
+      "en": [
+        957.9140953920257,
+        789.184746874874
+      ],
+      "y": 1.65,
+      "role": "withheld"
+    },
+    {
+      "id": "reveal-water-reflection",
+      "en": [
+        12.550708083330177,
+        -132.5943499999389
+      ],
+      "y": -8.91,
+      "role": "withheld"
+    }
+  ],
+  "meshes": [
+    {
+      "slug": "swfc-glass",
+      "status": "no substantial reduction",
+      "sourceTriangles": 50004,
+      "variants": [
+        {
+          "errorLimitM": 0.08,
+          "reportedCombinedErrorM": 0,
+          "triangles": 48605,
+          "reduction": 0.02797776177905764,
+          "filename": "swfc-glass-e008.uint32",
+          "bytes": 583260,
+          "sha256": "de2fb8b8ed2a21bb16aae857d4b8d7251d6d12d138af6438be1728425eda9e8b"
+        },
+        {
+          "errorLimitM": 0.16,
+          "reportedCombinedErrorM": 0.13047030568122864,
+          "triangles": 48601,
+          "reduction": 0.02805775537956967,
+          "filename": "swfc-glass-e016.uint32",
+          "bytes": 583212,
+          "sha256": "7eba9895fa92136f5bb72cfa68d7c51f227d2d8019ed79a63e29d502cfb7ba98"
+        },
+        {
+          "errorLimitM": 0.28,
+          "reportedCombinedErrorM": 0.19662126898765564,
+          "triangles": 48583,
+          "reduction": 0.02841772658187347,
+          "filename": "swfc-glass-e028.uint32",
+          "bytes": 582996,
+          "sha256": "ac9b831b8d3a78ff514bf1a4579b786b8b168331272f53a961612d4d8739974e"
+        }
+      ]
+    },
+    {
+      "slug": "jin-mao-shell",
+      "status": "no substantial reduction",
+      "sourceTriangles": 11732,
+      "variants": [
+        {
+          "errorLimitM": 0.08,
+          "reportedCombinedErrorM": 0,
+          "triangles": 11732,
+          "reduction": 0,
+          "filename": "jin-mao-shell-e008.uint32",
+          "bytes": 140784,
+          "sha256": "6ab6be7feb246f6cf0a52dfb919736101febd713f3e6387ad0a35bdd77c0ae72"
+        },
+        {
+          "errorLimitM": 0.16,
+          "reportedCombinedErrorM": 0,
+          "triangles": 11732,
+          "reduction": 0,
+          "filename": "jin-mao-shell-e016.uint32",
+          "bytes": 140784,
+          "sha256": "6ab6be7feb246f6cf0a52dfb919736101febd713f3e6387ad0a35bdd77c0ae72"
+        },
+        {
+          "errorLimitM": 0.28,
+          "reportedCombinedErrorM": 0,
+          "triangles": 11732,
+          "reduction": 0,
+          "filename": "jin-mao-shell-e028.uint32",
+          "bytes": 140784,
+          "sha256": "6ab6be7feb246f6cf0a52dfb919736101febd713f3e6387ad0a35bdd77c0ae72"
+        }
+      ]
+    },
+    {
+      "slug": "swfc-mullions",
+      "status": "no substantial reduction",
+      "sourceTriangles": 7556,
+      "variants": [
+        {
+          "errorLimitM": 0.08,
+          "reportedCombinedErrorM": 0,
+          "triangles": 7556,
+          "reduction": 0,
+          "filename": "swfc-mullions-e008.uint32",
+          "bytes": 90672,
+          "sha256": "7e51f225d2685d1f2b8063d2760969517e1c1f60564bea744ee2e95b252b47f8"
+        },
+        {
+          "errorLimitM": 0.16,
+          "reportedCombinedErrorM": 0,
+          "triangles": 7556,
+          "reduction": 0,
+          "filename": "swfc-mullions-e016.uint32",
+          "bytes": 90672,
+          "sha256": "7e51f225d2685d1f2b8063d2760969517e1c1f60564bea744ee2e95b252b47f8"
+        },
+        {
+          "errorLimitM": 0.28,
+          "reportedCombinedErrorM": 0,
+          "triangles": 7556,
+          "reduction": 0,
+          "filename": "swfc-mullions-e028.uint32",
+          "bytes": 90672,
+          "sha256": "7e51f225d2685d1f2b8063d2760969517e1c1f60564bea744ee2e95b252b47f8"
+        }
+      ]
+    },
+    {
+      "slug": "pearl-lattice",
+      "sourceTriangles": 21112,
+      "status": "qualified CPU candidate; actual visual gate pending",
+      "variants": [
+        {
+          "errorLimitM": 0.08,
+          "reportedCombinedErrorM": 0.07998818159103394,
+          "triangles": 14626,
+          "reduction": 0.30721864342553995,
+          "filename": "pearl-lattice-e008.uint32",
+          "bytes": 175512,
+          "sha256": "5e7a010dd609643539915b4931dc642c82d99fa490c88628d01cde76b5c37060",
+          "train": [
+            {
+              "view": "reveal",
+              "dist": 838.9243945526352,
+              "nativePixels": 2630,
+              "candidatePixels": 2630,
+              "overlapPixels": 2630,
+              "unionPixels": 2630,
+              "changedPixels": 0,
+              "iou": 1,
+              "interiorChanged": 0,
+              "metricSamples": 2310,
+              "depthP95M": 0.01739501953125,
+              "depthP99M": 0.05322265625,
+              "uvP95": 0.0000973045825958252,
+              "normalOneMinusDotP95": 0.0000066737327888422016,
+              "pass": true
+            },
+            {
+              "view": "ferry_midpoint",
+              "dist": 941.2125316160837,
+              "nativePixels": 2108,
+              "candidatePixels": 2108,
+              "overlapPixels": 2108,
+              "unionPixels": 2108,
+              "changedPixels": 0,
+              "iou": 1,
+              "interiorChanged": 0,
+              "metricSamples": 1824,
+              "depthP95M": 0.0181884765625,
+              "depthP99M": 0.05328369140625,
+              "uvP95": 0.00010157477932343508,
+              "normalOneMinusDotP95": 0.00000770790679549549,
+              "pass": true
+            }
+          ],
+          "trainPass": true,
+          "withheld": [
+            {
+              "view": "south_walk",
+              "dist": 865.0781933945588,
+              "nativePixels": 2468,
+              "candidatePixels": 2466,
+              "overlapPixels": 2466,
+              "unionPixels": 2468,
+              "changedPixels": 2,
+              "iou": 0.9991896272285251,
+              "interiorChanged": 0,
+              "metricSamples": 2158,
+              "depthP95M": 0.0185546875,
+              "depthP99M": 0.0494384765625,
+              "uvP95": 0.00009839481700845901,
+              "normalOneMinusDotP95": 0.00000727878053918829,
+              "pass": true
+            },
+            {
+              "view": "jinling_terminal",
+              "dist": 970.2334330383784,
+              "nativePixels": 1963,
+              "candidatePixels": 1963,
+              "overlapPixels": 1963,
+              "unionPixels": 1963,
+              "changedPixels": 0,
+              "iou": 1,
+              "interiorChanged": 0,
+              "metricSamples": 1689,
+              "depthP95M": 0.01947021484375,
+              "depthP99M": 0.0423583984375,
+              "uvP95": 0.00009971857516265376,
+              "normalOneMinusDotP95": 0.000007190988065342019,
+              "pass": true
+            },
+            {
+              "view": "reveal-translated-12m",
+              "dist": 840.2399162188354,
+              "nativePixels": 2624,
+              "candidatePixels": 2624,
+              "overlapPixels": 2624,
+              "unionPixels": 2624,
+              "changedPixels": 0,
+              "iou": 1,
+              "interiorChanged": 0,
+              "metricSamples": 2304,
+              "depthP95M": 0.017333984375,
+              "depthP99M": 0.04833984375,
+              "uvP95": 0.00009502067052812537,
+              "normalOneMinusDotP95": 0.000006516616138263487,
+              "pass": true
+            },
+            {
+              "view": "dongchang_terminal",
+              "dist": 1125.3776659151358,
+              "nativePixels": 1490,
+              "candidatePixels": 1490,
+              "overlapPixels": 1490,
+              "unionPixels": 1490,
+              "changedPixels": 0,
+              "iou": 1,
+              "interiorChanged": 0,
+              "metricSamples": 1254,
+              "depthP95M": 0.015625,
+              "depthP99M": 0.0511474609375,
+              "uvP95": 0.00009830752641033385,
+              "normalOneMinusDotP95": 0.000007105758335512746,
+              "pass": true
+            },
+            {
+              "view": "ferry-0.25",
+              "dist": 924.7276545731828,
+              "nativePixels": 2156,
+              "candidatePixels": 2156,
+              "overlapPixels": 2156,
+              "unionPixels": 2156,
+              "changedPixels": 0,
+              "iou": 1,
+              "interiorChanged": 0,
+              "metricSamples": 1866,
+              "depthP95M": 0.02001953125,
+              "depthP99M": 0.0506591796875,
+              "uvP95": 0.00010213412849810716,
+              "normalOneMinusDotP95": 0.000007647664186816172,
+              "pass": true
+            },
+            {
+              "view": "ferry-0.75",
+              "dist": 1012.2908972967414,
+              "nativePixels": 1838,
+              "candidatePixels": 1837,
+              "overlapPixels": 1837,
+              "unionPixels": 1838,
+              "changedPixels": 1,
+              "iou": 0.999455930359086,
+              "interiorChanged": 0,
+              "metricSamples": 1573,
+              "depthP95M": 0.0159912109375,
+              "depthP99M": 0.0457763671875,
+              "uvP95": 0.00009453296661376953,
+              "normalOneMinusDotP95": 0.000006600021757230401,
+              "pass": true
+            },
+            {
+              "view": "reveal-water-reflection",
+              "dist": 839.8777634957725,
+              "nativePixels": 2617,
+              "candidatePixels": 2617,
+              "overlapPixels": 2617,
+              "unionPixels": 2617,
+              "changedPixels": 0,
+              "iou": 1,
+              "interiorChanged": 0,
+              "metricSamples": 2299,
+              "depthP95M": 0.0189208984375,
+              "depthP99M": 0.047607421875,
+              "uvP95": 0.00009530782699584961,
+              "normalOneMinusDotP95": 0.00000737512939352758,
+              "pass": true
+            }
+          ]
+        },
+        {
+          "errorLimitM": 0.16,
+          "reportedCombinedErrorM": 0.15995581448078156,
+          "triangles": 7526,
+          "reduction": 0.6435202728306176,
+          "filename": "pearl-lattice-e016.uint32",
+          "bytes": 90312,
+          "sha256": "8dd276768823faba4ad3574530588a5f13057f98a522ac811913f3c568eeb192",
+          "train": [
+            {
+              "view": "reveal",
+              "dist": 838.9243945526352,
+              "nativePixels": 2630,
+              "candidatePixels": 2630,
+              "overlapPixels": 2629,
+              "unionPixels": 2631,
+              "changedPixels": 2,
+              "iou": 0.9992398327632079,
+              "interiorChanged": 0,
+              "metricSamples": 2309,
+              "depthP95M": 0.09588623046875,
+              "depthP99M": 0.14093017578125,
+              "uvP95": 0.00017404695079197713,
+              "normalOneMinusDotP95": 0.000039793216812800125,
+              "pass": true
+            },
+            {
+              "view": "ferry_midpoint",
+              "dist": 941.2125316160837,
+              "nativePixels": 2108,
+              "candidatePixels": 2107,
+              "overlapPixels": 2105,
+              "unionPixels": 2110,
+              "changedPixels": 5,
+              "iou": 0.9976303317535545,
+              "interiorChanged": 0,
+              "metricSamples": 1821,
+              "depthP95M": 0.09991455078125,
+              "depthP99M": 0.144775390625,
+              "uvP95": 0.0001836220340076774,
+              "normalOneMinusDotP95": 0.0000407518837657328,
+              "pass": false
+            }
+          ],
+          "trainPass": false
+        },
+        {
+          "errorLimitM": 0.28,
+          "reportedCombinedErrorM": 0.27960604429244995,
+          "triangles": 4078,
+          "reduction": 0.8068397120121258,
+          "filename": "pearl-lattice-e028.uint32",
+          "bytes": 48936,
+          "sha256": "f6ea6873f32555855159ad99049c70cf3961410773a16b70fef7b1bcb8e251c0",
+          "train": [
+            {
+              "view": "reveal",
+              "dist": 838.9243945526352,
+              "nativePixels": 2630,
+              "candidatePixels": 2625,
+              "overlapPixels": 2625,
+              "unionPixels": 2630,
+              "changedPixels": 5,
+              "iou": 0.9980988593155894,
+              "interiorChanged": 0,
+              "metricSamples": 2305,
+              "depthP95M": 0.16729736328125,
+              "depthP99M": 0.26318359375,
+              "uvP95": 0.0002248794857621625,
+              "normalOneMinusDotP95": 0.00007443026543008102,
+              "pass": true
+            },
+            {
+              "view": "ferry_midpoint",
+              "dist": 941.2125316160837,
+              "nativePixels": 2108,
+              "candidatePixels": 2104,
+              "overlapPixels": 2102,
+              "unionPixels": 2110,
+              "changedPixels": 8,
+              "iou": 0.9962085308056872,
+              "interiorChanged": 0,
+              "metricSamples": 1818,
+              "depthP95M": 0.15252685546875,
+              "depthP99M": 0.2271728515625,
+              "uvP95": 0.00023837789732334704,
+              "normalOneMinusDotP95": 0.00007201883311402923,
+              "pass": false
+            }
+          ],
+          "trainPass": false
+        }
+      ],
+      "predeclaredTrainSelection": "pearl-lattice-e008.uint32",
+      "optInIndexCandidate": "pearl-lattice-e008.uint32"
+    },
+    {
+      "slug": "shanghai-tower-shell",
+      "sourceTriangles": 39452,
+      "status": "rejected on train native projection",
+      "variants": [
+        {
+          "errorLimitM": 0.16,
+          "reportedCombinedErrorM": 0.15907572209835052,
+          "triangles": 25016,
+          "reduction": 0.3659130082125114,
+          "filename": "shanghai-tower-shell-e016.uint32",
+          "bytes": 300192,
+          "sha256": "a42a50d04b560b4b151d11b3218e393801a73929f2d09d611bcf58bd9074226c",
+          "train": [
+            {
+              "view": "reveal",
+              "dist": 1478.218918002523,
+              "nativePixels": 10139,
+              "candidatePixels": 10140,
+              "overlapPixels": 10138,
+              "unionPixels": 10141,
+              "changedPixels": 3,
+              "iou": 0.9997041711862735,
+              "interiorChanged": 0,
+              "metricSamples": 9441,
+              "depthP95M": 0.073486328125,
+              "depthP99M": 0.1328125,
+              "uvP95": 0.00043725243061793796,
+              "normalOneMinusDotP95": 0.000009337431200906465,
+              "pass": false
+            },
+            {
+              "view": "ferry_midpoint",
+              "dist": 693.7763914155221,
+              "nativePixels": 37842,
+              "candidatePixels": 37841,
+              "overlapPixels": 37840,
+              "unionPixels": 37843,
+              "changedPixels": 3,
+              "iou": 0.9999207251010755,
+              "interiorChanged": 0,
+              "metricSamples": 36538,
+              "depthP95M": 0.082763671875,
+              "depthP99M": 0.17156982421875,
+              "uvP95": 0.00043268210682808033,
+              "normalOneMinusDotP95": 0.000008748744707132161,
+              "pass": false
+            }
+          ],
+          "trainPass": false
+        },
+        {
+          "errorLimitM": 0.28,
+          "reportedCombinedErrorM": 0.2781626582145691,
+          "triangles": 15138,
+          "reduction": 0.6162932170739126,
+          "filename": "shanghai-tower-shell-e028.uint32",
+          "bytes": 181656,
+          "sha256": "f21ff740a8144413f5fdb711418cd7a6444e5ef14570194e68843a552110c82d",
+          "train": [
+            {
+              "view": "reveal",
+              "dist": 1478.218918002523,
+              "nativePixels": 10139,
+              "candidatePixels": 10141,
+              "overlapPixels": 10136,
+              "unionPixels": 10144,
+              "changedPixels": 8,
+              "iou": 0.999211356466877,
+              "interiorChanged": 0,
+              "metricSamples": 9439,
+              "depthP95M": 0.1407470703125,
+              "depthP99M": 0.2279052734375,
+              "uvP95": 0.0006375974708161227,
+              "normalOneMinusDotP95": 0.000027947958152974017,
+              "pass": false
+            },
+            {
+              "view": "ferry_midpoint",
+              "dist": 693.7763914155221,
+              "nativePixels": 37842,
+              "candidatePixels": 37845,
+              "overlapPixels": 37836,
+              "unionPixels": 37851,
+              "changedPixels": 15,
+              "iou": 0.9996037092811286,
+              "interiorChanged": 0,
+              "metricSamples": 36534,
+              "depthP95M": 0.16290283203125,
+              "depthP99M": 0.31536865234375,
+              "uvP95": 0.0006773099699513775,
+              "normalOneMinusDotP95": 0.000027927003205974188,
+              "pass": false
+            }
+          ],
+          "trainPass": false
+        }
+      ]
+    }
+  ]
+}

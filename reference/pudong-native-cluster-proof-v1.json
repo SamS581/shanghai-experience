@@ -1,0 +1,623 @@
+{
+  "status": "native CPU exact cluster and opt-in index LOD; actual WebGL visual/performance/shader gate pending",
+  "sourceSHA": "71679a273d76b28579a76ca2bfc6210081ef79c0393b024e551892ec0791a4ef",
+  "sourceTriangles": 255894,
+  "hiddenPlantingTriangles": 52624,
+  "indexCornerAudits": 738330,
+  "frustumOutsideCellCertificates": 2555,
+  "exactSubmittedIndexSamples": 4925601,
+  "nativeRayIdentityChecks": 130,
+  "reversible": true,
+  "nearZoomExact": true,
+  "originalDrawOrder": true,
+  "productionRetainedWorldPointBytes": 0,
+  "optionalLodOnlyMeshes": 2,
+  "audit": {
+    "enabled": true,
+    "sourceSHA": "71679a273d76b28579a76ca2bfc6210081ef79c0393b024e551892ec0791a4ef",
+    "sourceMeshes": 23,
+    "sourceTriangles": 200422,
+    "candidateTriangles": 185546,
+    "sourceCells": 714,
+    "sourceRuns": 11700,
+    "dynamicIndexCapacityBytes": 1502556,
+    "lodIndexBytes": 274128,
+    "readonlyWorldPointBytes": 6379512,
+    "nativeAudit": true,
+    "cluster": true,
+    "lodMeshes": [
+      "measured_upperLandmarks001_98",
+      "measured_upperLandmarks001_106"
+    ],
+    "skips": [],
+    "uploads": 68,
+    "uploadBytes": 1696920,
+    "lastUses": [
+      {
+        "name": "measured_upperLandmarks001",
+        "plan": "full",
+        "submittedTriangles": 17153,
+        "cells": 341,
+        "total": 341
+      },
+      {
+        "name": "measured_upperLandmarks001_1",
+        "plan": "full",
+        "submittedTriangles": 50004,
+        "cells": 7,
+        "total": 7
+      },
+      {
+        "name": "measured_upperLandmarks001_2",
+        "plan": "full",
+        "submittedTriangles": 11732,
+        "cells": 8,
+        "total": 8
+      },
+      {
+        "name": "measured_upperLandmarks001_3",
+        "plan": "full",
+        "submittedTriangles": 7556,
+        "cells": 2,
+        "total": 2
+      },
+      {
+        "name": "measured_upperLandmarks001_5",
+        "plan": "full",
+        "submittedTriangles": 796,
+        "cells": 4,
+        "total": 4
+      },
+      {
+        "name": "measured_upperLandmarks001_6",
+        "plan": "full",
+        "submittedTriangles": 956,
+        "cells": 5,
+        "total": 5
+      },
+      {
+        "name": "measured_upperLandmarks001_7",
+        "plan": "full",
+        "submittedTriangles": 1276,
+        "cells": 5,
+        "total": 5
+      },
+      {
+        "name": "measured_upperLandmarks001_10",
+        "plan": "full",
+        "submittedTriangles": 1132,
+        "cells": 6,
+        "total": 6
+      },
+      {
+        "name": "measured_upperLandmarks001_12",
+        "plan": "full",
+        "submittedTriangles": 3032,
+        "cells": 4,
+        "total": 4
+      },
+      {
+        "name": "measured_upperLandmarks001_14",
+        "plan": "full",
+        "submittedTriangles": 1389,
+        "cells": 17,
+        "total": 17
+      },
+      {
+        "name": "measured_upperLandmarks001_20",
+        "plan": "full",
+        "submittedTriangles": 738,
+        "cells": 15,
+        "total": 15
+      },
+      {
+        "name": "measured_upperLandmarks001_21",
+        "plan": "full",
+        "submittedTriangles": 2952,
+        "cells": 15,
+        "total": 15
+      },
+      {
+        "name": "measured_upperLandmarks001_22",
+        "plan": "full",
+        "submittedTriangles": 5166,
+        "cells": 15,
+        "total": 15
+      },
+      {
+        "name": "measured_upperLandmarks001_24",
+        "plan": "full",
+        "submittedTriangles": 15578,
+        "cells": 5,
+        "total": 5
+      },
+      {
+        "name": "measured_upperLandmarks001_95",
+        "plan": "full",
+        "submittedTriangles": 0,
+        "cells": 0,
+        "total": 86
+      },
+      {
+        "name": "measured_upperLandmarks001_96",
+        "plan": "full",
+        "submittedTriangles": 0,
+        "cells": 0,
+        "total": 58
+      },
+      {
+        "name": "measured_upperLandmarks001_97",
+        "plan": "full",
+        "submittedTriangles": 0,
+        "cells": 0,
+        "total": 57
+      },
+      {
+        "name": "measured_upperLandmarks001_98",
+        "plan": "lod",
+        "submittedTriangles": 14626,
+        "cells": 3,
+        "total": 3
+      },
+      {
+        "name": "measured_upperLandmarks001_99",
+        "plan": "full",
+        "submittedTriangles": 3796,
+        "cells": 6,
+        "total": 6
+      },
+      {
+        "name": "measured_upperLandmarks001_100",
+        "plan": "full",
+        "submittedTriangles": 6580,
+        "cells": 6,
+        "total": 6
+      },
+      {
+        "name": "measured_upperLandmarks001_101",
+        "plan": "full",
+        "submittedTriangles": 1512,
+        "cells": 3,
+        "total": 3
+      },
+      {
+        "name": "measured_upperLandmarks001_102",
+        "plan": "full",
+        "submittedTriangles": 764,
+        "cells": 4,
+        "total": 4
+      },
+      {
+        "name": "measured_upperLandmarks001_106",
+        "plan": "lod",
+        "submittedTriangles": 31062,
+        "cells": 42,
+        "total": 42
+      }
+    ],
+    "scope": "Exact native full source triangle order for frustum culling; optional qualified index-only distance LOD; unchanged source ray targets and all native vertex buffers, no bank planting."
+  },
+  "views": [
+    {
+      "view": "v42-nanjingStart-exact",
+      "camera": [
+        169.71221711084746,
+        1.5200000047683715,
+        -332.9918003702426
+      ],
+      "quaternion": [
+        0.02196296491226003,
+        0.7766725451350385,
+        -0.02712200291922955,
+        0.6289370260712703
+      ],
+      "viewport": [
+        1280,
+        720
+      ],
+      "fov": 51,
+      "baselineTriangles": 203168,
+      "exactClusterOnlyTriangles": 196428,
+      "clusterPlusLodTriangles": 181552,
+      "triangleReduction": 0.10639470782800442,
+      "baselineDrawCalls": 94,
+      "candidateDrawCallsUpperBound": 94,
+      "candidateNonemptyDraws": 94,
+      "nativeAffectedTriangles": 200422,
+      "candidateAffectedTriangles": 178806,
+      "lodDraws": 2,
+      "nearOrDenseExactFallbacks": 0
+    },
+    {
+      "view": "v42-nanjingMid-exact",
+      "camera": [
+        130.61234430444492,
+        1.5380000039935093,
+        -324.55379429515926
+      ],
+      "quaternion": [
+        0.022432964064664097,
+        0.7655777895420526,
+        -0.026734565516599786,
+        0.6423960408422649
+      ],
+      "viewport": [
+        1280,
+        720
+      ],
+      "fov": 51,
+      "baselineTriangles": 203168,
+      "exactClusterOnlyTriangles": 197804,
+      "clusterPlusLodTriangles": 182928,
+      "triangleReduction": 0.09962198771460073,
+      "baselineDrawCalls": 94,
+      "candidateDrawCallsUpperBound": 94,
+      "candidateNonemptyDraws": 94,
+      "nativeAffectedTriangles": 200422,
+      "candidateAffectedTriangles": 180182,
+      "lodDraws": 2,
+      "nearOrDenseExactFallbacks": 0
+    },
+    {
+      "view": "reveal-east",
+      "camera": [
+        0,
+        1.65,
+        -320
+      ],
+      "quaternion": [
+        0.0385861144382085,
+        0.6746643347159814,
+        -0.035357659543935084,
+        0.7362669238437775
+      ],
+      "viewport": [
+        1280,
+        720
+      ],
+      "fov": 51,
+      "baselineTriangles": 203270,
+      "exactClusterOnlyTriangles": 202366,
+      "clusterPlusLodTriangles": 187490,
+      "triangleReduction": 0.07763073744281002,
+      "baselineDrawCalls": 102,
+      "candidateDrawCallsUpperBound": 102,
+      "candidateNonemptyDraws": 102,
+      "nativeAffectedTriangles": 200422,
+      "candidateAffectedTriangles": 184642,
+      "lodDraws": 2,
+      "nearOrDenseExactFallbacks": 0
+    },
+    {
+      "view": "reveal-east-mirror",
+      "camera": [
+        0,
+        -8.91,
+        -320
+      ],
+      "quaternion": [
+        -0.038586114438208585,
+        0.6746643347159814,
+        0.03535765954393516,
+        0.7362669238437775
+      ],
+      "viewport": [
+        1280,
+        720
+      ],
+      "fov": 51,
+      "baselineTriangles": 203270,
+      "exactClusterOnlyTriangles": 195051,
+      "clusterPlusLodTriangles": 181491,
+      "triangleReduction": 0.10714320854036508,
+      "baselineDrawCalls": 102,
+      "candidateDrawCallsUpperBound": 102,
+      "candidateNonemptyDraws": 101,
+      "nativeAffectedTriangles": 200422,
+      "candidateAffectedTriangles": 178643,
+      "lodDraws": 2,
+      "nearOrDenseExactFallbacks": 0
+    },
+    {
+      "view": "central-east",
+      "camera": [
+        -2.255612083339953,
+        1.65,
+        -470
+      ],
+      "quaternion": [
+        0.03215958575000394,
+        0.6749471954365481,
+        -0.02946883096621548,
+        0.7365756121527585
+      ],
+      "viewport": [
+        1280,
+        720
+      ],
+      "fov": 51,
+      "baselineTriangles": 203270,
+      "exactClusterOnlyTriangles": 202698,
+      "clusterPlusLodTriangles": 187822,
+      "triangleReduction": 0.07599744182614254,
+      "baselineDrawCalls": 102,
+      "candidateDrawCallsUpperBound": 102,
+      "candidateNonemptyDraws": 102,
+      "nativeAffectedTriangles": 200422,
+      "candidateAffectedTriangles": 184974,
+      "lodDraws": 2,
+      "nearOrDenseExactFallbacks": 0
+    },
+    {
+      "view": "reveal-west",
+      "camera": [
+        0,
+        1.65,
+        -320
+      ],
+      "quaternion": [
+        0.09841024344762227,
+        -0.7002252665996707,
+        0.09841024344762227,
+        0.7002252665996705
+      ],
+      "viewport": [
+        1280,
+        720
+      ],
+      "fov": 51,
+      "baselineTriangles": 7746,
+      "exactClusterOnlyTriangles": 0,
+      "clusterPlusLodTriangles": 0,
+      "triangleReduction": 1,
+      "baselineDrawCalls": 3,
+      "candidateDrawCallsUpperBound": 3,
+      "candidateNonemptyDraws": 0,
+      "nativeAffectedTriangles": 7746,
+      "candidateAffectedTriangles": 0,
+      "lodDraws": 0,
+      "nearOrDenseExactFallbacks": 0
+    },
+    {
+      "view": "south-terminal-east",
+      "camera": [
+        -256.9395925266627,
+        1.65,
+        -1012.5754499998056
+      ],
+      "quaternion": [
+        0.02803800174055684,
+        0.7653153385506648,
+        -0.03341438930346976,
+        0.642175818312208
+      ],
+      "viewport": [
+        1280,
+        720
+      ],
+      "fov": 51,
+      "baselineTriangles": 187263,
+      "exactClusterOnlyTriangles": 146772,
+      "clusterPlusLodTriangles": 138382,
+      "triangleReduction": 0.2610286068256944,
+      "baselineDrawCalls": 82,
+      "candidateDrawCallsUpperBound": 82,
+      "candidateNonemptyDraws": 78,
+      "nativeAffectedTriangles": 184844,
+      "candidateAffectedTriangles": 135963,
+      "lodDraws": 2,
+      "nearOrDenseExactFallbacks": 0
+    },
+    {
+      "view": "ferry-east",
+      "camera": [
+        -715.8887890480179,
+        1.65,
+        -1165.3778812498106
+      ],
+      "quaternion": [
+        0.029468830966212865,
+        0.7365756121527762,
+        -0.03215958575000277,
+        0.674947195436529
+      ],
+      "viewport": [
+        1280,
+        720
+      ],
+      "fov": 51,
+      "baselineTriangles": 144785,
+      "exactClusterOnlyTriangles": 122528,
+      "clusterPlusLodTriangles": 116846,
+      "triangleReduction": 0.19296888489829744,
+      "baselineDrawCalls": 24,
+      "candidateDrawCallsUpperBound": 24,
+      "candidateNonemptyDraws": 24,
+      "nativeAffectedTriangles": 143888,
+      "candidateAffectedTriangles": 115949,
+      "lodDraws": 1,
+      "nearOrDenseExactFallbacks": 0
+    },
+    {
+      "view": "ferry-north",
+      "camera": [
+        -715.8887890480179,
+        1.65,
+        -1165.3778812498106
+      ],
+      "quaternion": [
+        0.0019026509541279798,
+        0.9980973490458721,
+        -0.04357787137382646,
+        0.04357787137384876
+      ],
+      "viewport": [
+        1280,
+        720
+      ],
+      "fov": 51,
+      "baselineTriangles": 145320,
+      "exactClusterOnlyTriangles": 74955,
+      "clusterPlusLodTriangles": 68469,
+      "triangleReduction": 0.5288398018166804,
+      "baselineDrawCalls": 94,
+      "candidateDrawCallsUpperBound": 94,
+      "candidateNonemptyDraws": 92,
+      "nativeAffectedTriangles": 142862,
+      "candidateAffectedTriangles": 66011,
+      "lodDraws": 2,
+      "nearOrDenseExactFallbacks": 0
+    },
+    {
+      "view": "ferry-south",
+      "camera": [
+        -715.8887890480179,
+        1.65,
+        -1165.3778812498106
+      ],
+      "quaternion": [
+        0.03476669358110283,
+        0.0871026498240396,
+        -0.003041691556625795,
+        0.9955878431979485
+      ],
+      "viewport": [
+        1280,
+        720
+      ],
+      "fov": 51,
+      "baselineTriangles": 35309,
+      "exactClusterOnlyTriangles": 2530,
+      "clusterPlusLodTriangles": 2530,
+      "triangleReduction": 0.9283468803987652,
+      "baselineDrawCalls": 9,
+      "candidateDrawCallsUpperBound": 9,
+      "candidateNonemptyDraws": 4,
+      "nativeAffectedTriangles": 35144,
+      "candidateAffectedTriangles": 2365,
+      "lodDraws": 0,
+      "nearOrDenseExactFallbacks": 0
+    },
+    {
+      "view": "ferry-pudong",
+      "camera": [
+        -1174.8379855693731,
+        1.65,
+        -1318.1803124998155
+      ],
+      "quaternion": [
+        0.026208237304323145,
+        0.9500877698156194,
+        -0.08312190921350274,
+        0.299561523151564
+      ],
+      "viewport": [
+        1280,
+        720
+      ],
+      "fov": 51,
+      "baselineTriangles": 152955,
+      "exactClusterOnlyTriangles": 119732,
+      "clusterPlusLodTriangles": 119732,
+      "triangleReduction": 0.21720767546010267,
+      "baselineDrawCalls": 42,
+      "candidateDrawCallsUpperBound": 42,
+      "candidateNonemptyDraws": 39,
+      "nativeAffectedTriangles": 151080,
+      "candidateAffectedTriangles": 117857,
+      "lodDraws": 0,
+      "nearOrDenseExactFallbacks": 1
+    },
+    {
+      "view": "ferry-zoom-4k",
+      "camera": [
+        -715.8887890480179,
+        1.65,
+        -1165.3778812498106
+      ],
+      "quaternion": [
+        0.05995506345831471,
+        0.8146646436810625,
+        -0.08562470437208229,
+        0.5704343246184529
+      ],
+      "viewport": [
+        3840,
+        2160
+      ],
+      "fov": 25,
+      "baselineTriangles": 144785,
+      "exactClusterOnlyTriangles": 112210,
+      "clusterPlusLodTriangles": 112210,
+      "triangleReduction": 0.22498877646165005,
+      "baselineDrawCalls": 24,
+      "candidateDrawCallsUpperBound": 24,
+      "candidateNonemptyDraws": 23,
+      "nativeAffectedTriangles": 143888,
+      "candidateAffectedTriangles": 111313,
+      "lodDraws": 0,
+      "nearOrDenseExactFallbacks": 1
+    },
+    {
+      "view": "reveal-tower-up",
+      "camera": [
+        0,
+        1.65,
+        -320
+      ],
+      "quaternion": [
+        0.13868160093981174,
+        0.5926721006793598,
+        -0.10450408206293495,
+        0.7865024421254323
+      ],
+      "viewport": [
+        1280,
+        720
+      ],
+      "fov": 51,
+      "baselineTriangles": 203270,
+      "exactClusterOnlyTriangles": 202886,
+      "clusterPlusLodTriangles": 188010,
+      "triangleReduction": 0.07507256358537906,
+      "baselineDrawCalls": 102,
+      "candidateDrawCallsUpperBound": 102,
+      "candidateNonemptyDraws": 102,
+      "nativeAffectedTriangles": 200422,
+      "candidateAffectedTriangles": 185162,
+      "lodDraws": 2,
+      "nearOrDenseExactFallbacks": 0
+    },
+    {
+      "view": "northwest-heading",
+      "camera": [
+        0,
+        1.65,
+        -320
+      ],
+      "quaternion": [
+        -0.006775092764741817,
+        0.9655948276329346,
+        -0.025284990424008634,
+        -0.25873035427991514
+      ],
+      "viewport": [
+        1280,
+        720
+      ],
+      "fov": 51,
+      "baselineTriangles": 7746,
+      "exactClusterOnlyTriangles": 0,
+      "clusterPlusLodTriangles": 0,
+      "triangleReduction": 1,
+      "baselineDrawCalls": 3,
+      "candidateDrawCallsUpperBound": 3,
+      "candidateNonemptyDraws": 0,
+      "nativeAffectedTriangles": 7746,
+      "candidateAffectedTriangles": 0,
+      "lodDraws": 0,
+      "nearOrDenseExactFallbacks": 0
+    }
+  ],
+  "limitations": "Original exact native asset with parent-hidden planting, not full V42 mutated scene or measured browser submissions. Camera-pass estimates; existing material draw count upper bound unchanged; no GPU timing."
+}

@@ -1,0 +1,428 @@
+{
+  "sourceSHA256": "71679a273d76b28579a76ca2bfc6210081ef79c0393b024e551892ec0791a4ef",
+  "meshoptimizer": "1.0.1 MIT",
+  "scope": "candidate index only, all vertex attributes reused, no measured/near source mutation",
+  "settings": {
+    "errorM": [
+      0.08,
+      0.16,
+      0.28
+    ],
+    "targetRatio": 0.18,
+    "flags": [
+      "LockBorder",
+      "ErrorAbsolute"
+    ],
+    "attributeWeights": [
+      3,
+      3,
+      3,
+      20,
+      20,
+      10,
+      10
+    ]
+  },
+  "meshes": [
+    {
+      "slug": "swfc-glass",
+      "sourceMesh": "measured_upperLandmarks001_1",
+      "sourceMaterial": "SWFC blue silver glass",
+      "sourceIndexHash": "321c035a64e709620c4483b9a2db1a40b239c94091ef02a22e110894cb1ca014",
+      "sourceAttributes": {
+        "normal": {
+          "sha": "dff21f5110ebb06e71658cfaf44aa4997e687565e045be0464dd1aa5b0d43d4c",
+          "type": "Int8Array",
+          "normalized": true,
+          "itemSize": 3,
+          "count": 108981
+        },
+        "uv": {
+          "sha": "17a0658bcec7357319ce5c5f911bbb2b532d8dd918b264aea71037706b424968",
+          "type": "Float32Array",
+          "normalized": false,
+          "itemSize": 2,
+          "count": 108981
+        },
+        "position": {
+          "sha": "29cc059a599056f98bd53be7232f162c0a5c0332c857d5514c96b57092fc7eec",
+          "type": "Int16Array",
+          "normalized": true,
+          "itemSize": 3,
+          "count": 108981
+        },
+        "uv1": {
+          "sha": "44a24ed2044c568d8f4ac4efe935fa2b0c42cbd99182e936f71ade98e404cc43",
+          "type": "Uint16Array",
+          "normalized": true,
+          "itemSize": 2,
+          "count": 108981
+        }
+      },
+      "sourceTriangles": 50004,
+      "vertexCount": 108981,
+      "lockedExtrema": 151,
+      "boundsWorld": [
+        [
+          -1630.6549854034351,
+          -2.076366904970598,
+          -831.1556311669669
+        ],
+        [
+          -1564.2276041967332,
+          489.8644882236649,
+          -768.2741955762812
+        ]
+      ],
+      "variants": [
+        {
+          "errorLimitM": 0.08,
+          "reportedCombinedErrorM": 0,
+          "triangles": 48605,
+          "reduction": 0.02797776177905764,
+          "filename": "swfc-glass-e008.uint32",
+          "bytes": 583260,
+          "sha256": "de2fb8b8ed2a21bb16aae857d4b8d7251d6d12d138af6438be1728425eda9e8b"
+        },
+        {
+          "errorLimitM": 0.16,
+          "reportedCombinedErrorM": 0.13047030568122864,
+          "triangles": 48601,
+          "reduction": 0.02805775537956967,
+          "filename": "swfc-glass-e016.uint32",
+          "bytes": 583212,
+          "sha256": "7eba9895fa92136f5bb72cfa68d7c51f227d2d8019ed79a63e29d502cfb7ba98"
+        },
+        {
+          "errorLimitM": 0.28,
+          "reportedCombinedErrorM": 0.19662126898765564,
+          "triangles": 48583,
+          "reduction": 0.02841772658187347,
+          "filename": "swfc-glass-e028.uint32",
+          "bytes": 582996,
+          "sha256": "ac9b831b8d3a78ff514bf1a4579b786b8b168331272f53a961612d4d8739974e"
+        }
+      ]
+    },
+    {
+      "slug": "jin-mao-shell",
+      "sourceMesh": "measured_upperLandmarks001_2",
+      "sourceMaterial": "Jin Mao stainless steel",
+      "sourceIndexHash": "65db38fabbb2908c99a5564f6298f1cb9d926c2e42287499dcbead0019cf2cf7",
+      "sourceAttributes": {
+        "normal": {
+          "sha": "c3b1b2b79d552753c2b74a355a65e30e37b22f6c65b1e427568c336e1ef69cf9",
+          "type": "Int8Array",
+          "normalized": true,
+          "itemSize": 3,
+          "count": 23962
+        },
+        "uv": {
+          "sha": "ec6b737bef91b488892699dbaa92387ee82668bc3d23fb8d9328af475e595721",
+          "type": "Float32Array",
+          "normalized": false,
+          "itemSize": 2,
+          "count": 23962
+        },
+        "position": {
+          "sha": "111bbb6296e996ffa80b8d2c744a88a79bd376d7c740e060b203887a102fa090",
+          "type": "Int16Array",
+          "normalized": true,
+          "itemSize": 3,
+          "count": 23962
+        },
+        "uv1": {
+          "sha": "0a82e0f9805ee118f4f5709c6df8c3306e5c465a15c16c678cf6e802a11469d6",
+          "type": "Uint16Array",
+          "normalized": true,
+          "itemSize": 2,
+          "count": 23962
+        }
+      },
+      "sourceTriangles": 11732,
+      "vertexCount": 23962,
+      "lockedExtrema": 386,
+      "boundsWorld": [
+        [
+          -1474.633378298726,
+          -2.076366904970598,
+          -758.1091514770349
+        ],
+        [
+          -1408.1468979984238,
+          418.47278315454054,
+          -691.445373895932
+        ]
+      ],
+      "variants": [
+        {
+          "errorLimitM": 0.08,
+          "reportedCombinedErrorM": 0,
+          "triangles": 11732,
+          "reduction": 0,
+          "filename": "jin-mao-shell-e008.uint32",
+          "bytes": 140784,
+          "sha256": "6ab6be7feb246f6cf0a52dfb919736101febd713f3e6387ad0a35bdd77c0ae72"
+        },
+        {
+          "errorLimitM": 0.16,
+          "reportedCombinedErrorM": 0,
+          "triangles": 11732,
+          "reduction": 0,
+          "filename": "jin-mao-shell-e016.uint32",
+          "bytes": 140784,
+          "sha256": "6ab6be7feb246f6cf0a52dfb919736101febd713f3e6387ad0a35bdd77c0ae72"
+        },
+        {
+          "errorLimitM": 0.28,
+          "reportedCombinedErrorM": 0,
+          "triangles": 11732,
+          "reduction": 0,
+          "filename": "jin-mao-shell-e028.uint32",
+          "bytes": 140784,
+          "sha256": "6ab6be7feb246f6cf0a52dfb919736101febd713f3e6387ad0a35bdd77c0ae72"
+        }
+      ]
+    },
+    {
+      "slug": "swfc-mullions",
+      "sourceMesh": "measured_upperLandmarks001_3",
+      "sourceMaterial": "SWFC recessed mullions",
+      "sourceIndexHash": "f5c5854d2a9b6299aa27fa50a403526d22b980e3f57e8c6f60c87940d2bc92c7",
+      "sourceAttributes": {
+        "normal": {
+          "sha": "b6ec54e4b2f3cf057022ab7eaae3edad675968f02485fc2114cab860d17d1f3f",
+          "type": "Int8Array",
+          "normalized": true,
+          "itemSize": 3,
+          "count": 12318
+        },
+        "uv": {
+          "sha": "89ba6014a452251f8c83b9d965a0282a0b4ab61bb4a7187bf23c80c7cf380390",
+          "type": "Float32Array",
+          "normalized": false,
+          "itemSize": 2,
+          "count": 12318
+        },
+        "position": {
+          "sha": "e9e7b989cf2661fe84a007c41b2975fa3de3d29f09c7f8b79fd3ef460e8b209c",
+          "type": "Int16Array",
+          "normalized": true,
+          "itemSize": 3,
+          "count": 12318
+        },
+        "uv1": {
+          "sha": "385c40bdb865d1e358630e28d8bcb1833c80dda02fce9f141e5eb703d5867d70",
+          "type": "Uint16Array",
+          "normalized": true,
+          "itemSize": 2,
+          "count": 12318
+        }
+      },
+      "sourceTriangles": 7556,
+      "vertexCount": 12318,
+      "lockedExtrema": 1065,
+      "boundsWorld": [
+        [
+          -1627.818228910622,
+          421.54593602175447,
+          -822.8817580629293
+        ],
+        [
+          -1566.827964315145,
+          489.8644882236649,
+          -775.8388795571155
+        ]
+      ],
+      "variants": [
+        {
+          "errorLimitM": 0.08,
+          "reportedCombinedErrorM": 0,
+          "triangles": 7556,
+          "reduction": 0,
+          "filename": "swfc-mullions-e008.uint32",
+          "bytes": 90672,
+          "sha256": "7e51f225d2685d1f2b8063d2760969517e1c1f60564bea744ee2e95b252b47f8"
+        },
+        {
+          "errorLimitM": 0.16,
+          "reportedCombinedErrorM": 0,
+          "triangles": 7556,
+          "reduction": 0,
+          "filename": "swfc-mullions-e016.uint32",
+          "bytes": 90672,
+          "sha256": "7e51f225d2685d1f2b8063d2760969517e1c1f60564bea744ee2e95b252b47f8"
+        },
+        {
+          "errorLimitM": 0.28,
+          "reportedCombinedErrorM": 0,
+          "triangles": 7556,
+          "reduction": 0,
+          "filename": "swfc-mullions-e028.uint32",
+          "bytes": 90672,
+          "sha256": "7e51f225d2685d1f2b8063d2760969517e1c1f60564bea744ee2e95b252b47f8"
+        }
+      ]
+    },
+    {
+      "slug": "pearl-lattice",
+      "sourceMesh": "measured_upperLandmarks001_98",
+      "sourceMaterial": "Pearl observed lattice",
+      "sourceIndexHash": "f6bbc5ac66ef22719c22a1189e18247d1e48a184f19a9ef503e25d40a1be2afa",
+      "sourceAttributes": {
+        "normal": {
+          "sha": "8fdec91fff1d2855e7fe5773b16e56ed28ad912b7969d8fbdbabcecf367dac93",
+          "type": "Int8Array",
+          "normalized": true,
+          "itemSize": 3,
+          "count": 10944
+        },
+        "position": {
+          "sha": "6e10def2682eebf1b5ec132ffe49a2ce01bfe29d22be941d97b8a6820ac5430a",
+          "type": "Int16Array",
+          "normalized": true,
+          "itemSize": 3,
+          "count": 10944
+        },
+        "uv": {
+          "sha": "03fa1998dea759dd6915b1611712ffc943d78d8f38daf4427e420ccdcfed619e",
+          "type": "Uint16Array",
+          "normalized": true,
+          "itemSize": 2,
+          "count": 10944
+        },
+        "uv1": {
+          "sha": "aff68674bf28619c92ecb6c8388aaf982d09c7240a5ee3a17db58b8013eb16b6",
+          "type": "Uint16Array",
+          "normalized": true,
+          "itemSize": 2,
+          "count": 10944
+        }
+      },
+      "sourceTriangles": 21112,
+      "vertexCount": 10944,
+      "lockedExtrema": 596,
+      "boundsWorld": [
+        [
+          -881.6330731136313,
+          72.15209465696674,
+          -233.95929033625305
+        ],
+        [
+          -831.5170417406034,
+          297.4378394611905,
+          -183.84325896322525
+        ]
+      ],
+      "variants": [
+        {
+          "errorLimitM": 0.08,
+          "reportedCombinedErrorM": 0.07998818159103394,
+          "triangles": 14626,
+          "reduction": 0.30721864342553995,
+          "filename": "pearl-lattice-e008.uint32",
+          "bytes": 175512,
+          "sha256": "5e7a010dd609643539915b4931dc642c82d99fa490c88628d01cde76b5c37060"
+        },
+        {
+          "errorLimitM": 0.16,
+          "reportedCombinedErrorM": 0.15995581448078156,
+          "triangles": 7526,
+          "reduction": 0.6435202728306176,
+          "filename": "pearl-lattice-e016.uint32",
+          "bytes": 90312,
+          "sha256": "8dd276768823faba4ad3574530588a5f13057f98a522ac811913f3c568eeb192"
+        },
+        {
+          "errorLimitM": 0.28,
+          "reportedCombinedErrorM": 0.27960604429244995,
+          "triangles": 4078,
+          "reduction": 0.8068397120121258,
+          "filename": "pearl-lattice-e028.uint32",
+          "bytes": 48936,
+          "sha256": "f6ea6873f32555855159ad99049c70cf3961410773a16b70fef7b1bcb8e251c0"
+        }
+      ]
+    },
+    {
+      "slug": "shanghai-tower-shell",
+      "sourceMesh": "measured_upperLandmarks001_106",
+      "sourceMaterial": "Shanghai Tower parametric curtain wall",
+      "sourceIndexHash": "8b7ffe7204f8581c1b38f0cc2d9f39940085712cc68748183c7b4302a7e1a3eb",
+      "sourceAttributes": {
+        "normal": {
+          "sha": "f671a688e2fa26dc8fe421009730c29c5f46915ef32e94d825c78868cfa49c77",
+          "type": "Int8Array",
+          "normalized": true,
+          "itemSize": 3,
+          "count": 20153
+        },
+        "position": {
+          "sha": "21a61682f81d8bed3e5518c63afe2180475262da93168c8cea70846b5bed6ef9",
+          "type": "Int16Array",
+          "normalized": true,
+          "itemSize": 3,
+          "count": 20153
+        },
+        "uv": {
+          "sha": "b406d6d456bdc852a79f20c4574936d7cd4099e487a1ee4803926ecc375f3521",
+          "type": "Uint16Array",
+          "normalized": true,
+          "itemSize": 2,
+          "count": 20153
+        },
+        "uv1": {
+          "sha": "b406d6d456bdc852a79f20c4574936d7cd4099e487a1ee4803926ecc375f3521",
+          "type": "Uint16Array",
+          "normalized": true,
+          "itemSize": 2,
+          "count": 20153
+        }
+      },
+      "sourceTriangles": 39452,
+      "vertexCount": 20153,
+      "lockedExtrema": 292,
+      "boundsWorld": [
+        [
+          -1479.5977021611486,
+          -2.076366904970598,
+          -954.0817458555255
+        ],
+        [
+          -1376.706180203081,
+          630.047538243502,
+          -858.3412142230904
+        ]
+      ],
+      "variants": [
+        {
+          "errorLimitM": 0.08,
+          "reportedCombinedErrorM": 0.0795331820845604,
+          "triangles": 36272,
+          "reduction": 0.08060427861705366,
+          "filename": "shanghai-tower-shell-e008.uint32",
+          "bytes": 435264,
+          "sha256": "5b8ba17ad13757a65cea864b9ad5a7e22cab9586093f6cfb093f4ba6dafd4045"
+        },
+        {
+          "errorLimitM": 0.16,
+          "reportedCombinedErrorM": 0.15907572209835052,
+          "triangles": 25016,
+          "reduction": 0.3659130082125114,
+          "filename": "shanghai-tower-shell-e016.uint32",
+          "bytes": 300192,
+          "sha256": "a42a50d04b560b4b151d11b3218e393801a73929f2d09d611bcf58bd9074226c"
+        },
+        {
+          "errorLimitM": 0.28,
+          "reportedCombinedErrorM": 0.2781626582145691,
+          "triangles": 15138,
+          "reduction": 0.6162932170739126,
+          "filename": "shanghai-tower-shell-e028.uint32",
+          "bytes": 181656,
+          "sha256": "f21ff740a8144413f5fdb711418cd7a6444e5ef14570194e68843a552110c82d"
+        }
+      ]
+    }
+  ]
+}
