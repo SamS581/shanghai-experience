@@ -1,0 +1,11 @@
+{
+  "baseline": {
+    "triangles": 15588,
+    "sha256": "d923b33ad922214e2d3120fb2d0ddf61af127337cad78f06e0215d36e8fdd680"
+  },
+  "candidate": {
+    "triangles": 15588,
+    "sha256": "d923b33ad922214e2d3120fb2d0ddf61af127337cad78f06e0215d36e8fdd680"
+  },
+  "matchingExactFloat32TriangleMultiset": true
+}

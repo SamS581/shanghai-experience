@@ -11,3 +11,9 @@ Exact native prior-sequence Node Meshopt boot passes, shared roof removals still
 python tools/compare_pudong_darkmedia_v7.py --out review/pudong-darkmedia-v7 --v6 review/pudong-adjacent-v6 \
   --day-pose review/recovered-poses/geotagged-day-audit.json --night-pose review/recovered-poses/source-pose-study-v3-report.json
 ```
+
+Exact geometry multiset verification independently compared default and dark-media material versions after decoding the same native GLB. Both contain the same 15,588 Float32-coordinate triangles, sorted normalized triangle SHA-256 `d923b33ad922214e2d3120fb2d0ddf61af127337cad78f06e0215d36e8fdd680`, recorded in `reference/pudong-superbrand-darkmedia-v7-geometry-hash.json`.
+
+Final single actual conditional daylight framebuffer passes (no browser/console errors, failed or external requests). The exposed mall's blue wings are now suitably dark with restrained divisions, a visible improvement over V6's bright stripes. Same 1,918 manually marked source pixels: V5 0.15528, V6 0.19713, V7 0.11885 normalized RGB MAE, **39.7% reduction vs V6 and 23.5% vs V5** (same fitting/reference source, not a heldout test). This is only a scoped DAY appearance candidate; night/dusk have not been reverified, and full scene is still not lifelike. Preserve darkMedia optional pending integrated tests.
+
+Private proof archive Pudong-darkmedia-v7-proofs.zip, 1,388,105 bytes, SHA-256 8ebe983c043fcb8fe5ce0ce803e2141f66876279affbbe46d08347b3fd923598, checksum-verified private Drive.

@@ -1,0 +1,83 @@
+{
+  "candidate": {
+    "views": {
+      "conditional-20260417-day": {
+        "triangles": 2067880,
+        "camera": [
+          12.455528914039204,
+          1.1980082645813284,
+          -253.79172499968766
+        ],
+        "quaternion": [
+          0.04733275489534788,
+          0.6483888650359892,
+          -0.024330894602398387,
+          0.7594468365719919
+        ],
+        "fov": 36.402980931642965
+      }
+    },
+    "scope": {
+      "mall": {
+        "id": "40779113",
+        "scope": {
+          "id": "40779113",
+          "wallRemoved": 48,
+          "roofRemoved": 22,
+          "sharedRoofOriginal": 17127,
+          "sharedRoofRetained": 17105,
+          "partial": 0,
+          "unchangedAttributes": true,
+          "oldHeight": 33.61948562959162
+        },
+        "roofHeights": {
+          "north": 55.045956509345224,
+          "curved": 58.79722559988188,
+          "south": 50.17530416972736
+        },
+        "aboveGroundFloors": 10,
+        "curveMapDeviationM": 0.1261541664409116,
+        "triangles": 15588,
+        "drawCalls": 13,
+        "conditionalFit": true,
+        "otherContextUnchanged": true,
+        "darkMediaTrial": true
+      },
+      "podium": {
+        "id": "165166871",
+        "scope": {
+          "id": "165166871",
+          "wallRemoved": 12,
+          "roofRemoved": 4,
+          "sharedRoofOriginal": 17105,
+          "sharedRoofRetained": 17101,
+          "partial": 0,
+          "unchangedAttributes": true,
+          "oldHeight": 43.07534060563461,
+          "otherNativeUntouched": true
+        },
+        "fit": {
+          "u0": 0,
+          "v0": 1.3010832089105706,
+          "w": 11.583589714654932,
+          "d": 8.597408757572454,
+          "hi": 25.706559646621947,
+          "low": 22.771712896143065
+        },
+        "triangles": 188,
+        "drawCalls": 5,
+        "conditionalFit": true,
+        "otherContextUnchanged": true
+      }
+    },
+    "errors": [],
+    "failed": [],
+    "external": []
+  },
+  "changes": {
+    "conditional-20260417-day": {
+      "changedPixelRatio8": 0.002648702594810379,
+      "MAE": 0.0003663835727238334
+    }
+  }
+}
