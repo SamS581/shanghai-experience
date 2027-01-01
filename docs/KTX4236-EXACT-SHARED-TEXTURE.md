@@ -45,3 +45,14 @@ Measured actual framebuffer difference vs baseline, RGB code MAE / PSNR:
 - Direct actual GPU-decoded source crop: UASTC .39454 / 51.90dB, p99=2, 0 pixels >8. ETC1S1.67187 / 41.25dB, p99=6, 0.22775% pixels >8. ETC1S visibly simplifies/blockifies dark curtain-wall colors in the same actual crop; UASTC substantially preserves the original blurry/source limited detail, not magically increases resolution.
 
 **Preferred candidate UASTC q2**, because the user prioritizes lifelike visual fidelity and the actual ETC1S candidate visibly loses detail while not saving GPU payload on this runtime. Original 9.80 MB GLB stays default; UASTC 25.96 MB derived GLB can stream after adjacent pocket/foreground first if integration later passes root exact same-pose day/night comparisons. It exceeds the 12 MB initial transfer budget and must NOT become initial boot dependency. Retain ETC1S 6.29 MB as private comparative rejected alternative, not a selected city artifact. Consider conservative UASTC RDO compression conditioning separately; no source downscale. All artifacts private, no image or GLB in Git. No selected root or main edit.
+
+## Optional conservative UASTC RDO λ0.25 — independent CPU test
+
+Khronos 4.4.2, identical original image, encoded RGB/sRGB/BT709 assignment without ICC conversion, 5712×4284, 13 mips, UASTC quality2, two threads, Zstd8. Only the RDO λ0.25 switch changes. `ktx validate --gltf-basisu` succeeds. The exact image-only splice independently passes the preceding same structural invariants. Reproduce with `encode.py --rdo-only` plus exact splice/compare scripts and `4236-uastc-rdo025.ktx2` as the input.
+
+| candidate | KTX2 bytes | derived GLB bytes | full RGB MAE | PSNR dB | SSIM | p99 code | fine facade PSNR dB |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| UASTC q2 | 23,103,292 | 25,959,984 | .24080 | 52.9829 | .998960 | 2 | 54.9482 |
+| UASTC q2 RDO λ0.25 | 19,420,539 | 22,277,232 | .47373 | 49.4472 | .994855 | 3 | 51.1263 |
+
+Savings: 3,682,752 derived GLB bytes (14.19%); fine facade crop contains no pixels with >8-code error in either candidate. RDO increases full MAE .233 code, while PSNR falls 3.54 dB. CPU source quality remains high, but the transfer footprint is still over the initial 12 MB budget, and actual target GPU parity must be separately established. Preserve previous q2 preference; this RDO encode is optional, not selected. Exact derived GLB SHA256 417ff684aa0585217023341fb9767a3de84ebffb8571275256194ddcb7b42ee6. Private comparison images not in Git.
