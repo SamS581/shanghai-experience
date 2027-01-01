@@ -1,0 +1,37 @@
+import * as T from 'three';
+import {toWorld,bundFrame} from './bund-frame.js';
+import {createHeritage} from './heritage-geometry-hn1.js';
+import {createNanjingHotelApproach,HOTEL_EDGE_EVIDENCE,hotelFacadePlan} from './nanjing-hotel-approach.js';
+import {customs13} from './.slice-c13/customs13.js';
+import {customsLight} from './.slice-c13/customs13-light.js';
+import {createHeritageGround as createV6Ground} from './.slice-components-v6/heritage-ground.js';
+import {createStreetProfile} from './.slice-components-v6/heritage-street.js';
+import {boundedProfile,createJoinedTerrainPlan} from './joined-terrain.js';
+import {addWestContext} from './act34-west-context.js';
+import {addNanjingApproach} from './nanjing-approach-v1.js';
+import road from './.slice-components/reference/bund-heritage-road.json' with {type:'json'};
+import roadV6 from './.slice-components-v6/reference/bund-heritage-road-v3.json' with {type:'json'};
+const q=new URLSearchParams(location.search),candidate=q.get('candidate')==='1';
+const controls=await (await fetch('./private-assets/heritage-v6/v4-sources/street-controls.json')).json();
+const rows=roadV6.rows.filter(r=>r.slice(1).every(Number.isFinite)),base=road.rows.filter(r=>r.slice(1).every(Number.isFinite)),profile=boundedProfile(createStreetProfile(controls,true,true),rows),terrain=createJoinedTerrainPlan(profile,rows,base,controls);
+const r=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});r.setSize(innerWidth,innerHeight);r.setPixelRatio(1);r.outputColorSpace=T.SRGBColorSpace;r.toneMapping=T.ACESFilmicToneMapping;r.toneMappingExposure=1.08;document.body.appendChild(r.domElement);
+const scene=new T.Scene(),camera=new T.PerspectiveCamera(51,innerWidth/innerHeight,.08,2600);scene.background=new T.Color(0x7d99af);scene.fog=new T.FogExp2(0x40516e,.00022);scene.environment=null;scene.environmentIntensity=0;
+const sun=new T.DirectionalLight(0xffe6cf,.08),hemi=new T.HemisphereLight(0xc0d4e4,0x64605a,.95);scene.add(sun,hemi);const az=265*Math.PI/180,el=-3*Math.PI/180;sun.position.set(-Math.sin(az)*Math.cos(el),Math.sin(el),Math.cos(az)*Math.cos(el)).multiplyScalar(700);
+let fails=[];let resolve;const ready=new Promise(r=>resolve=r);T.DefaultLoadingManager.onLoad=resolve;T.DefaultLoadingManager.onError=x=>fails.push(x);
+const textures='./private-assets/heritage-v7/texture',context=addWestContext(scene,{terrainPlan:terrain,excludeIds:['178407330','178407333']});
+const buildings=createHeritage(scene,{texturePath:textures,detail:true,block3:true,frontage10:true,bankRelief:true,bankStonePath:'./bank12-stone',customsStudy:customs13,nanjingHotelStudy:candidate?createNanjingHotelApproach:null,groundElevation:s=>profile.grade(s)});
+const ground=createV6Ground(scene,textures,{wet:true,block3:true,street:profile});
+const ray=new T.Raycaster(),down=new T.Vector3(0,-1,0);function floor(e,s){ray.set(new T.Vector3(...toWorld(e,s,8)),down);return ray.intersectObjects([ground],true)[0]?.point.y;}
+scene.updateMatrixWorld(true);
+const nj=addNanjingApproach(scene,ground,floor,{path:'./bank12-stone'});scene.updateMatrixWorld(true);
+const mirror=scene.getObjectByName('wet-ground-actual-mirrored-view');if(mirror)mirror.visible=false;const c13=customsLight(buildings);function setMode(m){context.setMode(m);buildings.userData.setV9Mode?.(m);buildings.userData.setNanjingHotelMode?.(m);c13(m);nj.setMode(m);}
+function pose(e,s,bearing,pitch){let y=floor(e,s);if(!Number.isFinite(y))throw Error('Missing floor at '+e+' '+s);return {e,s,y:y+1.65,bearing,pitch}}
+const stations={start:pose(-157.1615090275173,-119.60254962969637,78,4),translated:pose(-120.21212922546597,-127.57646537065015,78,4)};
+for(let kind of ['peace','palace']){let k=HOTEL_EDGE_EVIDENCE[kind],A=k.fromEN,B=k.toEN,L=Math.hypot(B[0]-A[0],B[1]-A[1]),P=hotelFacadePlan(kind,L),x=kind==='peace'?P.portals[1].x:P.portal.x,t=x/L,target=[A[0]+(B[0]-A[0])*t,A[1]+(B[1]-A[1])*t],n=nj.path.reduce((a,b)=>Math.hypot(b.e-target[0],b.s-target[1])<Math.hypot(a.e-target[0],a.s-target[1])?b:a);
+ let bearing=Math.atan2(target[0]-n.e,-(target[1]-n.s))*180/Math.PI;stations[kind+'Entry']=pose(n.e,n.s,bearing,7);
+}
+function audit(){let n=0,fail=[],minMargin=Infinity,maxStep=0,prev=null;for(let p of nj.path){let h=floor(p.e,p.s);n++;if(h==null||!nj.allowed(p.e,p.s))fail.push({p,h});if(prev!==null&&h!==undefined)maxStep=Math.max(maxStep,Math.abs(h-prev));prev=h;let m=nj.rows.reduce((a,r)=>Math.hypot(p.e-r.center[0],p.s-r.center[1])<Math.hypot(p.e-a.center[0],p.s-a.center[1])?r:a);let l=(p.e-m.center[0])*m.normal[0]+(p.s-m.center[1])*m.normal[1];minMargin=Math.min(minMargin,l-m.limits[0],m.limits[1]-l);}
+ return {n,fail,minMargin,maxStep,nj:nj.audit(),hotel:buildings.userData.nanjingHotelAudit||null,scope:'western-only exact source buildings, native ground and 80m approach; no east city, reflective water, actors or local IBL/probe'};
+}
+function render(name,mode='dusk'){const p=stations[name];if(!p)throw Error('Unknown view');setMode(mode);camera.position.set(...toWorld(p.e,p.s,p.y));let a=p.bearing*Math.PI/180,b=p.pitch*Math.PI/180;camera.lookAt(camera.position.clone().add(new T.Vector3(-Math.sin(a)*Math.cos(b),Math.sin(b),Math.cos(a)*Math.cos(b))));r.render(scene,camera);return {name,mode,candidate,worldEN:[p.e,p.s,p.y],eyeHeight:p.y-floor(p.e,p.s),bearing:p.bearing,pitch:p.pitch,triangles:r.info.render.triangles,calls:r.info.render.calls}}
+await ready;if(fails.length)throw Error('Missing texture '+fails.join(','));scene.updateMatrixWorld(true);window.hn1Review={stations,audit,render}; 
