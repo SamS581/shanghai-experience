@@ -18,3 +18,13 @@ Geometry supplies 45,882 ground triangles, 514,090 building triangles, 185,648 s
 
 ### F03C2 source correction
 After checking the actual full exterior photograph at https://www.guangmingjinrongdasha.cn/images/0loupantu/w1.jpg, the initial modern dark glass proxy was rejected for Guangming. The main volume uses warm sandstone grid, reduced window fraction (observed small windows in a solid grid), articulated base/cornice and limited arched molding, plus the same blue-green tiered roof crown. Body geometry remains approximate, not calibrated height. Final 491,038 building + 45,882 ground + 185,648 street-tree triangles = 722,568. Actual native 72 protected route rays with zero intersection and 3/3 tests repeat. Initial standalone four views and native route/whole movement passed; exact separate V14 copy timed out before review API after 180s. Do not claim root integration or matched root-view comparison; root must independently run that proof.
+
+Final corrected standalone browser proof: actual native eye-height 1.65m, two fixed matching translated/local headings at arc 611.619 and 600m, physical shadow maps with simple flat water context, 7,344/7,344 original connector supports, exact EN seam and 1.90mm center native height seam, entire connector traversal retaining lateral .35m and safe endpoint strategy. Zero page errors, failed or external requests. Four initial candidate proof views include landward and southern approach; corrected initial-vs-stone images show the actual visible main-volume stone-grid improvement, still CG with generic contextual facades. Exact root V14 matched render remains unverified; standalone context-disabled baseline timed out on 30s load, so no numerical full-frame original-baseline comparison asserted.
+
+Owner-private artifact readback verified (size and SHA256):
+- 01_research_and_references/Shanghai-F03C-source-map.zip, 676,091 bytes, a7ef0d0738244b6ea1fd79a002e7fced4100d1bafbdeac5f935fdb14aca7cbe0
+- 01_research_and_references/F03C-map-plan.png, 89,769 bytes, a2c233cf98b56a67ce4e5d13481d7e02c9152491b94d8e3cea1d866019115c41
+- 03_compiled_builds_and_bundles/Shanghai-F03C-context-candidate.zip, 11,252,795 bytes, 203dbeaf6ec79b21344c03491f87767be16ca1d45a5ad7c68020573534a21e81
+- 04_visual_proofs_and_renders/Shanghai-F03C-context-proofs.zip, 2,804,550 bytes, 0459ca0ffc91b4dbfc8c74d9be3c567bede732c407a4d8eb9c37d522e28d84d3
+- 04_visual_proofs_and_renders/F03C-south-context-proof.jpg, 354,993 bytes, dc537f445664f9c4c928869ea79765c7d283fa14fcbd2e94d5e59db7527fcc15
+- 05_manifests_and_checkpoints/Checkpoint-F03C-southern-context.json, 3,135 bytes, 6e99cf1c785303d43aab851c66e69071c773f92413e15fdff1b9278cf359774d
