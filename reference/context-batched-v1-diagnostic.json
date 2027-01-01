@@ -1,0 +1,345 @@
+{
+  "scope": "Exact F03C + west context and native connector, original local materials, fixed scoped PBR/shadow lights; not full integrated V29 runtime. Chromium SwiftShader.",
+  "extension": true,
+  "audit": {
+    "enabled": false,
+    "supported": true,
+    "nativeAudit": false,
+    "axis": "xz",
+    "cellM": 96,
+    "minTriangles": 12000,
+    "minSpan": 110,
+    "sourceMeshes": 11,
+    "skipped": [
+      {
+        "reason": "ineligible material/geometry/object"
+      },
+      {
+        "reason": "ineligible material/geometry/object"
+      },
+      {
+        "reason": "ineligible material/geometry/object"
+      },
+      {
+        "reason": "ineligible material/geometry/object"
+      },
+      {
+        "reason": "ineligible material/geometry/object"
+      },
+      {
+        "reason": "ineligible material/geometry/object"
+      },
+      {
+        "reason": "ineligible material/geometry/object"
+      },
+      {
+        "reason": "ineligible material/geometry/object"
+      },
+      {
+        "reason": "ineligible material/geometry/object"
+      },
+      {
+        "reason": "ineligible material/geometry/object"
+      },
+      {
+        "reason": "ineligible material/geometry/object"
+      }
+    ],
+    "additionalGeometryBytes": 57654528,
+    "sourceTriangles": 600568,
+    "chunks": 224,
+    "triangleCornerSamples": 1801704,
+    "exactAttributeValues": 14413632,
+    "sourceVertexCount": 1801704,
+    "chunkVertexCount": 1801704,
+    "batchedMeshes": 11,
+    "exactBatchAttributeValues": 14413632,
+    "exactBatchIndexValues": 0,
+    "batchBytes": 57654528,
+    "sourceBytes": 57654528,
+    "scope": "Southern/context visual-only exact triangle partition. No LOD or deletion; native original remains sole ray target."
+  },
+  "views": {
+    "baselineA": {
+      "hitPixel": [
+        {
+          "distance": 149.24764295789524,
+          "mesh": "",
+          "parent": "F03C disjoint road & sidewalk context",
+          "faceIndex": 9292,
+          "point": [
+            -6.94309499216817,
+            -0.16799999773502372,
+            -800.474108423166
+          ],
+          "material": ""
+        },
+        {
+          "distance": 150.2327766890671,
+          "mesh": "",
+          "parent": "OSM provisional west-bank context",
+          "faceIndex": 355,
+          "point": [
+            -6.120581655157011,
+            -0.18000000715255493,
+            -799.932060197908
+          ],
+          "material": ""
+        }
+      ],
+      "cull": true,
+      "shadows": true,
+      "enabled": false,
+      "eyeHeight": 1.65,
+      "mirror": false,
+      "worldEN": [
+        144.10447568369855,
+        430,
+        1.65
+      ],
+      "bearing": 270,
+      "triangles": 1565290,
+      "calls": 144,
+      "cpuWallMs": 1856.1999999999534
+    },
+    "allBatched": {
+      "hitPixel": [
+        {
+          "distance": 149.24764295789524,
+          "mesh": "",
+          "parent": "F03C disjoint road & sidewalk context",
+          "faceIndex": 9292,
+          "point": [
+            -6.94309499216817,
+            -0.16799999773502372,
+            -800.474108423166
+          ],
+          "material": ""
+        },
+        {
+          "distance": 150.2327766890671,
+          "mesh": "",
+          "parent": "OSM provisional west-bank context",
+          "faceIndex": 355,
+          "point": [
+            -6.120581655157011,
+            -0.18000000715255493,
+            -799.932060197908
+          ],
+          "material": ""
+        }
+      ],
+      "cull": false,
+      "shadows": true,
+      "enabled": true,
+      "eyeHeight": 1.65,
+      "mirror": false,
+      "worldEN": [
+        144.10447568369855,
+        430,
+        1.65
+      ],
+      "bearing": 270,
+      "triangles": 1671720,
+      "calls": 147,
+      "cpuWallMs": 1533.3999999999069
+    },
+    "culledBatched": {
+      "hitPixel": [
+        {
+          "distance": 149.24764295789524,
+          "mesh": "",
+          "parent": "F03C disjoint road & sidewalk context",
+          "faceIndex": 9292,
+          "point": [
+            -6.94309499216817,
+            -0.16799999773502372,
+            -800.474108423166
+          ],
+          "material": ""
+        },
+        {
+          "distance": 150.2327766890671,
+          "mesh": "",
+          "parent": "OSM provisional west-bank context",
+          "faceIndex": 355,
+          "point": [
+            -6.120581655157011,
+            -0.18000000715255493,
+            -799.932060197908
+          ],
+          "material": ""
+        }
+      ],
+      "cull": true,
+      "shadows": true,
+      "enabled": true,
+      "eyeHeight": 1.65,
+      "mirror": false,
+      "worldEN": [
+        144.10447568369855,
+        430,
+        1.65
+      ],
+      "bearing": 270,
+      "triangles": 1030996,
+      "calls": 144,
+      "cpuWallMs": 306.5999999998603
+    },
+    "baselineB": {
+      "hitPixel": [
+        {
+          "distance": 149.24764295789524,
+          "mesh": "",
+          "parent": "F03C disjoint road & sidewalk context",
+          "faceIndex": 9292,
+          "point": [
+            -6.94309499216817,
+            -0.16799999773502372,
+            -800.474108423166
+          ],
+          "material": ""
+        },
+        {
+          "distance": 150.2327766890671,
+          "mesh": "",
+          "parent": "OSM provisional west-bank context",
+          "faceIndex": 355,
+          "point": [
+            -6.120581655157011,
+            -0.18000000715255493,
+            -799.932060197908
+          ],
+          "material": ""
+        }
+      ],
+      "cull": true,
+      "shadows": true,
+      "enabled": false,
+      "eyeHeight": 1.65,
+      "mirror": false,
+      "worldEN": [
+        144.10447568369855,
+        430,
+        1.65
+      ],
+      "bearing": 270,
+      "triangles": 1565290,
+      "calls": 144,
+      "cpuWallMs": 710.3000000000466
+    },
+    "baselineNoShadow": {
+      "hitPixel": [
+        {
+          "distance": 149.24764295789524,
+          "mesh": "",
+          "parent": "F03C disjoint road & sidewalk context",
+          "faceIndex": 9292,
+          "point": [
+            -6.94309499216817,
+            -0.16799999773502372,
+            -800.474108423166
+          ],
+          "material": ""
+        },
+        {
+          "distance": 150.2327766890671,
+          "mesh": "",
+          "parent": "OSM provisional west-bank context",
+          "faceIndex": 355,
+          "point": [
+            -6.120581655157011,
+            -0.18000000715255493,
+            -799.932060197908
+          ],
+          "material": ""
+        }
+      ],
+      "cull": true,
+      "shadows": false,
+      "enabled": false,
+      "eyeHeight": 1.65,
+      "mirror": false,
+      "worldEN": [
+        144.10447568369855,
+        430,
+        1.65
+      ],
+      "bearing": 270,
+      "triangles": 733548,
+      "calls": 74,
+      "cpuWallMs": 2719.7999999998137
+    },
+    "batchedNoShadow": {
+      "hitPixel": [
+        {
+          "distance": 149.24764295789524,
+          "mesh": "",
+          "parent": "F03C disjoint road & sidewalk context",
+          "faceIndex": 9292,
+          "point": [
+            -6.94309499216817,
+            -0.16799999773502372,
+            -800.474108423166
+          ],
+          "material": ""
+        },
+        {
+          "distance": 150.2327766890671,
+          "mesh": "",
+          "parent": "OSM provisional west-bank context",
+          "faceIndex": 355,
+          "point": [
+            -6.120581655157011,
+            -0.18000000715255493,
+            -799.932060197908
+          ],
+          "material": ""
+        }
+      ],
+      "cull": true,
+      "shadows": false,
+      "enabled": true,
+      "eyeHeight": 1.65,
+      "mirror": false,
+      "worldEN": [
+        144.10447568369855,
+        430,
+        1.65
+      ],
+      "bearing": 270,
+      "triangles": 432588,
+      "calls": 74,
+      "cpuWallMs": 321.80000000004657
+    }
+  },
+  "comparison": {
+    "baselineA-baselineB": {
+      "equal": true,
+      "maxRGB": 0,
+      "maeRGB": 0,
+      "changedPixels": 0
+    },
+    "baselineA-allBatched": {
+      "equal": false,
+      "maxRGB": 12,
+      "maeRGB": 0.000043191056910569106,
+      "changedPixels": 1
+    },
+    "baselineA-culledBatched": {
+      "equal": false,
+      "maxRGB": 12,
+      "maeRGB": 0.000043191056910569106,
+      "changedPixels": 1
+    },
+    "baselineNoShadow-batchedNoShadow": {
+      "equal": false,
+      "maxRGB": 12,
+      "maeRGB": 0.000043191056910569106,
+      "changedPixels": 1
+    }
+  },
+  "errors": [],
+  "failedRequests": [],
+  "externalRequests": []
+}
