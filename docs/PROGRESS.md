@@ -631,3 +631,10 @@ declared decoded 27,892,934 B (−19.19%), total after atlas 29,480,615 B vs
 34,836,494 B. This is a native HTTP replay, not a fresh actual browser
 transfer measurement or external deployment. Still above 12 MiB. No
 source bytes or render changed. See ACT34-STATIC-HTTP-V1.md.
+
+V45 actual scope: matched full NanjingMid dusk baseline is pixel-identical
+to V42, one shared HDR only, all support checks passed. The optional IBL
+and N8AO candidate gives only a modest cooler/contact change; no promotion.
+The facade/ground/context quality gap remains. V46 cloud reset recovery
+verified every artifact and exact source recompile (see RESUME). No visual
+quality claim based on recovery.

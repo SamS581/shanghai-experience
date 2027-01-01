@@ -255,3 +255,30 @@ for actual native seam replay; remove --from-end for full preceding
 approach, add --views for expensive held/recross matched images.
 V45 shared lighting A/B proof is independent; not selected until
 actual visual/runtime review.
+
+### Fast exact V46 source and runtime recovery (verified January 1)
+The ephemeral machine was reset; the original local worktree was absent.
+Restore the private manifests' V42 compiled runtime (209 entries), V44/V45/V46
+incremental runtime archives, and V39 staged skyline pair (only the
+`staged-skyline-assets/` subtree). Check each entire archive SHA and size
+before extraction; V42 contains the already materialized converted textures
+and source-control JSON required by the runtime. Do not re-download raw
+private photo collections just for reviewing or recompiling. Clone the
+calibration branch separately and copy its tracked files into the extracted
+runtime root (never replace a user's local checkout). In that root:
+
+```sh
+export GIT_DIR=/absolute/path/to/source-clone/.git
+python tools/restore_act34_v46_from_runtime.py --fetch
+unset GIT_DIR
+npm ci --cache /tmp/dusk-npm-cache
+node_modules/.bin/esbuild act34-roam-v46-reversible-seam.js --bundle --minify --format=esm --outfile=/tmp/v46-rebuilt.js
+sha256sum staged-dist/act34-roam-v46-reversible-seam.js /tmp/v46-rebuilt.js
+node --test act34-reverse-seam-crossing.test.mjs act34-deferred-mode-resources.test.mjs nanjing-paving-v35.test.mjs
+```
+
+Verified from a genuinely empty cloud workspace: all 209 V42 payloads plus
+V44/45/46 incremental files and staged skyline pins passed, 39 source commit
+objects restored via existing pins, V46 reconstructed bundle byte-for-byte
+identical (SHA256 c281901b03997dbf9c2f70f5db517306431c0866c03eb3e834dc3d12cad8d25a),
+nine native tests passed. No runtime code change, no new heavy archive.
