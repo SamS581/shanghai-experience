@@ -1,0 +1,11 @@
+{
+  "wake": {
+    "commit": "cce982d82f8913254a43d25a4d62c62ef56ae620",
+    "tree": "86b7aa295c3bb570067542e48d988ab31f4fe231",
+    "directory": ".slice-components-f09",
+    "blobs": {
+      "ferry-wake-f09-v2.js": "014b2e7db2c9fe1f92fe332df0320d6d85c8c6ae",
+      "ferry-wake-f09-domain.js": "4c560a983a89932e936531dfbdbdf5653c87a99c"
+    }
+  }
+}

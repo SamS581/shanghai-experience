@@ -135,3 +135,6 @@ same verified assets, map source in reference/nanjing-east-approach-v1.json,
 and uses the extended optional controller. See
 docs/ACT34-NANJING-APPROACH-V1.md. Restore source OSM way original from
 private research manifest; it is not needed for runtime.
+V26 exact optional Act4 wake=f09v2 needs no new runtime textures. Run
+tools/restore_act34_v26_components.py using pinned F09 source commit;
+build/pack V26 as docs/ACT34-ROAM-V26.md describes.

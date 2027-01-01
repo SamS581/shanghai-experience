@@ -372,3 +372,10 @@ under software Chromium, so no visual selection. V25 source-calibrated
 80m Nanjing approach adds the actual pedestrian-way geometry, Stone
 PBR and source-informed central lamps; native mathematical walking
 tests passed. Actual V25 browser proof underway.
+
+V25 native browser boot passed: 162/162 new route support probes, minimum
+mapped footprint clearance 8.52m on the guide, maximum adjacent floor
+step 18mm. Existing 3672 connector and 1641 terminal gates also pass;
+actual walking-height frames are still in render. V26 integrates optional
+exact F09 V2 child verified near-stern foam shader; compiled 177-file
+candidate checksummed, full joined visual qualification pending.
