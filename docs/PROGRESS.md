@@ -142,3 +142,10 @@ and remove exactly 10 orphan roof triangles (zero ambiguous faces).
 Actual two eye-height views reveal the previously blocked geometry;
 native model and map remain intact. Conditional camera review honors
 rough source pose uncertainty. See PUDONG-STALE-CONTEXT.md.
+
+### Optional joined V12 material and lighting
+Verified source-linked west frontage V10 and separate blueglass V2
+are combined via opt-in parameters. Four actual root eye-height views
+and 3 cached per-mode local HDR environment probes pass; all 1,455
+terminal floor probes and prior native geometry gates pass. Existing
+default untouched, realism still substantially incomplete.

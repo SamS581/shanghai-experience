@@ -1,0 +1,19 @@
+{
+  "west": {
+    "commit": "8d6018b63bfaa75c3d391201207d41762f3037a7",
+    "tree": "e8d3e78098da264e743efbec8eb5cf09b6749196",
+    "blobs": {
+      "heritage-geometry.js": "83f8699546edc0e649df38a1dee5bc0268fd3b45",
+      "heritage-light-v10.js": "fed7dc02c71c8a2ef1712ec54784ef742ddc8ca3",
+      "reference/bund-heritage-source.json": "33cd6c99a9c6bd61b2ab65e9ce25510bceffa59b"
+    },
+    "generatedSigns": {
+      "aia-hanzi.png": "a4c60063f0027c016621f451bce4cd017cc7a643c99993975bbe7a57782fc223",
+      "cmb-hanzi.png": "dfde6b0efbbb5c9ed2e2d8ff3e3a21d30fbdc1a535bf0c70bb69fe0f836a7563",
+      "cmb-english.png": "de762045073a9c4e661bdf639515603f7634828723ee8ef0658317bc497ffcdd"
+    },
+    "privateManifest": "Checkpoint-Act3-heritage-frontage-v10.json"
+  },
+  "east": {"blueglassCommit":"ef067b1f3a9fb4d8bed9dc57403038170d607ae3","manifest":"Checkpoint-Blueglass-V2.json"},
+  "base": "ba849d77dae331f16c9010ea49d217cbb23d0fb8"
+}

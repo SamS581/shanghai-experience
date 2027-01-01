@@ -72,3 +72,10 @@ materials and exact Git object; do not overwrite earlier V6 assets.
 V10 assembly: see docs/ACT34-ROAM-V10.md; restore components using exact
 pins reference/act34-v10-pins.json, previous private V8 verified artifact
 manifest, and source branch V9/F02 manifests. Keep older builds intact.
+
+For optional V12 material integration, restore exact baseline components
+and V11 private assets first, then fetch the pinned west V10 source
+revision in `reference/act34-v12-pins.json`, restore the three generated
+sign assets from the private heritage V10 manifest, run
+`python tools/restore_act34_v12_components.py`, and follow
+`docs/ACT34-ROAM-V12.md`. Main and earlier runtime remain separate.
