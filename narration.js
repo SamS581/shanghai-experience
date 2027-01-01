@@ -47,7 +47,8 @@ export function narrator(){
   }
   const score=gazeScore(beat.target,view)
   if(active<0){
-   if(seen.has(i)||s<start||s>end||score<.63){fixation=0;return result}
+   const beforeCrossing=i===3&&view.worldS-s<120
+   if(beforeCrossing||seen.has(i)||s<start||s>end||score<.63){fixation=0;return result}
    fixation+=dt
    if(fixation<.45)return result
    active=i;seen.add(i);result.action='speak'
