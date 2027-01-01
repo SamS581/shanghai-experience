@@ -5,7 +5,8 @@
     {
       "source": "Shanghai Municipal Transport Commission and Planning/Natural Resources Bureau, Shanghai inland port layout plan 2025–2035 public draft (July 2025)",
       "url": "https://www.shanghai.gov.cn/cmsres/24/2480b71dcf1f424d94b28c7e648b74ee/e0d2b4c39a47ed3fe891f3e14571970c.pdf#page=15",
-      "evidence": "Representative inland dry-bulk design classes, 500t length 47m beam 8.8m draft 2.1m; 1000t length 64m beam 10.8m draft 2.7m.",
+      "officialTableMirror": "https://jtw.sh.gov.cn/cmsres/2e/2ee54f366e7d491492b98acffb405180/ae7735a5bb9c24655e790174b34de754.pdf#page=15",
+      "evidence": "Representative inland dry-bulk design classes, 500t length 47m beam 8.8m draft 2.1m; 1000t category specifies a 1200t dry-bulk reference ship length 64m beam 10.8m draft range 2.7–2.9m (candidate uses lower endpoint).",
       "limitation": "Reference vessel envelope only, not a particular actual vessel afloat or exact train-day draft."
     },
     {
@@ -39,6 +40,12 @@
       "url": "https://wwwcdn.imo.org/localresources/en/KnowledgeCentre/IndexofIMOResolutions/MSCResolutions/MSC.253%2883%29.pdf#page=3",
       "evidence": "General navigation light appearance categories; illustrative red/green side and white directional mast/stern lights.",
       "limitation": "Visual implementation only, not an assurance of China inland maritime lighting rules or vessel compliance."
+    },
+    {
+      "source": "People's Republic of China Maritime Safety Administration, Shanghai Huangpu River Navigation Safety Management Rules 2024, published Announcement 14",
+      "url": "https://www.msa.gov.cn/msacncms_hsfg/hsfg/attachment/download/714eb673d859416da47a5aa872c3098f#page=5",
+      "evidence": "Published 8-knot maximum contextual benchmark. Authored cargo speeds 3.51–3.66 m/s are approximately 6.83–7.12 knots; neither is an observed voyage.",
+      "limitation": "Illustrative visual realism only. F05 crossing compresses real geography into requested 82 seconds and must not be presented as actual service speed or marine simulation."
     }
   ],
   "map": {
