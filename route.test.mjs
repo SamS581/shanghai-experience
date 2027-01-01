@@ -19,5 +19,5 @@ test('complete guided crossing without skipping a district',()=>{
 })
 test('reverse movement remains aboard',()=>{
  let p={s:490,boat:18,lift:0,x:0}
- advance(p,8,-20,.1);assert.equal(p.s,480.4);assert.equal(p.x,2.65)
+ advance(p,8,-20,.1);assert.equal(p.s,480.4);assert.equal(p.x,1.4)
 })

@@ -1,3 +1,4 @@
+import {legacyDeckZ} from './ferry.js'
 import {surfacesReady} from './materials.js'
 import * as T from 'three'
 import {world} from './world.js'
@@ -178,7 +179,7 @@ function draw(now){
  strip();notify('Look back across the river. Select a light for your postcard.')
  }
  $('jump').hidden=$('dial').hidden=!unlocked
- env.deck.position.z=-600*ease(p.boat/82);env.lift.position.y=height(645,p.lift)
+ env.deck.position.z=legacyDeckZ(p.boat/82);env.lift.position.y=height(645,p.lift)
  const sway=.045*Math.sin(t*1.7)*Math.sin(Math.PI*p.boat/82)
  env.deck.position.y=sway
  cam.position.set(p.x,height(p.s,p.lift)+1.65+sway,-p.s+env.deck.position.z)
