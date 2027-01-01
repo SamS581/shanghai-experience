@@ -1,0 +1,18 @@
+# Native local ambient-contact AO experiment (unselected)
+Exact hotel V42 source `24ead323cb5b20670295e78dcddbd804a00189bd`, compact verified geometry candidate `6ed117de70b43271f0c10587c6794ec1591c004e`. Independent V44 optional review. No visual improvement claim pending actual eye-height comparison.
+
+Use Blender 4.3.2 headless Python mathutils BVHTree: 412,009 local real native opaque triangles (including adjacent original nonhotel geometry that intersects target bounds). Three target materials: 26 Palace stone trim/clay facade, 54 Peace granite base, 83 upper pale stone/trim. Exact float position/normal tuples and source index order. 48 deterministic cosine-weighted rays per unique tuple, maximum 0.35 m, normal offset 4mm, reject near/source-plane intersections <5mm. Distance-weighted occlusion contribution (1-d/R)^2, not artificial direct light. No source UV0, colors, normals, original index, material object, or geometry transform changes. Long triangle >1.2m is explicitly neutral to avoid smeared vertex AO across broad slabs, with neutralization propagated across same position/normal UV seams. Genuine short-range contacts may be coarsely underrepresented; not a whole-building GI solution.
+
+Synthetic unoccluded plane center and edge factor1.0, zero rejected near hits; right-angle wall contact 1cm=.624,10cm=.926,25cm=.998,50cm=1.0. Actual source contact rays hit distinct neighboring materials; real rejected near numerical/overlap hits counted and excluded. Independent 48-ray rotated phase p95 factor difference <=.033 across three materials. Final medians 0.8431 (Palace),0.7529 (Peace base),0.6275 (trim), minima 0.051/0.059/0.067. 9,714 long triangles neutralized; some low values are hidden contacts, not necessarily visible surface pixels. Payload original-expanded 320,844 B, near exact indexed 154,034 B; each normalized U8 scalar. Raw long-triangle values are not applied.
+
+Private assets `Shanghai-V42-hotel-contact-ao.zip` and native proof separate. Manifest `contact-ao-assets.json` SHA256 791baa684beb0f875beec2a837aac5a3b97ab35d92aad05cf533e2da35bde768. Bind through same-origin verified manifest using `fetchHotelContactAO`, then `installHotelContactAO(wgroup,{manifest,load,rootScene:scene,screenAOEnabled:false,strength:.65})`. Adapter checks original or exact near geometry SHA per mesh, normalized byte count and hash, unique source material use across root scene, then chains actual original shader hook. Modulates only indirectDiffuse via Three computeMultiBounceOcclusion; no changes to direct sunlight, light sources, source color, indirect specular, or texture UVs. Adapter refuses active screen AO or existing material AO maps; no concurrent LOD swaps while installed, restore before change. Native test ran both original and exact near, verified identical source attributes/index/material objects, all original hook chains, uniform updates, and exact original SHA after restore. GLSL hardware compile and actual visuals still not evaluated.
+
+Rehydrate pinned V42 native source geometry and V44 root source as prior manifests; place exact near GLB in parent dir. Source package uses existing Three r188 MeshoptDecoder, no new browser dependency. Commands:
+```sh
+node hotel-contact-ao-export.mjs
+blender -b --factory-startup --threads 2 --python hotel-contact-ao-bake.py
+python hotel-contact-ao-finalize.py
+node hotel-contact-ao.test.mjs
+node hotel-contact-ao-visible.mjs
+```
+The latter diagnostic temporarily clones UV data to interpolate the scalar field at native geometric first-hit pixels, not a WebGL visual proof. Runtime source UV0 remains exact. No main/default edits.
