@@ -107,3 +107,6 @@ For V17 opt-in integration also restore the initial (verified, not refinement)
 V11 overlay and V4 sign mask from private manifests, fetch component pins in
 `reference/act34-v17-pins.json`, and run `python tools/restore_act34_v17_components.py`.
 See `docs/ACT34-ROAM-V17.md` for precise feature flags and scope.
+For V18 wet-stone option restore the verified V12 private texture overlay,
+fetch the source pins in `reference/act34-v18-pins.json`, run
+`python tools/restore_act34_v18_components.py` and follow `docs/ACT34-ROAM-V18.md`.

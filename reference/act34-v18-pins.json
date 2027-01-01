@@ -1,0 +1,29 @@
+{
+  "wetstone": {
+    "commit": "33994273c51b2e842dfa2582eaaea91ba2c456c3",
+    "tree": "124390a32af253bdcca3e97bb3bd163ea8dd8d1b",
+    "directory": ".slice-components-v12",
+    "blobs": {
+      "heritage-wetstone-v12.js": "addf31b3c68ea36ce93248cf01ebc5d2799033eb",
+      "reference/heritage-v12-stripes.json": "e0f567bd76c1dda4bf7200f14dba81e855629453"
+    }
+  },
+  "assets": {
+    "heritage-v12-assets/bund-granite-diff.webp": {
+      "sha256": "85edad033b9dd8ec8a4b7e7486055cd1255f6f3cf0d2fa4edd649d1e13426e97",
+      "bytes": 1632288
+    },
+    "heritage-v12-assets/bund-granite-nor_gl.webp": {
+      "sha256": "620507d8e2e8eedaed48c6b5a0f8c99487d4bcdf130c6dd76feeb01410ab7329",
+      "bytes": 775096
+    },
+    "heritage-v12-assets/bund-granite-rough.webp": {
+      "sha256": "e9a443bb24d727054d36bfe4f1127382fe81bf76b62a8a8c297c65960ee555d4",
+      "bytes": 1697238
+    },
+    "heritage-v12-assets/granite-asset-manifest.json": {
+      "sha256": "9c19ac7a1aa2b9295108eff26b4bc2c1452e5a7f81849dcea119cab962d97135",
+      "bytes": 1189
+    }
+  }
+}

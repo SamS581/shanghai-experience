@@ -238,3 +238,15 @@ F06 verified standalone eleven paired complete-city renders (all native
 cabin panels, practical lighting, coatings and seating. This exact optional
 source is staged in V17, preserving actual native material-name metadata.
 Root integrated verification with this fourth flag remains pending.
+
+V16 local-probe-enabled explicit first render did not complete in the bounded
+software-rendering slot (~3.5 min after native proof), and was interrupted to
+avoid blocking independent quality work. No completed image or failure cause
+is claimed. Added an explicitly labeled no-local-probe visual diagnostic
+switch to isolate the broad waterfront/sky/water and V17 context options;
+this is not automatically equivalent to the local irradiance-probe variant.
+
+V18 wet-stone staging: exact independently rendered V12 61-line physical
+band model and verified granite maps imported after local light material
+hooks. Three standalone matched real views improved surface detail with no
+native geometry or support changes. Root integrated views still pending.

@@ -4,13 +4,14 @@ Current verified F04/05 navigation unchanged. Source assets and all optional fla
 from pathlib import Path
 import argparse,threading,http.server,json
 from playwright.sync_api import sync_playwright
-ap=argparse.ArgumentParser();ap.add_argument('--out',type=Path,required=True);ap.add_argument('--boot-only',action='store_true');a=ap.parse_args();a.out.mkdir(parents=True,exist_ok=True)
+ap=argparse.ArgumentParser();ap.add_argument('--out',type=Path,required=True);ap.add_argument('--boot-only',action='store_true');ap.add_argument('--no-probe',action='store_true');a=ap.parse_args();a.out.mkdir(parents=True,exist_ok=True)
 srv=http.server.ThreadingHTTPServer(('127.0.0.1',0),http.server.SimpleHTTPRequestHandler);threading.Thread(target=srv.serve_forever,daemon=True).start();out={}
 try:
  with sync_playwright() as pw:
   b=pw.chromium.launch(executable_path='/tmp/chromium',args=['--no-sandbox','--enable-unsafe-swiftshader','--disable-dev-shm-usage','--use-angle=swiftshader','--num-raster-threads=2'])
   err=[];f=[];e=[];p=b.new_page(viewport={'width':640,'height':410});p.on('pageerror',lambda x:(err.append(str(x)),print('PAGEERROR',x,flush=True)));p.on('console',lambda x:(err.append(x.text),print('CONSOLE',x.text,flush=True)) if x.type=='error' else None);p.on('requestfailed',lambda r:f.append(r.url));p.on('request',lambda r:e.append(r.url) if not r.url.startswith(f'http://127.0.0.1:{srv.server_port}/') and not r.url.startswith(('data:','blob:')) else None)
-  url=f'http://127.0.0.1:{srv.server_port}/act34-roam-v16.html?connector=f03b&terminals=f02&frontage=v10&blueglass=1&stalecontext=1&vessel=f04&waterfront=v3&puresky=overcast&waterv4=1&bootonly=1'
+  url=f'http://127.0.0.1:{srv.server_port}/act34-roam-v16.html?connector=f03b&terminals=f02&frontage=v10&blueglass=1&stalecontext=1&vessel=f04&waterfront=v3&puresky=overcast&waterv4=1&bootonly=1'+('&probe=0' if a.no_probe else '')
+  out['scope']={'localProbeEnabled':not a.no_probe,'diagnosticBootOnly':True}
   p.goto(url);
   try:p.wait_for_function('!!window.act34Review',timeout=100000)
   except Exception:
