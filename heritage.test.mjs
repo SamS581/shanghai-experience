@@ -52,6 +52,6 @@ test('v7 source-aligned No.16–18 frontages are opt-in true meshes and preserve
 
  test('source-observed frontage wash is disabled by default and mode bounded',()=>{
  const a=addHeritageV7Wash(new T.Scene());assert.equal(a.count,0);
- const g=addHeritageV7Wash(new T.Scene(),{enabled:true,groundElevation:()=>-1});assert.equal(g.count,6);
- const lights=g.group.children.filter(x=>x.isSpotLight);g.setMode('day');assert.ok(lights.every(x=>x.intensity===0));g.setMode('night');assert.ok(lights.every(x=>x.intensity>0&&x.intensity<1800));const n=lights.map(x=>x.intensity);g.setMode('dusk');assert.ok(lights.every((x,i)=>Math.abs(x.intensity-n[i]*.60)<1e-8));
+ const g=addHeritageV7Wash(new T.Scene(),{enabled:true,groundElevation:()=>-1});assert.equal(g.count,2);
+ const lights=g.group.children.filter(x=>x.isRectAreaLight);g.setMode('day');assert.ok(lights.every(x=>x.intensity===0));g.setMode('night');assert.ok(lights.every(x=>x.intensity>0&&x.intensity<=2.0));const n=lights.map(x=>x.intensity);g.setMode('dusk');assert.ok(lights.every((x,i)=>Math.abs(x.intensity-n[i]*.60)<1e-8));
  });

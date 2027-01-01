@@ -1,5 +1,6 @@
 import * as T from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { RectAreaLightUniformsLib } from 'three/addons/lights/RectAreaLightUniformsLib.js';
 import source from './reference/bund-heritage-source.json' with {type:'json'};
 const V=(x,y,z)=>new T.Vector3(x,y,z), UP=V(0,1,0), src=source.frame;
 export const worldEN=(e,s,y=0)=>V(src.anchorEN[0]-e,y,src.anchorSceneXZ[1]-(s-src.anchorEN[1]));
@@ -698,9 +699,9 @@ function publicServiceV3(f,h){
 // No.16–18 matched frontage morphology from the exact CC0 2025 images.
 // Local intervals are ratios on actual mapped river-facing edges, not surveyed elevations.
 function v7Trim(f,m,x,y,w,d=.34,h=.23){box(f,m,x,y,.08,w,h,d);}
-function v7Cornice(f,m,y,w=f.L,x=f.L/2,d=.7){
+function v7Cornice(f,m,y,w=f.L,x=f.L/2,d=.7,dentils=true){
  box(f,m,x,y-.27,.17,w,.15,d*.55);box(f,m,x,y-.07,.24,w+.08,.22,d*.86);box(f,m,x,y+.10,.35,w+.18,.18,d);box(f,m,x,y+.22,.31,w+.1,.08,d*.83);
- for(let t=x-w/2+.24;t<x+w/2-.16;t+=.43)box(f,m,t,y-.31,.23,.15,.23,d*.34);
+ if(dentils)for(let t=x-w/2+.24;t<x+w/2-.16;t+=.43)box(f,m,t,y-.31,.23,.15,.23,d*.34);
 }
 function v7Order(f,mat,x,base,top,r,ionic=false,fluted=false,w=.50){
  const {m}=current,h=top-base,shaft=h-1.10;
@@ -746,9 +747,9 @@ function v7Taiwan(f,h){
  v7Door(f,L*.5,1.10,L*.21,3.57,trim,true);
  for(let i=0;i<5;i++)box(f,trim,L*.5,.14+i*.175,.59-i*.12,L*.28,.20,1.25-i*.18);
  for(let x of [.085,.359,.641,.915].map(v=>L*v))v7Order(f,trim,x,1.10,C-.18,L*.045,true,false,.72);
- v7Cornice(f,trim,C,L,L/2,.95);
+ v7Cornice(f,trim,C,L,L/2,.95,false);
  openings(f,C+.35,[[14.10,2.18],[17.55,2.10]],cols,{top:21.1,wall,dusk:true,depth:.47});
- v7Cornice(f,trim,17.05,L,L/2,.73);v7Cornice(f,trim,20.06,L,L/2,.68);
+ v7Cornice(f,trim,17.05,L,L/2,.73);v7Cornice(f,trim,20.06,L,L/2,.68,false);
  // Raised parapet behind the cornice; omit photographed brand lettering rather
  // than invent it. Roof/occlusion geometry remains inside mapped footprint.
  box(f,wall,L/2,21.60,-.18,L,1.03,.82);box(f,trim,L/2,22.17,.03,L+.04,.22,.87);
@@ -778,10 +779,10 @@ function v7International(f,h){
  // grid, solid middle block and actual two-storey recessed bronze entry,
  // NOT the former wholly glazed curtainwall approximation.
  const {m}=current,L=f.L,W=m.v7Taiwan,trim=m.v7Trim,base=.18,step=L/9,portalW=step*2.83,portalH=10.4;
- const left=subface(f,0,step*3),right=subface(f,step*6,step*3),lowerRows=[[.85,4.0],[6.02,3.54],[11.03,3.48],[15.20,3.52],[19.63,2.38]],cols=Array.from({length:3},(_,i)=>[(i+.5)*step,step*.60]);
+ const left=subface(f,0,step*3),right=subface(f,step*6,step*3),lowerRows=[[.85,4.0],[6.02,3.54],[11.03,3.48],[15.20,3.52]],cols=Array.from({length:3},(_,i)=>[(i+.5)*step,step*.60]);
  for(const a of [left,right])openings(a,base,lowerRows,cols,{top:23.0,wall:W,depth:.67,dusk:true,noTrim:true});
- const c=subface(f,step*3,step*3);box(c,W,c.L/2,(portalH+18.76)/2,-.25,c.L,18.76-portalH,.70);
- openings(c,18.76,[[19.63,2.38]],cols,{top:23.0,wall:W,depth:.60,dusk:true,noTrim:true});
+ const c=subface(f,step*3,step*3);box(c,W,c.L/2,(portalH+14.61)/2,-.25,c.L,14.61-portalH,.70);
+ openings(c,14.61,[[15.20,3.52]],cols,{top:23.0,wall:W,depth:.60,dusk:true,noTrim:true});
  // Actual source-visible central entrance recess: closed glazed back, side returns
  // and underside, separated upper transit panel; private office access not offered.
  const p0=L/2,deep=3.0;box(f,W,p0-portalW/2-.08,portalH/2,-deep/2,.27,portalH,deep);box(f,W,p0+portalW/2+.08,portalH/2,-deep/2,.27,portalH,deep);box(f,m.darkMetal,p0,portalH-.16,-deep/2,portalW,.26,deep);
@@ -810,7 +811,7 @@ function v7Side(f,h,mat,id){
  // restrained coherent masonry-flank proxy, not repeated hero porticoes.
  const n=Math.max(1,Math.floor(f.L/3.15)),rows=[],cols=Array.from({length:n},(_,i)=>[(i+.5)*f.L/n,Math.min(1.45,f.L/n*.50)]),base=id==='nia'?8.65:5.2;
  for(let y=base+.88;y+2<h-.7;y+=id==='nia'?3.42:4.15)rows.push([y,2.05]);box(f,mat,f.L/2,base/2,-.25,f.L,base,.5);if(rows.length)openings(f,base,rows,cols,{top:h,wall:mat,depth:.4,dusk:true});else box(f,mat,f.L/2,(h+base)/2,-.25,f.L,h-base,.5);
- v7Trim(f,m.v7Trim,f.L/2,base,f.L,.35,.13);v7Cornice(f,m.v7Trim,h-.1,f.L,f.L/2,.43);
+ v7Trim(f,m.v7Trim,f.L/2,base,f.L,.35,.13);v7Cornice(f,m.v7Trim,h-.1,f.L,f.L/2,.43,false);
 }
 
 export function createHeritage(scene,{texturePath=null,baseline=false,detail=false,block3=false,frontage7=false,groundElevation=null}={}){
@@ -859,13 +860,13 @@ export function createHeritage(scene,{texturePath=null,baseline=false,detail=fal
 // reference verifies illumination character, not installed luminaire locations
 // or exact current-night photometry. Keep separate from default V7 geometry.
 export function addHeritageV7Wash(scene,{groundElevation=()=>0,enabled=false}={}){
- const g=new T.Group();g.name='V7 reference-conditioned heritage frontage wash (optional)';scene.add(g);const lights=[];
+ const g=new T.Group();g.name='V7 reference-conditioned distributed heritage frontage wash (optional)';scene.add(g);const lights=[];
  const ids=['178405875','178405874'];
- if(enabled)for(const id of ids){const b=source.buildings.find(o=>o.id===id),ring=b.ring.map(([e,s])=>worldEN(e,s)),center=ring.reduce((a,b)=>a.add(b),V(0,0,0)).multiplyScalar(1/ring.length),index=id==='178405875'?2:6,f=face(ring[index],ring[(index+1)%ring.length],center),dir=f.b.clone().sub(f.a).normalize(),grade=groundElevation(b.center[1]);
-  // Two overlapping broad soft uplights plus one discreet upper-band proxy.
-  for(const [u,dy,throwM,aim,peak] of [[.28,1.1,7.5,10.6,1750],[.73,1.1,7.5,10.6,1700],[.5,id==='178405874'?13.4:10.1,2.8,id==='178405874'?22.4:17.3,800]]){
-   const front=f.a.clone().addScaledVector(dir,f.L*u),light=new T.SpotLight(0xffc48d,0,34,.55,.93,2);light.position.copy(front).addScaledVector(f.n,throwM);light.position.y=grade+dy;light.target.position.copy(front);light.target.position.y=grade+aim;g.add(light,light.target);lights.push([light,peak]);
-  }
- }
+ if(enabled){RectAreaLightUniformsLib.init();for(const id of ids){const b=source.buildings.find(o=>o.id===id),ring=b.ring.map(([e,s])=>worldEN(e,s)),center=ring.reduce((a,b)=>a.add(b),V(0,0,0)).multiplyScalar(1/ring.length),index=id==='178405875'?2:6,f=face(ring[index],ring[(index+1)%ring.length],center),y=id==='178405874'?25.3:17.8,grade=groundElevation(b.center[1]);
+  // The earlier spot trial created unrealistic bright circles. Treat the observed
+  // distributed facade projector bank as a single low-intensity effective area
+  // source, not a literal visible light panel or measured fixture.
+  const front=f.a.clone().lerp(f.b,.5),area=new T.RectAreaLight(0xffc48d,0,f.L*.92,y*.70);area.position.copy(front).addScaledVector(f.n,9);area.position.y=grade+y*.52;const aim=front.clone();aim.y=grade+y*.48;area.lookAt(aim);g.add(area);lights.push([area,2.0]);
+ }}
  return {group:g,count:lights.length,setMode(mode){const scale=mode==='night'?1:mode==='dusk'?.60:0;for(const [l,p] of lights)l.intensity=p*scale;}};
 }
