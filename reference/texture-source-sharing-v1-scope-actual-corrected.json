@@ -1,0 +1,269 @@
+{
+  "scope": "Exact V10 heritage + V6 ground, F03C southern with native F03B connector, fixed PBR lighting. Not full V32.",
+  "verified": 44,
+  "baseline": {
+    "build": {
+      "enabled": false,
+      "geometry": {
+        "meshes": 185,
+        "triangles": 1853402,
+        "uniqueGeometries": 185,
+        "materials": 151
+      },
+      "before": {
+        "referencedTextureObjects": 94,
+        "eligibleTextureObjects": 65,
+        "eligibleSourceObjects": 65,
+        "eligibleSourceGPUKeys": 65,
+        "uploadedTextureObjects": 0,
+        "actualUniqueReferencedWebGLTextures": 0,
+        "uploadedEligibleTextureObjects": 0,
+        "actualUniqueEligibleWebGLTextures": 0,
+        "estimatedEligibleUploadedRGBABytes": 0,
+        "rendererAllocations": 0
+      },
+      "pool": {
+        "enabled": false,
+        "eligibleTextureObjects": 78,
+        "distinctSourceObjects": 78,
+        "sourceAndGPUKeys": 78,
+        "potentialUniqueGPUKeys": 44,
+        "estimatedPerTextureBytes": 204058533,
+        "estimatedCurrentSourceGPUBytes": 204058533,
+        "estimatedSharedSourceGPUBytes": 133225105,
+        "estimatedPotentialReductionBytes": 70833428,
+        "limits": "Reference footprint estimate, not allocated VRAM. Distinct sampler/format/color keys remain separate."
+      }
+    },
+    "views": {
+      "heritage": {
+        "station": "heritage",
+        "worldEN": [
+          14.216666666666669,
+          7,
+          1.65
+        ],
+        "nativeEyeHeight": 1.65,
+        "bearing": 270,
+        "elevation": 7,
+        "calls": 68,
+        "triangles": 971990,
+        "inventory": {
+          "referencedTextureObjects": 94,
+          "eligibleTextureObjects": 65,
+          "eligibleSourceObjects": 65,
+          "eligibleSourceGPUKeys": 65,
+          "uploadedTextureObjects": 69,
+          "actualUniqueReferencedWebGLTextures": 69,
+          "uploadedEligibleTextureObjects": 50,
+          "actualUniqueEligibleWebGLTextures": 50,
+          "estimatedEligibleUploadedRGBABytes": 127162941,
+          "rendererAllocations": 70
+        }
+      },
+      "southwest": {
+        "station": "southwest",
+        "worldEN": [
+          144.10447568369855,
+          430,
+          1.65
+        ],
+        "nativeEyeHeight": 1.65,
+        "bearing": 270,
+        "elevation": -3,
+        "calls": 96,
+        "triangles": 1508734,
+        "inventory": {
+          "referencedTextureObjects": 94,
+          "eligibleTextureObjects": 65,
+          "eligibleSourceObjects": 65,
+          "eligibleSourceGPUKeys": 65,
+          "uploadedTextureObjects": 85,
+          "actualUniqueReferencedWebGLTextures": 85,
+          "uploadedEligibleTextureObjects": 65,
+          "actualUniqueEligibleWebGLTextures": 65,
+          "estimatedEligibleUploadedRGBABytes": 160717383,
+          "rendererAllocations": 86
+        }
+      },
+      "northeast": {
+        "station": "northeast",
+        "worldEN": [
+          212.28588844964776,
+          540,
+          1.65
+        ],
+        "nativeEyeHeight": 1.65,
+        "bearing": 20,
+        "elevation": -3,
+        "calls": 72,
+        "triangles": 1303020,
+        "inventory": {
+          "referencedTextureObjects": 94,
+          "eligibleTextureObjects": 65,
+          "eligibleSourceObjects": 65,
+          "eligibleSourceGPUKeys": 65,
+          "uploadedTextureObjects": 85,
+          "actualUniqueReferencedWebGLTextures": 85,
+          "uploadedEligibleTextureObjects": 65,
+          "actualUniqueEligibleWebGLTextures": 65,
+          "estimatedEligibleUploadedRGBABytes": 160717383,
+          "rendererAllocations": 86
+        }
+      }
+    },
+    "dispose": {
+      "before": 86,
+      "afterStatic": 2,
+      "liveStatic": 0,
+      "disposedReflectorTargets": 1,
+      "afterTargets": 1,
+      "rendererAllocations": 1,
+      "geometries": 0
+    }
+  },
+  "shared": {
+    "build": {
+      "enabled": true,
+      "geometry": {
+        "meshes": 185,
+        "triangles": 1853402,
+        "uniqueGeometries": 185,
+        "materials": 151
+      },
+      "before": {
+        "referencedTextureObjects": 94,
+        "eligibleTextureObjects": 65,
+        "eligibleSourceObjects": 25,
+        "eligibleSourceGPUKeys": 35,
+        "uploadedTextureObjects": 0,
+        "actualUniqueReferencedWebGLTextures": 0,
+        "uploadedEligibleTextureObjects": 0,
+        "actualUniqueEligibleWebGLTextures": 0,
+        "estimatedEligibleUploadedRGBABytes": 0,
+        "rendererAllocations": 1
+      },
+      "pool": {
+        "enabled": true,
+        "eligibleTextureObjects": 78,
+        "distinctSourceObjects": 25,
+        "sourceAndGPUKeys": 44,
+        "potentialUniqueGPUKeys": 44,
+        "estimatedPerTextureBytes": 204058533,
+        "estimatedCurrentSourceGPUBytes": 133225105,
+        "estimatedSharedSourceGPUBytes": 133225105,
+        "estimatedPotentialReductionBytes": 0,
+        "limits": "Reference footprint estimate, not allocated VRAM. Distinct sampler/format/color keys remain separate."
+      }
+    },
+    "views": {
+      "heritage": {
+        "station": "heritage",
+        "worldEN": [
+          14.216666666666669,
+          7,
+          1.65
+        ],
+        "nativeEyeHeight": 1.65,
+        "bearing": 270,
+        "elevation": 7,
+        "calls": 68,
+        "triangles": 971990,
+        "inventory": {
+          "referencedTextureObjects": 94,
+          "eligibleTextureObjects": 65,
+          "eligibleSourceObjects": 25,
+          "eligibleSourceGPUKeys": 35,
+          "uploadedTextureObjects": 69,
+          "actualUniqueReferencedWebGLTextures": 42,
+          "uploadedEligibleTextureObjects": 50,
+          "actualUniqueEligibleWebGLTextures": 23,
+          "estimatedEligibleUploadedRGBABytes": 66116227,
+          "rendererAllocations": 43
+        }
+      },
+      "southwest": {
+        "station": "southwest",
+        "worldEN": [
+          144.10447568369855,
+          430,
+          1.65
+        ],
+        "nativeEyeHeight": 1.65,
+        "bearing": 270,
+        "elevation": -3,
+        "calls": 96,
+        "triangles": 1508734,
+        "inventory": {
+          "referencedTextureObjects": 94,
+          "eligibleTextureObjects": 65,
+          "eligibleSourceObjects": 25,
+          "eligibleSourceGPUKeys": 35,
+          "uploadedTextureObjects": 85,
+          "actualUniqueReferencedWebGLTextures": 55,
+          "uploadedEligibleTextureObjects": 65,
+          "actualUniqueEligibleWebGLTextures": 35,
+          "estimatedEligibleUploadedRGBABytes": 95476363,
+          "rendererAllocations": 56
+        }
+      },
+      "northeast": {
+        "station": "northeast",
+        "worldEN": [
+          212.28588844964776,
+          540,
+          1.65
+        ],
+        "nativeEyeHeight": 1.65,
+        "bearing": 20,
+        "elevation": -3,
+        "calls": 72,
+        "triangles": 1303020,
+        "inventory": {
+          "referencedTextureObjects": 94,
+          "eligibleTextureObjects": 65,
+          "eligibleSourceObjects": 25,
+          "eligibleSourceGPUKeys": 35,
+          "uploadedTextureObjects": 85,
+          "actualUniqueReferencedWebGLTextures": 55,
+          "uploadedEligibleTextureObjects": 65,
+          "actualUniqueEligibleWebGLTextures": 35,
+          "estimatedEligibleUploadedRGBABytes": 95476363,
+          "rendererAllocations": 56
+        }
+      }
+    },
+    "dispose": {
+      "before": 56,
+      "afterStatic": 2,
+      "liveStatic": 0,
+      "disposedReflectorTargets": 1,
+      "afterTargets": 1,
+      "rendererAllocations": 1,
+      "geometries": 0
+    }
+  },
+  "comparison": {
+    "heritage": {
+      "equal": true,
+      "maxRGB": 0,
+      "maeRGB": 0,
+      "changedPixels": 0
+    },
+    "southwest": {
+      "equal": true,
+      "maxRGB": 0,
+      "maeRGB": 0,
+      "changedPixels": 0
+    },
+    "northeast": {
+      "equal": true,
+      "maxRGB": 0,
+      "maeRGB": 0,
+      "changedPixels": 0
+    }
+  },
+  "errors": [],
+  "failedRequests": [],
+  "externalRequests": []
+}

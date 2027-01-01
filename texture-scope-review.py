@@ -21,5 +21,5 @@ try:
   out['comparison']=cmp;save();print('COMPARE',cmp,flush=True)
   assert all(v['equal'] for v in cmp.values()) and not errors and not failed and not external
   assert out['shared']['views']['northeast']['inventory']['rendererAllocations']<out['baseline']['views']['northeast']['inventory']['rendererAllocations']
-  assert out['shared']['dispose']['rendererAllocations']==out['baseline']['dispose']['rendererAllocations']==0;b.close()
+  assert out['shared']['dispose']['rendererAllocations']==out['baseline']['dispose']['rendererAllocations'] and all(out[tag]['dispose']['liveStatic']==0 and out[tag]['dispose']['geometries']==0 and out[tag]['dispose']['disposedReflectorTargets']==1 for tag in ['baseline','shared']);b.close()
 finally:srv.shutdown();save()
