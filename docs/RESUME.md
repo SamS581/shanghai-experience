@@ -178,3 +178,8 @@ and run tools/pack_act34_roam_v33.py. Use paving=review for unchanged V1
 baseline / toggled V33, paving=v33 for the optional candidate. V33 no
 new private raw photo dependency; the 2023 dimensions and 2020 designer
 reference links are recorded in docs/NANJING-PAVING-V33.md.
+V34 uses the V33 private runtime assets (no new texture assets), plus exact
+texture-source-sharing.js and reference/texture-source-sharing-v1-verified.json
+in source. Build ESM act34-roam-v34.js. `textureshare=v1` enables opt-in
+pre-upload Source sharing; absent flag preserves original. Full root review
+pending; independent proof archived privately.

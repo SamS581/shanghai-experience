@@ -487,3 +487,7 @@ East Nanjing source-calibrated paver material prepared: actual municipal
 maintenance tender sizes, designer modules, CC0 seam-free metric grain,
 5 mm inferred joints and variable wetness. Route and geometry unchanged;
 fixed-pose visual review pending. See NANJING-PAVING-V33.md.
+V34 optional duplicate-texture Source sharing integrated before west/F03
+loads; all 44 URI pins verified locally. Independent actual agent test
+same RGB at three poses, 65→35 eligible GPU allocation keys, estimated
+65.24MB savings within scope. Full-root proof pending; no global claim.
