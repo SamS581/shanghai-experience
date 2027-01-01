@@ -5,12 +5,22 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 import argparse, threading,http.server,json,base64,time,os
 ap=argparse.ArgumentParser();ap.add_argument('--out',type=Path,required=True);ap.add_argument('--scope',choices=['all','west','east'],default='all');ap.add_argument('--native-only',action='store_true');ap.add_argument('--one',action='store_true');a=ap.parse_args();a.out.mkdir(parents=True,exist_ok=True)
+transfers=[]
 class Quiet(http.server.SimpleHTTPRequestHandler):
  def log_message(self,*args):pass
+ def send_response(self,code,message=None):
+  self.status_code=code;self.content_length=0;return super().send_response(code,message)
+ def send_header(self,keyword,value):
+  if keyword.lower()=='content-length':self.content_length=int(value)
+  return super().send_header(keyword,value)
+ def end_headers(self):
+  transfers.append({'path':self.path,'status':self.status_code,'contentLength':self.content_length})
+  return super().end_headers()
 s=http.server.ThreadingHTTPServer(('127.0.0.1',0),Quiet);threading.Thread(target=s.serve_forever,daemon=True).start()
 q='frontage=v10&blueglass=1&stalecontext=1&connector=f03b&terminals=f02&vessel=f04&waterfront=v3&puresky=overcast&waterv4=1&probe=0&southerncontext=f03c&venttower=v4&ferryappearance=f06&wetstone=1&mall=v5&adjacent=v6&darkmedia=v7&riverwing=v81&rivertraffic=f08&nanjing=v1&wake=f09v2&bank12=1&wash12=1&customs13=1&infiniteSky=1&bootonly=1&rail=v28&hotel=hn1&canopy=v16&water=f10v2&contextbatch=v1&paving=review35&nanjingreflect=review&textureshare=v1'
 out={'scope':a.scope,'frames':[],'errors':[],'failed':[],'external':[],'nativeOnly':a.native_only}
-def save():(a.out/'report.json').write_text(json.dumps(out,indent=2))
+def save():
+ out['httpTransfer']=[*transfers];out['httpTransferDeclaredBytes']=sum(x['contentLength'] for x in transfers if x['status']==200);(a.out/'report.json').write_text(json.dumps(out,indent=2))
 try:
  with sync_playwright() as pw:
   b=pw.chromium.launch(executable_path=os.getenv('CHROME','/tmp/chromium'),args=['--no-sandbox','--enable-unsafe-swiftshader','--disable-dev-shm-usage','--use-angle=swiftshader','--num-raster-threads=2'])
@@ -36,7 +46,7 @@ try:
      for enabled,reflect in [(False,False),(True,False),(True,True)]:
       t=time.monotonic()
       v=p.evaluate("""([station,mode,pitch,enabled,reflect])=>{act34Review.setPaving33(enabled);act34Review.setNanjingReflection35(reflect);pudongReview.scene.getObjectByName('wet-ground-actual-mirrored-view').visible=reflect; const n=act34Review.landStations[station],old=n[4];n[4]=pitch;try{return {view:act34Review.select(station,mode),paving:act34Review.paving33Audit(),reflection:act34Review.nanjingReflection35Audit(),textureShare:act34Review.textureShareAudit()}}finally{n[4]=old}}""",[station,mode,pitch,enabled,reflect])
-      v['softwareWallSeconds']=time.monotonic()-t;out['frames'].append(v);save()
+      v['softwareWallSeconds']=time.monotonic()-t;v['resourceBudget']=p.evaluate('pudongReview.resourceBudgetAudit()');out['frames'].append(v);save()
       assert abs(v['view']['eyeHeight']-1.65)<.002
       label=f'{station}-{mode}-'+('v35-reflect' if reflect else 'v35' if enabled else 'v1')
       (a.out/f'{label}.jpg').write_bytes(base64.b64decode(p.evaluate("document.querySelector('canvas').toDataURL('image/jpeg',.96).split(',')[1]")))

@@ -30,3 +30,10 @@ daylight cascaded sun remain scoped options until budget/visual gates.
 Use actual native source-qualified hero GLBs and clean texture/elevation
 work rather than generic box detail. See PHOTOREALISM-MASTERPLAN and
 LIGHTING-V30; preserve private artifacts and main stable.
+
+V33–V35: retain exact road/promenade collision and common metric frame.
+Paver geometry/appearance separated; actual source-size nominal modules
+with physical granite swatch and native single-target wet reflection.
+Use independently verified immutable texture Sources, preserve distinct
+GPU keys. Actual initial/root pack and hardware resident are separate
+budgets; follow docs/ACT34-STREAMING-PLAN.md.

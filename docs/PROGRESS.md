@@ -497,3 +497,12 @@ and exact V33 comparison privately; do not select V33. V35 prepared a
 warmer, larger-format granite and single target native wet-plane switch
 based on the actual flat plane Y=-0.111999996m. Two deterministic geometry/
 tiling tests passed. Actual V35 review pending. No main change.
+V35 9 actual matched west scoped frames verified with exact native flat
+plane reflection, 3,672/1,641/162 connector/terminal/Nanjing samples,
+zero browser/network errors. Day stone much warmer, distance seams better,
+but dusk still too dark and no convincing neon highlights from the
+underdetailed frontage. Keep optional. Root texture pool adoption passed
+(93 eligible objects,25 Sources,48 keys); 34.8MB local HTTP declared
+content transfer, still far over 12MiB initial target. See
+ACT34-STREAMING-PLAN.md; source-backed HR2B front and compact V17 crowd
+experiments remain separate until quality/budget qualified.

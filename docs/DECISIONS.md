@@ -32,3 +32,27 @@ two-cascade sun, linear AO and sky-depth-masked emissive bloom are
 independently toggleable. Keep ACES until source-conditioned output has
 a verified replacement. Measure actual contact, grazing, day/dusk/night
 and heavyweight reflection costs before selection.
+
+## ADR: 2027-01-01 — East Nanjing paving and budgeted real reflection
+Decision: replace duplicate generic joints with exact municipal tender
+nominal paver formats, an authored eight-module layout, seam-free metric
+CC0 mineral maps and a physically restrained wet film. Original native
+support unchanged. V33 actual matched views rejected overbright daytime
+color and dense dark grout. V35 retains source-backed dimensions, biases
+larger units, makes grout subpixel-correct, and moves the existing single
+reflector to the verified flat lower surface only inside the pocket.
+Reuse renderer target rather than adding another full reflected draw,
+preserve exact original plane outside. Compare actual views, no geometry
+claims based only on material metrics.
+
+## ADR: 2027-01-01 — Resource identity, compression and streaming
+Decision: verified immutable image Sources share identity only before
+native WebGL upload. Per-texture UV transforms and GPU sampler/format keys
+remain independent. Scoped actual 65.24 MB estimated eligible storage
+saved, all 3 views byte-identical, no additional teardown allocation.
+Use opt-in until integrated proof. Largest embedded atlas tested KTX2
+UASTC q2 on actual renderer, near-numerically identical compared with
+lossy ETC1S; stronger q2 quality chosen, not initial transfer path.
+The payload increase requires deferred upgrade, not silent quality loss.
+See ACT34-STREAMING-PLAN.md for next root architecture. No device FPS or
+global resident-memory claim until measured hardware.
