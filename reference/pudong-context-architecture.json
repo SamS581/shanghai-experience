@@ -1,0 +1,24 @@
+{
+  "scope": "Source-informed physical reconstruction of three native mapped context buildings; dimensions not a survey; all shapes opt-in pending translated visual review.",
+  "buildings": [
+    {
+      "id": "165166856", "name": "Wanxiang Plaza Office Building", "source": "https://www.gmp.de/en/projects/524/wanxiang-plaza-office-building",
+      "referencePhotos": ["https://www.gmp.de/images/gmp_1816_MB96_4481.jpg?w=1600", "https://www.gmp.de/images/gmp_1816_HGE06_31.jpg?w=1600"],
+      "observed": "Architect describes an approximately 80 m tower with square plan, natural white stone, openings spanning two floors, and exterior vertical ventilation mesh. Actual architect images show repeated narrow vertical bays, double-story bands and tall unbroken roof coping; blue-hour and night facade grid remains bright.",
+      "parameters": "Mapped polygon retained at podium; approximately 45 m square upper footprint fits one major square region of the ring. Nine narrow bays and eight double-story tiers plus tall entry and blind headwall; inferred recess/stone depths."
+    },
+    {
+      "id": "165985305", "name": "Foxconn Headquarters Shanghai", "source": "https://krisyaoartech.com/en/projects/corporate/Foxconn-Headquarters-Shanghai",
+      "referencePhotos": ["https://krisyaoartech.com/data/goods/gallery/202209/1664252780275978318.jpg?t=1795668249", "https://krisyaoartech.com/data/goods/gallery/202209/1664252804221897994.jpg?t=1795668256"],
+      "observed": "Architect confirms four slender towers separated by recesses, reflective double skin and diagonal V-fold glazed panels. Photos show silver metal folds and subtly angled blue panes, not a random window grid.",
+      "parameters": "Four volumes bounded by the native mapped rectangular footprint, setback slots; estimated upper height from prior mesh (~74 m), podium at 14 m, physical alternating panel facets across six bays and 16 levels. Actual section dimensions/hidden sides and lighting show not surveyed."
+    },
+    {
+      "id": "520990197", "name": "Bank of Shanghai Headquarters Building", "source": "https://www.tangeweb.com/works/works_no-137/",
+      "referencePhotos": ["https://www.tangeweb.com/tange_wp_manage/wp-content/uploads/2005/01/0137_01.jpg", "https://www.tangeweb.com/tange_wp_manage/wp-content/uploads/2005/01/0137_02.jpg"],
+      "observed": "Architect's project record states 230 m and 46 stories. Photographs show central shallow concave glazing, stone-framed shoulders, two tall piers, framed vertical bands, lower stepped flanks and elevated slender roof spires.",
+      "parameters": "Mapped footprint preserved for lower base; two symmetric stepped wings and center recessed glass, tall piers and approximate slender roof antennas, upper walls at 230 m. Proportions inferred from visual references; height of antennas and upper setbacks not measured."
+    }
+  ],
+  "rights": "Architect photographs are reference only; no architect photo bytes or derivatives used as textures, assets, public repository or redistributed proof. Reconstructed forms and numerical/qualitative observations only. Geometry base uses OSM frame attribution in reference/LICENSE.md. Source 2, 3, 4 conditional camera audit uses previously verified CC0 photos, not a calibrated survey."
+}

@@ -6,9 +6,9 @@ import {mergeGeometries} from 'three/examples/jsm/utils/BufferGeometryUtils.js'
 import {toWorld} from './bund-frame.js'
 const p=(e,s,h)=>new T.Vector3(...toWorld(e,s,h))
 const mat=(name,color,roughness=.55,metalness=.1,night=0,emit=0)=>{const m=new T.MeshStandardMaterial({name,color,roughness,metalness});m.userData.night=night;m.userData.emit=emit;return m}
-export function addRiverHeroes(scene){
+export function addRiverHeroes(scene,{architecture2=false}={}){
  const g=new T.Group();g.name='Convention Centre and MAP source-bounded geometry';scene.add(g)
- const all=[]
+ const all=[];const hero2Phase={value:0};
  function make(geo,m,pos){const o=new T.Mesh(geo,m);o.position.copy(pos);o.name=m.name;g.add(o);all.push(o);return o}
  const stone=mat('convention stone cream',0xc6bdb0,.7,0,0xcca0d5,.13);
  const stoneLit=mat('convention pink-lit stone columns',0xd2c7ba,.63,.03,0xcfa2dc,.4)
@@ -28,6 +28,25 @@ export function addRiverHeroes(scene){
     float band=smoothstep(.15,.43,fract(grid.y))*(1.-smoothstep(.65,.94,fract(grid.y)));
     float strength=.13+.87*step(.40,h);totalEmissiveRadiance*=band*strength*(1.-rib*.8);`)
  };globe.customProgramCacheKey=()=> 'source-convention-globe-v1'
+ if(architecture2){
+  // Actual curved glazing has strong horizontal interior floor strip
+  // illumination, not isolated random dots. The reflected sky and floor
+  // zones are analytic; real source screen patterns are not copied.
+  const prior=globe.onBeforeCompile;
+  globe.onBeforeCompile=(sh,r)=>{
+   prior(sh,r);sh.uniforms.hero2Phase=hero2Phase;
+   sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nuniform float hero2Phase;')
+    .replace('float strength=.13+.87*step(.40,h);totalEmissiveRadiance*=band*strength*(1.-rib*.8);',`
+      float level=fract((lat+1.57)*4.85);
+      float floorRibbon=smoothstep(.03,.13,level)*(1.-smoothstep(.20,.35,level));
+      float tenancy=.38+.62*hashGrid(vec2(floor(lon*4.8),floor((lat+1.57)*4.85)));
+      vec3 interior=mix(vec3(.29,.50,.40),vec3(.69,.75,.56),floorRibbon)*tenancy;
+      totalEmissiveRadiance=interior*hero2Phase*(.14+.52*floorRibbon)*(1.-rib*.82);
+    `);
+  };
+  globe.customProgramCacheKey=()=> 'source-convention-globe-v2';
+ }
+
  const rim=mat('convention foundation ring',0xafa99b,.55,.3,0xd3c2a2,.18)
  // Radius from least-squares circles fitted to OSM ring vertices 3..18 / 25..34,
  // respectively. Vertical installation inferred from source photos, not surveyed.
@@ -59,7 +78,30 @@ export function addRiverHeroes(scene){
    // physical geometry providing actual parallax and depth.
    for(let j=0;j<N;j++){
      const t=(j+.5)/N;const mid=wall.A.clone().lerp(wall.B,t).addScaledVector(wall.n,.74);mid.y=toWorld(0,0,16.2)[1]
-     const panel=make(new T.BoxGeometry(L/N*.69,21.5,.20),glass,mid);panel.rotation.y=wall.o.rotation.y
+     const panelW=L/N*.69;
+     if(!architecture2){const panel=make(new T.BoxGeometry(panelW,21.5,.20),glass,mid);panel.rotation.y=wall.o.rotation.y;}
+     else {
+       // The actual old convention hall has narrow arched glazed bays.
+       // Physically distinct curved head, pale surround and long metal grid.
+       glass.side=T.DoubleSide;stoneLit.side=T.DoubleSide;frame.side=T.DoubleSide;
+       const W=panelW,H=21.5,R=W*.5,baseY=-H*.5,spring=H*.5-R;
+       const shape=new T.Shape();shape.moveTo(-R,baseY);shape.lineTo(R,baseY);shape.lineTo(R,spring);
+       shape.absarc(0,spring,R,0,Math.PI,false);shape.closePath();
+       const panel=make(new T.ShapeGeometry(shape,16),glass,mid);panel.rotation.y=wall.o.rotation.y;
+       // Ring of stone voussoirs, separate from the recessed glass plane.
+       const rimW=.19,outer=new T.Shape();
+       outer.moveTo(-R-rimW,spring);outer.absarc(0,spring,R+rimW,Math.PI,0,true);
+       outer.lineTo(R,spring);outer.absarc(0,spring,R,0,Math.PI,false);outer.closePath();
+       const arch=make(new T.ShapeGeometry(outer,16),stoneLit,mid.clone().addScaledVector(wall.n,.20));arch.rotation.y=wall.o.rotation.y;
+       for(const off of [-R+.1,R-.1]){
+        const v=make(new T.BoxGeometry(.20,H-R,.22),stoneLit,mid.clone().addScaledVector(wall.d.clone().normalize(),off).addScaledVector(wall.n,.21));v.position.y-=R*.5;v.rotation.y=wall.o.rotation.y;
+       }
+       for(const off of [-W*.25,0,W*.25]){
+        const v=make(new T.BoxGeometry(.11,H-R-.18,.11),frame,mid.clone().addScaledVector(wall.d.clone().normalize(),off).addScaledVector(wall.n,.16));v.position.y-=R*.5;v.rotation.y=wall.o.rotation.y;
+       }
+       for(const h of [-6.0,-1.7,2.4,6.6]){const v=make(new T.BoxGeometry(W,.11,.14),frame,mid.clone().addScaledVector(wall.n,.16));v.position.y+=h;v.rotation.y=wall.o.rotation.y;}
+     }
+     
      const col=make(new T.CylinderGeometry(.68,.82,22,12),stoneLit,mid.clone().addScaledVector(wall.n,.25).addScaledVector(wall.d.clone().normalize(),-L/N*.46))
      col.position.y=toWorld(0,0,16.1)[1]
      for(const z of [5.0,27.2]){const cap=make(new T.BoxGeometry(1.75,.65,1.35),stoneLit,col.position.clone());cap.position.y=toWorld(0,0,z)[1];cap.rotation.y=wall.o.rotation.y}
@@ -75,6 +117,31 @@ export function addRiverHeroes(scene){
  const blueHall=mat('MAP mirror hall source blue LED wash',0x527a90,.16,.54,0x91ddff,1.4)
  const lowerHall=mat('MAP lower mirror hall',0x6d8d97,.24,.52,0xa9d2d3,.54)
  const mullion=mat('MAP structural mullion',0x9ea7a4,.38,.55,0x7d95a2,.18)
+ if(architecture2){
+   // The actual west display is set within two monumental glass halls.
+   // Source-supported cyan-blue and pale gallery light, deliberately
+   // generated abstract light field rather than a copied artwork.
+   blueHall.userData.emit=.92;blueHall.roughness=.24;
+   lowerHall.userData.emit=.39;
+   for(const [m,mode] of [[blueHall,1],[lowerHall,0]]){
+     m.onBeforeCompile=sh=>{
+       sh.uniforms.hero2Phase=hero2Phase;sh.uniforms.mapHall={value:mode};
+       sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nvarying vec2 vMAPUV;varying vec3 vMAPPos;')
+       .replace('#include <project_vertex>','#include <project_vertex>\nvMAPUV=uv;vMAPPos=(modelMatrix*vec4(transformed,1.)).xyz;');
+       sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying vec2 vMAPUV;varying vec3 vMAPPos;uniform float hero2Phase,mapHall;')
+       .replace('#include <emissivemap_fragment>',`#include <emissivemap_fragment>
+       float ux=vMAPUV.x,vy=vMAPUV.y;
+       float edge=smoothstep(.035,.075,ux)*(1.-smoothstep(.925,.965,ux))*smoothstep(.08,.15,vy)*(1.-smoothstep(.86,.95,vy));
+       float intensity=.73+.14*sin(ux*12.566+.4*sin(vy*9.))+.07*sin(ux*63.);
+       vec3 blue=vec3(.08,.38,.72),pale=vec3(.58,.79,.78);
+       float field=smoothstep(.10,.30,vy)*smoothstep(.10,.22,ux)*(1.-smoothstep(.78,.93,ux));
+       if(mapHall>.5){totalEmissiveRadiance=mix(blue*.36,mix(blue,pale,field)*intensity,edge)*hero2Phase;}
+       else {float interior=.52+.48*sin(56.5*ux)*sin(56.5*ux);totalEmissiveRadiance*=interior*(.42+.58*edge);}
+       `);
+     };m.customProgramCacheKey=()=> 'map-hall-source-v2-'+mode;
+   }
+ }
+
  // Per official source, exact internal hall height not overall facade dimensions.
  const A=ma.map((v,i)=>v+(mb[i]-v)*.014),B=ma.map((v,i)=>v+(mb[i]-v)*.986)
  const glassTop=segment(A,B,11,19.1,.20,blueHall,1.15)
@@ -86,9 +153,9 @@ export function addRiverHeroes(scene){
  // Merge the static non-globe pieces by material, retaining globe-local position
  // shader coordinates for the two globe surfaces. Two spheres remain separate.
  const groups=new Map();for(const o of all){if(o.material===globe)continue;o.updateMatrix();let geo=o.geometry.clone().applyMatrix4(o.matrix);if(!groups.has(o.material))groups.set(o.material,[]);groups.get(o.material).push(geo);g.remove(o);o.geometry.dispose();}
- for(const [m,geos] of groups){const merged=mergeGeometries(geos);if(!merged)throw new Error('incompatible static geometry '+m.name);g.add(new T.Mesh(merged,m));for(const geo of geos)geo.dispose();}
+ for(const [m,geos] of groups){const mixed=geos.some(x=>x.index===null)&&geos.some(x=>x.index!==null);const merged=mergeGeometries(mixed?geos.map(x=>x.index?x.toNonIndexed():x):geos);if(!merged)throw new Error('incompatible static geometry '+m.name);g.add(new T.Mesh(merged,m));for(const geo of geos)geo.dispose();}
  return {group:g,setMode(mode){
-   const strength=mode==='night'?1:mode==='dusk'?.48:0
+   const strength=mode==='night'?1:mode==='dusk'?.48:0;hero2Phase.value=strength
    for(const o of all){const m=o.material;m.emissive.setHex(m.userData.night||0);m.emissiveIntensity=(m.userData.emit||0)*strength}
  }}
 }
