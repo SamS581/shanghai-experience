@@ -37,3 +37,20 @@ with physical granite swatch and native single-target wet reflection.
 Use independently verified immutable texture Sources, preserve distinct
 GPU keys. Actual initial/root pack and hardware resident are separate
 budgets; follow docs/ACT34-STREAMING-PLAN.md.
+
+### Act 3–4 optional V44 resource strategy
+The verified staged V43 renderer holds exact mapped skyline geometry; initial
+atlas is a low-resolution certified derivative, then one atomic exact
+full-resolution replacement before terminal/ferry approach. No duplicate
+city geometry. The optional wire pool canonicalizes only pinned exact
+asset hashes, maintaining separate sampler/format state, fallback and
+request lifecycle. V44 combines this with exact contiguous draw-range
+trimming by the actual renderer-provided primary, reflection or shadow
+camera, and conservative spatial bounds over unchanged prior-bank tree
+instances. Native source geometry/raycast support remains the baseline.
+Mode-specific HDR loading is guarded by mode readiness, latest request and
+exact source PMREM so no incorrect lighting appears while loading. All
+flags remain experimental until full integrated visual and continuation
+proof. Per-pass actual counters, actual HTTP response lengths, discovered
+native texture handles and physical-hardware measurements are distinct;
+strict release targets are unchanged.

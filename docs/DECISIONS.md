@@ -56,3 +56,39 @@ lossy ETC1S; stronger q2 quality chosen, not initial transfer path.
 The payload increase requires deferred upgrade, not silent quality loss.
 See ACT34-STREAMING-PLAN.md for next root architecture. No device FPS or
 global resident-memory claim until measured hardware.
+
+## ADR: Exact streamed assets and per-pass submission trimming (Act 3–4)
+**Status:** independently actual verified at one full eye-height dusk pose;
+combined V44 optional integration and complete route/visual/hardware gates
+remain in progress.
+
+**Decision.** Preserve one native city geometry and stream only its
+resolution-specific image, verifying immutable source hash/size before an
+atomic atlas swap. Canonicalize texture network requests by pinned exact
+content while preserving separate texture sampler/color state and unknown
+loader fallback. Defer noncurrent time-mode HDRs behind exact asynchronous
+readiness and latest-request gating. For the existing broad native hero
+material meshes, trim only contiguous original ordered draw ranges that
+cannot contribute to the provided render-camera frustum. Keep actual native
+collision/ray identity. For prior-bank planting, partition exact original
+fixed instances into independent bounded row groups instead of adding or
+reconstructing vegetation.
+
+**Rationale.** V43 actual full atlas image is byte-identical and cold
+declared delivery reduced 22.89%; V42 exact culling actual image also
+byte-identical and submitted triangles reduced 32.63%. Both preserve
+close source detail rather than a blanket simplification. Actual primary
+and two reflected passes are separately measured; their projections cannot
+blindly share pixels. Foliage culling adds some draw calls, explicitly
+trading 29 aggregate calls for 2.21M fewer submitted triangles.
+Texture handle estimates exclude undiscoverable internal allocations and
+are not physical VRAM. Neither candidate hits the full product budget.
+
+**Consequences.** Keep source and reversible prior candidates; only enable
+explicit V44 review flags. Validate delayed high-resolution readiness
+during the continuous free-look route and reverse seam, real translated
+views, four moods and source geometry/visual comparisons before selecting.
+Subsequent work must reduce calls and reflection overhead (without
+disappearing real detail), select individually proved source-preserving
+LOD farther away, then advance high-quality lighting/material/living-world
+proof. No hardware FPS claims from software rendering.
