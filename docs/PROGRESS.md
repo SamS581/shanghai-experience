@@ -277,3 +277,15 @@ promote. F07 two actual lite city-off matched views and native geometry,
 clearance, motion pass. Their full root combination is an engineering
 candidate pending actual tests. V19 retains V18 no-probe verified partial
 review and V15 full continuous journey as independent fallback.
+
+V19 root actual boot-only with all selected-by-query diagnostics enabled
+passed: prior 3,672 + 1,641 route probes, 648 pedestrian floor samples, 120
+southern context rays, V5/V6 exact native replacement scopes and 12 F07
+standing actors; no page/failed/external requests. No integrated V19 visual
+proof yet. Candidate 171-file compiled archive is private, not promoted.
+F07 actual two-view lite proof separately verifies visual presence and
+motion. V7 dark media correction independently improved the same-fitting
+source day region and geometry remained exact, but night still needs proof;
+V7 source is not included in this compiled V19 archive and should be a
+separate optional next candidate after verification. Exact recovery manifest
+`Checkpoint-Act34-V19-native-unselected.json`.
