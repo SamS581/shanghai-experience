@@ -23,7 +23,7 @@
 
 Derived map: `wukang-map-evidence.json` (© OpenStreetMap contributors, ODbL 1.0; preserve attribution/license if distributing derived database). Reproduce with `map_audit.py`, official raw OSM inputs and photo manifest. The building is northeast of the shared five-way intersection, its outward prow faces generally southwest. The existing Act1 straight artificial route s<100 and lateral width ±2.85 m cannot represent exact geographic route. Keep current compressed transition separate from actual walking geometry.
 
-- Real local start candidate: **Origin Plaza on SE/opposite Tianping–Huaihai corner**, near the mansion view. Official plaza area and local sidewalk widening are corroborated. Exact plaza boundary, tree pits, curb ramp and surface pattern remain unmeasured.
+- Real local start candidate: **Origin Plaza on the opposite Tianping–Huaihai corner (southwest map sector between the two road centre lines; exact curb arc unmeasured)**, near the mansion view. Official plaza area and local sidewalk widening are corroborated. Exact plaza boundary, tree pits, curb ramp and surface pattern remain unmeasured.
 - Optional pedestrian movement along actual photo-supported sidewalk arc around mansion / recessed ground-floor arcade. Only open a crossing after calibrated photo confirmation of curb ends, zebra-marking polygon, signal poles and sidewalk connectivity. An OSM `foot=yes` on Huaihai does not license walking in live carriageway; no exact crossing lines or signal phase derived from map.
 - Mansion remains occupied residential space. No private doorway, upper balcony, courtyard or residential entrance can be assumed public.
 - Xingguo/Huaihai micro-space is a separate municipal renewal, with seats/greenery and signage; do not combine its geometry with Origin Plaza.
@@ -51,6 +51,7 @@ Actual same-day EXIF GPS baselines: 05–06 **20.52 m**, 05–07 **22.87 m**, 06
 - [Xuhui District Archives: Wukang building](https://www.xuhui.gov.cn/xhda/xhda/xhbl/xhnj/2021/01/26/9f8086927641192c01773e27e163350a.html): history, area, floors, 2019 restoration, arcade.
 - [Shanghai official tourism: Wukang Mansion](https://www.meet-in-shanghai.net/en/xuhui-district/wukang-mansion-428331/): facade modes, continuous arcade, occupied residence.
 - [Shanghai Information Office: intersection](https://touch.shio.gov.cn/jsp/jrsh_detail_mobile_en.jsp?id=20231011203361942): 30°, five roads.
+- [2026 Xuhui District community scenic spot register](https://www.xuhui.gov.cn/zfjg_jdz_tpjd_bmdt/20260129/568903.html): directly confirms Origin Plaza is on the Tianping/Huaihai Middle Road corner opposite the building.
 - [2021 opening report](https://whlyj.sh.gov.cn/gqfc/20210209/b3a2fe2bddc249069814c3084cd02f70.html): >530 m² viewing space, nearby 66 m² `30° Space` with three windows; a different entity from viewing plaza.
 - [Shanghai Culture/Tourism: Origin Plaza](https://whlyj.sh.gov.cn/wbzx/20220627/ca2550ff9a7c4646b58668e4bec959c4.html) and [design details](https://whlyj.sh.gov.cn/gqfc/20220627/61393f6194424f4facd531b6ede4b5d1.html): wider/500m² plaza, radial signs, two tree planters, manhole.
 - [Jiefang Daily designer interview](https://www.jfdaily.com/wx/detail.do?id=419547): former 2m sidewalk, 3.6m expansion, tree-pit alignments. Use only reported facts, no copied imagery.
