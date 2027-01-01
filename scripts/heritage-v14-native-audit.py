@@ -3,7 +3,7 @@ Actual matched baseline/candidate before/after full eye-height native frames."""
 from pathlib import Path
 import argparse,threading,http.server,json,base64,time
 from playwright.sync_api import sync_playwright
-ap=argparse.ArgumentParser();ap.add_argument('--out',type=Path,required=True);ap.add_argument('--browser',default='/tmp/chromium');ap.add_argument('--width',type=int,default=640);ap.add_argument('--height',type=int,default=416);ap.add_argument('--views',default='centralWest');a=ap.parse_args();a.out=a.out.resolve();a.out.mkdir(parents=True,exist_ok=True)
+ap=argparse.ArgumentParser();ap.add_argument('--out',type=Path,required=True);ap.add_argument('--browser',default='/tmp/chromium');ap.add_argument('--width',type=int,default=640);ap.add_argument('--height',type=int,default=416);ap.add_argument('--views',default='centralWest,centralWestShift');a=ap.parse_args();a.out=a.out.resolve();a.out.mkdir(parents=True,exist_ok=True)
 class Quiet(http.server.SimpleHTTPRequestHandler):
  def log_message(self,*a):pass
 srv=http.server.ThreadingHTTPServer(('127.0.0.1',0),Quiet);threading.Thread(target=srv.serve_forever,daemon=True).start();result={};errors=[];failed=[];external=[];last=[]
@@ -15,6 +15,7 @@ try:
   print('BOOT',url,flush=True);p.goto(url,wait_until='domcontentloaded',timeout=120000);p.wait_for_function('!!window.act34Review?.canopy13',timeout=240000)
   p.wait_for_load_state('networkidle',timeout=60000)
   result['pre']=p.evaluate('({ground:act34Review.auditJoinedRoute(),canopy:act34Review.canopy13.audit(),light:act34Review.auditHeritageLight()})');print('NATIVE BASE',result['pre'],flush=True)
+  names=p.evaluate('Object.keys(act34Review.landStations)');assert all(n in names for n in a.views.split(',')),f'Unknown station; valid stations {names}'
   result['views']={}
   for name in a.views.split(','):
    result['views'][name]={}
