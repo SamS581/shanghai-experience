@@ -74,3 +74,24 @@ hotel frontage and canopy, still strongly synthetic. East bank and
 river excluded in this proof, full visual gate pending. Resource
 inventory instrumentation has no appearance change and passes its unit
 fixture; the full native inventory/actual complete render are next.
+
+## Actual full-scene root integrated proof
+The V31b build successfully produced a real full-scene native
+`nanjingStart` dusk framebuffer, with no deliberate scene visibility scope:
+true hotel approach, illuminated Oriental Pearl and distant Pudong
+visible beyond the street. Exact HN1 optional hotel geometry, V15b canopy
+LoD2 at this distant position, F10 V2 dusk water and selective bloom
+active, source/native route probes pass. 1.65m eye height, zero browser
+errors/failed/external requests. This is one actual rendered full-scene
+view, not a complete continuous V31 traversal or photorealism claim.
+Submitted 6,324,466 triangles /909 calls; software draw evaluation about
+135.39 seconds (then software framebuffer encoding), not usable realtime
+on that software renderer or hardware FPS measurement. After draw the
+renderer records 311 geometry and149 texture allocations; root
+inventory estimates 786,541,655 referenced decoded texture bytes, not
+measured resident VRAM. Much of the scene remains synthetic and empty;
+close material and urban detail require substantial improvement. Preserve
+the successful full screenshot as fixed baseline; compare next optional
+V32 context batching/organic canopy with exact same camera and lighting,
+then reduce repeated textures and large shared photo atlas data without
+discarding source detail.

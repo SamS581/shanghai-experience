@@ -470,3 +470,12 @@ mean a memory tradeoff; no hardware FPS or root quality selection.
 V31 whole native inventory 788MB estimated referenced texture memory
 (not measured resident), up to 4.73M logical triangles; prioritizing
 KTX2, duplicate texture sharing, and source-real physical asset pilots.
+V31b actual full native scene (no visibility scope) now renders one
+Nanjing-start dusk eye-height frame with the actual hotel approach and
+Pudong across the river, zero browser/failed/external requests. 6.32M
+submitted tris/909 calls, 135s software draw evaluation plus encoding;
+actual renderer allocation count311 geometry/149 texture after frame.
+Not real-time hardware proof; full scene still stylized. V32 batch
+candidate will compare this same actual baseline and lower unnecessary
+work while preserving geometry. New material asset pipelines verified
+separately; global geometry/texture fidelity remains ongoing.
