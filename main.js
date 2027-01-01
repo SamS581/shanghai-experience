@@ -204,7 +204,7 @@ function draw(now){
  renderer.render(scene,cam)
  if(!window.review?.manual)requestAnimationFrame(draw)
 }
-if(location.search.includes('review'))window.review={manual:true,draw:()=>draw(performance.now()),p,goto,cam,renderer,look:(a,b)=>{yaw=a;pitch=b},start:()=>{started=true;$('intro').hidden=true;audio=false}}
-requestAnimationFrame(draw)
+if(location.search.includes('review'))window.review={manual:true,draw:(step=.05)=>draw(last+1000*clamp(step,0,.1)),p,goto,cam,renderer,look:(a,b)=>{yaw=a;pitch=b},start:()=>{started=true;$('intro').hidden=true;audio=false}}
+if(!window.review?.manual)requestAnimationFrame(draw)
 
 }
