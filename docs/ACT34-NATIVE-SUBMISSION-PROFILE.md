@@ -76,3 +76,38 @@ scene/material references, unknown dimensions and conflicting estimates.
 Never call this hardware-resident VRAM or treat omitted internal targets
 as zero. Two mock cases passed; real candidate frame audit added to
 range/planting and lazy HDR harnesses.
+
+## Actual full-scene combined exact cull, Nanjing Mid dusk
+
+The combined existing-geometry draw-range + source tree slicing review
+passed the full native route/terminal/PC1 checkpoints and one actual
+matched 1.65m eye frame, zero errors/failures/external URLs. Submitted
+triangles fell **6,775,585 → 4,564,815 (−32.628%)**, draw calls increased
+893→922 (+29). Renderer counter sum exactly 4,564,815/922, zero anomalies.
+Encoded JPEG is byte-identical to unoptimized full V42, SHA
+096c336b069f6561591dc18de823426536a39d3cbf4a1ae9e67840fadb31685c.
+This preserves the exact visible result at the proven pose; additional
+matched translated/ferry/day views remain mandatory.
+
+- Ordered range: 23 existing material meshes, 782 blocks, 788,846 source
+  reference triangles; 52 actual submissions, 7 completely skipped,
+  2,144,238→702,620 (1,441,618 exact off-frustum triangles removed across
+  actual render cameras), zero fallback, no added geometry buffers.
+- Exact prior-bank planting: 737,104→480,720 per observed pass,
+  769,152 fewer across the three actual world passes, same source
+  matrices/colors and no geometry changes (24 logical chunks, 15 visible
+  per camera). Increased draws are a real trade-off.
+- Primary 1,559,357/303 vs 2,244,883/291. Two actual secondary
+  passes 1,453,542/301 and 1,551,902/304 vs each 2,265,344/294.
+  No reflection projection or material change.
+- Actual discovered uploaded texture handles: 110 unique /137 renderer
+  allocations; 128 referenced texture objects with handles, 18 shared,
+  estimated 309,242,180 B (~294.9 MiB) for discoverable handle allocations,
+  zero conflicting or unknown discovered handle dimensions. 27 renderer
+  texture allocations not discoverable through visible/hidden scene
+  material references; this is NOT total VRAM or proven resident budget.
+
+Scene still fails 1M/250 release budget and remains a synthetic-looking
+candidate. The improvement is genuine lossless submission reduction,
+not proof of lifelike realism or hardware FPS. Keep optional until
+translated/multi-mode/ferry parity and true streaming tests.

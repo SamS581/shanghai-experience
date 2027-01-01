@@ -585,3 +585,11 @@ Same 6,775,585 submitted triangles /893 calls, unchanged native geometry
 and route support; full total 35,880,596 B. No errors. Whole-route
 throttled readiness/free-look/continuous reverse seam test prepared, not
 yet executed. Source V43 optional, previous main remains unchanged.
+
+Actual V42 exact static range + bank planting partition passed full native
+route and matched dusk: 6,775,585→4,564,815 submitted triangles (−32.63%),
+893→922 calls, byte-identical encoded JPEG. 1,441,618 ordered-range +769,152
+planting off-frustum triangles removed. Actual discovered native texture
+handles 110/137; conservative 309,242,180 B for those handles, not total
+resident VRAM. Strict budget still failed, further draw/geometry and
+translated/multi-mode quality gates pending.

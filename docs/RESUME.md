@@ -238,3 +238,10 @@ and `python tools/verify_act34_v43_staged.py --out private-review/v43-stage --on
 Explicit query skylineLOD=2048&wiretextures=v1 only; do not set main default
 or claim whole-route parity yet. New throttled route proof is
 tools/verify_act34_v43_throttled_route.py, still pending actual test.
+
+V44 optional integrated source uses exact V43 stage/wire plus V42 proven
+range and bank slices, and independently prepared (not proven actual)
+mode HDR stream. Build pinned esbuild command in ACT34-V44-STREAM-CULL.md
+and run tools/verify_act34_v44_stream_cull.py --one. All flags remain opt-in.
+The actual V42 exact cull proof is privately archived; do not infer V44
+combined performance from independent V42/V43 results.
