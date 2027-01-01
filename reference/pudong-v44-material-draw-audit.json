@@ -1,0 +1,264 @@
+{
+  "status": "CPU-only source palette/geometry/draw opportunity diagnostic, not actual GPU draw count or material-equivalence render proof",
+  "sourceProxySHA": "274f9b220fcca94f222e5ca17c3fc0a82b37a6f334d5edc8ae535f831ee52ee9",
+  "dayBalanceSourceSHA": "432ba4f41a7cec75e12b04abf8b9df4b417ba5c4e32783a664dc8302a2367009",
+  "blueHourSourceSHA": "6a81dd8b0d0823d2415e686f09e05e5a07b0a41af119819b35518dc7107cd09f",
+  "rootScope": "actual V44 east source, ordered suppressions, actual generated architecture/waterfront/vent/mall/adjacent/riverwing and bank-life. Parent prior-bank planting and west scene not included.",
+  "textureLoads": 10,
+  "modes": [
+    "day",
+    "dusk",
+    "night"
+  ],
+  "sourceNativeMeshes": 107,
+  "visibleAllEastMeshes": 164,
+  "staticEligible": 157,
+  "materialIdentitiesByMode": [
+    {
+      "mode": "day",
+      "count": 160
+    },
+    {
+      "mode": "dusk",
+      "count": 160
+    },
+    {
+      "mode": "night",
+      "count": 160
+    }
+  ],
+  "customHookMaterialCountByMode": [
+    {
+      "mode": "day",
+      "count": 62
+    },
+    {
+      "mode": "dusk",
+      "count": 132
+    },
+    {
+      "mode": "night",
+      "count": 132
+    }
+  ],
+  "sameIdentityAcrossModes": [
+    [
+      {
+        "name": "(unnamed)",
+        "parent": "Reconstructed context 165166856",
+        "triangles": 3900,
+        "materials": [
+          "Deep glazing recess and shadow",
+          "Deep glazing recess and shadow",
+          "Deep glazing recess and shadow"
+        ]
+      },
+      {
+        "name": "(unnamed)",
+        "parent": "Reconstructed context 165985305",
+        "triangles": 60,
+        "materials": [
+          "Deep glazing recess and shadow",
+          "Deep glazing recess and shadow",
+          "Deep glazing recess and shadow"
+        ]
+      },
+      {
+        "name": "(unnamed)",
+        "parent": "Reconstructed context 520990197",
+        "triangles": 72,
+        "materials": [
+          "Deep glazing recess and shadow",
+          "Deep glazing recess and shadow",
+          "Deep glazing recess and shadow"
+        ]
+      }
+    ],
+    [
+      {
+        "name": "(unnamed)",
+        "parent": "Reconstructed context 165166856",
+        "triangles": 3888,
+        "materials": [
+          "Foxconn metal folds",
+          "Foxconn metal folds",
+          "Foxconn metal folds"
+        ]
+      },
+      {
+        "name": "(unnamed)",
+        "parent": "Reconstructed context 165985305",
+        "triangles": 21048,
+        "materials": [
+          "Foxconn metal folds",
+          "Foxconn metal folds",
+          "Foxconn metal folds"
+        ]
+      },
+      {
+        "name": "(unnamed)",
+        "parent": "Reconstructed context 520990197",
+        "triangles": 24,
+        "materials": [
+          "Foxconn metal folds",
+          "Foxconn metal folds",
+          "Foxconn metal folds"
+        ]
+      }
+    ]
+  ],
+  "sameIdentitySameTransformAcrossModes": [],
+  "distinctPlainEquivalentSameTransformAcrossModes": [
+    [
+      {
+        "name": "(unnamed)",
+        "parent": "Source-bounded Convention Centre and MAP V3",
+        "triangles": 192,
+        "materials": [
+          "MAP anodized pale gallery frame",
+          "MAP anodized pale gallery frame",
+          "MAP anodized pale gallery frame"
+        ]
+      },
+      {
+        "name": "(unnamed)",
+        "parent": "Source-bounded Convention Centre and MAP V3",
+        "triangles": 192,
+        "materials": [
+          "MAP anodized pale gallery frame",
+          "MAP anodized pale gallery frame",
+          "MAP anodized pale gallery frame"
+        ]
+      }
+    ]
+  ],
+  "views": [
+    {
+      "view": "v42-nanjingStart",
+      "pass": "direct",
+      "visibleMeshDrawEstimate": 156,
+      "visibleTriangles": 330357,
+      "sameMaterialIdentityUpperBoundSavings": 4,
+      "sameMaterialSameTransformSavings": 0,
+      "distinctPlainEquivalentSameTransformSavings": 1
+    },
+    {
+      "view": "v42-nanjingStart",
+      "pass": "river-reflection",
+      "visibleMeshDrawEstimate": 156,
+      "visibleTriangles": 330357,
+      "sameMaterialIdentityUpperBoundSavings": 4,
+      "sameMaterialSameTransformSavings": 0,
+      "distinctPlainEquivalentSameTransformSavings": 1
+    },
+    {
+      "view": "v42-nanjingStart",
+      "pass": "wet-stone-reflection",
+      "visibleMeshDrawEstimate": 156,
+      "visibleTriangles": 330357,
+      "sameMaterialIdentityUpperBoundSavings": 4,
+      "sameMaterialSameTransformSavings": 0,
+      "distinctPlainEquivalentSameTransformSavings": 1
+    },
+    {
+      "view": "v42-nanjingMid",
+      "pass": "direct",
+      "visibleMeshDrawEstimate": 156,
+      "visibleTriangles": 330357,
+      "sameMaterialIdentityUpperBoundSavings": 4,
+      "sameMaterialSameTransformSavings": 0,
+      "distinctPlainEquivalentSameTransformSavings": 1
+    },
+    {
+      "view": "v42-nanjingMid",
+      "pass": "river-reflection",
+      "visibleMeshDrawEstimate": 156,
+      "visibleTriangles": 330357,
+      "sameMaterialIdentityUpperBoundSavings": 4,
+      "sameMaterialSameTransformSavings": 0,
+      "distinctPlainEquivalentSameTransformSavings": 1
+    },
+    {
+      "view": "v42-nanjingMid",
+      "pass": "wet-stone-reflection",
+      "visibleMeshDrawEstimate": 156,
+      "visibleTriangles": 330357,
+      "sameMaterialIdentityUpperBoundSavings": 4,
+      "sameMaterialSameTransformSavings": 0,
+      "distinctPlainEquivalentSameTransformSavings": 1
+    },
+    {
+      "view": "reveal",
+      "pass": "direct",
+      "visibleMeshDrawEstimate": 164,
+      "visibleTriangles": 330459,
+      "sameMaterialIdentityUpperBoundSavings": 4,
+      "sameMaterialSameTransformSavings": 0,
+      "distinctPlainEquivalentSameTransformSavings": 1
+    },
+    {
+      "view": "reveal",
+      "pass": "river-reflection",
+      "visibleMeshDrawEstimate": 164,
+      "visibleTriangles": 330459,
+      "sameMaterialIdentityUpperBoundSavings": 4,
+      "sameMaterialSameTransformSavings": 0,
+      "distinctPlainEquivalentSameTransformSavings": 1
+    },
+    {
+      "view": "ferryNorth",
+      "pass": "direct",
+      "visibleMeshDrawEstimate": 156,
+      "visibleTriangles": 272509,
+      "sameMaterialIdentityUpperBoundSavings": 4,
+      "sameMaterialSameTransformSavings": 0,
+      "distinctPlainEquivalentSameTransformSavings": 1
+    },
+    {
+      "view": "ferryNorth",
+      "pass": "river-reflection",
+      "visibleMeshDrawEstimate": 155,
+      "visibleTriangles": 233057,
+      "sameMaterialIdentityUpperBoundSavings": 4,
+      "sameMaterialSameTransformSavings": 0,
+      "distinctPlainEquivalentSameTransformSavings": 1
+    },
+    {
+      "view": "ferrySouth",
+      "pass": "direct",
+      "visibleMeshDrawEstimate": 9,
+      "visibleTriangles": 35223,
+      "sameMaterialIdentityUpperBoundSavings": 0,
+      "sameMaterialSameTransformSavings": 0,
+      "distinctPlainEquivalentSameTransformSavings": 0
+    },
+    {
+      "view": "ferrySouth",
+      "pass": "river-reflection",
+      "visibleMeshDrawEstimate": 8,
+      "visibleTriangles": 35058,
+      "sameMaterialIdentityUpperBoundSavings": 0,
+      "sameMaterialSameTransformSavings": 0,
+      "distinctPlainEquivalentSameTransformSavings": 0
+    },
+    {
+      "view": "dongchang",
+      "pass": "direct",
+      "visibleMeshDrawEstimate": 52,
+      "visibleTriangles": 212551,
+      "sameMaterialIdentityUpperBoundSavings": 2,
+      "sameMaterialSameTransformSavings": 0,
+      "distinctPlainEquivalentSameTransformSavings": 0
+    },
+    {
+      "view": "dongchang",
+      "pass": "river-reflection",
+      "visibleMeshDrawEstimate": 49,
+      "visibleTriangles": 204625,
+      "sameMaterialIdentityUpperBoundSavings": 2,
+      "sameMaterialSameTransformSavings": 0,
+      "distinctPlainEquivalentSameTransformSavings": 0
+    }
+  ],
+  "limitations": "Texture bytes not decoded; identity and sampler state preserved using same source loader/cache behavior or conservative separate placeholders. Private contextMaterial closure marked custom instead of simulated. Distinct custom hooks never considered equivalent, even if same atlas or program key. Cross-transform groups are theoretical ideal draws only, may use local position/modelMatrix shader and need actual exact visual+ray gate; no merge implemented."
+}

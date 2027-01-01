@@ -1,0 +1,788 @@
+{
+  "status": "CPU integration wrapper qualification, exact source geometry parity; actual V44 browser scene not rendered",
+  "originalSourceSHA": "71679a273d76b28579a76ca2bfc6210081ef79c0393b024e551892ec0791a4ef",
+  "proxySourceSHA": "274f9b220fcca94f222e5ca17c3fc0a82b37a6f334d5edc8ae535f831ee52ee9",
+  "preGeometryParity": {
+    "meshCount": 107,
+    "triangles": 255894,
+    "allNativeAttributeIndexAndTransformDigestsExact": true
+  },
+  "postGeometryParity": {
+    "meshCount": 107,
+    "triangles": 240252,
+    "allNativeAttributeIndexVisibilityAndTransformDigestsExact": true
+  },
+  "results": [
+    {
+      "kind": "original",
+      "sourceSHA": "71679a273d76b28579a76ca2bfc6210081ef79c0393b024e551892ec0791a4ef",
+      "postRemediationTriangles": 240252,
+      "postRemediationVisibleMeshes": 91,
+      "sourceRemediation": {
+        "f02": {
+          "ok": true,
+          "applied": true,
+          "materialMeshes": 1,
+          "total": 17153,
+          "removedFaces": [
+            14656,
+            14657,
+            14658,
+            14659,
+            14660,
+            14661,
+            14662,
+            14663,
+            14664,
+            14665,
+            14666,
+            14667,
+            14668,
+            14669,
+            14670,
+            14671,
+            14672,
+            14673,
+            14674,
+            14675,
+            14676,
+            14677
+          ],
+          "ambiguous": 0,
+          "expected": true,
+          "exactSource": true,
+          "exactOriginal": true,
+          "exactAtlasProxy": false,
+          "unchangedAttributes": true,
+          "unchangedKeptIndices": true,
+          "unchangedOutsideMeshes": true,
+          "tol": 0.22,
+          "limits": [
+            -1.6,
+            25.35
+          ]
+        },
+        "stale": {
+          "id": "165166855",
+          "found": 1,
+          "triangles": 24,
+          "top": 72.6248874057689,
+          "bottom": -1.3671777817673387,
+          "roofIndices": [
+            285,
+            286,
+            287,
+            288,
+            289,
+            290,
+            291,
+            292,
+            293,
+            294
+          ],
+          "roofRemoved": true,
+          "ambiguous": 0,
+          "totalOriginal": 17131,
+          "retained": 17121,
+          "unchangedAttributes": true,
+          "hiddenOnly": true
+        },
+        "context": {
+          "165166856": {
+            "quads": 324,
+            "boxes": 735,
+            "materials": 4,
+            "triangles": 9468,
+            "obsoleteNativeRoofTriangles": 6
+          },
+          "165985305": {
+            "quads": 1734,
+            "boxes": 1759,
+            "materials": 3,
+            "triangles": 24576,
+            "obsoleteNativeRoofTriangles": 2
+          },
+          "520990197": {
+            "quads": 2158,
+            "boxes": 222,
+            "materials": 4,
+            "triangles": 6980,
+            "obsoleteNativeRoofTriangles": 8
+          }
+        },
+        "waterfront": {
+          "Convention stone": {
+            "id": "40778072",
+            "original": 101,
+            "removed": 101,
+            "retained": 0,
+            "partial": 0,
+            "height": [
+              -1.3671777817673387,
+              12.107415559093909
+            ],
+            "unchangedAttributes": true
+          },
+          "Northern bank observed surfaces": {
+            "id": "40778072",
+            "original": 15578,
+            "removed": 15556,
+            "retained": 22,
+            "partial": 0,
+            "height": [
+              -1.3671777817673387,
+              48.0396644680572
+            ],
+            "unchangedAttributes": true
+          },
+          "Museum framed river window": {
+            "id": "803292747",
+            "original": 2,
+            "removed": 2,
+            "retained": 0,
+            "partial": 0,
+            "height": [
+              -1.3671777817673387,
+              28.65516176716909
+            ],
+            "unchangedAttributes": true
+          },
+          "Museum pale stone": {
+            "id": "803292747",
+            "original": 44,
+            "removed": 44,
+            "retained": 0,
+            "partial": 0,
+            "height": [
+              -1.3671777817673387,
+              28.65516176716909
+            ],
+            "unchangedAttributes": true
+          }
+        },
+        "mall": {
+          "id": "40779113",
+          "wallRemoved": 48,
+          "roofRemoved": 22,
+          "sharedRoofOriginal": 17105,
+          "sharedRoofRetained": 17083,
+          "partial": 0,
+          "unchangedAttributes": true,
+          "oldHeight": 33.61948562959162
+        },
+        "adjacent": {
+          "id": "165166871",
+          "wallRemoved": 12,
+          "roofRemoved": 4,
+          "sharedRoofOriginal": 17083,
+          "sharedRoofRetained": 17079,
+          "partial": 0,
+          "unchangedAttributes": true,
+          "oldHeight": 43.07534060563461,
+          "otherNativeUntouched": true
+        },
+        "riverWing": {
+          "id": "281580982",
+          "uniqueWallTriangles": 4,
+          "uniqueRoofTriangles": 20,
+          "sharedTrianglesRemoved": 12,
+          "sharedOriginal": 17079,
+          "sharedRetained": 17067,
+          "partial": 0,
+          "untouchedAttributes": true
+        }
+      },
+      "nativeRayChecks": 356,
+      "exactAudit": {
+        "requested": "review-exact",
+        "status": "active",
+        "error": null,
+        "source": {
+          "ok": true,
+          "kind": "original",
+          "sourceSHA": "71679a273d76b28579a76ca2bfc6210081ef79c0393b024e551892ec0791a4ef",
+          "logicalGeometrySHA": "71679a273d76b28579a76ca2bfc6210081ef79c0393b024e551892ec0791a4ef",
+          "sourceGate": "exact pinned original or verified texture-only staged proxy, F02B native source surgery complete"
+        },
+        "detail": {
+          "enabled": true,
+          "sourceSHA": "71679a273d76b28579a76ca2bfc6210081ef79c0393b024e551892ec0791a4ef",
+          "sourceMeshes": 22,
+          "sourceTriangles": 184758,
+          "candidateTriangles": 184758,
+          "sourceCells": 698,
+          "sourceRuns": 11604,
+          "dynamicIndexCapacityBytes": 1408572,
+          "lodIndexBytes": 0,
+          "readonlyWorldPointBytes": 0,
+          "nativeAudit": false,
+          "cluster": true,
+          "lodMeshes": [],
+          "skips": [],
+          "uploads": 0,
+          "uploadBytes": 0,
+          "lastUses": [
+            {
+              "name": "measured_upperLandmarks001"
+            },
+            {
+              "name": "measured_upperLandmarks001_1"
+            },
+            {
+              "name": "measured_upperLandmarks001_2"
+            },
+            {
+              "name": "measured_upperLandmarks001_3"
+            },
+            {
+              "name": "measured_upperLandmarks001_5"
+            },
+            {
+              "name": "measured_upperLandmarks001_6"
+            },
+            {
+              "name": "measured_upperLandmarks001_7"
+            },
+            {
+              "name": "measured_upperLandmarks001_10"
+            },
+            {
+              "name": "measured_upperLandmarks001_12"
+            },
+            {
+              "name": "measured_upperLandmarks001_14"
+            },
+            {
+              "name": "measured_upperLandmarks001_20"
+            },
+            {
+              "name": "measured_upperLandmarks001_21"
+            },
+            {
+              "name": "measured_upperLandmarks001_22"
+            },
+            {
+              "name": "measured_upperLandmarks001_95"
+            },
+            {
+              "name": "measured_upperLandmarks001_96"
+            },
+            {
+              "name": "measured_upperLandmarks001_97"
+            },
+            {
+              "name": "measured_upperLandmarks001_98"
+            },
+            {
+              "name": "measured_upperLandmarks001_99"
+            },
+            {
+              "name": "measured_upperLandmarks001_100"
+            },
+            {
+              "name": "measured_upperLandmarks001_101"
+            },
+            {
+              "name": "measured_upperLandmarks001_102"
+            },
+            {
+              "name": "measured_upperLandmarks001_106"
+            }
+          ],
+          "scope": "Exact native full source triangle order for frustum culling; optional qualified index-only distance LOD; unchanged source ray targets and all native vertex buffers, no bank planting."
+        }
+      },
+      "combinedAudit": {
+        "requested": "review-combined",
+        "status": "active",
+        "error": null,
+        "source": {
+          "ok": true,
+          "kind": "original",
+          "sourceSHA": "71679a273d76b28579a76ca2bfc6210081ef79c0393b024e551892ec0791a4ef",
+          "logicalGeometrySHA": "71679a273d76b28579a76ca2bfc6210081ef79c0393b024e551892ec0791a4ef",
+          "sourceGate": "exact pinned original or verified texture-only staged proxy, F02B native source surgery complete"
+        },
+        "detail": {
+          "enabled": true,
+          "sourceSHA": "71679a273d76b28579a76ca2bfc6210081ef79c0393b024e551892ec0791a4ef",
+          "sourceMeshes": 22,
+          "sourceTriangles": 184758,
+          "candidateTriangles": 169882,
+          "sourceCells": 698,
+          "sourceRuns": 11604,
+          "dynamicIndexCapacityBytes": 1408572,
+          "lodIndexBytes": 274128,
+          "readonlyWorldPointBytes": 0,
+          "nativeAudit": false,
+          "cluster": true,
+          "lodMeshes": [
+            "measured_upperLandmarks001_98",
+            "measured_upperLandmarks001_106"
+          ],
+          "skips": [],
+          "uploads": 0,
+          "uploadBytes": 0,
+          "lastUses": [
+            {
+              "name": "measured_upperLandmarks001"
+            },
+            {
+              "name": "measured_upperLandmarks001_1"
+            },
+            {
+              "name": "measured_upperLandmarks001_2"
+            },
+            {
+              "name": "measured_upperLandmarks001_3"
+            },
+            {
+              "name": "measured_upperLandmarks001_5"
+            },
+            {
+              "name": "measured_upperLandmarks001_6"
+            },
+            {
+              "name": "measured_upperLandmarks001_7"
+            },
+            {
+              "name": "measured_upperLandmarks001_10"
+            },
+            {
+              "name": "measured_upperLandmarks001_12"
+            },
+            {
+              "name": "measured_upperLandmarks001_14"
+            },
+            {
+              "name": "measured_upperLandmarks001_20"
+            },
+            {
+              "name": "measured_upperLandmarks001_21"
+            },
+            {
+              "name": "measured_upperLandmarks001_22"
+            },
+            {
+              "name": "measured_upperLandmarks001_95"
+            },
+            {
+              "name": "measured_upperLandmarks001_96"
+            },
+            {
+              "name": "measured_upperLandmarks001_97"
+            },
+            {
+              "name": "measured_upperLandmarks001_98"
+            },
+            {
+              "name": "measured_upperLandmarks001_99"
+            },
+            {
+              "name": "measured_upperLandmarks001_100"
+            },
+            {
+              "name": "measured_upperLandmarks001_101"
+            },
+            {
+              "name": "measured_upperLandmarks001_102"
+            },
+            {
+              "name": "measured_upperLandmarks001_106"
+            }
+          ],
+          "scope": "Exact native full source triangle order for frustum culling; optional qualified index-only distance LOD; unchanged source ray targets and all native vertex buffers, no bank planting."
+        }
+      },
+      "sourceGeometryAndMaterialRestored": true,
+      "stagedTextureAndPhaseIdentity": true,
+      "unavailablePatchFallback": true
+    },
+    {
+      "kind": "proxy",
+      "sourceSHA": "274f9b220fcca94f222e5ca17c3fc0a82b37a6f334d5edc8ae535f831ee52ee9",
+      "postRemediationTriangles": 240252,
+      "postRemediationVisibleMeshes": 91,
+      "sourceRemediation": {
+        "f02": {
+          "ok": true,
+          "applied": true,
+          "materialMeshes": 1,
+          "total": 17153,
+          "removedFaces": [
+            14656,
+            14657,
+            14658,
+            14659,
+            14660,
+            14661,
+            14662,
+            14663,
+            14664,
+            14665,
+            14666,
+            14667,
+            14668,
+            14669,
+            14670,
+            14671,
+            14672,
+            14673,
+            14674,
+            14675,
+            14676,
+            14677
+          ],
+          "ambiguous": 0,
+          "expected": true,
+          "exactSource": true,
+          "exactOriginal": false,
+          "exactAtlasProxy": true,
+          "unchangedAttributes": true,
+          "unchangedKeptIndices": true,
+          "unchangedOutsideMeshes": true,
+          "tol": 0.22,
+          "limits": [
+            -1.6,
+            25.35
+          ]
+        },
+        "stale": {
+          "id": "165166855",
+          "found": 1,
+          "triangles": 24,
+          "top": 72.6248874057689,
+          "bottom": -1.3671777817673387,
+          "roofIndices": [
+            285,
+            286,
+            287,
+            288,
+            289,
+            290,
+            291,
+            292,
+            293,
+            294
+          ],
+          "roofRemoved": true,
+          "ambiguous": 0,
+          "totalOriginal": 17131,
+          "retained": 17121,
+          "unchangedAttributes": true,
+          "hiddenOnly": true
+        },
+        "context": {
+          "165166856": {
+            "quads": 324,
+            "boxes": 735,
+            "materials": 4,
+            "triangles": 9468,
+            "obsoleteNativeRoofTriangles": 6
+          },
+          "165985305": {
+            "quads": 1734,
+            "boxes": 1759,
+            "materials": 3,
+            "triangles": 24576,
+            "obsoleteNativeRoofTriangles": 2
+          },
+          "520990197": {
+            "quads": 2158,
+            "boxes": 222,
+            "materials": 4,
+            "triangles": 6980,
+            "obsoleteNativeRoofTriangles": 8
+          }
+        },
+        "waterfront": {
+          "Convention stone": {
+            "id": "40778072",
+            "original": 101,
+            "removed": 101,
+            "retained": 0,
+            "partial": 0,
+            "height": [
+              -1.3671777817673387,
+              12.107415559093909
+            ],
+            "unchangedAttributes": true
+          },
+          "Northern bank observed surfaces": {
+            "id": "40778072",
+            "original": 15578,
+            "removed": 15556,
+            "retained": 22,
+            "partial": 0,
+            "height": [
+              -1.3671777817673387,
+              48.0396644680572
+            ],
+            "unchangedAttributes": true
+          },
+          "Museum framed river window": {
+            "id": "803292747",
+            "original": 2,
+            "removed": 2,
+            "retained": 0,
+            "partial": 0,
+            "height": [
+              -1.3671777817673387,
+              28.65516176716909
+            ],
+            "unchangedAttributes": true
+          },
+          "Museum pale stone": {
+            "id": "803292747",
+            "original": 44,
+            "removed": 44,
+            "retained": 0,
+            "partial": 0,
+            "height": [
+              -1.3671777817673387,
+              28.65516176716909
+            ],
+            "unchangedAttributes": true
+          }
+        },
+        "mall": {
+          "id": "40779113",
+          "wallRemoved": 48,
+          "roofRemoved": 22,
+          "sharedRoofOriginal": 17105,
+          "sharedRoofRetained": 17083,
+          "partial": 0,
+          "unchangedAttributes": true,
+          "oldHeight": 33.61948562959162
+        },
+        "adjacent": {
+          "id": "165166871",
+          "wallRemoved": 12,
+          "roofRemoved": 4,
+          "sharedRoofOriginal": 17083,
+          "sharedRoofRetained": 17079,
+          "partial": 0,
+          "unchangedAttributes": true,
+          "oldHeight": 43.07534060563461,
+          "otherNativeUntouched": true
+        },
+        "riverWing": {
+          "id": "281580982",
+          "uniqueWallTriangles": 4,
+          "uniqueRoofTriangles": 20,
+          "sharedTrianglesRemoved": 12,
+          "sharedOriginal": 17079,
+          "sharedRetained": 17067,
+          "partial": 0,
+          "untouchedAttributes": true
+        }
+      },
+      "nativeRayChecks": 356,
+      "exactAudit": {
+        "requested": "review-exact",
+        "status": "active",
+        "error": null,
+        "source": {
+          "ok": true,
+          "kind": "proxy",
+          "sourceSHA": "274f9b220fcca94f222e5ca17c3fc0a82b37a6f334d5edc8ae535f831ee52ee9",
+          "logicalGeometrySHA": "71679a273d76b28579a76ca2bfc6210081ef79c0393b024e551892ec0791a4ef",
+          "sourceGate": "exact pinned original or verified texture-only staged proxy, F02B native source surgery complete"
+        },
+        "detail": {
+          "enabled": true,
+          "sourceSHA": "71679a273d76b28579a76ca2bfc6210081ef79c0393b024e551892ec0791a4ef",
+          "sourceMeshes": 22,
+          "sourceTriangles": 184758,
+          "candidateTriangles": 184758,
+          "sourceCells": 698,
+          "sourceRuns": 11604,
+          "dynamicIndexCapacityBytes": 1408572,
+          "lodIndexBytes": 0,
+          "readonlyWorldPointBytes": 0,
+          "nativeAudit": false,
+          "cluster": true,
+          "lodMeshes": [],
+          "skips": [],
+          "uploads": 0,
+          "uploadBytes": 0,
+          "lastUses": [
+            {
+              "name": "measured_upperLandmarks001"
+            },
+            {
+              "name": "measured_upperLandmarks001_1"
+            },
+            {
+              "name": "measured_upperLandmarks001_2"
+            },
+            {
+              "name": "measured_upperLandmarks001_3"
+            },
+            {
+              "name": "measured_upperLandmarks001_5"
+            },
+            {
+              "name": "measured_upperLandmarks001_6"
+            },
+            {
+              "name": "measured_upperLandmarks001_7"
+            },
+            {
+              "name": "measured_upperLandmarks001_10"
+            },
+            {
+              "name": "measured_upperLandmarks001_12"
+            },
+            {
+              "name": "measured_upperLandmarks001_14"
+            },
+            {
+              "name": "measured_upperLandmarks001_20"
+            },
+            {
+              "name": "measured_upperLandmarks001_21"
+            },
+            {
+              "name": "measured_upperLandmarks001_22"
+            },
+            {
+              "name": "measured_upperLandmarks001_95"
+            },
+            {
+              "name": "measured_upperLandmarks001_96"
+            },
+            {
+              "name": "measured_upperLandmarks001_97"
+            },
+            {
+              "name": "measured_upperLandmarks001_98"
+            },
+            {
+              "name": "measured_upperLandmarks001_99"
+            },
+            {
+              "name": "measured_upperLandmarks001_100"
+            },
+            {
+              "name": "measured_upperLandmarks001_101"
+            },
+            {
+              "name": "measured_upperLandmarks001_102"
+            },
+            {
+              "name": "measured_upperLandmarks001_106"
+            }
+          ],
+          "scope": "Exact native full source triangle order for frustum culling; optional qualified index-only distance LOD; unchanged source ray targets and all native vertex buffers, no bank planting."
+        }
+      },
+      "combinedAudit": {
+        "requested": "review-combined",
+        "status": "active",
+        "error": null,
+        "source": {
+          "ok": true,
+          "kind": "proxy",
+          "sourceSHA": "274f9b220fcca94f222e5ca17c3fc0a82b37a6f334d5edc8ae535f831ee52ee9",
+          "logicalGeometrySHA": "71679a273d76b28579a76ca2bfc6210081ef79c0393b024e551892ec0791a4ef",
+          "sourceGate": "exact pinned original or verified texture-only staged proxy, F02B native source surgery complete"
+        },
+        "detail": {
+          "enabled": true,
+          "sourceSHA": "71679a273d76b28579a76ca2bfc6210081ef79c0393b024e551892ec0791a4ef",
+          "sourceMeshes": 22,
+          "sourceTriangles": 184758,
+          "candidateTriangles": 169882,
+          "sourceCells": 698,
+          "sourceRuns": 11604,
+          "dynamicIndexCapacityBytes": 1408572,
+          "lodIndexBytes": 274128,
+          "readonlyWorldPointBytes": 0,
+          "nativeAudit": false,
+          "cluster": true,
+          "lodMeshes": [
+            "measured_upperLandmarks001_98",
+            "measured_upperLandmarks001_106"
+          ],
+          "skips": [],
+          "uploads": 0,
+          "uploadBytes": 0,
+          "lastUses": [
+            {
+              "name": "measured_upperLandmarks001"
+            },
+            {
+              "name": "measured_upperLandmarks001_1"
+            },
+            {
+              "name": "measured_upperLandmarks001_2"
+            },
+            {
+              "name": "measured_upperLandmarks001_3"
+            },
+            {
+              "name": "measured_upperLandmarks001_5"
+            },
+            {
+              "name": "measured_upperLandmarks001_6"
+            },
+            {
+              "name": "measured_upperLandmarks001_7"
+            },
+            {
+              "name": "measured_upperLandmarks001_10"
+            },
+            {
+              "name": "measured_upperLandmarks001_12"
+            },
+            {
+              "name": "measured_upperLandmarks001_14"
+            },
+            {
+              "name": "measured_upperLandmarks001_20"
+            },
+            {
+              "name": "measured_upperLandmarks001_21"
+            },
+            {
+              "name": "measured_upperLandmarks001_22"
+            },
+            {
+              "name": "measured_upperLandmarks001_95"
+            },
+            {
+              "name": "measured_upperLandmarks001_96"
+            },
+            {
+              "name": "measured_upperLandmarks001_97"
+            },
+            {
+              "name": "measured_upperLandmarks001_98"
+            },
+            {
+              "name": "measured_upperLandmarks001_99"
+            },
+            {
+              "name": "measured_upperLandmarks001_100"
+            },
+            {
+              "name": "measured_upperLandmarks001_101"
+            },
+            {
+              "name": "measured_upperLandmarks001_102"
+            },
+            {
+              "name": "measured_upperLandmarks001_106"
+            }
+          ],
+          "scope": "Exact native full source triangle order for frustum culling; optional qualified index-only distance LOD; unchanged source ray targets and all native vertex buffers, no bank planting."
+        }
+      },
+      "sourceGeometryAndMaterialRestored": true,
+      "stagedTextureAndPhaseIdentity": true,
+      "unavailablePatchFallback": true
+    }
+  ],
+  "patchRequests": 2
+}
