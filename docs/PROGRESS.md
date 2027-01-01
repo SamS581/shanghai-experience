@@ -342,3 +342,13 @@ frame. Keep the candidate unselected pending a settled image/report.
 Act2 exterior route research complete: actual mapped public Nine-Turn Bridge
 and Yuyuan Old Street route, 255.08m, with ticketed garden closed at 17:15.
 No Act1/Act2 production replacements before Act3/4 quality gate.
+
+V22 actual scoped full-city cargo-height dusk frame has now completed.
+Verified native all options: 3,672 connector + 1,641 terminal probes zero
+miss, 648 pedestrian floor samples, 120 context probes, F08 14,778 hull
+clearance probes (minimum conservative 29.93m), zero browser/request errors.
+At actual 1.65m eye height and 31.7/82 crossing progress, cargo silhouette
+and live river context visible. Actual 3.70M triangles/770 draw calls; dark
+vessel and CG architecture still far from lifelike. This one scoped no-probe
+view is not final full journey qualification or selected default. Exact
+proof archived separately from unselected compiled candidate.
