@@ -1,3 +1,4 @@
+import {mansion} from './wukang.js'
 import * as T from 'three'
 import {Reflector} from 'three/examples/jsm/objects/Reflector.js'
 import {Water} from 'three/examples/jsm/objects/Water.js'
@@ -75,36 +76,7 @@ for(let side of [-1,1]){
  for(let j=-16;j<97;j+=6)box(0xece1cc,side*7,-.109,j,.1,.01,2.3)
 }
 gate(100);gate(177)
-function bay(x,s,a,bal){
- function at(c,u,y,out,w,h,d){box(c,x+u*Math.cos(a)+out*Math.sin(a),y,s+u*Math.sin(a)-out*Math.cos(a),w,h,d,a)}
- at(0xb8a489,0,5.55,-.4,4.09,3.4,.85)
- at(glass,0,2.1,-2,4.1,4.2,.15)
- at(cream,-1.92,2.2,0,.56,4.4,.91)
- arch(x,s,1.92,2.73,a)
- for(let f=1;f<=7;f++){
- const y=2.15+f*3.48
- if(f>1)at(f===7?cream:brick,0,y,-.55,4.12,3.49,1)
- at(cream,0,y,.01,1.99,2.48,.16);at(glass,0,y,.13,1.79,2.29,.12)
- for(let u of [-.54,0,.54])at(iron,u,y,.22,.055,2.32,.08)
- at(iron,0,y+.53,.22,1.85,.06,.08);at(cream,0,y-1.19,.25,2.13,.14,.4)
- if(f===2||f>2&&f<7&&bal){
- let w=f===2?4.12:2.55
- at(cream,0,y-1.36,.51,w,.22,1.22)
- for(let i=0;i<=12;i++)at(iron,w*(i/12-.5),y-.83,1.08,.035,.94,.04)
- for(let dy of [-.43,-1.18])at(iron,0,y+dy,1.08,w,.07,.07)
- for(let side of [-1,1])at(iron,side*w/2,y-.43,.56,.05,.06,1.04)
- }
- }
- for(let y of [4.78,7.3,24.75,28.27,28.67])at(cream,0,y,.18,4.2,.24,.89)
-}
-// Tangent wings and rounded end of the historic apartment block
-const cx=-13,cs=32,R=6.5
-for(let i=-2;i<=2;i++){let a=i*.60;bay(cx+R*Math.sin(a),cs-R*Math.cos(a),a,i%2===0)}
-for(let side of [-1,1])for(let i=0;i<15;i++){
- const a=side*1.50,u=side*(i+.5)*4
- bay(cx+R*Math.sin(a)+u*Math.cos(a),cs-R*Math.cos(a)+u*Math.sin(a),a,i%3===0)
-}
-box(wood,cx,15,62,11,26,64)
+mansion({box,part,mat,tex,brick,iron,pole})
 for(let i=0;i<14;i++){
  const s=6*i
  box(i%2?0xb7a58d:0x988675,14,7,s,6,14,6)
@@ -125,9 +97,9 @@ const leaves=tex(512,512,g=>{
 const leaf=mat(0xffffff,{map:leaves,side:T.DoubleSide,alphaTest:.47}),plane=new T.PlaneGeometry()
 for(let i=0;i<15;i++){
  let h=8+rand()*12
- box([0x87644a,0xb5a490,0x956857][i%3],-43,h/2,i*9-32,12,h,8.9)
- for(let k=2;k<h;k+=3)for(let j=-1;j<=1;j++)box(glass,-36.95,k,i*9-32+j*2.7,.1,1.8,1.4)
- box(cream,-37,h,i*9-32,.8,.42,9)
+ box([0x87644a,0xb5a490,0x956857][i%3],-50-Math.max(0,i*9-50)*.62,h/2,i*9-32,12,h,8.9)
+ for(let k=2;k<h;k+=3)for(let j=-1;j<=1;j++)box(glass,-43.95-Math.max(0,i*9-50)*.62,k,i*9-32+j*2.7,.1,1.8,1.4)
+ box(cream,-44-Math.max(0,i*9-50)*.62,h,i*9-32,.8,.42,9)
 }
 box(0x95836b,0,9,-23,95,18,6)
 function planeTree(x,s){

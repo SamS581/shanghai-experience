@@ -25,7 +25,7 @@ const dome=new T.Mesh(new T.SphereGeometry(2900,40,20),new T.ShaderMaterial({
 scene.add(dome)
 const palette=[0xffe6bc,0xffbb78,0x596c98,0x34446a,0x101c38].map(c=>new T.Color(c))
 const p={s:0,x:0,boat:0,lift:0}
-let yaw=.29,pitch=.29,guide=false,breeze=false,started=false,t=0,lastInput=0,aim=null,joy=[0,0],drag,shoot=false,unlocked=false
+let yaw=.51,pitch=.342,guide=false,breeze=false,started=false,t=0,lastInput=0,aim=null,joy=[0,0],drag,shoot=false,unlocked=false
 let keys=new Set(),album={},audio=true,cc=true
 try{album=JSON.parse(localStorage.postcards||'{}');unlocked=localStorage.complete==='yes'}catch{}
 for(let i=0;i<5;i++){
