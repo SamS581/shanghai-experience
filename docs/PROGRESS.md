@@ -210,3 +210,9 @@ southern context/people/east frontage candidates underway independently.
 **V15 extracted replay verified.** Exact private compiled archive independently extracted and exercised end-to-end. All 3,672 connector probes and 1,641 terminal probes passed, max terminal floor offset 3.49 mm; all four actual framebuffer images byte-identical to source. Every recorded movement/state/test matched except intentionally expanded terminal probe count. No browser errors, failed or external requests. `Checkpoint-Act34-Roam-V15-Verified.json` in private checkpoint store records proof ZIP and report SHA-256. Root V16 source-pinned waterfront/sky/water integration remains an optional, not-yet-visually-verified candidate.
 
 V16 combined actual startup remains unverified: both 200s and 100s waits for the joined review interface timed out. Retry captured no page errors, failed or external requests. No rendered image or native assertion was reached; do not treat as an aesthetic defect or approval. Added boot-phase tracing to distinguish preview startup, material loading and review exposure on the next attempt. This does not change rendering or movement logic.
+
+V17 staged exact V11 initial animated people, source-informed mapped F03C
+context and V4 ventilation sign tower using opt-in flags on a separate preview
+entry. Source objects and private assets verified; compile succeeded. Root
+startup/visual/native verification is pending, and previous V15 remains
+verified playable. Component-specific evidence is preserved separately.

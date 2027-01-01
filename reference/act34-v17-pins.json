@@ -1,0 +1,64 @@
+{
+  "people": {
+    "commit": "30e463a89448c5e477ca180a9499b880af4b5547",
+    "tree": "d9cde5b877da53856956d312599c9f55fb857e10",
+    "directory": ".slice-components-v11",
+    "blobs": {
+      "heritage-people-v11.js": "88a5b3cf8a6b351a5df8e47e5915927828076799",
+      "heritage-light-v10.js": "8a538f0cf948f0f6a504b277cb68325b9a47d176",
+      "heritage-geometry.js": "83f8699546edc0e649df38a1dee5bc0268fd3b45",
+      "reference/bund-heritage-source.json": "33cd6c99a9c6bd61b2ab65e9ce25510bceffa59b"
+    }
+  },
+  "south": {
+    "commit": "242f5094307f629e32a722d25d16bced608c5a7b",
+    "tree": "a68981cd40297c0b204be70bd498a00fadf04b7b",
+    "directory": ".slice-components-f03c",
+    "blobs": {
+      "southern-context.js": "122cdf4d38de8e52685c0ab2cb4a65c69bcf5f21",
+      "reference/ferry-southern-context.json": "e28cd61c875e00129570e47f4a70c93d341fe7c6"
+    }
+  },
+  "vent": {
+    "commit": "4189f3002342166269e827fae0ec76908ec945d6",
+    "tree": "aec134e8317c2a6aaefcc7a16e882bda0aca0ea4",
+    "directory": ".slice-components-waterfront-v4",
+    "blobs": {
+      "pudong-vent-tower-v4.js": "e4114bb0f8597c0f20387178381250c8ebc9578a"
+    }
+  },
+  "assets": {
+    "heritage-v11-assets/ROCKETBOX-LICENSE.md": {
+      "bytes": 1066,
+      "sha256": "17474e386e0b9e1a700cc3d06b2b0882a2c376d9c6b49c7f8274409b8f8d2352"
+    },
+    "heritage-v11-assets/THIRD_PARTY_NOTICES.md": {
+      "bytes": 1323,
+      "sha256": "8f94ab609a0e609933d229a0ecd4a7a45454bc2856f50d3e5173504935beab5d"
+    },
+    "heritage-v11-assets/avatar-manifest.json": {
+      "bytes": 12250,
+      "sha256": "9b103914246c711965739221bdb90bf0570d86901034f5fd289e8b51fbfb5212"
+    },
+    "heritage-v11-assets/emma_casual.glb": {
+      "bytes": 3473100,
+      "sha256": "919fb4468e3fdecf7b5fbd45cdff289e50d7ff8223c8433562090e066a77e3e8"
+    },
+    "heritage-v11-assets/ethan_casual.glb": {
+      "bytes": 3180928,
+      "sha256": "294bb3ffd472a580333bd64e2f78b2a68071593eb2b9204c6a58979067a5eb5c"
+    },
+    "heritage-v11-assets/kenji_formal.glb": {
+      "bytes": 2971616,
+      "sha256": "31de4df0c6c1635e074c49f6c4bd485ce6185cc4214f82d0f01708b8f93ac4a9"
+    },
+    "heritage-v11-assets/mei_casual.glb": {
+      "bytes": 3947264,
+      "sha256": "c30339ccb9acb7473c34a4a49017f6ff49424a1735bc531294dfc459cf4c0406"
+    },
+    "private-assets/pudong-vent-sign-mask-v4.png": {
+      "bytes": 44648,
+      "sha256": "68840ad1b5ec2be59492849a3162da08991347bff481983bfcb20764a4e7e0ef"
+    }
+  }
+}

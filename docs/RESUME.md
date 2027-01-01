@@ -103,3 +103,7 @@ source object identities, restores only private runtime assets and source
 components, and refuses to replace conflicting existing asset bytes. Then
 restore the V16 object-space atlas from its separately verified private
 manifest and run `python tools/restore_act34_v16_components.py` for V16.
+For V17 opt-in integration also restore the initial (verified, not refinement)
+V11 overlay and V4 sign mask from private manifests, fetch component pins in
+`reference/act34-v17-pins.json`, and run `python tools/restore_act34_v17_components.py`.
+See `docs/ACT34-ROAM-V17.md` for precise feature flags and scope.
