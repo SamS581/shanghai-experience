@@ -45,3 +45,22 @@ diagnostic: bundle act34-roam-v13-overlap.js similarly, run
 `python tools/audit_act34_connector_overlap.py --out private-review/v13-overlap`.
 Full candidate test: `python tools/verify_act34_v13_connector.py --out private-review/v13-connector`.
 This optional connector never changes V11/V12 default route.
+
+## Root actual connector traversal verified
+The full runtime candidate passed the native audit above and guided
+walk from the existing root endpoint into F03, along the entire
+611.619m connector, and into the native western terminal. The
+logical-time test used actual 0.05s substeps and ray support; no
+coordinate fold or teleport beyond the ≤0.055m center seam guard.
+Actual renders at 0, 175.5, 310.5, 526.5, and 612.83m total
+traversal. Arrival at F02 west arc 1.215m with original 95-degree
+independent camera heading, zero blocked moves, and all console,
+failed/external requests empty. The connector is now a source-joined
+walkable candidate, not an actual surveyed curb grade. Reverse
+connector-to-root centerline supported in code; reverse transfer
+from F02 is not yet verified and is not claimed complete.
+Private actual proof ZIP `Shanghai-Act34-Roam-V13-proof.zip`;
+compiled runtime `Shanghai-Act34-Roam-V13.zip`. Reproduce
+`python tools/pack_act34_roam_v13.py Shanghai-Act34-Roam-V13.zip`
+after restoring pinned files and building. The new scenery remains
+CG; keep V12's light/material candidate separately available.

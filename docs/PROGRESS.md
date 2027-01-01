@@ -159,3 +159,11 @@ to F02. Root actual traversal proof in progress. V13 remains a distinct
 candidate built on V11, preserving separately verified V12 material
 improvements for future integration. The F04 contemporary electric
 vessel is independently verified and lower-side berth work remains.
+
+V13 actual source-connected walk test completed from existing root
+endpoint over all 611.619m, through the geographic seam and into the
+western ferry terminal, with zero blocked moves, console, failed or
+external requests; 95° gaze unchanged. The new route is technically
+connected but color, people, detailed architecture and real ferry
+boarding still need work. Exact package and proofs in private manifest
+`Checkpoint-Act34-Roam-V13.json`.
