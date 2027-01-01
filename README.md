@@ -16,4 +16,4 @@ Install Python Playwright, set CHROME to a Chromium executable, and run `python 
 
 [Checkpoint 02 · Wukang corner](docs/REVIEW-02.md) · [Reference notes](docs/WUKANG.md)
 
-[Checkpoint 03 · in progress](docs/REVIEW-03.md) · Latest verified standalone build is checkpoint 02.
+[Checkpoint 03 · browser verification](docs/REVIEW-03.md) · Latest verified standalone build is checkpoint 03.

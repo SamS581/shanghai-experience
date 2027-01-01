@@ -1,6 +1,12 @@
-# Checkpoint 03 · progress record · 2027-01-01
+# Checkpoint 03 · verified prototype · 2027-01-01
 
-Current implementation 35b5496. Last verified standalone release is 02. Do not label 03 as playable until browser checks have been completed. The local executor disconnected after the material pass. Rehydrate from GitHub before editing, as the cloud scratch copy may be missing later commits.
+Release source 8fe3c9ae3fc078b522be960965db1c575314cec4. The recovered workspace matched all 35 tracked blobs. [GitHub runner](https://github.com/SamS581/shanghai-experience/actions/runs/53108438062) and local SwiftShader runs both completed. All 14 Node tests passed. The manual browser harness advanced fixed 50 ms steps for the offline start, drift, postcard, ferry, elevator and unlock checks. The browser loaded all 17 camera presets without an exception. The two environments produced different HTML checksums, so source and test results are confirmed but byte-for-byte reproduction across systems remains open.
+
+The local Drive copy Shanghai-Dusk-to-Neon-03.html is 2,713,733 bytes with SHA-256 4ce8960a0172a4a2d8fcf895b75abf3b872feb7359c243de33eaabe2d7744448. The Drive file Shanghai-03-Storefronts.jpg compares two matched camera views with 02 on the left and 03 on the right. No hardware FPS claim.
+
+## Final visual checks
+
+The finished opening view reported 191 draws and 764,636 triangles. Across 17 captures the largest counts were 200 draws and 801,284 triangles. Glass, bilingual signs, balconies and recessed shops read at eye level. Patio furniture still lacks contact shadows, lighting is uniform, repeated stock needs variation and distant shop interiors appear empty. The pond horizon, storefront canyon and Pudong skyline remain visibly simplified. Live speech quality, GPU frame time and phone controls are unverified.
 
 ## Rendered phase
 
@@ -19,13 +25,10 @@ The roughly 2.6 MB JavaScript bundle is below the 12 MiB initial target. Confirm
 
 The street contains 19 ground-floor bays with 8 detailed interiors, layered glazing, canvas shades, bilingual signboards and tables outside. Names are invented. For visual context see the [corner sources](WUKANG.md). No street photos are distributed.
 
-Independent JavaScript tests exercised mesh inputs, shallow-angle clearance and display depth. A renderer stub exercised material and geometry callbacks. No screenshots of the new shops have been verified. In particular inspect reversed lettering, light leaks, alpha sorting, contacts, transitions between detailed and distant interiors and the right cycle lane. Confirm bilingual glyphs with and without local CJK fonts.
+Independent JavaScript tests exercised mesh inputs, shallow-angle clearance and display depth. A renderer stub exercised material and geometry callbacks. The final captures show the right cycle lane clear and signs facing the camera. Confirm bilingual glyphs with and without local CJK fonts.
 
 The narration now tests the gaze direction and proximity, with a fixation period, pause grace period and separate speech completion callbacks. This is directional matching, with no geometry occlusion raycast. Ferry cues wait until the boat has moved 120 m. V8 simulations with both initial and landmark-facing headings yielded caption times of 17.10, 18.35, 17.90, 18.35 and 17.15 seconds at a 50 ms timestep. Live speech timing and pauses need a real voice and browser check.
 
-## Resume sequence
+## Next work
 
-1. Read the remote main branch and restore any missing files from that revision. Check the texture manifest, use npm ci and npm test, then npm run build and python pack.py.
-2. Run python smoke.py, python verify.py --corner, python verify.py --shops and python verify.py. Compare against Drive checkpoint 02. Check speech in an ordinary browser outside review mode.
-3. Save a versioned HTML release and actual browser captures to Shanghai Experience after validation. Keep checkpoint 02 intact.
-4. Continue with grounded contact shading, positional audio and artifact-free street transitions. For the Era Lens, [1930 Shanghai panorama](https://commons.wikimedia.org/wiki/File:1930_Shanghai.jpg) is a candidate only. Check the original file and provenance and identify stable facade correspondences before integrating it.
+Improve grounded contact shading, positional audio and artifact-free street transitions. For the Era Lens, [1930 Shanghai panorama](https://commons.wikimedia.org/wiki/File:1930_Shanghai.jpg) is a candidate only. Check the original file and provenance and identify stable facade correspondences before integrating it.
