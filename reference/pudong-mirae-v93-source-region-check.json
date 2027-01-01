@@ -1,0 +1,57 @@
+{
+  "source": "same conditional source camera; no independent metric",
+  "pixels": 1754,
+  "maskPolygon": [
+    [
+      981,
+      421
+    ],
+    [
+      1023,
+      416
+    ],
+    [
+      1023,
+      451
+    ],
+    [
+      1007,
+      456
+    ],
+    [
+      988,
+      466
+    ],
+    [
+      981,
+      466
+    ]
+  ],
+  "baselineMAE": 0.03432900336113161,
+  "baselineMedianRGB": [
+    74.0,
+    97.0,
+    107.0
+  ],
+  "v92MAE": 0.1327743868356921,
+  "v92MedianRGB": [
+    99.0,
+    114.0,
+    129.0
+  ],
+  "v93MAE": 0.12478219718141913,
+  "v93MedianRGB": [
+    100.0,
+    114.0,
+    123.0
+  ],
+  "sourceMedianRGB": [
+    72.0,
+    86.0,
+    100.0
+  ],
+  "relativeChangeVsV92": -0.06019376059452852,
+  "relativeChangeVsBaseline": 2.6348913444630178,
+  "duskChangedPixelRatio8VsBaseline": 0.046675,
+  "nightChangedPixelRatio8VsBaseline": 0.07178
+}
