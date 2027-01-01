@@ -4,7 +4,7 @@ Actual full frame only when no visibility scope is used."""
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 import argparse, threading,http.server,json,base64,time,os
-ap=argparse.ArgumentParser();ap.add_argument('--out',type=Path,required=True);ap.add_argument('--scope',choices=['all','west','east'],default='all');ap.add_argument('--native-only',action='store_true');ap.add_argument('--one',action='store_true');a=ap.parse_args();a.out.mkdir(parents=True,exist_ok=True)
+ap=argparse.ArgumentParser();ap.add_argument('--out',type=Path,required=True);ap.add_argument('--scope',choices=['all','west','east'],default='all');ap.add_argument('--native-only',action='store_true');ap.add_argument('--one',action='store_true');ap.add_argument('--planting-chunks',action='store_true');a=ap.parse_args();a.out.mkdir(parents=True,exist_ok=True)
 transfers=[]
 class Quiet(http.server.SimpleHTTPRequestHandler):
  def log_message(self,*args):pass
@@ -48,6 +48,12 @@ try:
      out['visibility']=p.evaluate("""()=>{const R=pudongReview;const names=['heritage-geometry','heritage-ground-prototype','source-bounded near-field physical plants','source-informed central axis lighting row','mapped-edge provisional river rail','infinite world-direction sky background','wet-ground-actual-mirrored-view'];return R.scene.children.map(o=>{const keep=o.isLight||names.includes(o.name)||(o.isMesh&&o.material?.uniforms?.pureSkyTexture);if(!keep)o.visible=false;return {name:o.name,keep:!!keep};});}""")
     out['rangeTrial']=p.evaluate('''async ()=>{const {installStaticRangeCull}=await import('/dist/act34-static-range-cull.js');const R=pudongReview;const allowed=['heritage-geometry','heritage-ground-prototype','mapped-edge provisional river rail'];const roots=R.scene.children.filter(x=>allowed.includes(x.name));if(roots.length!==3)throw Error('Exact static range group set unavailable: '+roots.map(x=>x.name));window.staticRangeCull=installStaticRangeCull(R.renderer,roots,{enabled:true,blockTriangles:1024,minTriangles:8192});return window.staticRangeCull.audit();}''')
     assert out['rangeTrial']['sourceMeshes']>0
+    if a.planting_chunks:
+     out['plantingTrial']=p.evaluate('''async ()=>{const {createExactBankPlantingChunks}=await import('/dist/act34-bank-planting-chunks.js');const R=pudongReview;const group=R.scene.getObjectByName('Prior-bank planting appearance trial');if(!group)throw Error('Prior-bank group unavailable');window.bankPlantingChunks=createExactBankPlantingChunks(group,{treesPerChunk:12,enabled:true});return bankPlantingChunks.audit();}''')
+     assert out['plantingTrial']['sourceTriangles']==737104 and out['plantingTrial']['chunkCount']==24
+     # All native route support remains backed by original scene geometry.
+     assert not p.evaluate('act34Review.auditConnectorNative().failed')
+     assert not p.evaluate('act34Review.auditTerminalIntegration().failed')
     for station,mode in ([('nanjingMid','dusk')] if a.one else [('nanjingMid','dusk'),('nanjingStart','dusk'),('nanjingMid','day')]):
      p.evaluate('staticRangeCull.reset()')
      p.evaluate('''async ()=>{const {installSubmissionProfile}=await import('/tools/act34-submission-profile.js');const R=pudongReview;window.submissionProfile=installSubmissionProfile(R.renderer,R.scene,R.camera);}''')
