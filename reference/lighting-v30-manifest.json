@@ -1,0 +1,113 @@
+{
+  "modes": {
+    "day": {
+      "source": "shanghai_riverside",
+      "sourceSHA256": "552670274e9bca21ab1da1d19c77d657a5b049c705da6a4c8530f78e7c741e85",
+      "sourceDimensions": [
+        1024,
+        512
+      ],
+      "skyHexBaseline": "c8dfff",
+      "originalHemiIntensity": 2.34,
+      "replacedFraction": 0.45,
+      "targetIrradianceLuma": 0.5063890539705102,
+      "derivedIrradianceLuma": 0.5042674488315437,
+      "RGBEQuantizationMaximum": 0.015410184860229492,
+      "rotationPixels": -131,
+      "anchor": "peak",
+      "sunCoreRemovedPixels": 173,
+      "preScaleMeanRadiance": 0.4314724981834483,
+      "capRelativeMean": 24,
+      "radianceScalar": 0.3332565262424492,
+      "outputRange": [
+        0.00433349609375,
+        3.859375
+      ],
+      "file": "day-relative.hdr",
+      "bytes": 529457,
+      "sha256": "3a55c5e28b2f9f2964769285d3e3ceede03dd5a7c29df97da8bc4f2503f8c707"
+    },
+    "dusk": {
+      "source": "V21 source-conditioned CC0 sky",
+      "sourceSHA256": "58d0e446a416f9d2a2f28f6485970f565748e49607816d71636b0fcabf64cfd4",
+      "sourceDimensions": [
+        512,
+        256
+      ],
+      "skyHexBaseline": "c0d4e4",
+      "originalHemiIntensity": 0.95,
+      "replacedFraction": 0.45,
+      "targetIrradianceLuma": 0.18409100578384652,
+      "derivedIrradianceLuma": 0.18337071571820504,
+      "RGBEQuantizationMaximum": 0.0019237995147705078,
+      "rotationPixels": 0,
+      "anchor": "aligned",
+      "sunCoreRemovedPixels": 0,
+      "preScaleMeanRadiance": 0.3683838247843037,
+      "capRelativeMean": 24,
+      "radianceScalar": 0.13886435800224428,
+      "outputRange": [
+        0.002410888671875,
+        0.4453125
+      ],
+      "file": "dusk-relative.hdr",
+      "bytes": 529457,
+      "sha256": "fa77b65318f6a6ddbe542f03ebceb523be0e78ccf1a30ca971e50eabef0b119a"
+    },
+    "night": {
+      "source": "shanghai_bund",
+      "sourceSHA256": "77276a6b67cbf09611efc46e55871eead34e1fc6fa107db412207b91cf74697e",
+      "sourceDimensions": [
+        1024,
+        512
+      ],
+      "skyHexBaseline": "c8dfff",
+      "originalHemiIntensity": 0.3588,
+      "replacedFraction": 0.3,
+      "targetIrradianceLuma": 0.05176421440587439,
+      "derivedIrradianceLuma": 0.05150464467837616,
+      "RGBEQuantizationMaximum": 0.030759811401367188,
+      "rotationPixels": 402,
+      "anchor": "pearl_x602",
+      "sunCoreRemovedPixels": 0,
+      "preScaleMeanRadiance": 0.7930435494739274,
+      "capRelativeMean": 24,
+      "radianceScalar": 0.042654351164908344,
+      "outputRange": [
+        0.0,
+        5.875
+      ],
+      "file": "night-relative.hdr",
+      "bytes": 529457,
+      "sha256": "ef9da45984d422613e0f532ee1c3b46552279386816295d5a2aa66b2c0664075"
+    },
+    "overcast": {
+      "source": "castel_st_angelo_roof",
+      "sourceSHA256": "6bf03efc17702ef636cca6debac18086f22978b1204a4563b72e8b32287f576f",
+      "sourceDimensions": [
+        1024,
+        512
+      ],
+      "skyHexBaseline": "c8dfff",
+      "originalHemiIntensity": 2.34,
+      "replacedFraction": 0.45,
+      "targetIrradianceLuma": 0.5063890539705102,
+      "derivedIrradianceLuma": 0.5048759613999236,
+      "RGBEQuantizationMaximum": 0.003904104232788086,
+      "rotationPixels": 0,
+      "anchor": "unaligned_analogy",
+      "sunCoreRemovedPixels": 0,
+      "preScaleMeanRadiance": 0.6107093249726304,
+      "capRelativeMean": 24,
+      "radianceScalar": 0.23263792034514502,
+      "outputRange": [
+        0.0009765625,
+        0.7578125
+      ],
+      "file": "overcast-relative.hdr",
+      "bytes": 529457,
+      "sha256": "aa23a58ef59a7ba8eef06237e11ae4564b67536794e2e191deebc7c4f566c153"
+    }
+  },
+  "license": "CC0 Poly Haven; V21 relative sky is earlier CC0 derivative conditioned by numeric sky colors. Not radiometric calibration or current exact weather. Environment only; never use HDR panorama as the backdrop."
+}
