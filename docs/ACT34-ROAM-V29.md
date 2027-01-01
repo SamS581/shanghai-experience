@@ -57,3 +57,17 @@ For sky-only actual proof bundle the sky-observed-v29-review entry likewise,
 then `python tools/verify_observed_bluehour_v29.py --out private-review/v29-sky/actual`.
 Preserve actual source references, compiled runtime, 19 renders, comparison,
 and checksummed manifests in owner-private Shanghai Experience Drive.
+
+## Actual joined river-edge diagnostic
+
+Four actual root V28/V29 native 1.65m frames, two translated positions at
+bearings 65° and 240°, elevations 16° and 20°, with both city banks and
+actors excluded identically. 232,517 submitted tris / 49 draw calls
+every frame, 3,672 connector + 1,641 terminal native probes unchanged,
+no browser errors, failed or external requests. The clear dusk sky now
+also reflects in the actual native river; the east sky is convincing as
+an appearance study, but the extrapolated low western sky is excessively
+yellow/bright and its reflected spill is unrealistic. Do not select
+V29 as global/default. Next limit extrapolation using independently
+observed low sky color bounds by bearing and test the actual skyline
+in both directions. Keep previous overcast and V15 stable fallback.

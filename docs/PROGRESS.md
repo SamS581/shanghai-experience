@@ -426,3 +426,8 @@ Optional clear weather only; actual combined city check pending.
 The stronger optional three-tree V15b and dusk spectral water F10 V2
 are separately verified, not promoted. V9.2 Mirae remains rejected
 because its actual materials became washed out.
+V29 actual four scoped root sky/river views pass native route and render
+checks, with a much richer east blue-to-pink gradient and reflected
+colors. Low western horizon near inferred sky boundary is too yellow
+and bright; keep clear sky study optional and refine the source-supported
+low-elevation boundary before full-city visual selection.
