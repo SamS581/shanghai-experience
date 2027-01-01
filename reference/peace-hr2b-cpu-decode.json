@@ -1,0 +1,34 @@
+{
+  "color": {
+    "maeRGB": 3.0508689880371094,
+    "p95AbsRGB": 8.0,
+    "extractionFlipNeeded": true,
+    "decodedMeanChannels": [
+      169.85533905029297,
+      161.28539276123047,
+      144.67064666748047
+    ]
+  },
+  "normal": {
+    "maeRGB": 0.005026499430338542,
+    "p95AbsRGB": 0.0,
+    "extractionFlipNeeded": true,
+    "decodedMeanChannels": [
+      127.86005401611328,
+      127.68543243408203,
+      255.0
+    ],
+    "meanAngleErrorDeg": 0.006465402880919178,
+    "p95AngleErrorDeg": 8.537736462515939e-07
+  },
+  "roughness": {
+    "maeRGB": 0.1274083455403646,
+    "p95AbsRGB": 1.0,
+    "extractionFlipNeeded": true,
+    "decodedMeanChannels": [
+      190.99507904052734,
+      190.99461364746094,
+      190.99507904052734
+    ]
+  }
+}
