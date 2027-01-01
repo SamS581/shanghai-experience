@@ -561,3 +561,12 @@ smoked transom and independently typeset source Omega names on known bays,
 brass case architecture and original generic watch display. No copied
 campaign/art or invented brands. Native exact 1,177,527 outside triangles
 and ten actual recess rays pass; visual proof pending.
+V42 combined native PC1 source sweep (3 base arches +15 upper openings),
+exact unsupported shadow core correction (50 merged vertices/22 faces,
+existing exterior preserved), V41 retail and V40 lamp candidates.
+Native six tests pass; source agent ten actual matched views fully
+remove black corner mass. Root complete actual visual proof underway;
+main unchanged. 
+
+### Full owner-roadmap review and production gate
+Reviewed the complete engineering analysis, including the six structural ceilings, phased implementation, governance and decision alternatives. See ROADMAP-IMPLEMENTATION-AUDIT.md. The V39 full-scene report fails the original 1M triangle/250 draw/12 MiB cold delivery targets. New fail-closed gate tested against the actual report and four automated unit cases. Next work prioritizes staged skyline, region/collision-aware streaming and source-preserving LOD rather than expanding the geometry load. V42 bounded PC1 correction is separate from release selection.

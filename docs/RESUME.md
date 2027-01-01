@@ -219,3 +219,11 @@ palace-retail-v41.js, reference/palace-retail-v41-glyphs.json generated
 via OFL tools/palace-retail-v41-glyphs.py. Enable `retail=v41` atop
 hotel=hr2b&palace=v39&upper=hr3; `lightrow=v40` optional. 
 Run node --test palace-retail-v41.test.mjs and actual V41 verification.
+V42 source uses exact PC1 helper palace-corner-pc1.js (blob faa15aef...)
+and reference/palace-corner-pc1.json (blob f66866d...), combined V41
+factory plus `corner=pc1`; exact core fix at native Palace audited grade
+before root support queries. V41 exact 209 assets and prior V40 flags.
+Run node --test palace-corner-v42.test.mjs (writes private-review/v42-native).
+Build V42 ESM, pack V42, actual tools/verify_act34_v42_joined.py.
+
+At the full-roadmap review, before promoting any Act34 full-scene candidate, run `python tools/test_act34_release_budget.py` and `python tools/check_act34_release_budget.py <actual-full-report.json>`. A nonzero gate is expected for V39 and is not a test crash; no release promotion. See ROADMAP-IMPLEMENTATION-AUDIT.md for prioritized next work. Actual full-report verification must run with scope all; preserve prior exact checkpoints.
