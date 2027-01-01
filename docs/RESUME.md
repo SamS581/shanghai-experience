@@ -282,3 +282,12 @@ V44/45/46 incremental files and staged skyline pins passed, 39 source commit
 objects restored via existing pins, V46 reconstructed bundle byte-for-byte
 identical (SHA256 c281901b03997dbf9c2f70f5db517306431c0866c03eb3e834dc3d12cad8d25a),
 nine native tests passed. No runtime code change, no new heavy archive.
+
+### V48b and V49 calibration continuation
+Use the V46 restore above plus this branch and the private V47 incremental
+for the reference frame. Follow ACT34-V48-SURFACE-STREAM.md. The complete
+V48b ZIP is independent of the source restoration for local playback.
+Run browser proofs serially on this CPU builder. Two overlapping browser
+runs crashed during compilation. The subsequent single-browser series
+completed. The V49 review compares the corrected mirror and optional leaf
+LOD separately, then restores. Keep V47 available as control.

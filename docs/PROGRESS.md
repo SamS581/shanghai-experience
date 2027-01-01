@@ -638,3 +638,9 @@ and N8AO candidate gives only a modest cooler/contact change; no promotion.
 The facade/ground/context quality gap remains. V46 cloud reset recovery
 verified every artifact and exact source recompile (see RESUME). No visual
 quality claim based on recovery.
+
+2027-01-01 · V48b/V49, isolated from the V47 calibration branch.
+100/100 Node tests and four release-gate tests passed. V48b restored all
+originals with exact single-view parity. Encoded cold 10.52 MiB, decoded
+15.63 MiB. V49 corrected a self-reflection cutoff and tested distant leaf
+costs. See ACT34-V48-SURFACE-STREAM.md. No release approval.

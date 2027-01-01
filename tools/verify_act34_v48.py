@@ -7,6 +7,7 @@ import numpy as np
 ap=argparse.ArgumentParser()
 ap.add_argument('--out',type=Path,required=True)
 ap.add_argument('--reference',type=Path)
+ap.add_argument('--optics',action='store_true')
 ap.add_argument('--boot-only',action='store_true')
 a=ap.parse_args()
 a.out.mkdir(parents=True,exist_ok=True)
@@ -66,6 +67,16 @@ try:
   if not a.boot_only:
    render('exact')
    if a.reference:assert r['frames'][-1]['changed']==0
+  if a.optics:
+   assert a.reference and not a.boot_only
+   for name,k,args in [('nanjing-reflection-clip-v49','clip',"R.scene,R.scene.getObjectByName('wet-ground-actual-mirrored-view')"),('bank-leaf-lod-v49','lod',"R.renderer,R.scene.getObjectByName('Prior-bank planting appearance trial')")]:
+    module=Path(name+'.js').read_text().replace('export function','function')
+    p.evaluate('()=>{const R=pudongReview;window.'+k+'=('+module+')('+args+');}')
+   for key in ['clip','lod','restored']:
+    p.evaluate('k=>{clip.setEnabled(k!=="restored");lod.setEnabled(k==="lod")}',key)
+    render(key)
+    r['frames'][-1]['audit']=p.evaluate('()=>[clip.audit(),lod.audit()]')
+   assert not r['frames'][-1]['changed']
   assert not r['errors'] and not r['failed'] and not r['external'] and r['cold']<=12*1024**2
   b.close()
 finally:
