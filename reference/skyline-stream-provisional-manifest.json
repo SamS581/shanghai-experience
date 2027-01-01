@@ -829,7 +829,7 @@
         "3479bb525e9b96057b163e8552bf326b521e3b2c2b977369f84fe01ea5600378"
       ],
       "status": "actual emitted module closure only; initial visible scene still gated",
-      "bundleContentSha256": "00d155a590b5a93deda33d7167b69189bb740690da9c4dc63a541d6e9e1606d2"
+      "bundleContentSha256": "a2d50a9f9ae1688555fcc2d9b9655b35755c43806b506ffccfb16584e3f56039"
     },
     {
       "id": "skyline-2048-trial",
@@ -861,7 +861,7 @@
         "274f9b220fcca94f222e5ca17c3fc0a82b37a6f334d5edc8ae535f831ee52ee9"
       ],
       "status": "native exact, visual proof pending",
-      "bundleContentSha256": "9c2bb8a873c95712b62abeffa6f461d125390665beaa4206d147d200f96614e7"
+      "bundleContentSha256": "e7a03766f2fb358242a38de1d7f3ded7a00f4a12c479fdd714367935de3cf0b2"
     },
     {
       "id": "skyline-3072-trial",
@@ -893,7 +893,7 @@
         "27eaf6625986b4290eb83d7377e15df38140be5b0bbbc9acd8c71ba992f71d3d"
       ],
       "status": "alternative native exact, visual proof pending; never acquire both alternatives",
-      "bundleContentSha256": "af1453d88f47197d0cffe790e28a40ca3c11b1ae30c7db291d620c6b9db16780"
+      "bundleContentSha256": "6e702bc1b89f5b2f5895c05ae33a0131cdda75c82cc86de3f7895b55aa84f267"
     },
     {
       "id": "west-current-full",
@@ -971,12 +971,17 @@
         "71c3cde6f6d2997c2ac5b3d1c72f69a4041c955195f3c301e194bf13210b3dbe"
       ],
       "status": "current all near-west asset group, not first-packet budget",
-      "bundleContentSha256": "647bcb72f07c10a8363b5ce190ab2e496e87cc8b81743fa0a68940a2dffdf538"
+      "bundleContentSha256": "051451b394f5a3e79c85d2df531a9e3cb8db3c2200d7d581d72b06984dfd823b",
+      "requiresOneOf": [
+        "skyline-2048-trial",
+        "skyline-3072-trial"
+      ]
     },
     {
       "id": "ferry-context",
       "depends": [
-        "shell"
+        "shell",
+        "west-current-full"
       ],
       "assets": [
         "87d03eb3d5e51abf21d70467af51bdaf29cad4a137b22c34149ec2e789d63895",
@@ -1004,7 +1009,11 @@
         "f1286970d5f6a7a6df594eba4198c6854b08da42779e43e74a29198bcc78cc89"
       ],
       "status": "deferred until exact F03/reference overlap and deck readiness",
-      "bundleContentSha256": "51dbfdcf59a3b8ee3860813657d0ef9314b23d3dc215a88dadcd675b7193e0e4"
+      "bundleContentSha256": "143139cb58e5703494ace12429ad74ab8ec54370922af614d6e9df4d52fdfef2",
+      "requiresOneOf": [
+        "skyline-2048-trial",
+        "skyline-3072-trial"
+      ]
     },
     {
       "id": "full-atlas-upgrade",
@@ -1015,7 +1024,11 @@
         "a3c29347970faf48d121c514bfab4d743d3d829bb1169a1a5a29db8d1e2651d2"
       ],
       "status": "requires active exactly one skyline proxy, not duplicate geometry",
-      "bundleContentSha256": "7153e119e78a36885e56f52bf3ee22b2ca8bb34755e83d129775beef843c8282"
+      "bundleContentSha256": "b865d3e4534b361a3df69cd45fb54e402dc1ec17f11ffed5a2d35cc8b7223ba8",
+      "requiresOneOf": [
+        "skyline-2048-trial",
+        "skyline-3072-trial"
+      ]
     },
     {
       "id": "people-code",
@@ -1029,7 +1042,7 @@
         "999b23f348017eae9252f841d75ecec81b8ec767c9340ee0374447d188342300"
       ],
       "status": "actor GLB weights not included in observed V35 cold; independently prefetch selected models later",
-      "bundleContentSha256": "37e6ff94d54080e7bff3df050f549e00f61c5346ea8be7fbe5abe6aa1ce13eb8"
+      "bundleContentSha256": "e2fc746c72aadcd3d294486c5a2621222e5e71c20d976f22d77f57befc0bd319"
     }
   ],
   "scenarios": {
@@ -1069,5 +1082,12 @@
       "uniqueHashes": 93
     }
   },
-  "limits": "ESM closures use actual emitted code; Brotli bytes measured per code file but HTTP compression unverified. Asset groups measured V35 and proxy exact native bytes. Actual root adapter must keep exactly one skyline, west/current previous visible until replacement, no blank skyline, and true Nanjing spatial first-cell asset trim. Actor model files excluded from this V35 observed scenario."
+  "limits": "ESM closures use actual emitted code; Brotli bytes measured per code file but HTTP compression unverified. Asset groups measured V35 and proxy exact native bytes. Actual root adapter must keep exactly one skyline, west/current previous visible until replacement, no blank skyline, and true Nanjing spatial first-cell asset trim. Actor model files excluded from this V35 observed scenario.",
+  "exclusiveGroups": [
+    [
+      "skyline-2048-trial",
+      "skyline-3072-trial"
+    ]
+  ],
+  "bundleDigestFields": "compact JSON {id,depends sorted,requiresOneOf sorted,assets sorted}"
 }
