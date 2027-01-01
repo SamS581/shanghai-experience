@@ -194,3 +194,9 @@ and exact source from reference/act34-v36-hr2b-pins.json, add to V35 runtime,
 bundle ESM act34-roam-v36.js; tools/pack_act34_roam_v36.py verifies all
 material files. `hotel=hr2b` shared root IBL, `hr2codec=png` fallback
 comparison, `hotel=hn1` previous. Actual root proof pending. 
+V37 optional Palace candidate extends V36, source scripts
+tools/make_palace_grain_v37.py and tools/palace-v37-glyphs.py, exact grain
+pins reference/palace-v37-grain-pins.json, source data docs/PALACE-V37.md.
+Build ESM act34-roam-v37.js; node --test palace-v37.test.mjs; use
+tools/verify_act34_v37_joined.py for actual. Full scene or explicit scope.
+No source landmark image is embedded.

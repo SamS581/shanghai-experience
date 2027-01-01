@@ -1,0 +1,40 @@
+{
+  "source": "existing Poly Haven CC0 red_brick material maps, red_brick_color.webp / normal / roughness",
+  "sourceMetricExtentM": [
+    1.6,
+    1.6
+  ],
+  "cropXYWH": [
+    320,
+    64,
+    96,
+    26
+  ],
+  "visualGrainPeriodM": [
+    0.30000000000000004,
+    0.08125
+  ],
+  "sources": {
+    "private-assets/heritage-v7/texture/red_brick_color.webp": "57b463fe1bf7c706e372773a7b7bf3e1fb2195c7760611dd413f8fe813ed91c0",
+    "private-assets/heritage-v7/texture/red_brick_normal.webp": "14bc89388fb7ea7a04b02930c3c7b35275c494db1691d6e89758b2070d8b7082",
+    "private-assets/heritage-v7/texture/red_brick_roughness.webp": "9962d04366edbfe64559d3498490a48bc5b3cbd98fd82ceabb957529d50cb8a7"
+  },
+  "files": {
+    "palace-v37-assets/clay.webp": {
+      "bytes": 11370,
+      "sha256": "eaf42ef5990952af6bfc481db48f68969f39a8a7056353c6cdb856d8f48cbf2f"
+    },
+    "palace-v37-assets/cream.webp": {
+      "bytes": 3520,
+      "sha256": "a38f9f27a7415cceb3e684357c961d1974128a95a18c6033a986f8ada75ffa6c"
+    },
+    "palace-v37-assets/normal.webp": {
+      "bytes": 16730,
+      "sha256": "e12c4c8535ae35047224e1df1a3b743b74fd77bce26c45a6dfb911f0264bc7be"
+    },
+    "palace-v37-assets/roughness.webp": {
+      "bytes": 362,
+      "sha256": "00ced5e6ccd4ce20f7a2b63be93e3ea8e34cca0a5aab65a1d3f66da6d042c701"
+    }
+  }
+}

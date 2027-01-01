@@ -520,3 +520,11 @@ multipass triangles/835–952 calls, actual 35.8MB HTTP declared. Real
 improvement in lower Peace front but full scene remains visibly synthetic.
 Next targeted physically coherent Palace cream tile/red clay bay returns,
 restored upward cornice wash and source directional glaze reflection.
+V37 candidate source study N11/N12/N14 actual close and dusk, identified
+fine white tiles, red molded projecting bays and strong warm cornice
+lighting; 24 source-supported lower-profile returns with all outside
+geometry 1,092,048 triangles exactly unchanged, 24 native opening rays
+recessed -0.50250m; source-sized tile analog and raised roof Chinese.
+Independently calibrated daylight material and warm band brightness,
+using existing source HDR PMREM only on dated glazing; root actual proof
+pending; source analogs do not claim camera-derived albedo or photometry.
