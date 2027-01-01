@@ -1,0 +1,14 @@
+{
+  "schema":1,"base":"07f1fe53596224ab9474fe8764dd0ea7aa723ad1",
+  "scope":"177998986 edge4, south facade from above lower frieze only; east crown and existing footprint retained",
+  "sources":[
+    {"url":"https://m.thepaper.cn/baijiahao_26000920","role":"Shanghai design restoration account; explicitly distinguishes older facade and newer western extension, preserves red-ridged copper roof"},
+    {"url":"https://imagepphcloud.thepaper.cn/pph/image/286/658/813.jpg","sha256":"36fcd9b428c1797373482cdf3b599b64101e1a2dd40c2ed1154e9d0e457a8d2d","role":"full 2010 southeast source showing historic vertical groups, separate square upper window row, perforated-looking roof parapet, unchanged river-facing tower"},
+    {"url":"https://imagepphcloud.thepaper.cn/pph/image/286/658/822.jpg","sha256":"35a0545ef824535927aa2d0798f9c7267ebdc616e453a48e009a862446a2cc9a","role":"2010 Nanjing frontage, lower frame cadence; visible narrow channels/spandrel panels, paired or triplet windows, thicker perimeter piers"},
+    {"url":"https://imagepphcloud.thepaper.cn/pph/image/286/658/895.jpg","sha256":"95483baa659ff7884980c1c1a168b3ce32c4408a51fb6a54a7ae60f4706fb1ce","role":"west facing oblique contemporary extension: six visible recessed window rows, plain narrow separators, square upper service block and preserved main stepped cornice"},
+    {"url":"https://www.siadr.com/projectdetails/5d9f3632e4d1cc030e241f15/","role":"restoration architect project description, preservation and distinguishable western extension"},
+    {"url":"https://www.thepaper.cn/newsDetail_forward_27631431","role":"2024 restoration reporting, granite facade cladding and weathering"}
+  ],
+  "readout":{"annexRows":6,"mainVerticalRows":7,"mainCrownRows":1,"mainPortalChannels":3,"annexChannelsPerBay":3,"mainChannelsPerBay":3,"annexEndPlanPx":238,"channelWidthFraction":0.55,"apertureHeightPitchFraction":0.55,"crownParapet":"alternating geometric piers and dark recessed panels with short vertical divisions"},
+  "uncertainty":"No measured survey or calibrated camera. Row/section morphology transcribed from the published oblique images; lower axes and height retained from HN1, approximate upper grouping and bounded authored dimensions. Roof extension inferred only where the west source shows a block; omitted because plan position is uncertain. No reference photo pixels mapped. Reference sources research-only; clean granite reuses HR2B owner-private CC0 derived texture."
+}
