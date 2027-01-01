@@ -21,3 +21,14 @@ appearance, then exclude the sky-only far-depth pixels from the bloom
 bright pass while retaining genuine illuminated geometry. Treat clear
 dusk as a distinct weather state; no inferred HDR lighting claim.
 [Actual shader proof and limitations](ACT34-ROAM-V29.md).
+
+## 008 · Roadmap adaptation · isolate replacement lighting
+Retain existing WGS-84/physical source assets and exact main fallback.
+Validate actual HTTP Meshopt/KTX2 decoder pipeline on independent
+foundation branch. For root near-world rendering, replace a controlled
+fraction of hemisphere diffuse and specular with source-oriented
+environment radiance; preserve photograph-calibrated materials. Native
+two-cascade sun, linear AO and sky-depth-masked emissive bloom are
+independently toggleable. Keep ACES until source-conditioned output has
+a verified replacement. Measure actual contact, grazing, day/dusk/night
+and heavyweight reflection costs before selection.

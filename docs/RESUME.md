@@ -151,3 +151,10 @@ and numeric sky reference, see docs/ACT34-ROAM-V29.md. The new V29
 compiled snapshot checksums every file. Do not select as default
 post-rain weather until integrated review. All source references and
 private artifacts are maintained by exact hashes in Drive manifests.
+V30 optional physical lighting: root inherits V29 compiled/native source
+pins plus exact three HDR derivatives in V30 archive. Retrieve private
+Shanghai-V30-physical-IBL-source.zip (raw and derived verified by SHA),
+root source from the committed branch and exact package lock. See
+docs/LIGHTING-V30.md, tools/pack_act34_roam_v30.py. Optional lighting30=review
+starts baseline and provides independent feature toggles. Do not promote
+without matched actual native proof; use V29 or V15 fallback.

@@ -62,3 +62,52 @@ source API metadata are separate private heavy-artifact ZIP; no raw
 HDRI or unlicensed source images in Git. Actual near-world verification
 must include grounded contact, grazing angle, varied lighting and proper
 native shadow/ambient depth; do not call the lighting finished beforehand.
+
+## Structural V30 runtime candidate
+
+Pinned Three.js 0.188.0, esbuild 0.28.2, postprocessing 6.39.7 and n8ao
+2.1.2. The registry dependency ranges of 6.39.7 (Three >=0.168.0
+and <0.189.0) and n8ao 2.1.2 are compatible; this supersedes the audit's
+stale upstream peer snapshot. Retain the existing native EffectComposer
+and ACES transform to avoid recalibrating known source-relative sky.
+`lighting30=review` prepares but does not select the experimental rig;
+`lighting30=v30` selects its four provisional flags. No change to baseline
+without the query. Independent per-feature toggle exposed for root actual
+comparison.
+
+- PMREM prefiltered 512×256 HDR maps per current mood. Three.js r188
+  hemisphere light contributes to both diffuse and specular. On selected
+  authored west-side PBR materials, scale both terms by the exact retained
+  fraction (including the existing V9 local diffuse bounce) and replace
+  this fraction with normalized environment radiance. Avoid a global
+  environment on source-baked/custom photo-calibrated east targets. Exclude
+  translucent, alpha-tested, explicit environment/lightmap or shared
+  out-of-scope materials; restore originals and compile hooks exactly.
+- Native SunLight two-cascade day close shadow maps: 2048²/cascade,
+  65m range, 12mm normal offset, -0.00004 depth bias, PCF. Same directional
+  colour/strength/location while active; no invented sun shadows after
+  sunset. Conservative shadow caster scope excludes ground and transparent
+  cards; no claim of complete foliage shadow/occlusion. The actual root
+  scene probes remain unchanged. Actual cost, contact and stability must
+  be measured before promotion.
+- Native N8AOPass replaces native RenderPass (not extra scene renders),
+  linear gammaCorrection off, half-resolution, 0.65m radius, 12 samples,
+  4 denoise samples, intensity 1.1. No temporal accumulation; no extra
+  transparency render in first scope. Depth mask uses actual N8AO beauty
+  depth if active; no stale composer-buffer depth.
+- Selective bloom threshold 1.12 in HDR linear space, sky depth excluded
+  while preserving real emissive bloom, no daytime bloom. Forty actual
+  independent material swatch cases (b68bbcb982a01b6f8f1462caca16836638083eb5)
+  verify source anchor calibration in isolation and demonstrate bright
+  nearby backgrounds can wash out dark detail under the old 0.52 threshold.
+  Source-to-frame comparison remains necessary. Preserve V29 ACES sky
+  inversion; no AgX claim beyond separately tested swatches.
+
+Build `npm ci` (if the builder home cache is unavailable, use a writable
+npm cache); `esbuild act34-roam-v30.js --bundle --format=esm --outfile=dist/act34-roam-v30.js`;
+`python tools/pack_act34_roam_v30.py /tmp/Act34RoamV30.zip`.
+Existing V29 177 files + three normalized runtime HDRs; raw source only
+in separate source ZIP. Scoped actual proof script
+`tools/verify_act34_v30_lighting.py`. The 30 inherited root unit tests pass.
+All actual visual gates still pending on this candidate. This is a
+renderer/material pipeline step, not a new final scene.

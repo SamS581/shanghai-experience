@@ -431,3 +431,13 @@ checks, with a much richer east blue-to-pink gradient and reflected
 colors. Low western horizon near inferred sky boundary is too yellow
 and bright; keep clear sky study optional and refine the source-supported
 low-elevation boundary before full-city visual selection.
+
+Roadmap adaptation: main's separate Phase0 branch cc7a0e3 implements
+HTTP-first ESM, self-hosted decoder GLB probe and exact pins, actual
+user-entry HTTP and offline-lite smoke passes. Root retains verified
+V29 and prepares V30 structural lighting: source-conditioned PMREM with
+hemi energy replacement, native two-cascade day sun, depth-aware AO,
+selective HDR bloom. 40 actual independent material calibration cases
+identified nonselective bloom contamination, while source-anchor fog
+was accurate in isolation. Avoid another arbitrary facade gain pass.
+Actual root scope pending. No full-city performance/photoreal claim.
