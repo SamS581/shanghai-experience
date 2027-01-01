@@ -18,6 +18,7 @@ try:
    p.goto(f'http://127.0.0.1:{srv.server_port}/pudong-preview.html{query}{qs}');p.wait_for_function('!!window.pudongReview',timeout=150000);p.wait_for_load_state('networkidle',timeout=60000)
    scope=p.evaluate('({mall:pudongReview.mallMetrics,podium:pudongReview.adjacentMetrics,hotel:pudongReview.riverWingMetrics,mirae:pudongReview.miraeMetrics})');print(variant,'scope',scope,flush=True)
    for name,args in [
+      ('mirae-ferry-dusk',[470,305.6,1.65,85,13,'dusk',42,4.2]),
       ('mirae-ferry-night',[470,305.6,1.65,85,13,'night',42,4.2])
    ]:
     views[name]=p.evaluate('(c)=>pudongReview.drawPose(...c)',args);p.screenshot(path=str(a.out/f'{variant}-{name}.png'),timeout=180000);print(variant,name,flush=True)

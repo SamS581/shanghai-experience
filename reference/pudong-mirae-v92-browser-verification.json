@@ -1,0 +1,180 @@
+{
+  "v92": {
+    "views": {
+      "mirae-ferry-dusk": {
+        "triangles": 2011027,
+        "calls": 225,
+        "camera": [
+          -457.44929191666984,
+          1.65,
+          -758.1943499999389
+        ]
+      },
+      "mirae-ferry-night": {
+        "triangles": 2011027,
+        "calls": 225,
+        "camera": [
+          -457.44929191666984,
+          1.65,
+          -758.1943499999389
+        ]
+      },
+      "conditional-20260417-day": {
+        "triangles": 2204225,
+        "camera": [
+          12.455528914039204,
+          1.1980082645813284,
+          -253.79172499968766
+        ],
+        "quaternion": [
+          0.04733275489534788,
+          0.6483888650359892,
+          -0.024330894602398387,
+          0.7594468365719919
+        ],
+        "fov": 36.402980931642965
+      }
+    },
+    "scope": {
+      "mall": {
+        "id": "40779113",
+        "scope": {
+          "id": "40779113",
+          "wallRemoved": 48,
+          "roofRemoved": 22,
+          "sharedRoofOriginal": 17127,
+          "sharedRoofRetained": 17105,
+          "partial": 0,
+          "unchangedAttributes": true,
+          "oldHeight": 33.61948562959162
+        },
+        "roofHeights": {
+          "north": 55.045956509345224,
+          "curved": 58.79722559988188,
+          "south": 50.17530416972736
+        },
+        "aboveGroundFloors": 10,
+        "curveMapDeviationM": 0.1261541664409116,
+        "triangles": 15588,
+        "drawCalls": 13,
+        "conditionalFit": true,
+        "otherContextUnchanged": true,
+        "darkMediaTrial": true
+      },
+      "podium": {
+        "id": "165166871",
+        "scope": {
+          "id": "165166871",
+          "wallRemoved": 12,
+          "roofRemoved": 4,
+          "sharedRoofOriginal": 17105,
+          "sharedRoofRetained": 17101,
+          "partial": 0,
+          "unchangedAttributes": true,
+          "oldHeight": 43.07534060563461,
+          "otherNativeUntouched": true
+        },
+        "fit": {
+          "u0": 0,
+          "v0": 1.3010832089105706,
+          "w": 11.583589714654932,
+          "d": 8.597408757572454,
+          "hi": 25.706559646621947,
+          "low": 22.771712896143065
+        },
+        "triangles": 188,
+        "drawCalls": 5,
+        "conditionalFit": true,
+        "otherContextUnchanged": true
+      },
+      "hotel": {
+        "id": "281580982",
+        "scope": {
+          "id": "281580982",
+          "uniqueWallTriangles": 4,
+          "uniqueRoofTriangles": 20,
+          "sharedTrianglesRemoved": 12,
+          "sharedOriginal": 17101,
+          "sharedRetained": 17089,
+          "partial": 0,
+          "untouchedAttributes": true
+        },
+        "nativePlanRetained": true,
+        "worldHeight": 103.78119836264038,
+        "crestHeight": 114.44367909876897,
+        "sourceFitMedianPx": 3.0456755078053788,
+        "guestWindowCount": 572,
+        "upperWindowCount": 78,
+        "triangles": 15072,
+        "drawCalls": 15,
+        "hiddenSidesInferred": true,
+        "coherentGlazing": true
+      },
+      "mirae": {
+        "id": "448242492",
+        "scope": {
+          "id": "448242492",
+          "uniqueTriangles": 36,
+          "sharedTrianglesRemoved": 85,
+          "sharedOriginal": 17089,
+          "sharedRetained": 17004,
+          "partial": 0,
+          "untouchedAttributes": true,
+          "exactPlanVertices": 41,
+          "exactNativeVertexMaxErrorM": 0,
+          "worldHeight": 178.53046313745017,
+          "ground": -1.3671777817673387
+        },
+        "nativePlanRetained": true,
+        "worldHeight": 178.53046313745017,
+        "actualHeightM": 179.8976409192175,
+        "perimeterM": 212.765373283842,
+        "officeLevels": 28,
+        "sourceAboveGroundCount": "31/32 source counting discrepancy, 3 podium + 28 office plus mechanical crown",
+        "podiumTopM": 32.5,
+        "crownBottomM": 151,
+        "crownHeightM": 27.53046313745017,
+        "recessDepthM": 0.12,
+        "officeWindowPanes": 2744,
+        "physicalCrownLightBars": 152,
+        "physicalPodiumStrips": 738,
+        "signMaxOutwardM": 0.2,
+        "triangles": 54125,
+        "drawCalls": 12,
+        "hiddenSidesInferred": true,
+        "coherentAppearance": true,
+        "hybridSourceAppearance": true,
+        "hybridSummary": {
+          "measuredDayPanes": 494,
+          "measuredDaySpandrels": 518,
+          "measuredDayCrownEdges": 14,
+          "nightLocalApproxPanes": 1372,
+          "nightOccupiedPanes": 1595,
+          "sourceNightCrownStats": {
+            "pixels": 32240,
+            "medianRGB": [
+              163,
+              52,
+              82
+            ],
+            "brightRGB": [
+              246,
+              137,
+              170
+            ],
+            "darkRGB": [
+              128,
+              24,
+              58
+            ],
+            "brightRedFraction220": 0.2529
+          },
+          "physicalPaneCount": 2744
+        }
+      }
+    },
+    "errors": [],
+    "failed": [],
+    "external": []
+  }
+}
