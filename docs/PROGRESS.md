@@ -315,3 +315,21 @@ first visual frame during the shared rendering slot. Neither grid nor
 longitudinal split is selected. Private exact rejection and native reports
 preserved. V21 sky IBL is still opt-in only, with actual radiance artifact
 restored and prefilter test to be performed in a bounded east-only review.
+
+V21 actual east-only 4-view IBL trial completed no errors, unchanged draws/
+triangles. Broad .72 profile is visually rejected: reflections wash out
+actual dark gold Aurora and far residential glazed faces. V22 conservative
+four-material .16 IBL profile isolates this correction; actual proof pending.
+
+V22 source staging: independently verified scoped V8.1 corrected River Wing
+hotel (day/night), V7 mall glass day/dusk/night, and F08 actual moving cargo
+boats integrated as separate opt-in flags. Narrow .16 sky IBL isolated
+trial underway. Native root and actual V22 combined view remain unverified;
+no selected default, no claims of final photoreal scene. Source research
+branch (Wukang exact mapped frontage and public Origin Plaza) prepared for
+later Act1 production without consuming current visual test slots.
+
+V22 narrow sky-IBL actual 4-frame review passes, eliminates broad washout
+but only subtle local reflection shift, not a convincing quality leap.
+Preserve optional; default unchanged. V22 source-pinned hotel/cargo candidate
+compiles; root combined native and cargo-height actual view now under test.

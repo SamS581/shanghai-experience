@@ -122,3 +122,6 @@ assets, pinned V7 code and `tools/restore_act34_v20_components.py`; see
 For optional V21 sky-IBL, restore exact `Shanghai-east-IBL-v1-CC0-derived.zip`
 from private manifest, verify `reference/act34-v21-pins.json` files and use
 `docs/ACT34-ROAM-V21.md`; dusk visual acceptance still requires actual A/B.
+V22 optional verified River Wing/F08 imported pinned sources require
+`tools/restore_act34_v22_components.py` and exact V8.1 sign texture from its
+private artifact manifest. See `docs/ACT34-ROAM-V22.md` for feature flags.

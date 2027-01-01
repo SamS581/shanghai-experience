@@ -29,3 +29,19 @@ private artifact `Shanghai-east-IBL-v1-CC0-derived.zip`; source raw HDR already
 in the verified sky source pack. Restore V20 exact inputs, then verify every
 file in `reference/act34-v21-pins.json`; bundle V21:
 `npx esbuild act34-roam-v21.js --bundle --format=esm --minify --outfile=dist/act34-roam-v21.js`.
+
+## Actual V21 dusk review — rejected high-intensity profile
+
+The east-only review loads the same native 3D model, V3/V4/V5/V6 physical
+candidate and V7 dark-media option, with the established root atmosphere,
+water and blue-glass shaders. Only west/ferry extras are omitted. Four actual
+800×520 frames from two fixed 1.65m viewpoints completed, zero browser or
+network errors. All draws contain exactly 2,109,486 triangles and 325 calls;
+no geometry changed. The actual all-seven-materials .72 IBL profile visibly
+washes out the gold reflective Aurora and distant residential facades in both
+angles compared with dusk reference. The 2024 elevated source picture (exact
+SHA verified, reference only) retains dark warm gold and controlled dark glass.
+No claim of source pixel alignment or photorealism. Reject this high-intensity
+variant, keep original. A separate narrow V22 trial excludes Aurora/roof and
+residential glazing and uses a much lower .16 intensity on only four native
+glass groups. Actual matched proof required before selection.

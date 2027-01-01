@@ -1,0 +1,26 @@
+{
+  "riverwing": {
+    "commit": "79010dce0729ee17e449bd097bc0a12e9825d669",
+    "tree": "535423fe0008597441230442f6dd0872b28431fd",
+    "directory": ".slice-components-waterfront-v81",
+    "blobs": {
+      "pudong-riverwing-hotel-v8.js": "7996cf7365c7e2baba2ef53ebf2e61fefaa654de",
+      "reference/pudong-riverwing-roof-fit-v8.json": "0d829ddd89fbe768e214bfb072cd304be9d6800b"
+    }
+  },
+  "traffic": {
+    "commit": "b880a765062101d06a41c30b0e255574eeb28316",
+    "tree": "7e4dd45d4a83a8dbdf1e2754fb6d5a065303929f",
+    "directory": ".slice-components-f08",
+    "blobs": {
+      "ferry-traffic-f08.js": "8bcfb487691e01b7f81b8c93bf9a00e7c4e366bf",
+      "ferry-traffic-f08-domain.js": "c6aa6a7221d277b74814d87dcf40c09cbf6a09f2"
+    }
+  },
+  "assets": {
+    "private-assets/pudong-riverwing-sign-v8.png": {
+      "bytes": 25849,
+      "sha256": "4664863f09aae36e8dc6d5fb564707e97eaa94b97a3bf1e1bdbcadbb18b83e44"
+    }
+  }
+}
