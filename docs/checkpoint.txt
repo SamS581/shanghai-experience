@@ -1,1 +1,1 @@
-03 · Wukang shops, scanned materials and narration. Confirm browser captures and offline loading.
+04 · Integrated ferry, quay, lookout, office lighting. Verify all five districts and six passenger views.

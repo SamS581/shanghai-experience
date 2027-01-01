@@ -43,6 +43,7 @@ jobs:
           python verify.py --corner
           python verify.py --shops
           python verify.py
+          python ferry-proof.py
           sha256sum dist/Shanghai-Dusk-to-Neon.html
       - name: Retain checkpoint for review
         uses: actions/upload-artifact@v4
