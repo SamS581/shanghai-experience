@@ -7,7 +7,7 @@ from pathlib import Path
 from mathutils import Vector
 import argparse
 argv=sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else []
-p=argparse.ArgumentParser();p.add_argument('--output',required=True);p.add_argument('--samples',type=int,default=64);p.add_argument('--resolution',type=int,default=1024);p.add_argument('--geometry-only',action='store_true');a=p.parse_args(argv)
+p=argparse.ArgumentParser();p.add_argument('--output',required=True);p.add_argument('--samples',type=int,default=64);p.add_argument('--resolution',type=int,default=2048);p.add_argument('--geometry-only',action='store_true');p.add_argument('--cjk-font');a=p.parse_args(argv)
 out=Path(a.output).resolve();out.mkdir(parents=True,exist_ok=True)
 bpy.ops.object.select_all(action='SELECT');bpy.ops.object.delete(use_global=False)
 scene=bpy.context.scene;scene.unit_settings.system='METRIC';scene.unit_settings.scale_length=1
@@ -133,9 +133,11 @@ def raised_text(body,m,h,d,width,height,fontpath=None):
     o=bpy.data.objects.new('typeset '+body,cu);scene.collection.objects.link(o);o.rotation_euler=(math.pi/2,0,0);o.location=xyz(0,h,d);cu.materials.append(m)
     bpy.context.view_layer.update();dims=o.dimensions;scale=min(width/max(dims.x,1e-4),height/max(dims.z,1e-4));o.scale=(scale,scale,scale)
     bpy.ops.object.select_all(action='DESELECT');o.select_set(True);bpy.context.view_layer.objects.active=o;bpy.ops.object.convert(target='MESH');objs.append(bpy.context.object)
-font='/usr/share/fonts/truetype/liberation2/LiberationSerif-Regular.ttf'
+font='/usr/share/fonts/truetype/liberation/LiberationSerif-Regular.ttf'
 raised_text('PEACE HOTEL',gold,Y+.27,D+.048,3.98,.24,font)
 raised_text('Fairmont',edge,Y-.20,D+.029,1.20,.12,font)
+# The project reference shows the actual bilingual hotel name. Local OFL font is extracted, never shipped.
+if a.cjk_font: raised_text('和平饭店',gold,Y+.92,.22,2.4,.48,a.cjk_font)
 # Middle three poles and red/ivory fluttering cloth observed; ivory flag markings unverified.
 for j,q in enumerate([-1,0,1]):
     x=q*2.22;tube('flagstaff',bronze,[(x,Y+.88,.20),(x,Y+2.35,.90)],.028,3)
@@ -165,8 +167,8 @@ for poly in mesh.polygons:
     n=poly.normal;axis=max(range(3),key=lambda q:abs(n[q]));axes=[q for q in range(3) if q!=axis]
     for li in poly.loop_indices:
         v=mesh.vertices[mesh.loops[li].vertex_index].co;uv0.data[li].uv=(v[axes[0]],v[axes[1]])
-uv1=mesh.uv_layers.new(name='UV1_unique');mesh.uv_layers.active=uv1
-bpy.ops.object.mode_set(mode='EDIT');bpy.ops.mesh.select_all(action='SELECT');bpy.ops.uv.smart_project(angle_limit=math.radians(66),island_margin=.009,area_weight=.15);bpy.ops.object.mode_set(mode='OBJECT')
+uv1=mesh.uv_layers.new(name='UV1_unique');mesh.uv_layers.active=uv1;uv1.active_render=True
+bpy.ops.object.mode_set(mode='EDIT');bpy.ops.mesh.select_all(action='SELECT');bpy.ops.uv.smart_project(angle_limit=math.radians(66),island_margin=.003,area_weight=.15);bpy.ops.object.mode_set(mode='OBJECT')
 # Separate material data textures; AO is independent illumination, not baked daylight.
 audit=dict(blender=bpy.app.version_string,vertices=len(mesh.vertices),polygons=len(mesh.polygons),bounds=[[min(v.co[k] for v in mesh.vertices),max(v.co[k] for v in mesh.vertices)] for k in range(3)],uv_layers=[x.name for x in mesh.uv_layers],materials=[m.name for m in o.data.materials],samples=a.samples,resolution=a.resolution,mode='geometry-only' if a.geometry_only else 'baked',limits='source-conditioned dimensions and shapes, authored hidden interior; non-traversable; one fixed middle entrance; not photoreal claim')
 (out/'HB1-geometry-audit.json').write_text(json.dumps(audit,indent=2))
@@ -177,7 +179,7 @@ def bake(name,typ,colorspace):
     im=bpy.data.images.new(name,a.resolution,a.resolution,alpha=False);im.colorspace_settings.name=colorspace
     for m in o.data.materials:
         n=m.node_tree.nodes;node=n.new('ShaderNodeTexImage');node.name='HB1_BAKE_TARGET';node.image=im;n.active=node
-    scene.render.bake.margin=8
+    scene.render.bake.margin=4
     if typ=='DIFFUSE':bpy.ops.object.bake(type=typ,pass_filter={'COLOR'})
     else:bpy.ops.object.bake(type=typ)
     im.filepath_raw=str(out/(name+'.png'));im.file_format='PNG';im.save()
@@ -193,14 +195,16 @@ base=bake('HB1-albedo','EMIT','sRGB')
 for m in o.data.materials:
     n=m.node_tree.nodes;l=m.node_tree.links;l.new(n.get('Principled BSDF').outputs[0],n.get('Material Output').inputs['Surface']);n.remove(n.get('HB1_EMIT_COLOR'))
 ao=bake('HB1-ao','AO','Non-Color')
+scene.render.bake.normal_space='TANGENT'
+normal=bake('HB1-normal','NORMAL','Non-Color')
 # Blender glTF exporter recognizes standard glTF Material Output group Occlusion input.
 grp=bpy.data.node_groups.new('glTF Material Output','ShaderNodeTree');grp.interface.new_socket(name='Occlusion',in_out='INPUT',socket_type='NodeSocketFloat')
 for m in o.data.materials:
     n=m.node_tree.nodes;l=m.node_tree.links;bs=n.get('Principled BSDF');uv=n.new('ShaderNodeUVMap');uv.uv_map='UV1_unique'
     al=n.new('ShaderNodeTexImage');al.image=base;l.new(uv.outputs[0],al.inputs[0]);l.new(al.outputs['Color'],bs.inputs['Base Color'])
     oc=n.new('ShaderNodeTexImage');oc.image=ao;l.new(uv.outputs[0],oc.inputs[0]);g=n.new('ShaderNodeGroup');g.node_tree=grp;l.new(oc.outputs['Color'],g.inputs['Occlusion'])
-    # Nonexportable procedural bumps intentionally omitted from glTF; retain shape/bevels + material scalars.
     for link in list(bs.inputs['Normal'].links):l.remove(link)
-mesh.uv_layers.active=uv0
+    nt=n.new('ShaderNodeTexImage');nt.image=normal;l.new(uv.outputs[0],nt.inputs[0]);nm=n.new('ShaderNodeNormalMap');nm.uv_map='UV1_unique';nm.inputs['Strength'].default_value=.65;l.new(nt.outputs['Color'],nm.inputs['Color']);l.new(nm.outputs['Normal'],bs.inputs['Normal'])
+mesh.uv_layers.active=uv0;uv0.active_render=True
 bpy.ops.export_scene.gltf(filepath=str(out/'HB1-hero.glb'),export_format='GLB',export_texcoords=True,export_normals=True,export_materials='EXPORT',export_yup=True,export_apply=True,export_cameras=False,export_lights=False)
 bpy.ops.wm.save_as_mainfile(filepath=str(out/'HB1-baked.blend'))
