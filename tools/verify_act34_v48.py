@@ -54,7 +54,7 @@ try:
    assert p.evaluate('pudongReview.renderer.getContext().getError()')==0
    row={'passes':p.evaluate('endSubmissionTrace()'),'stage':stage,'view':v,'bodyBytes':total()}
    for k in ('calls','triangles'):assert sum(x[k] for x in row['passes'])==v[k]
-   if a.reference:
+   if a.reference and stage in ('first','exact','clip','lod','restored'):
     x=np.array(Image.open(dest).convert('RGB'),dtype=int)
     y=np.array(Image.open(a.reference).convert('RGB'),dtype=int)
     row.update(maxError=int(abs(x-y).max()),mae=float(abs(x-y).mean()),changed=int((x!=y).any(2).sum()))

@@ -64,7 +64,7 @@ function actor(asset,i,circuit,shadow,grade){
 }
 export async function streetWalkers(scene,grade){
  const loader=new GLTFLoader(),paths=[streetCircuit(1),streetCircuit(-1)];
- const assets=await Promise.all(models.map(m=>loader.loadAsync('./heritage-v11-assets/'+m+'.glb')));
+ const assets=await Promise.all(models.map(m=>loader.loadAsync(ACTOR_PATH+m+'.glb')));
  const mat=new T.MeshBasicMaterial({map:contactMap(),transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1});
  const group=new T.Group();group.name='East extension pedestrians';
  const actors=assets.map((a,i)=>actor(a,i,paths[i>>1],mat,grade));

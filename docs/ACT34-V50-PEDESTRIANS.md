@@ -16,3 +16,11 @@ node tools/serve-act34-v48.mjs
 ```
 
 Generate clip.png with the V48b verifier's --optics option first. Keep other high-memory browser tests stopped until each run finishes. The V50 build includes the V48b comparison entry. The default local URL selects V50. Append ?walkers=off to exclude the additional pedestrian transfer. Use the private package script to retain allowlisted assets and both license notices. Treat the result as an isolated review.
+
+## V51 derivative
+
+Use `node tools/build-act34-v48.mjs --compact` for the smaller V51 delivery. This retains the V50 page name. Only the image buffer views of the four licensed GLBs change. The pipeline checks the original manifest and each source GLB hash. Resize each WebP inside a 512 × 512 box. Preserve alpha, use lossless WebP for resized roughness and normal data, and quality 88 for color. The normals are filtered in their encoded channels. Check hair edges, skin and jacket detail near the camera before selecting a permanent distance threshold. The original source GLBs remain recoverable.
+
+The GLB writer verifies all 2,939 non-image views after serialization and checks the parsed scene graph, animation, skin, accessor and material data against the input with only buffer lengths and offsets updated. The total output is 8,092,384 bytes. Twenty-eight 512-square RGBA images with a full mip chain have an approximate footprint of 37.33 MiB, down from 405.33 MiB for the original image sizes. This estimate assumes one allocation per image and excludes other scene contents.
+
+Run the same browser command twice with separate output directories and their respective builds. Compare with `python tools/compare-act34-actors.py private-review/v50 private-review/v51`. It checks exact pose records, timing, mesh submissions and both frames without pedestrians before measuring the four occupied views. The actor mask includes reflected pixels, preventing the background from hiding changes. The larger background still dominates full-frame statistics.
