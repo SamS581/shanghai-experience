@@ -1,0 +1,20 @@
+# Progress · independent coordination branch · 2027-01-01
+
+This record concerns the new Shanghai: Dusk to Neon project, not the earlier Bund project. It is an independent workstream alongside the existing Work/Codex conversation and should be reconciled with current main when that session is idle.
+
+| Phase | Current evidence | Status |
+|---|---|---|
+| 0 environment and architecture | Existing architecture & ADRs; cloud 9 logical CPUs, ~9.7 GiB RAM, Blender and Node, no CUDA device seen. Five private Drive subfolders initialized. | Prototype architecture established; hardware target not proved |
+| 1 five-act greybox | main CP02 includes guided path, timing, controls, preliminary Wukang materials, browser renders; 992 s simulation | Prototype only, geographically compressed, not photorealistic |
+| 2 Act 3–4 | New common metric coordinate frame, 263 mapped building rings, 4 hero landmark axes, actual terminal coordinates, reproducible tests | Calibration only; visual asset production and full in-engine review pending |
+| 3 other three acts | Wukang early source-inspired prototype; remaining acts schematic | Not at final quality |
+| 4 life/audio/tools | Prototype mechanics; Era Lens and source-accurate immersive details incomplete | Pending quality passes |
+| 5 performance & free roam | Basic replay; no real GPU timing verified | Pending |
+| 6 release | No validated full-quality release | Pending |
+
+## Independent milestone
+
+- Code commit `abdc36f06466cc98a107b61569fd914790bf7da9`, branch `dot/act3-4-calibration`. Main untouched. Eight Node tests pass in freshly rehydrated workspace, including three geographic frame tests. Calibration proves distances and continuity only, not appearance or actual docking.
+- Private Drive: `01_research_and_references/Act3-4-metric-reference.png` (source geometry map; not an eye-height render), `05_manifests_and_checkpoints/Checkpoint-Dot-calibration-01.json` (verified hashes for CP01/02 prototype and new map). Preserve the earlier CP01/02 root file locations while the active Work session may reference them. New artifacts belong in the organized subfolders.
+- Next: use the metric scene for a shared Act 3/4 two-bank visual comparison, with existing historic and skyline assets assessed against current sources before integration. Distinct from the current Work session's Wukang improvement. Assess actual visual quality with translated eye-height renders. No numerical overall realism score until real images are reviewed.
+- Real itinerary issue: the municipal guide currently reports Dongjin ending service at 18:30 from East Jinling Road. See calibration notes for tradeoff between true route and 19:15 scripted time. Do not silently misrepresent the actual timetable.
