@@ -23,18 +23,22 @@ export function createStreetProfile(c,refined=false,highQuality=false){
   refined,highQuality,controls:c
  };
 }
-export function addHeritageStreet(scene,path,c,profile){
+export function addHeritageStreet(scene,path,c,profile,{canopy9=false}={}){
  const group=new T.Group();group.name='source-bounded near-field physical plants';const L=new T.TextureLoader();
  const bark=new T.MeshStandardMaterial({color:0xbab4a5,roughness:.89});
  for(const [key,f] of [['map','Diffuse'],['normalMap','nor_gl'],['roughnessMap','Rough']]){const t=L.load(path+'/street-bark-'+f+'.webp');t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=4;if(key==='map')t.colorSpace=T.SRGBColorSpace;bark[key]=t;}
  bark.normalScale.set(.66,.66);
  const leafy=[0,1,2].map(i=>{const t=L.load(path+'/street-twig-'+i+'.webp');t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;return new T.MeshStandardMaterial({color:0xffffff,map:t,alphaTest:.49,side:T.DoubleSide,roughness:.84,emissive:0x57583b,emissiveMap:t,emissiveIntensity:.22});});
+ // The V9 mature crown uses the same rights-cleared original twig captures and
+ // trunk bark, with darker interior layers and a modest warm-season variation.
+ // No new tree center, species identity, or unobserved ground root is asserted.
+ if(canopy9){for(let i=0;i<3;i++){const m=leafy[i].clone();m.color.setHex(0xc8c0a1);m.emissiveIntensity=.19;leafy.push(m);}for(let i=0;i<3;i++)leafy[i].emissiveIntensity=.26;}
  const mats=[...leafy,bark],parts=new Map(mats.map(m=>[m,[]]));const v=(e,s,h)=>worldEN(e,s,h);
  let seed=81451;const rnd=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);
  const range=(a,b)=>a+(b-a)*rnd();
  function tube(a,b,r0,r1){const dir=b.clone().sub(a);if(dir.length()<.015)return;const g=new T.CylinderGeometry(r1,r0,dir.length(),8,1,false);g.applyQuaternion(new T.Quaternion().setFromUnitVectors(new T.Vector3(0,1,0),dir.normalize()));g.translate(...a.clone().lerp(b,.5).toArray());const uv=g.attributes.uv;for(let i=0;i<uv.count;i++)uv.setY(i,uv.getY(i)*Math.max(.4,a.distanceTo(b)/1.2));parts.get(bark).push(g.toNonIndexed());}
- function twig(at,w,h,i){const g=new T.PlaneGeometry(w,h,1,1);g.rotateY(range(0,Math.PI*2));g.rotateX(range(-1.3,1.3));g.rotateZ(range(0,Math.PI*2));g.translate(...at.toArray());parts.get(leafy[i%3]).push(g.toNonIndexed());}
- let accepted=0,dropped=0;
+ function twig(at,w,h,i,explicit=false){const g=new T.PlaneGeometry(w,h,1,1);g.rotateY(range(0,Math.PI*2));g.rotateX(range(-1.3,1.3));g.rotateZ(range(0,Math.PI*2));g.translate(...at.toArray());parts.get(leafy[canopy9&&explicit?i%leafy.length:i%3]).push(g.toNonIndexed());}
+ let accepted=0,dropped=0,extraCrownTwigs=0,sourceBoundedCrown=0;
  for(const t of c.trees){const [e,y,s]=t.center;
    if(s>270||profile.strength(s)<.64||(profile.refined&&s<-18&&t.group==='central')){dropped++;continue;}
    // Source-crown center may be an offset from true root; emergence stays on
@@ -49,7 +53,26 @@ export function addHeritageStreet(scene,path,c,profile){
       tube(D,E,trunkR*.11,.014);
       for(let m=0;m<14;m++){const p=D.clone().lerp(E,range(.35,1)).add(new T.Vector3(range(-.28,.28),range(-.24,.24),range(-.28,.28)));const sz=profile.refined?range(.48,.83):range(.43,.77);twig(p,sz,sz*.91,j+k+m);}
     }
-   }accepted++;
+   }
+   if(canopy9){
+    // Mature height/radius evidence comes from independently cross-supported
+    // source contours. Fill interior volume within that same envelope, using
+    // irregular stratified clusters instead of inflating the authored footprint.
+    // Larger supported crowns are denser; smaller street trees are airy, as
+    // seen in the original central dusk images. Capped count for web budget.
+    const dense=t.h>=7.4&&t.radius>=2.0,ns=t.group==='central'?(dense?900:310):300;
+    const cy=h*.72,vr=h*.24,maxR=Math.max(.22,R-.25);
+    for(let k=0;k<ns;k++){
+     let a=range(0,6.283),zz=range(-.94,.97),rr=Math.sqrt(1-zz*zz)*Math.pow(rnd(),.48)*maxR;
+     // Five irregular azimuth lobes preserve natural silhouette variation.
+     rr*=.83+.14*Math.sin(a*5+az)+.03*Math.sin(a*11+az*.5);rr=Math.min(maxR,Math.max(0,rr));
+     const p=root.clone().add(new T.Vector3(Math.cos(a)*rr,cy+vr*zz,Math.sin(a)*rr)),sz=dense?range(.53,.86):range(.42,.69);
+     if(Math.hypot(p.x-root.x,p.z-root.z)+sz*.5>R+.05||p.y+sz*.5>root.y+h+.05||p.y-sz*.5<root.y+h*.40)continue;
+     twig(p,sz,sz*.86,dense?k%3:3+k%3,true);extraCrownTwigs++;
+    }
+    sourceBoundedCrown++;
+   }
+   accepted++;
  }
  // Original imagery split between lower row and elevated planting strip.
  // Individual alpha-cutout botanical twigs are 3D geometry with parallax,
@@ -135,17 +158,17 @@ export function addHeritageStreet(scene,path,c,profile){
     const gg=new T.BufferGeometry();gg.setAttribute('position',new T.Float32BufferAttribute(pts,3));gg.setIndex(ids);gg.computeVertexNormals();soil.side=T.DoubleSide;const bed=new T.Mesh(gg,soil);bed.receiveShadow=true;group.add(bed);
   // Three previous bright-anchor locations independently supported and
   // photo-checked. Emitter positions exact to the candidate fit; fixtures approximate.
-  const metal=new T.MeshStandardMaterial({color:0x343b37,roughness:.46,metalness:.65}),lens=new T.MeshStandardMaterial({color:0xf6d5aa,emissive:0xffc880,emissiveIntensity:2,roughness:.3});
+  const metal=new T.MeshStandardMaterial({color:0x343b37,roughness:.46,metalness:.65}),lens=new T.MeshStandardMaterial({color:0xf6d5aa,emissive:0xffc880,emissiveIntensity:canopy9?1.10:2,roughness:.3});
   for(const [i,q] of c.lamps.entries()){
    const [e,y,s]=q.centerXYZ,top=v(e,s,y-profile.oldDeck(s)),base=v(i===0?-27.44:e-1.65,s,profile.grade(s));const poleTop=base.clone();poleTop.y=top.y-.64;
    const len=base.distanceTo(poleTop),pole=new T.Mesh(new T.CylinderGeometry(.065,.098,len,10),metal);pole.position.copy(base.clone().lerp(poleTop,.5));pole.castShadow=true;group.add(pole);
    const C=new T.CubicBezierCurve3(poleTop,poleTop.clone().add(new T.Vector3(0,.66,0)),top.clone().add(new T.Vector3(.5,.2,0)),top);group.add(new T.Mesh(new T.TubeGeometry(C,16,.049,8,false),metal));
    const shade=new T.Mesh(new T.SphereGeometry(1,16,8),metal);shade.scale.set(.30,.105,.15);shade.position.copy(top).add(new T.Vector3(0,.12,0));group.add(shade);
    const bulb=new T.Mesh(new T.SphereGeometry(1,16,8),lens);bulb.scale.set(.23,.05,.12);bulb.position.copy(top);group.add(bulb);
-   const light=new T.PointLight(0xffcf9a,180,22,2);light.position.copy(top).add(new T.Vector3(0,-.08,0));group.add(light);
+   const light=new T.PointLight(0xffcf9a,canopy9?100:180,22,2);light.position.copy(top).add(new T.Vector3(0,-.08,0));group.add(light);
   }
  }
  // Merge into four render batches, bounding memory and avoiding per-leaf draw calls.
  for(const [m,arr] of parts){if(!arr.length)continue;const g=mergeGeometries(arr);arr.forEach(x=>x.dispose());let mesh=new T.Mesh(g,m);mesh.castShadow=true;mesh.receiveShadow=true;group.add(mesh);}
- scene.add(group);return {group,stats:{trees:accepted,sourceTreesExcluded:dropped,coverCells:cover,triangles:group.children.reduce((n,x)=>n+(x.geometry?(x.geometry.index?.count||x.geometry.attributes.position.count)/3:0),0),fittedShrubs:profile.refined?c.shrubs.length:0,fittedLamps:profile.refined?c.lamps.length:0,ledgeLengthM:profile.refined?86:0,optionalSoutherlyEdgeM:profile.highQuality?97:0}};
+ scene.add(group);return {group,stats:{trees:accepted,sourceTreesExcluded:dropped,coverCells:cover,triangles:group.children.reduce((n,x)=>n+(x.geometry?(x.geometry.index?.count||x.geometry.attributes.position.count)/3:0),0),fittedShrubs:profile.refined?c.shrubs.length:0,fittedLamps:profile.refined?c.lamps.length:0,ledgeLengthM:profile.refined?86:0,optionalSoutherlyEdgeM:profile.highQuality?97:0,canopy9,extraCrownTwigs,sourceBoundedCrown}};
 }

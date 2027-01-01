@@ -1,0 +1,136 @@
+{
+  "schema": "heritage-v9-source-1",
+  "rootComparison": {
+    "commit": "e141e4c72b758aa2cb089a510ced52a04b19a5a0",
+    "tree": "62d91dd96fae2388bbd1040308336ef798f95a84",
+    "rootV8SourceSha256": "382d49ae475c936eea98016035e32b28fc1137ab74376801f98b3e1f36ecd89f",
+    "privateRuntimeSha256": "94f5f8c0a3c126a02ab9c2ed9d08c49997d347f17ba5cf259a4e08400dcdd346",
+    "verifiedAssetFiles": 135
+  },
+  "heritageBase": "e9db1c239d23b17550b3dfd4c883dd40124b3994",
+  "research": [
+    {
+      "title": "Shanghai Green Building Development Report 2023, government project case 4",
+      "url": "https://zjw.sh.gov.cn/cmsres/76/7639ff2e81b5439d8e0abc8240c32100/f8ce4c5d1285959d8a6e4f9cd07563e2.pdf#page=93",
+      "facts": "27.32m overall height, six above-ground storeys, retained east dry-clad stone and glazing; 9.6m tall 2.7m-wide single large lobby glazing; protected Art Deco north side and fire-rated glass on court side. Reference-only, no document bytes embedded."
+    },
+    {
+      "title": "ECADI architect 2024 post-renovation front reference",
+      "url": "https://www.thepaper.cn/newsDetail_forward_27220815",
+      "imageUrl": "https://imagepphcloud.thepaper.cn/pph/image/302/910/940.jpg",
+      "facts": "9-axis stone grid, lower giant entrance, 3 ordinary upper window tiers, open parapet rectangular slots. Reference-only."
+    },
+    {
+      "title": "Shanghai SASAC 2024 redevelopment report",
+      "url": "https://www.gzw.sh.gov.cn/shgzw_zxzx_gqdt/20240718/34bea90317da4b279dc39b51e8f13f0d.html",
+      "facts": "L-shaped infill behind 30m Bund gap and 19m Jiujiang gap; unchanged frontage/height. Gap width is not used as facade width."
+    }
+  ],
+  "frontagePhotoHandRead": {
+    "imageDimensions": [
+      1000,
+      524
+    ],
+    "approximateQuad": [
+      [
+        364,
+        183
+      ],
+      [
+        642,
+        183
+      ],
+      [
+        641,
+        470
+      ],
+      [
+        362,
+        464
+      ]
+    ],
+    "rowBoundsPixelY": [
+      [
+        395,
+        454
+      ],
+      [
+        344,
+        385
+      ],
+      [
+        294,
+        335
+      ],
+      [
+        246,
+        285
+      ],
+      [
+        203,
+        222
+      ]
+    ],
+    "portalTopPixelY": 341,
+    "status": "hand-read proportion evidence only, not a calibrated photogrammetric survey. Existing mapped front edge and primary max height constrain interpretation."
+  },
+  "materials": [
+    {
+      "file": "street-seat-Diffuse.webp",
+      "sha256": "c4d836a83fa85c0b83a7276c64dcaa12dce186c4fc67884d253d236fd78f8821",
+      "bytes": 60870,
+      "license": "CC0",
+      "provider": "Poly Haven granite_tile_04, bark_platanus, tree_small_02 prior verified source packs"
+    },
+    {
+      "file": "street-seat-nor_gl.webp",
+      "sha256": "8b04b615d975410ec816c416d644370dba989eaf77fec6554b2d6bb727a73f63",
+      "bytes": 33178,
+      "license": "CC0",
+      "provider": "Poly Haven granite_tile_04, bark_platanus, tree_small_02 prior verified source packs"
+    },
+    {
+      "file": "street-seat-Rough.webp",
+      "sha256": "c0fe0744bbc1656940c0b47d36c9f33482ab3109b09f6c1093f0cf1ec6dbf8d5",
+      "bytes": 56436,
+      "license": "CC0",
+      "provider": "Poly Haven granite_tile_04, bark_platanus, tree_small_02 prior verified source packs"
+    },
+    {
+      "file": "street-bark-Diffuse.webp",
+      "sha256": "76f848351e0d478fcf485e40b01b0eb0b50f0f1bb8e14dab579543a30bd8ee91",
+      "bytes": 397812,
+      "license": "CC0",
+      "provider": "Poly Haven granite_tile_04, bark_platanus, tree_small_02 prior verified source packs"
+    },
+    {
+      "file": "street-twig-0.webp",
+      "sha256": "e4611b5000e926d6315baa23328db8c020fa8c07023e3cf0ebe1b9d2cc52aeef",
+      "bytes": 36246,
+      "license": "CC0",
+      "provider": "Poly Haven granite_tile_04, bark_platanus, tree_small_02 prior verified source packs"
+    },
+    {
+      "file": "street-twig-1.webp",
+      "sha256": "0dd905da970374f1892e85864ff0e9de4c51cd7741758d122bef90341613f486",
+      "bytes": 35836,
+      "license": "CC0",
+      "provider": "Poly Haven granite_tile_04, bark_platanus, tree_small_02 prior verified source packs"
+    },
+    {
+      "file": "street-twig-2.webp",
+      "sha256": "9acec0f026187cea236603375b2d03de29c7a88d8b05b9732eaae59390f29ebc",
+      "bytes": 37488,
+      "license": "CC0",
+      "provider": "Poly Haven granite_tile_04, bark_platanus, tree_small_02 prior verified source packs"
+    },
+    {
+      "file": "frontage-taiwan-v7.webp",
+      "sha256": "54f1212bf53ad86bca596cbf10a177af5d4a0abaf641495a3197cdf3702bad2c",
+      "bytes": 18392,
+      "license": "CC0",
+      "provider": "Suicasmo 2025 No.16 bounded masonry swatch, prior exact V7 material pack, used only as material analogue for pale No.15\u20131 dry-clad stone"
+    }
+  ],
+  "privateSourceNumericalControls": "Prior exact V6 street-controls.json; no new raw photo pixels or persons embedded. Prior owner-private V4 captures 15/40/60 depict full dark crowns and sparse smaller street trees, moving vehicles/blue-green buses, and bright warm lower 15-1 lobby. Use only anonymous qualitative appearance/traffic type and exact previously recovered numerical tree bounds; no identities/observed license plates, no precise current traffic pattern."
+}

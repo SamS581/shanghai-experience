@@ -5,7 +5,7 @@ import source from './reference/bund-heritage-source.json' with {type:'json'};
 const V=(x,y,z)=>new T.Vector3(x,y,z), UP=V(0,1,0), src=source.frame;
 export const worldEN=(e,s,y=0)=>V(src.anchorEN[0]-e,y,src.anchorSceneXZ[1]-(s-src.anchorEN[1]));
 const material=(c,r=.68,m=0)=>new T.MeshStandardMaterial({color:c,roughness:r,metalness:m});
-function materials(path,detail=false,block3=false,frontage7=false) {
+function materials(path,detail=false,block3=false,frontage7=false,frontage9=false) {
  const stone=material(0xd4d0cb), limestone=material(0xc9c3b9), granite=material(0xbcb8b1), copper=material(0x547b6e,.68,.36), darkMetal=material(0x3c3934,.5,.5);
  if(path) for(const [m,id] of [[stone,'sandstone_blocks_04'],[granite,'granite_tile_04']]) {
    const loader=new T.TextureLoader();
@@ -34,6 +34,16 @@ function materials(path,detail=false,block3=false,frontage7=false) {
    set.v7Taiwan=surface(0xf4eee1,'frontage-taiwan-v7.webp',.76,0,[1.05,.74]);
    set.v7Bund18=surface(0xf3eee4,'frontage-bund18-v7.webp',.77,0,[.68,.54]);
    set.v7Trim=material(0xd0c8b7,.72);set.v7Dark=material(0x302f2e,.56,.20);set.v7Joint=material(0x827c70,.84);
+  }
+  if(frontage9){
+    set.v9Sky={value:.35};set.v9Modern=surface(0xf0f0ee,'frontage-taiwan-v7.webp',.79,0,[1.15,.85]);set.v9ModernTrim=surface(0xece9e5,'frontage-taiwan-v7.webp',.76,0,[1.15,.85]);
+    set.v9LobbyGlass=new T.MeshPhysicalMaterial({color:0xc2a66f,roughness:.27,metalness:.08,emissive:0xffc882,emissiveIntensity:.55,clearcoat:.22});
+    set.v9SoftWarm=new T.MeshStandardMaterial({color:0xb0a28e,roughness:.35,emissive:0xd19d62,emissiveIntensity:.22});
+    set.v9LobbyBack=new T.MeshStandardMaterial({color:0xb5a98b,roughness:.68,emissive:0xf9cf94,emissiveIntensity:.61});
+    set.v9ClearGlaze=new T.MeshPhysicalMaterial({color:0xc3d6e0,roughness:.12,metalness:.03,opacity:.22,transparent:true,depthWrite:false,clearcoat:.60,envMapIntensity:1.10});
+    set.v9Ceiling=material(0x555552,.31,.51);set.v9LobbyPractical=new T.MeshStandardMaterial({color:0xe9dec6,emissive:0xffdec0,emissiveIntensity:1.1});
+    // Existing native Poly Haven CC0 cut granite maps; source stone color swatches remain independent.
+    if(path)for(const m of [set.v7Nia,set.v7Taiwan,set.v7Bund18,set.v9Modern,set.v9ModernTrim]){let n=loader.load(path+'/street-seat-nor_gl.webp'),r=loader.load(path+'/street-seat-Rough.webp');n.wrapS=n.wrapT=r.wrapS=r.wrapT=T.RepeatWrapping;n.channel=r.channel=1;m.normalMap=n;m.roughnessMap=r;const grain=(m===set.v9Modern||m===set.v9ModernTrim)?.22:.38;m.normalScale.set(grain,grain);}
   }
   if(block3){
    set.customsStone=surface(0xe5dbce,'customs-stone-v3.webp',.73,0,[4.0,4.0]);
@@ -82,6 +92,10 @@ function materials(path,detail=false,block3=false,frontage7=false) {
   }
  }
  if(block3){set.hsbcRecess=set.hsbcStone.clone();set.hsbcRecess.userData={...set.hsbcStone.userData};set.hsbcRecess.color.multiplyScalar(.52);}
+ if(frontage9){
+  for(const [m,g,stagger] of [[set.v9Modern,[1.18,.68],false],[set.v9ModernTrim,[1.18,.68],false],[set.v7Nia,[1.16,.57],true],[set.v7Taiwan,[1.25,.62],true],[set.v7Bund18,[1.22,.58],true],[set.v7Trim,[1.42,.64],true],[set.russoCream,[1.10,.59],true],[set.hsbcStone,[1.45,.64],true],[set.commWall,[1.30,.61],false]])v9StoneResponse(m,set.v9Sky,g,stagger);
+  for(const m of [set.peaceStone,set.bankStone,set.peacePanel])v9StoneResponse(m,set.v9Sky,[1.2,.6],false,false);
+ }
  return set;
 }
 let current;
@@ -136,7 +150,7 @@ function openings(f,base,rows,cols,opts={}){
  for(let ri=0;ri<rows.length;ri++){const [bottom,h]=rows[ri];box(f,wall,f.L/2,(prev+bottom)/2,-depth/2,f.L,bottom-prev,depth);
  let last=0;
  for(let ci=0;ci<cols.length;ci++){const [x,w]=cols[ci];const start=x-w/2,end=x+w/2;box(f,wall,(last+start)/2,bottom+h/2,-depth/2,start-last,h,depth);
-  const k=opts.dusk&&((ri*11+ci*5+Math.round(f.L))%7===0)?m.glassWarm:(ri+ci)%3===0?m.glassDark:m.glass;
+  const k=opts.lightPattern?opts.lightPattern(ri,ci):opts.dusk&&((ri*11+ci*5+Math.round(f.L))%7===0)?m.glassWarm:(ri+ci)%3===0?m.glassDark:m.glass;
   pane(f,x,bottom,w,h,k,depth,opts.noTrim);last=end;
  }
  box(f,wall,(last+f.L)/2,bottom+h/2,-depth/2,f.L-last,h,depth);prev=bottom+h;
@@ -814,8 +828,82 @@ function v7Side(f,h,mat,id){
  v7Trim(f,m.v7Trim,f.L/2,base,f.L,.35,.13);v7Cornice(f,m.v7Trim,h-.1,f.L,f.L/2,.43,false);
 }
 
-export function createHeritage(scene,{texturePath=null,baseline=false,detail=false,block3=false,frontage7=false,groundElevation=null}={}){
- detail=detail||block3||frontage7;current={m:materials(texturePath,detail,block3,frontage7),batch:new Map(),detail,block3,frontage7};const {m}=current;
+// A local PBR sky-bounce term and metre-scale dry-clad/ashlar joints. The
+// registered native CC0 normal/roughness maps remain surface inputs. This is
+// deliberately not an emissive façade or blanket warm floodlight: lighting is
+// cool, normal-dependent, bounded by the current mode, and multiplied by albedo.
+function v9StoneResponse(mat,mode,grid=[1.20,.55],stagger=true,joints=true){
+ const prior=mat.onBeforeCompile;const priorKey=mat.customProgramCacheKey?.bind(mat);
+ mat.onBeforeCompile=shader=>{
+  if(prior)prior.call(mat,shader);
+  shader.uniforms.v9SkyBounce=mode;shader.uniforms.v9PanelSize={value:new T.Vector2(...grid)};
+  shader.vertexShader=shader.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 v9World,v9WorldN;').replace('#include <project_vertex>','#include <project_vertex>\nv9World=(modelMatrix*vec4(transformed,1.0)).xyz;v9WorldN=normalize(mat3(modelMatrix)*normal);');
+  shader.fragmentShader=shader.fragmentShader.replace('#include <common>',`#include <common>\nvarying vec3 v9World,v9WorldN;uniform float v9SkyBounce;uniform vec2 v9PanelSize;float v9Hash(vec2 q){return fract(sin(dot(q,vec2(12.9898,78.233)))*43758.5453);}`)
+  .replace('#include <color_fragment>',`#include <color_fragment>
+    vec3 n9=normalize(v9WorldN);float u9=abs(n9.x)>abs(n9.z)?v9World.z:v9World.x;
+    vec2 g9=vec2(u9/v9PanelSize.x,v9World.y/v9PanelSize.y);${stagger?'g9.x+=.5*mod(floor(g9.y),2.);':''}
+    vec2 z9=fract(g9),edge9=min(z9,1.-z9),aa9=max(fwidth(g9),vec2(.0001));
+    float j9=max(1.-smoothstep(.006-aa9.x,.006+aa9.x,edge9.x),1.-smoothstep(.011-aa9.y,.011+aa9.y,edge9.y));
+    float vertical9=1.-smoothstep(.60,.95,abs(n9.y));float var9=v9Hash(floor(g9))-.5;
+    diffuseColor.rgb*=1.+vertical9*(${joints?'.10*var9-.15*j9':'.0'});
+   `).replace('#include <lights_fragment_end>',`#include <lights_fragment_end>
+    float sky9=.55+.45*max(normalize(v9WorldN).y,0.0);
+    reflectedLight.indirectDiffuse+=diffuseColor.rgb*vec3(.69,.78,.88)*(v9SkyBounce*sky9*RECIPROCAL_PI);
+   `);
+ };
+ mat.customProgramCacheKey=()=> (priorKey?.()||'')+';heritage-v9-stone-'+(joints?(stagger?'ashlar':'panel'):'source-chart');
+}
+function v9International(f,h){
+ const {m}=current,L=f.L,W=m.v9Modern,trim=m.v9ModernTrim,base=.15,step=L/9,portalW=step*2.83,portalH=9.95,wallTop=20.40;
+ // Project architect's post-renovation front photo: actual nine axes, ground
+ // plus three ordinary window tiers and separately open rectangular parapet
+ // slots. Photo-measured normalized row ratios are in the V9 source register.
+ const left=subface(f,0,step*3),right=subface(f,step*6,step*3),lowerRows=[[.82,5.02],[6.68,3.54],[11.03,3.44],[15.35,3.25]],cols=Array.from({length:3},(_,i)=>[(i+.5)*step,step*.60]);
+ for(const a of [left,right])openings(a,base,lowerRows,cols,{top:wallTop,wall:W,depth:.67,dusk:true,noTrim:true,lightPattern:(ri,ci)=>ri===0?m.v9LobbyGlass:ri===1&&ci!==1?m.v9SoftWarm:m.glassDark});
+ const c=subface(f,step*3,step*3);box(c,W,c.L/2,(portalH+14.76)/2,-.25,c.L,14.76-portalH,.70);
+ openings(c,14.76,[[15.35,3.25]],cols,{top:wallTop,wall:W,depth:.60,dusk:true,noTrim:true,lightPattern:()=>m.glassDark});
+ const p0=L/2,deep=3.12;
+ // Full-scale 9.6m tall structural glass panes described in the official
+ // report. Actual interior access and private floor plan are not recreated.
+ box(f,W,p0-portalW/2-.08,portalH/2,-deep/2,.27,portalH,deep);box(f,W,p0+portalW/2+.08,portalH/2,-deep/2,.27,portalH,deep);box(f,m.v9Ceiling,p0,portalH-.16,-deep/2,portalW,.26,deep);
+ box(f,trim,p0,.12,-deep/2,portalW+.2,.22,deep+.6);
+ // Recessed foyer glass and visible interior only: supporting walls and
+ // ceiling actually occupy depth behind front chamber, no oversized glow.
+ box(f,m.v9LobbyBack,p0,4.78,-deep-1.10,portalW-.07,9.40,.12);box(f,m.v9LobbyBack,p0,9.43,-deep-.54,portalW,.12,1.3);
+ for(let x of [-1,0,1]){box(f,m.v9LobbyBack,p0+x*portalW*.33,4.86,-deep-.86,.20,9.4,.2);}
+ box(f,m.v9ClearGlaze,p0,4.95,-deep,portalW-.08,9.60,.045);
+ for(let i=0;i<4;i++){const x=p0+(i-1.5)*portalW/3;box(f,m.darkMetal,x,4.95,-deep+.07,.056,9.6,.12);}
+ for(let x of [-1,0,1]){const xx=p0+x*.94;box(f,m.bankBronze,xx,1.59,-deep+.12,.88,3.16,.045);for(let dx of [-.40,.40])box(f,m.darkMetal,xx+dx,1.59,-deep+.20,.055,3.16,.11);for(let yy of [.10,.98,2.77,3.20])box(f,m.darkMetal,xx,yy,-deep+.20,.89,.075,.09);}
+ box(f,m.bankBronze,p0,3.41,-deep+.20,2.95,.36,.11);
+ // Low-opening downlight practical geometry only, not a local unmeasured spot wash.
+ for(let x of [-2,0,2])box(f,m.v9LobbyPractical,p0+x,portalH-.28,-deep*.52,.24,.055,.24);
+ // Modern dry-clad stone pier rhythm, source aligned. Short recessed
+ // reveal strips use the same material, separate from the real glazing.
+ for(let i=0;i<=9;i++){if(i>=4&&i<=5)continue;let x=i*step;box(f,W,x,10.22,.045,.30,20.44,.35);}
+ for(let y of [6.25,10.38,14.76,19.35]){if(y<10.5){for(let x of [step*1.5,step*7.5])box(f,trim,x,y,.07,step*3,.16,.34);}else box(f,trim,L/2,y,.07,L,.16,.34);}
+ // The old rendering had a large unsupported blank band above the main
+ // windows. Here top slots begin at 20.60m and visibly open to the roof,
+ // with stone beams and posts instead of a black painted façade panel.
+ box(f,W,L/2,20.48,-.17,L,.25,.64);box(f,W,L/2,22.67,-.17,L,1.18,.66);box(f,trim,L/2,23.30,.04,L+.08,.20,.89);
+ for(let i=0;i<=9;i++)box(f,W,i*step,21.35,-.17,.37,1.46,.65);
+ // Roof service return, hidden behind the shorter observed parapet. Maximum
+ // 27.32m is documented for complete building; rear roof volume inferred.
+ box(f,W,L/2,24.8,-6.8,L*.39,3.58,8.0);
+}
+function v9InternationalSide(f,h){
+ const {m}=current,W=m.v9Modern;if(f.L<3){box(f,W,f.L/2,h/2,-.24,f.L,h,.48);return;}
+ // The architect's report confirms the side and recessed court continue as
+ // fire-rated glazing/Art Deco return; we do not invent repeated huge front
+ // porticos or render all sides as identical windowed boxes. Retain the
+ // actual mapped L-shaped footprint and a restrained return rhythm.
+ const n=Math.max(2,Math.round(f.L/2.70)),cols=Array.from({length:n},(_,i)=>[(i+.5)*f.L/n,Math.min(1.40,f.L/n*.57)]),rows=[[.80,4.3],[6.75,3.20],[11.12,3.35],[15.45,3.15]];
+ openings(f,.15,rows,cols,{top:20.4,wall:W,depth:.49,dusk:true,noTrim:true,lightPattern:(r,c)=>r===0&&c%3===0?m.v9SoftWarm:m.glassDark});
+ for(let i=1;i<n;i++)box(f,W,i*f.L/n,10.18,.03,.13,20.38,.26);
+ box(f,W,f.L/2,21.74,-.24,f.L,2.68,.56);box(f,m.v9ModernTrim,f.L/2,23.13,.05,f.L+.04,.18,.72);
+}
+
+export function createHeritage(scene,{texturePath=null,baseline=false,detail=false,block3=false,frontage7=false,frontage9=false,groundElevation=null}={}){
+ frontage7=frontage7||frontage9;detail=detail||block3||frontage7;current={m:materials(texturePath,detail,block3,frontage7,frontage9),batch:new Map(),detail,block3,frontage7,frontage9};const {m}=current;
  for(const b of source.buildings){
   current.elevation=groundElevation?groundElevation(b.ring.reduce((z,p)=>z+p[1],0)/b.ring.length):0;
   const ring=b.ring.map(([e,s])=>worldEN(e,s)),center=ring.reduce((a,b)=>a.add(b),V(0,0,0)).multiplyScalar(1/ring.length);
@@ -824,16 +912,17 @@ export function createHeritage(scene,{texturePath=null,baseline=false,detail=fal
   const faces=ring.map((a,i)=>face(a,ring[(i+1)%ring.length],center));
   let east=peace?faces[6]:bank?faces[2]:hsbc?faces[8]:communications?faces[5]:russo?faces[2]:publicService?faces[6]:nia||taiwan?faces[2]:bund18?faces[2]:null;
   if(customs){east=face(ring[6],ring[9],center);faces.splice(6,3,east);}
-  const h=frontage7&&publicService?25.31:nia?28.7:taiwan?22.2:bund18?22.45:peace?41.2:customs?(block3?36.55:40):bank?(detail?49:63):palace&&detail?28.7:hsbc&&block3?29.3:communications&&block3?22.0:russo&&block3?17.8:publicService&&block3?21.5:b.height+3;
+  const h=frontage9&&publicService?23.40:frontage7&&publicService?25.31:nia?28.7:taiwan?22.2:bund18?22.45:peace?41.2:customs?(block3?36.55:40):bank?(detail?49:63):palace&&detail?28.7:hsbc&&block3?29.3:communications&&block3?22.0:russo&&block3?17.8:publicService&&block3?21.5:b.height+3;
   if(baseline){solid(ring,h,m.background);continue;}
-  solid(ring,h-.05,m.shadow,0,.89);
+  solid(ring,(frontage9&&publicService?20.36:h)-.05,m.shadow,0,frontage9&&publicService?.72:.89);
  if(detail&&bank){
   const mid=subface(east,east.L*.15,east.L*.70);
   rectReturns(mid,16.0,49.0,66.1,m.bankStone,[[50.9,1.85],[54.8,1.85],[58.7,1.85],[62.6,1.65]]);
  }
   // Solid shadow backing is inset behind the recessed fenestration. Ground and rooftop remain closed.
   for(const f of faces){
-    if(frontage7&&publicService){if(f===east)v7International(f,h);else v7Side(f,h,m.v7Taiwan,'international');}
+    if(frontage9&&publicService){if(f===east)v9International(f,h);else v9InternationalSide(f,h);}
+    else if(frontage7&&publicService){if(f===east)v7International(f,h);else v7Side(f,h,m.v7Taiwan,'international');}
     else if(nia||taiwan||bund18){if(f===east){if(nia)v7AIA(f,h);else if(taiwan)v7Taiwan(f,h);else v7Bund18(f,h);}else v7Side(f,h,nia?m.v7Nia:taiwan?m.v7Taiwan:m.v7Bund18,nia?'nia':taiwan?'taiwan':'bund18');}
     else if(block3&&customs){if(f===east)customsFrontV3(f);else customsSideV3(f,h);}
     else if(block3&&hsbc){if(f===east)hsbcFrontV3(f);else hsbcWing(f,h);}
@@ -847,12 +936,13 @@ export function createHeritage(scene,{texturePath=null,baseline=false,detail=fal
     else if(f===east&&customs)customsFront(f);
     else generic(f,h);
   }
-  solid(ring,.36,m.roof,h-.32,.985);
+  solid(ring,.36,m.roof,(frontage9&&publicService?20.36:h)-.32,.985);
   if(detail&&palace)palaceCupola();
   if(bank&&!detail){const top=ring.map(v=>center.clone().lerp(v,.52));solid(top,5.4,m.limestone,h,.97);}
  }
  const group=new T.Group();group.name='heritage-geometry';
  for(const [m,list] of current.batch){const merged=mergeGeometries(list,false);if(!merged)throw Error('geometry merge failed');const o=new T.Mesh(merged,m);o.castShadow=true;o.receiveShadow=true;group.add(o);for(const g of list)g.dispose();}
+ if(frontage9)group.userData.setV9Mode=mode=>{m.v9Sky.value=mode==='day'?0:mode==='dusk'?.35:.18;const n=mode==='day'?0:mode==='dusk'?1:1.08;for(const [mat,v] of [[m.v9LobbyGlass,.55],[m.v9SoftWarm,.22],[m.v9LobbyBack,.61],[m.v9LobbyPractical,1.1]])mat.emissiveIntensity=v*n;};
  scene.add(group);current=null;return group;
 }
 

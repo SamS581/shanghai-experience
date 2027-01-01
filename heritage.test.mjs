@@ -55,3 +55,10 @@ test('v7 source-aligned No.16–18 frontages are opt-in true meshes and preserve
  const g=addHeritageV7Wash(new T.Scene(),{enabled:true,groundElevation:()=>-1});assert.equal(g.count,2);
  const lights=g.group.children.filter(x=>x.isRectAreaLight);g.setMode('day');assert.ok(lights.every(x=>x.intensity===0));g.setMode('night');assert.ok(lights.every(x=>x.intensity>0&&x.intensity<=2.0));const n=lights.map(x=>x.intensity);g.setMode('dusk');assert.ok(lights.every((x,i)=>Math.abs(x.intensity-n[i]*.60)<1e-8));
  });
+
+test('V9 stone response is bounded by mode, contains physical source PBR mesh and has no screen-photo mapping',()=>{
+ const g=createHeritage(new T.Scene(),{block3:true,frontage9:true});assert.equal(typeof g.userData.setV9Mode,'function');
+ const mesh=g.children.find(x=>x.material.customProgramCacheKey().includes('heritage-v9-stone-panel'));assert.ok(mesh);assert.ok(mesh.geometry.attributes.position.array.every(Number.isFinite));
+ const shader={uniforms:{},vertexShader:'#include <common>\n#include <project_vertex>',fragmentShader:'#include <common>\n#include <color_fragment>\n#include <lights_fragment_end>'};mesh.material.onBeforeCompile(shader);assert.ok(shader.fragmentShader.includes('reflectedLight.indirectDiffuse'));assert.ok(shader.fragmentShader.includes('fwidth(g9)'));g.userData.setV9Mode('day');assert.equal(shader.uniforms.v9SkyBounce.value,0);g.userData.setV9Mode('night');assert.equal(shader.uniforms.v9SkyBounce.value,.18);g.userData.setV9Mode('dusk');assert.equal(shader.uniforms.v9SkyBounce.value,.35);
+ const bounds=new T.Box3().setFromObject(g);assert.ok(Math.abs(bounds.max.y-79.1483)<.03);assert.ok(g.children.every(x=>x.geometry.attributes.position.array.every(Number.isFinite)));
+});
