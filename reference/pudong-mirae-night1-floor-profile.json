@@ -1,0 +1,513 @@
+{
+  "source": "DvTor8303 20260417 CC0 night1 original; independent visual angle, not surveyed or registered",
+  "sha256": "ce60d155982685d5f2d2afe3bb3bd4c41f0fc129debe067d15d462da98454284",
+  "sourceResolution": [
+    8192,
+    4915
+  ],
+  "referenceGridWidth": 1167,
+  "roi": {
+    "x": [
+      655.0,
+      720.0
+    ],
+    "xAnchors": [
+      655.0,
+      675.0,
+      700.0,
+      720.0
+    ],
+    "topY": [
+      281.0,
+      278.0,
+      271.5,
+      271.0
+    ],
+    "bottomY": [
+      459.5,
+      459.0,
+      456.8,
+      460.0
+    ]
+  },
+  "thresholds": "sRGB luma >=85 or >=125; exclude pixels red>1.8*green to avoid Aurora spill; threshold not photometric lighting measurement",
+  "limitations": "28 normalized vertical bands; no calibrated exact floor/office identity, occlusion/foreshortening and dark spandrels contribute fraction. Source actual colors only per-row distributions, not photo texture. Use restrained correlated illumination population prior.",
+  "rows": [
+    {
+      "relativeRowTopDown": 0,
+      "pixels": 20960,
+      "validPixels": 20028,
+      "litFraction85": 0.5034451767525464,
+      "brightFraction125": 0.37302776113441183,
+      "litMedianRGB": [
+        187.0,
+        210.0,
+        170.0
+      ],
+      "unlitMedianRGB": [
+        69.0,
+        65.0,
+        72.0
+      ]
+    },
+    {
+      "relativeRowTopDown": 1,
+      "pixels": 20953,
+      "validPixels": 20278,
+      "litFraction85": 0.3752835585363448,
+      "brightFraction125": 0.09788933819903343,
+      "litMedianRGB": [
+        102.0,
+        106.0,
+        94.0
+      ],
+      "unlitMedianRGB": [
+        67.0,
+        63.0,
+        68.0
+      ]
+    },
+    {
+      "relativeRowTopDown": 2,
+      "pixels": 20978,
+      "validPixels": 20978,
+      "litFraction85": 0.5396129278291544,
+      "brightFraction125": 0.41839069501382403,
+      "litMedianRGB": [
+        183.0,
+        211.0,
+        174.0
+      ],
+      "unlitMedianRGB": [
+        64.0,
+        65.0,
+        67.0
+      ]
+    },
+    {
+      "relativeRowTopDown": 3,
+      "pixels": 20973,
+      "validPixels": 20973,
+      "litFraction85": 0.2171363181233014,
+      "brightFraction125": 0.09426405378343584,
+      "litMedianRGB": [
+        105.0,
+        120.0,
+        105.0
+      ],
+      "unlitMedianRGB": [
+        60.0,
+        62.0,
+        64.0
+      ]
+    },
+    {
+      "relativeRowTopDown": 4,
+      "pixels": 20921,
+      "validPixels": 20921,
+      "litFraction85": 0.349648678361455,
+      "brightFraction125": 0.11949715596768797,
+      "litMedianRGB": [
+        91.0,
+        118.0,
+        113.0
+      ],
+      "unlitMedianRGB": [
+        59.0,
+        63.0,
+        66.0
+      ]
+    },
+    {
+      "relativeRowTopDown": 5,
+      "pixels": 20962,
+      "validPixels": 20961,
+      "litFraction85": 0.32312389676065073,
+      "brightFraction125": 0.15061304327083633,
+      "litMedianRGB": [
+        110.0,
+        127.0,
+        109.0
+      ],
+      "unlitMedianRGB": [
+        59.0,
+        61.0,
+        61.0
+      ]
+    },
+    {
+      "relativeRowTopDown": 6,
+      "pixels": 20957,
+      "validPixels": 20957,
+      "litFraction85": 0.20799732786181227,
+      "brightFraction125": 0.059932242210240017,
+      "litMedianRGB": [
+        99.0,
+        112.0,
+        101.0
+      ],
+      "unlitMedianRGB": [
+        58.0,
+        60.0,
+        61.0
+      ]
+    },
+    {
+      "relativeRowTopDown": 7,
+      "pixels": 20962,
+      "validPixels": 20962,
+      "litFraction85": 0.47128136628184336,
+      "brightFraction125": 0.137534586394428,
+      "litMedianRGB": [
+        88.0,
+        115.0,
+        109.0
+      ],
+      "unlitMedianRGB": [
+        55.0,
+        61.0,
+        62.0
+      ]
+    },
+    {
+      "relativeRowTopDown": 8,
+      "pixels": 20953,
+      "validPixels": 20953,
+      "litFraction85": 0.2918436500739751,
+      "brightFraction125": 0.16064525366295995,
+      "litMedianRGB": [
+        126.0,
+        136.0,
+        118.0
+      ],
+      "unlitMedianRGB": [
+        58.0,
+        63.0,
+        61.0
+      ]
+    },
+    {
+      "relativeRowTopDown": 9,
+      "pixels": 20961,
+      "validPixels": 20961,
+      "litFraction85": 0.06197223414913411,
+      "brightFraction125": 0.0113544201135442,
+      "litMedianRGB": [
+        95.0,
+        100.0,
+        94.0
+      ],
+      "unlitMedianRGB": [
+        55.0,
+        57.0,
+        57.0
+      ]
+    },
+    {
+      "relativeRowTopDown": 10,
+      "pixels": 20947,
+      "validPixels": 20947,
+      "litFraction85": 0.3353702200792476,
+      "brightFraction125": 0.11734377237790615,
+      "litMedianRGB": [
+        91.0,
+        118.0,
+        111.0
+      ],
+      "unlitMedianRGB": [
+        52.0,
+        57.0,
+        58.0
+      ]
+    },
+    {
+      "relativeRowTopDown": 11,
+      "pixels": 20963,
+      "validPixels": 20963,
+      "litFraction85": 0.4216953680293851,
+      "brightFraction125": 0.19238658588942423,
+      "litMedianRGB": [
+        97.0,
+        128.0,
+        119.0
+      ],
+      "unlitMedianRGB": [
+        51.0,
+        59.0,
+        58.0
+      ]
+    },
+    {
+      "relativeRowTopDown": 12,
+      "pixels": 20958,
+      "validPixels": 20958,
+      "litFraction85": 0.28547571333142474,
+      "brightFraction125": 0.15798263193052772,
+      "litMedianRGB": [
+        116.0,
+        138.0,
+        121.0
+      ],
+      "unlitMedianRGB": [
+        51.0,
+        56.0,
+        57.0
+      ]
+    },
+    {
+      "relativeRowTopDown": 13,
+      "pixels": 20959,
+      "validPixels": 20959,
+      "litFraction85": 0.12710530082542107,
+      "brightFraction125": 0.043895224008779044,
+      "litMedianRGB": [
+        97.0,
+        115.0,
+        113.0
+      ],
+      "unlitMedianRGB": [
+        49.0,
+        54.0,
+        55.0
+      ]
+    },
+    {
+      "relativeRowTopDown": 14,
+      "pixels": 20955,
+      "validPixels": 20952,
+      "litFraction85": 0.3138602520045819,
+      "brightFraction125": 0.22632684230622374,
+      "litMedianRGB": [
+        155.0,
+        169.0,
+        130.0
+      ],
+      "unlitMedianRGB": [
+        47.0,
+        51.0,
+        50.0
+      ]
+    },
+    {
+      "relativeRowTopDown": 15,
+      "pixels": 20956,
+      "validPixels": 20956,
+      "litFraction85": 0.2686581408665776,
+      "brightFraction125": 0.18744035121206337,
+      "litMedianRGB": [
+        150.0,
+        177.0,
+        148.5
+      ],
+      "unlitMedianRGB": [
+        48.0,
+        54.0,
+        52.0
+      ]
+    },
+    {
+      "relativeRowTopDown": 16,
+      "pixels": 20960,
+      "validPixels": 20960,
+      "litFraction85": 0.2744751908396947,
+      "brightFraction125": 0.16326335877862597,
+      "litMedianRGB": [
+        126.0,
+        146.0,
+        123.0
+      ],
+      "unlitMedianRGB": [
+        49.0,
+        55.0,
+        53.0
+      ]
+    },
+    {
+      "relativeRowTopDown": 17,
+      "pixels": 20958,
+      "validPixels": 20958,
+      "litFraction85": 0.28299456054967076,
+      "brightFraction125": 0.12916308808092375,
+      "litMedianRGB": [
+        108.0,
+        126.0,
+        106.0
+      ],
+      "unlitMedianRGB": [
+        50.0,
+        57.0,
+        54.0
+      ]
+    },
+    {
+      "relativeRowTopDown": 18,
+      "pixels": 20958,
+      "validPixels": 20958,
+      "litFraction85": 0.32312243534688423,
+      "brightFraction125": 0.1394694150205172,
+      "litMedianRGB": [
+        107.0,
+        123.0,
+        107.0
+      ],
+      "unlitMedianRGB": [
+        52.0,
+        60.0,
+        55.0
+      ]
+    },
+    {
+      "relativeRowTopDown": 19,
+      "pixels": 20956,
+      "validPixels": 20956,
+      "litFraction85": 0.3422408856652033,
+      "brightFraction125": 0.18662912769612522,
+      "litMedianRGB": [
+        107.0,
+        137.0,
+        123.0
+      ],
+      "unlitMedianRGB": [
+        49.0,
+        56.0,
+        53.0
+      ]
+    },
+    {
+      "relativeRowTopDown": 20,
+      "pixels": 20959,
+      "validPixels": 20959,
+      "litFraction85": 0.42616537048523306,
+      "brightFraction125": 0.23288324824657666,
+      "litMedianRGB": [
+        109.0,
+        140.0,
+        125.0
+      ],
+      "unlitMedianRGB": [
+        47.0,
+        55.0,
+        53.0
+      ]
+    },
+    {
+      "relativeRowTopDown": 21,
+      "pixels": 20953,
+      "validPixels": 20950,
+      "litFraction85": 0.40505966587112174,
+      "brightFraction125": 0.16291169451073986,
+      "litMedianRGB": [
+        95.0,
+        124.0,
+        108.0
+      ],
+      "unlitMedianRGB": [
+        47.0,
+        53.0,
+        51.0
+      ]
+    },
+    {
+      "relativeRowTopDown": 22,
+      "pixels": 20960,
+      "validPixels": 20951,
+      "litFraction85": 0.1766502792229488,
+      "brightFraction125": 0.08768077896043149,
+      "litMedianRGB": [
+        112.0,
+        129.0,
+        114.0
+      ],
+      "unlitMedianRGB": [
+        45.0,
+        52.0,
+        50.0
+      ]
+    },
+    {
+      "relativeRowTopDown": 23,
+      "pixels": 20956,
+      "validPixels": 20956,
+      "litFraction85": 0.4049436915441878,
+      "brightFraction125": 0.1428707768658141,
+      "litMedianRGB": [
+        91.0,
+        115.0,
+        103.0
+      ],
+      "unlitMedianRGB": [
+        48.0,
+        59.0,
+        55.0
+      ]
+    },
+    {
+      "relativeRowTopDown": 24,
+      "pixels": 20957,
+      "validPixels": 20928,
+      "litFraction85": 0.20704319571865443,
+      "brightFraction125": 0.09547018348623854,
+      "litMedianRGB": [
+        106.0,
+        127.0,
+        109.0
+      ],
+      "unlitMedianRGB": [
+        47.0,
+        50.0,
+        48.0
+      ]
+    },
+    {
+      "relativeRowTopDown": 25,
+      "pixels": 20962,
+      "validPixels": 20962,
+      "litFraction85": 0.1914416563305028,
+      "brightFraction125": 0.11019940845339185,
+      "litMedianRGB": [
+        114.0,
+        144.0,
+        134.0
+      ],
+      "unlitMedianRGB": [
+        47.0,
+        51.0,
+        49.0
+      ]
+    },
+    {
+      "relativeRowTopDown": 26,
+      "pixels": 20959,
+      "validPixels": 20959,
+      "litFraction85": 0.38575313707715064,
+      "brightFraction125": 0.18049525263609906,
+      "litMedianRGB": [
+        97.0,
+        129.0,
+        118.0
+      ],
+      "unlitMedianRGB": [
+        48.0,
+        66.0,
+        62.0
+      ]
+    },
+    {
+      "relativeRowTopDown": 27,
+      "pixels": 20954,
+      "validPixels": 20954,
+      "litFraction85": 0.23136394005917724,
+      "brightFraction125": 0.07883936241290446,
+      "litMedianRGB": [
+        98.0,
+        113.0,
+        103.0
+      ],
+      "unlitMedianRGB": [
+        51.0,
+        62.0,
+        57.0
+      ]
+    }
+  ]
+}

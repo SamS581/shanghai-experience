@@ -1,0 +1,11 @@
+# Mirae independent contemporary night office appearance profile
+
+The actual April 17 2026 CC0 photograph DvTor8303 `Pudong skyline at night from Huangpu River 20260417 (1).jpg` (SHA-256 `ce60d155982685d5f2d2afe3bb3bd4c41f0fc129debe067d15d462da98454284`, original 8192×4915) shows coherent cyan/green office rows with real strong floor-to-floor occupancy differences. This source is from a **different and not reliably globally registered camera**. A conservative normalized upper office body region was marked by actual source pixels, excluding bright media crown, low podium, silhouettes and adjacent Aurora reflections. Pixel coordinate normalization uses 1167 image-grid width; four top/bottom anchor y values and x range are recorded in the source JSON. The region was divided into 28 normalized image-height bands. These are **not exact identified real floor numbers**; perspective, dark spandrels, occlusions and local foreshortening affect them. No source pixels or cropped source images are embedded in the resulting data.
+
+Each band's sRGB luma threshold85 / threshold125 fractions and median colors for visible lit/unlit areas were measured in the full original image, excluding strongly red pixels likely affected by adjacent tower illumination. The mean lit fraction is 31.23% of eligible window+spandrel region, with row range 6.20–53.96%; upper rows are especially varied (50.3%, 37.5%, 54.0%, then 21.7%). Overall median of lit row median RGB values is 106.5/127/113, while first and third upper row medians are pale warm green 187/210/170 and 183/211/174. This more source-specific variation can inform a bounded physical glazing/tenant-population revision; it is not photometric illumination, exact current occupancy, a calibrated direct lighting map or an independent source render score. Treat these distributions as an appearance prior only.
+
+```bash
+python tools/sample_mirae_floor_profile.py --source 'private-assets/pudong-20260417/Pudong skyline at night from Huangpu River 20260417 (1).jpg' --out reference/pudong-mirae-night1-floor-profile.json
+```
+
+This research checkpoint does not change V9/V9.1 geometry, shaders or default. Any later source-conditioned office-population material must be tested separately in actual WebGL with same perspectives, preserving source-specific crown and native position scope.
