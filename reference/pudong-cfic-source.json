@@ -1,0 +1,8 @@
+{
+ "scope": "Source-informed appearance on preserved native silhouette, not a measured facade survey; candidate only",
+ "osm": {"way":965004738,"license":"ODbL","name":"中国金融信息中心"},
+ "owner": {"url":"https://www.ljzfin.com/about","evidence":"Oriental Blue Sapphire; 7800 square metres outdoor display"},
+ "design": [{"url":"https://news.dichan.sina.com.cn/news/a70af1bc-ed30-424a-ae00-a58e270c7dd5","evidence":"Architect design description: approximately 100 by 60 by 35 m, gem forms"},{"url":"https://news.dichan.sina.com.cn/news/dff95c64-ff94-4cac-80ea-13c48e1c1004","evidence":"Completion 99.4 m, 22 stories including four podium levels"},{"url":"https://news.dichan.sina.com.cn/news/843b3106-3a58-4422-a2f8-27d3d47fc153","evidence":"Silver linear lighting along folded edges, blue ripple display"}],
+ "photos": {"train":"Pudong skyline at night from Huangpu River 20260417 (3).jpg","reserve":"Pudong skyline at night from Huangpu River 20260417 (4).jpg","author":"DvTor8303","license":"CC0","notes":"Dark blue jewel and silver triangulated outline, different colors in two actual photographs; approximate profile, not copied signage nor exact light schedule."},
+ "limitations":"Old mapped polygon and native glTF facade retained. Line graph uses asymmetric triangulation and separate blue lower, warm silver mid, red upper appearance. Actual metal relief, hidden sides, light program and true 99.4 m silhouette not verified."
+}

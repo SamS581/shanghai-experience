@@ -89,3 +89,6 @@ The exact V6 source-derived heritage joint and improved east-city source-light m
 ### Independent level-camera quality gate
 
 A new reserved whole-photo night/day landmark pose study incorporates real horizon/vertical cues. The geometric fit is still mixed: architecture improves withheld Jin Mao and slightly improves Shanghai Tower in the night view; daytime Shanghai Tower withheld roof error worsens from 5.51 to 12.04 px. The day camera reaches its permitted position bound. Do not select either fitted view as physical calibration for texture projection. See [level pose audit](PUDONG-LEVEL-POSE-AUDIT.md). Private proof and manifest: Pudong-Level-Pose-Audit-01.zip and Checkpoint-Pudong-Level-Pose-Audit-01.json.
+
+### China Financial Information Center surface study
+The formerly generic box receives an optional reference-conditioned dark jewel/triangulated light pattern on unchanged native geometry. The dimmed V2 candidate is recognizable under both conditional source-camera poses but does not pass a photorealistic or exact silhouette expectation. Remains opt-in via ?cfic=1. See [study](PUDONG-CFIC-STUDY.md); private proof and manifest accompany code.
