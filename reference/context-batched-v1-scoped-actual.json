@@ -1,0 +1,171 @@
+{
+  "scope": "Exact F03C + west context and native connector, original local materials, fixed scoped PBR/shadow lights; not full integrated V29 runtime. Chromium SwiftShader.",
+  "extension": true,
+  "audit": {
+    "enabled": false,
+    "supported": true,
+    "nativeAudit": false,
+    "axis": "xz",
+    "cellM": 96,
+    "minTriangles": 12000,
+    "minSpan": 110,
+    "sourceMeshes": 11,
+    "skipped": [
+      {
+        "reason": "ineligible material/geometry/object"
+      },
+      {
+        "reason": "ineligible material/geometry/object"
+      },
+      {
+        "reason": "ineligible material/geometry/object"
+      },
+      {
+        "reason": "ineligible material/geometry/object"
+      },
+      {
+        "reason": "ineligible material/geometry/object"
+      },
+      {
+        "reason": "ineligible material/geometry/object"
+      },
+      {
+        "reason": "ineligible material/geometry/object"
+      },
+      {
+        "reason": "ineligible material/geometry/object"
+      },
+      {
+        "reason": "ineligible material/geometry/object"
+      },
+      {
+        "reason": "ineligible material/geometry/object"
+      },
+      {
+        "reason": "ineligible material/geometry/object"
+      }
+    ],
+    "additionalGeometryBytes": 57654528,
+    "sourceTriangles": 600568,
+    "chunks": 224,
+    "triangleCornerSamples": 1801704,
+    "exactAttributeValues": 14413632,
+    "sourceVertexCount": 1801704,
+    "chunkVertexCount": 1801704,
+    "batchedMeshes": 11,
+    "exactBatchAttributeValues": 14413632,
+    "exactBatchIndexValues": 0,
+    "batchBytes": 57654528,
+    "sourceBytes": 57654528,
+    "scope": "Southern/context visual-only exact triangle partition. No LOD or deletion; native original remains sole ray target."
+  },
+  "views": {
+    "southwest-original": {
+      "enabled": false,
+      "eyeHeight": 1.65,
+      "mirror": false,
+      "worldEN": [
+        144.10447568369855,
+        430,
+        1.65
+      ],
+      "bearing": 270,
+      "triangles": 1565290,
+      "calls": 144,
+      "cpuWallMs": 3302.9000000000233
+    },
+    "southwest-batched": {
+      "enabled": true,
+      "eyeHeight": 1.65,
+      "mirror": false,
+      "worldEN": [
+        144.10447568369855,
+        430,
+        1.65
+      ],
+      "bearing": 270,
+      "triangles": 1030996,
+      "calls": 144,
+      "cpuWallMs": 249.19999999995343
+    },
+    "northeast-original": {
+      "enabled": false,
+      "eyeHeight": 1.65,
+      "mirror": false,
+      "worldEN": [
+        212.28588844964776,
+        540,
+        1.65
+      ],
+      "bearing": 20,
+      "triangles": 1380310,
+      "calls": 101,
+      "cpuWallMs": 27.099999999976717
+    },
+    "northeast-batched": {
+      "enabled": true,
+      "eyeHeight": 1.65,
+      "mirror": false,
+      "worldEN": [
+        212.28588844964776,
+        540,
+        1.65
+      ],
+      "bearing": 20,
+      "triangles": 574601,
+      "calls": 97,
+      "cpuWallMs": 8.300000000046566
+    },
+    "reverseMirror-original": {
+      "enabled": false,
+      "eyeHeight": 1.65,
+      "mirror": true,
+      "worldEN": [
+        212.28588844964776,
+        540,
+        1.65
+      ],
+      "bearing": 270,
+      "triangles": 1665306,
+      "calls": 142,
+      "cpuWallMs": 10.5
+    },
+    "reverseMirror-batched": {
+      "enabled": true,
+      "eyeHeight": 1.65,
+      "mirror": true,
+      "worldEN": [
+        212.28588844964776,
+        540,
+        1.65
+      ],
+      "bearing": 270,
+      "triangles": 1127919,
+      "calls": 142,
+      "cpuWallMs": 19.5
+    }
+  },
+  "comparison": {
+    "southwest": {
+      "equal": false,
+      "maxRGB": 12,
+      "maeRGB": 0.000043191056910569106,
+      "changedPixels": 1
+    },
+    "northeast": {
+      "equal": true,
+      "maxRGB": 0,
+      "maeRGB": 0,
+      "changedPixels": 0
+    },
+    "reverseMirror": {
+      "equal": true,
+      "maxRGB": 0,
+      "maeRGB": 0,
+      "changedPixels": 0
+    }
+  },
+  "errors": [],
+  "failedRequests": [],
+  "externalRequests": []
+}

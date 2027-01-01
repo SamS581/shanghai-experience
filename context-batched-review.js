@@ -1,0 +1,23 @@
+import * as T from 'three';
+import {buildSouthernContextF03C} from './.slice-components-f03c/southern-context.js';
+import {addWestContext} from './act34-west-context.js';
+import {buildConnectorF03} from './.slice-components-f03b/connector-world.js';
+import {centerAtSouthing} from './.slice-components-f03b/connector-route.js';
+import {toWorld} from './bund-frame.js';
+import {addStaticContextBatches,supportsContextBatching} from './static-context-batches.js';
+const scene=new T.Scene();scene.background=new T.Color(0x687d98);scene.fog=new T.FogExp2(0x687d98,.0007);
+const renderer=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(1);renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1;renderer.outputColorSpace=T.SRGBColorSpace;renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFShadowMap;document.body.appendChild(renderer.domElement);
+const camera=new T.PerspectiveCamera(51,innerWidth/innerHeight,.05,3000);
+const south=await buildSouthernContextF03C(scene,{mode:'dusk'}),west=addWestContext(scene,{excludeIds:south.rootExcludeIds});
+const connector=await buildConnectorF03(scene,{includeContext:false,includeTower:true,includeRail:true,includeDeck:true,startAtSouthing:270,includeSouthernHeroes:true});
+const sky=new T.HemisphereLight(0xc0d5ed,0x535151,1.65);scene.add(sky);
+const sun=new T.DirectionalLight(0xffdfb8,2.4);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);Object.assign(sun.shadow.camera,{left:-110,right:110,top:110,bottom:-110,near:1,far:420});sun.shadow.normalBias=.035;sun.shadow.bias=-.0002;scene.add(sun,sun.target);
+const groups=[west.group,south.buildings,south.street],trial=addStaticContextBatches(groups,{renderer,enabled:false,cellM:96,minTriangles:12000,minSpan:110,axis:'xz',exclude:o=>o.name.includes('context land')||o.name.includes('terrain')||o.name.includes('shore')||o.name.includes('seam')});
+scene.updateMatrixWorld(true);
+const ray=new T.Raycaster(),down=new T.Vector3(0,-1,0);
+function draw(s,bearing,enabled,mirror=false){trial.setEnabled(enabled);const p=centerAtSouthing(s);ray.set(new T.Vector3(...toWorld(...p.en,8)),down);const hit=ray.intersectObjects(connector.floors,true)[0];if(!hit||Math.abs(hit.point.y-p.floor)>.08)throw Error('Missing native walking eye support');const eye=hit.point.y+1.65,az=bearing*Math.PI/180;camera.position.set(...toWorld(...p.en,eye));if(mirror){camera.position.y=-3.68*2-eye;camera.up.set(0,-1,0);}else camera.up.set(0,1,0);
+ camera.lookAt(camera.position.clone().add(new T.Vector3(-Math.sin(az),mirror?.06:-.06,Math.cos(az))));
+ sun.target.position.copy(camera.position);sun.target.position.y=0;sun.position.copy(sun.target.position).add(new T.Vector3(-75,150,-65));scene.updateMatrixWorld(true);
+ const t=performance.now();renderer.render(scene,camera);renderer.getContext().finish();return {enabled,eyeHeight:1.65,mirror,worldEN:[...p.en,eye],bearing,triangles:renderer.info.render.triangles,calls:renderer.info.render.calls,cpuWallMs:performance.now()-t};
+}
+window.batchedReview={extension:supportsContextBatching(renderer),audit:()=>trial.audit(),draw,ready:true};
