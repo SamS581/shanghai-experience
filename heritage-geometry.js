@@ -1,3 +1,4 @@
+import {bank12} from './bank12.js'
 import * as T from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { RectAreaLightUniformsLib } from 'three/addons/lights/RectAreaLightUniformsLib.js';
@@ -952,7 +953,7 @@ function v9InternationalSide(f,h){
  box(f,W,f.L/2,21.74,-.24,f.L,2.68,.56);box(f,m.v9ModernTrim,f.L/2,23.13,.05,f.L+.04,.18,.72);
 }
 
-export function createHeritage(scene,{texturePath=null,baseline=false,detail=false,block3=false,frontage7=false,frontage9=false,frontage10=false,groundElevation=null}={}){
+export function createHeritage(scene,{texturePath=null,baseline=false,detail=false,block3=false,frontage7=false,frontage9=false,frontage10=false,bankRelief=false,bankStonePath=null,groundElevation=null}={}){
  frontage9=frontage9||frontage10;frontage7=frontage7||frontage9;detail=detail||block3||frontage7;current={m:materials(texturePath,detail,block3,frontage7,frontage9,frontage10),batch:new Map(),detail,block3,frontage7,frontage9,frontage10};const {m}=current;
  if(frontage10)for(const [k,v] of Object.entries(m))if(v?.isMaterial)v.userData.heritageMaterial=k;
  for(const b of source.buildings){
@@ -976,7 +977,7 @@ export function createHeritage(scene,{texturePath=null,baseline=false,detail=fal
     else if(frontage7&&publicService){if(f===east)v7International(f,h);else v7Side(f,h,m.v7Taiwan,'international');}
     else if(nia||taiwan||bund18){if(f===east){if(nia)v7AIA(f,h);else if(taiwan)v7Taiwan(f,h);else v7Bund18(f,h);}else v7Side(f,h,nia?m.v7Nia:taiwan?m.v7Taiwan:m.v7Bund18,nia?'nia':taiwan?'taiwan':'bund18');}
     else if(block3&&customs){if(f===east)customsFrontV3(f);else customsSideV3(f,h);}
-    else if(block3&&hsbc){if(f===east)hsbcFrontV3(f);else hsbcWing(f,h);}
+    else if(block3&&hsbc){if(f===east&&bankRelief)bank12(f,{stonePath:bankStonePath,axis:worldEN(-55.243534518387385,184.2447498278006).applyMatrix4(f.basis.clone().invert()).x,m,box,band,subface,flute,archRow,column,append,ornateCornice,hsbcDome,material});else if(f===east)hsbcFrontV3(f);else hsbcWing(f,h);}
     else if(block3&&communications){if(f===east)communicationsV3(f,h);else commSideV3(f,h);}
     else if(block3&&russo&&f===east)russoV3(f,h);
     else if(block3&&publicService&&f===east)publicServiceV3(f,h);
