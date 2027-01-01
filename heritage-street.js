@@ -1,10 +1,11 @@
 import * as T from 'three';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 import {worldEN} from './heritage-geometry.js';
+import road3 from './reference/bund-heritage-road-v3.json' with {type:'json'};
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 const interp=(rows,s,k)=>{let i=rows.findIndex(r=>r[0]>=s);if(i===0)return rows[0][k];if(i<0)return rows.at(-1)[k];let a=rows[i-1],b=rows[i],t=(s-a[0])/(b[0]-a[0]);return a[k]+t*(b[k]-a[k]);}
 const fade=(s,a,b,d=10)=>clamp(Math.min((s-a)/d,(b-s)/d),0,1);
-export function createStreetProfile(c,refined=false){
+export function createStreetProfile(c,refined=false,highQuality=false){
  const south=c.trees.filter(t=>t.group==='southern').map(t=>[t.center[2],t.center[0]+t.radius+2.0]).sort((a,b)=>a[0]-b[0]);
  return {
   // Upper deck level zero is the *new* diagnostic datum. Translate the prior
@@ -19,7 +20,7 @@ export function createStreetProfile(c,refined=false){
   },
   // Existing mapped road cross-section is not a survey; use prior geometry
   // only for the road elevation, preserving the new OSM carriageway alignment.
-  refined,controls:c
+  refined,highQuality,controls:c
  };
 }
 export function addHeritageStreet(scene,path,c,profile){
@@ -73,26 +74,65 @@ export function addHeritageStreet(scene,path,c,profile){
   }
   // 86m original fitted ledge: face location/height from 13 source nodes;
   // width inferred in original fit, no copied radiance/owner photo texture.
-  const stone=new T.MeshStandardMaterial({color:0xbcb9b3,roughness:.83});
+  const stone=new T.MeshStandardMaterial({color:profile.highQuality?0xd4d0c8:0xbcb9b3,roughness:.83});
   for(const [key,f] of [['map','neutral'],['normalMap','normal'],['roughnessMap','roughness']]){
-   const t=L.load(path+'/granite_tile_04_'+f+'.webp');t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=4;if(key==='map')t.colorSpace=T.SRGBColorSpace;stone[key]=t;
+   const t=L.load(path+(profile.highQuality?'/street-seat-'+({neutral:'Diffuse',normal:'nor_gl',roughness:'Rough'}[f])+'.webp':'/granite_tile_04_'+f+'.webp'));t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=4;if(key==='map')t.colorSpace=T.SRGBColorSpace;stone[key]=t;
   }
   stone.normalScale.set(.27,.27);
   const soil=new T.MeshStandardMaterial({color:0x26301f,roughness:.97});
   let V=[],N=[],UV=[],I=[];const rows=c.seatProfile;
-  function quad(a,b,d,e){let k=V.length/3;for(const p of [a,b,d,e]){V.push(...p.toArray());UV.push(p.z/.8,p.y/.8+p.x/.8);}I.push(k,k+1,k+2,k,k+2,k+3);}
+  function quad(a,b,d,e,top=false){let k=V.length/3;for(const p of [a,b,d,e]){V.push(...p.toArray());UV.push(p.z/.8,profile.highQuality?(top?p.x/.8:p.y/.8):p.y/.8+p.x/.8);}I.push(k,k+1,k+2,k,k+2,k+3);}
   function block(a,b){
    let A=a[1],B=b[1],sa=a[0],sb=b[0],ha=a[3],hb=b[3],w=.55;
-   quad(v(A,sa,-.01),v(B,sb,-.01),v(B,sb,hb-.02),v(A,sa,ha-.02));
-   quad(v(A,sa,ha),v(B,sb,hb),v(B-w,sb,hb),v(A-w,sa,ha));
-   quad(v(A-w,sa,ha-.02),v(B-w,sb,hb-.02),v(B-w,sb,-.01),v(A-w,sa,-.01));
+   if(profile.highQuality){
+    // True 25 mm top bevel and metric face charts. No skew term mixing x and y.
+    const d=.025;
+    quad(v(A,sa,-.01),v(B,sb,-.01),v(B,sb,hb-d),v(A,sa,ha-d));
+    quad(v(A,sa,ha-d),v(B,sb,hb-d),v(B-d,sb,hb),v(A-d,sa,ha));
+    quad(v(A-d,sa,ha),v(B-d,sb,hb),v(B-w+d,sb,hb),v(A-w+d,sa,ha),true);
+    quad(v(A-w+d,sa,ha),v(B-w+d,sb,hb),v(B-w,sb,hb-d),v(A-w,sa,ha-d));
+    quad(v(A-w,sa,ha-d),v(B-w,sb,hb-d),v(B-w,sb,-.01),v(A-w,sa,-.01));
+   }else{
+    quad(v(A,sa,-.01),v(B,sb,-.01),v(B,sb,hb-.02),v(A,sa,ha-.02));
+    quad(v(A,sa,ha),v(B,sb,hb),v(B-w,sb,hb),v(A-w,sa,ha));
+    quad(v(A-w,sa,ha-.02),v(B-w,sb,hb-.02),v(B-w,sb,-.01),v(A-w,sa,-.01));
+   }
   }
-  for(let i=0;i<rows.length-1;i++)block(rows[i],rows[i+1]);
-  const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(V,3));g.setAttribute('uv',new T.Float32BufferAttribute(UV,2));g.setIndex(I);g.computeVertexNormals();stone.side=T.DoubleSide;const ledge=new T.Mesh(g,stone);ledge.castShadow=ledge.receiveShadow=true;group.add(ledge);
+  if(profile.highQuality){
+    // Locally interpolate fitted profile, modest 7mm joints between inferred slabs.
+    const sample=s=>[s,interp(rows,s,1),interp(rows,s,2),interp(rows,s,3)];
+    for(let s=rows[0][0];s<rows.at(-1)[0];s+=1.2){
+      let end=Math.min(s+1.193,rows.at(-1)[0]);for(let a=s;a<end;a+=.25)block(sample(a),sample(Math.min(end,a+.25)));
+    }
+   }else for(let i=0;i<rows.length-1;i++)block(rows[i],rows[i+1]);
+  if(profile.highQuality){
+    const R=road3.rows,ca=s=>profile.edge(s,interp(R,s,3),interp(R,s,4));
+    // Southern source imagery shows a continuous hedge/stone seating edge.
+    // The true southern cross-section is not fitted; this local bounded proxy
+    // uses the visually observed form and previously estimated root clearance.
+    for(let s=164;s<261;s+=1.2){
+      const e=ca(s)+.36,b=Math.min(261,s+1.193),f=ca(b)+.36;
+      block([s,e,0,.42],[b,f,0,.42]);
+      const e0=ca(s)-.55;
+      const j= Math.ceil((b-s)/.25);
+      for(let k=0;k<j;k++){
+        let zz=s+(k+.5)*(b-s)/j,ee=ca(zz)-.58;
+        for(let l=0;l<38;l++){
+         const a=range(0,6.283),t=range(-.88,.97),rr=Math.sqrt(1-t*t)*range(.68,.95);
+         twig(v(ee+Math.cos(a)*rr*.47,zz+Math.sin(a)*rr*.31,.40+t*.30),range(.18,.28),range(.17,.27),k+l);
+        }
+      }
+    }
+   }
+   const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(V,3));g.setAttribute('uv',new T.Float32BufferAttribute(UV,2));g.setIndex(I);g.computeVertexNormals();stone.side=T.DoubleSide;const ledge=new T.Mesh(g,stone);ledge.castShadow=ledge.receiveShadow=true;group.add(ledge);
   // Fill the soil bed up to actual measured row behind the seat; keep the
   // full 0.55m ledge top exposed, and preserve the original root spacing.
   let pts=[],ids=[];for(let i=0;i<rows.length;i++){let s=rows[i][0],front=rows[i][1]-.56,rear=rows[i][1]-c.bedWidth[i];pts.push(...v(front,s,.15).toArray(),...v(rear,s,.15).toArray());if(i){let j=2*i;ids.push(j-2,j,j-1,j-1,j,j+1);}}
-  const gg=new T.BufferGeometry();gg.setAttribute('position',new T.Float32BufferAttribute(pts,3));gg.setIndex(ids);gg.computeVertexNormals();soil.side=T.DoubleSide;const bed=new T.Mesh(gg,soil);bed.receiveShadow=true;group.add(bed);
+  if(profile.highQuality){
+      const R=road3.rows,ce=s=>profile.edge(s,interp(R,s,3),interp(R,s,4));let last=-1;
+      for(let s=164;s<=261;s+=.5){let e=ce(s),j=pts.length/3;pts.push(...v(e-.19,s,.13).toArray(),...v(e-1.11,s,.13).toArray());if(last>=0)ids.push(last,j,last+1,last+1,j,j+1);last=j;}
+    }
+    const gg=new T.BufferGeometry();gg.setAttribute('position',new T.Float32BufferAttribute(pts,3));gg.setIndex(ids);gg.computeVertexNormals();soil.side=T.DoubleSide;const bed=new T.Mesh(gg,soil);bed.receiveShadow=true;group.add(bed);
   // Three previous bright-anchor locations independently supported and
   // photo-checked. Emitter positions exact to the candidate fit; fixtures approximate.
   const metal=new T.MeshStandardMaterial({color:0x343b37,roughness:.46,metalness:.65}),lens=new T.MeshStandardMaterial({color:0xf6d5aa,emissive:0xffc880,emissiveIntensity:2,roughness:.3});
@@ -107,5 +147,5 @@ export function addHeritageStreet(scene,path,c,profile){
  }
  // Merge into four render batches, bounding memory and avoiding per-leaf draw calls.
  for(const [m,arr] of parts){if(!arr.length)continue;const g=mergeGeometries(arr);arr.forEach(x=>x.dispose());let mesh=new T.Mesh(g,m);mesh.castShadow=true;mesh.receiveShadow=true;group.add(mesh);}
- scene.add(group);return {group,stats:{trees:accepted,sourceTreesExcluded:dropped,coverCells:cover,triangles:group.children.reduce((n,x)=>n+(x.geometry?(x.geometry.index?.count||x.geometry.attributes.position.count)/3:0),0),fittedShrubs:profile.refined?c.shrubs.length:0,fittedLamps:profile.refined?c.lamps.length:0,ledgeLengthM:profile.refined?86:0}};
+ scene.add(group);return {group,stats:{trees:accepted,sourceTreesExcluded:dropped,coverCells:cover,triangles:group.children.reduce((n,x)=>n+(x.geometry?(x.geometry.index?.count||x.geometry.attributes.position.count)/3:0),0),fittedShrubs:profile.refined?c.shrubs.length:0,fittedLamps:profile.refined?c.lamps.length:0,ledgeLengthM:profile.refined?86:0,optionalSoutherlyEdgeM:profile.highQuality?97:0}};
 }

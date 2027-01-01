@@ -11,3 +11,12 @@ test('refined southern edge protects neighboring candidate crowns, with minimum 
  const p=createStreetProfile(c,true);
  assert.ok(p.edge(166,22,45)>=32);assert.ok(p.edge(166,22,32)<=28.2);
 });
+import * as T from 'three';
+import {rimSeparationM,addCapturedPlazaFeature} from './heritage-plaza.js';
+test('capture-era feature can be disabled; old tilted rim fit is mathematically verified',()=>{
+ const scene=new T.Scene();assert.equal(addCapturedPlazaFeature(scene,null,null,{enabled:false}),null);assert.equal(scene.children.length,0);
+ const b={topRingCenterWorldM:[0,1.7,0],lowerRingHeightM:.4,topRadiusM:3.6,lowerRadiusM:3.5,topRimPlaneSlopeXZ:[.12,.06],lowerRimPlaneSlopeXZ:[.28,.13]};
+ b.minimumRimSeparationM=rimSeparationM(b);assert.ok(b.minimumRimSeparationM>.3);
+ assert.throws(()=>addCapturedPlazaFeature(scene,{bowl:{...b,minimumRimSeparationM:99},surround:{corroboratedVoxelCenters:1}},{oldDeck:()=>0},{enabled:true}),/rim separation/);
+ const result=addCapturedPlazaFeature(scene,{bowl:b,surround:{corroboratedVoxelCenters:133}},{oldDeck:()=>0},{enabled:true});assert.ok(result.group.children.length>15);assert.equal(result.stats.temporary,true);
+});

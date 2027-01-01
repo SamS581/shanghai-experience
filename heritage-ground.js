@@ -41,11 +41,16 @@ export function createHeritageGround(scene,path,{wet=true,block3=false,street=nu
  // Where the source mapped edge lies landward of the actual walk corridor,
  // represent the observed separation as low planted border (not exact plant species/layout).
  if(!street)strip(green,r=>Math.min(r[1],r[3]),r=>Math.max(r[1],r[3]),.024);
- if(street){const wall=new T.MeshStandardMaterial({color:0x8c8173,roughness:.85,side:T.DoubleSide});const pts=[],ix=[];for(let r of rows){let e=r[3],s=r[0];pts.push(...worldEN(e,s,street.grade(s)-.10).toArray(),...worldEN(e,s,.28).toArray());}for(let i=0;i<rows.length-1;i++){let j=2*i;ix.push(j,j+2,j+1,j+1,j+2,j+3)}let gg=new T.BufferGeometry();gg.setAttribute('position',new T.Float32BufferAttribute(pts,3));gg.setIndex(ix);gg.computeVertexNormals();add(wall,gg.toNonIndexed());strip(curb,r=>r[3]-.24,r=>r[3]+.28,.29);}
+ if(street){const wall=new T.MeshStandardMaterial({color:street.highQuality?0x77736a:0x8c8173,roughness:.85,side:T.DoubleSide});const pts=[],ix=[];for(let r of rows){let e=r[3],s=r[0];pts.push(...worldEN(e,s,street.grade(s)-.10).toArray(),...worldEN(e,s,.28).toArray());}for(let i=0;i<rows.length-1;i++){let j=2*i;ix.push(j,j+2,j+1,j+1,j+2,j+3)}let gg=new T.BufferGeometry();gg.setAttribute('position',new T.Float32BufferAttribute(pts,3));gg.setIndex(ix);gg.computeVertexNormals();add(wall,gg.toNonIndexed());strip(curb,r=>r[3]-.24,r=>r[3]+.28,street.highQuality?.08:.29);}
  strip(yellow,r=>C(r)-.12,r=>C(r)-.045,low(.007));strip(yellow,r=>C(r)+.045,r=>C(r)+.12,low(.007));
  function interp(s,k){let i=rows.findIndex(r=>r[0]>=s);if(i<=0)return rows[Math.max(i,0)][k];const a=rows[i-1],b=rows[i];const t=(s-a[0])/(b[0]-a[0]);return a[k]*(1-t)+b[k]*t;}
- function rect(m,x,s,w,l,y){let g=new T.PlaneGeometry(w,l);g.rotateX(-Math.PI/2);const p=worldEN(x,s,y+(street?street.grade(s):0));g.translate(p.x,p.y,p.z);add(m,g);}
+ function rect(m,x,s,w,l,y,upper=false){let g=new T.PlaneGeometry(w,l);g.rotateX(-Math.PI/2);const p=worldEN(x,s,y+(street&&!upper?street.grade(s):0));g.translate(p.x,p.y,p.z);if(m.userData.metricStripe){const a=g.attributes.position,uv=g.attributes.uv;for(let j=0;j<a.count;j++)uv.setXY(j,a.getX(j)/.8,a.getZ(j)/.8);}add(m,g);}
  for(let s=rows[0][0]+2;s<rows.at(-1)[0]-2;s+=8){for(const k of [5,6])rect(line,interp(s,k),s,.105,3.8,.010);}
+ if(street?.highQuality){
+   const stripe=new T.MeshStandardMaterial({color:0x646363,roughness:.84});stripe.userData.metricStripe=true;
+   for(const [key,f] of [['map','Diffuse'],['normalMap','nor_gl'],['roughnessMap','Rough']]){let t=loader.load(path+'/street-seat-'+f+'.webp');t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=4;if(key==='map')t.colorSpace=T.SRGBColorSpace;stripe[key]=t;}stripe.normalScale.set(.26,.26);for(let s=-6;s<76;s+=8.2){let a=interp(s,3),b=interp(s,4);rect(stripe,(a+b)/2,s,b-a,.40,.015,true);}
+   for(let s=165;s<261;s+=8.2){let a=interp(s,3)+.45,b=interp(s,4);rect(stripe,(a+b)/2,s,b-a,.40,.015,true);}
+ }
  // East Nanjing mouth at root station south coordinate -132.594m; inferred zebra
  // alignment across mapped north/south carriageway, not a measured exact strip pattern.
  const crossS=-132.594;
@@ -100,7 +105,7 @@ export function createHeritageGround(scene,path,{wet=true,block3=false,street=nu
  for(let i=0;i<bollards.length;i++){const p=bollards[i];bodies.setMatrixAt(i,new T.Matrix4().makeTranslation(p.x,p.y+.44,p.z));tops.setMatrixAt(i,new T.Matrix4().makeTranslation(p.x,p.y+.84,p.z));}
  bodies.castShadow=tops.castShadow=true;posts.add(bodies,tops);
  // Curved street-light arms, approximated from photo morphology; no invented signage.
- for(let s of (block3?[-209,-169,-130,-96,62,104,144,184,224]:[-209,-169,-130,-96])){const e=Math.min(interp(s,5),interp(s,6))-5.65,p=worldEN(e,s,street?street.grade(s):0);
+ for(let s of (block3?[-209,-169,-130,-96,62,104,144,184,224]:[-209,-169,-130,-96])){if(street?.highQuality&&s> -45&&s<86)continue;const e=Math.min(interp(s,5),interp(s,6))-5.65,p=worldEN(e,s,street?street.grade(s):0);
    const pole=new T.Mesh(new T.CylinderGeometry(.07,.14,7.4,12),metal);pole.position.copy(p).add(new T.Vector3(0,3.7,0));pole.castShadow=true;posts.add(pole);
    const curve=new T.CatmullRomCurve3([p.clone().add(new T.Vector3(0,6.65,0)),p.clone().add(new T.Vector3(-.25,7.1,0)),p.clone().add(new T.Vector3(-1.0,7.40,0)),p.clone().add(new T.Vector3(-1.7,7.42,0))]);
    const arm=new T.Mesh(new T.TubeGeometry(curve,16,.061,8,false),metal);posts.add(arm);
