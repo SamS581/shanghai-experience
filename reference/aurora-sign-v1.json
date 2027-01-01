@@ -1,0 +1,19 @@
+{
+  "filename": "aurora-authored-sign-v1.png",
+  "sha256": "3f62bb9ec2a34cbf419bdc3e6c8f523f66aa23f55af85deb8f219433d82d1440",
+  "bytes": 6668,
+  "dimensions": [
+    512,
+    256
+  ],
+  "cjkFontSHA256": "faa5f3656a78b2e2d450d27fe8382c778bc2b6bb5ea29c986664a6a435056ceb",
+  "latinFontSHA256": "e83493c945848ecd4a9ad0f6d19164541a0d3e23a9c952304a00a46e00272ac5",
+  "fontLicense": "SIL Open Font License 1.1: https://openfontlicense.org/; standard lettering only, not a tracing or actual trademark artwork",
+  "sourcePhotoPixels": 0,
+  "channelUsage": {
+    "r": "Chinese \u9707\u65e6",
+    "g": "Latin AURORA",
+    "b": "zero",
+    "a": "opaque"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "status": "Actual controlled isolated CPU Cycles look-development, not WebGL and not a city render or installed selection",
+  "nativeScopeSHA256": "a406244de5c980a582618a06537877ac7b11398bfcbd13a721769d4a3bd651e3",
+  "nativeTriangles": 14,
+  "nativeVertices": 16,
+  "metricArcM": 57.643883456279404,
+  "metricHeightM": 184.86196478164004,
+  "renderer": "4.3.2",
+  "samples": 16,
+  "resolution": [
+    720,
+    720
+  ],
+  "authoredSignSHA256": "3f62bb9ec2a34cbf419bdc3e6c8f523f66aa23f55af85deb8f219433d82d1440",
+  "outputs": [
+    {
+      "mode": "day",
+      "cameraLocalXYZ": [
+        -720.0,
+        -15.0,
+        1.649999976158142
+      ],
+      "hdrSHA256": "3a55c5e28b2f9f2964769285d3e3ceede03dd5a7c29df97da8bc4f2503f8c707",
+      "renderSHA256": "62554c3a6037190883fa4d004e4fa75e9411a93803167bb744a7134183c341e1"
+    },
+    {
+      "mode": "day-translated",
+      "cameraLocalXYZ": [
+        -720.0,
+        105.0,
+        1.649999976158142
+      ],
+      "hdrSHA256": "3a55c5e28b2f9f2964769285d3e3ceede03dd5a7c29df97da8bc4f2503f8c707",
+      "renderSHA256": "c92728e976fd32bbb17a341276dd069e6e057383d3870b1ffbd65066d9b1cab9"
+    },
+    {
+      "mode": "night",
+      "cameraLocalXYZ": [
+        -720.0,
+        -15.0,
+        1.649999976158142
+      ],
+      "hdrSHA256": "ef9da45984d422613e0f532ee1c3b46552279386816295d5a2aa66b2c0664075",
+      "renderSHA256": "9644859343279c9ffbff72dd51a3a19bb585292b2dd80374fc49fab92f273939"
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "status": "native and shader-hook validation only; actual WebGL compile/render pending",
+  "sourceSHA256": "71679a273d76b28579a76ca2bfc6210081ef79c0393b024e551892ec0791a4ef",
+  "sourceScopeSHA256": "a406244de5c980a582618a06537877ac7b11398bfcbd13a721769d4a3bd651e3",
+  "sourceTriangles": 14,
+  "unchangedObjects": 106,
+  "unchangedTriangles": 255880,
+  "exactPositionIndexAndOriginalUV": true,
+  "nativeRayProbes": 42,
+  "maxRayDisplacementM": 0,
+  "minCandidateNormalDotNative": 0.9887465404704263,
+  "minCandidateBackfaceCorrectedNormalOutwardX": 0.7563631724521441,
+  "independentSourceStripeDuty": [
+    0.25,
+    0.23794781070322865
+  ],
+  "nightRailCount": 63,
+  "physicalMediaAreaM2": 3533.7141655785676,
+  "worldMatrix": [
+    -1936.5,
+    0,
+    -2.3715285265488493e-13,
+    0,
+    0,
+    1936.5,
+    0,
+    0,
+    2.3715285265488493e-13,
+    0,
+    -1936.5,
+    0,
+    -1954.990811081709,
+    313.0400001716614,
+    -1045.0943499999391,
+    1
+  ],
+  "shaderHookStringsChecked": true,
+  "noBrowser": true
+}

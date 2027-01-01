@@ -1,0 +1,30 @@
+import * as T from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
+import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
+import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
+import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
+import {nightMaterial} from '../../pudong-night-materials.js';
+import {applyDayColorBalance} from '../../pudong-day-color-balance.js';
+import {bundFrame as b,toWorld} from '../../bund-frame.js';
+import {installAuroraFacadeV1,loadAuroraSignV1} from '../../pudong-aurora-facade-v1.js';
+const P=new URLSearchParams(location.search),asset=P.get('asset'),sign=P.get('sign'),panel=P.get('panel');
+const r=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});r.setSize(800,720);r.setPixelRatio(1);r.outputColorSpace=T.SRGBColorSpace;r.toneMapping=T.ACESFilmicToneMapping;r.toneMappingExposure=1.1;r.debug.checkShaderErrors=true;
+document.body.appendChild(r.domElement);const shaderErrors=[];r.debug.onShaderError=(gl,p,vs,fs)=>{shaderErrors.push([gl.getProgramInfoLog(p),gl.getShaderInfoLog(vs),gl.getShaderInfoLog(fs)]);throw Error('Aurora actual WebGL shader compile failed '+JSON.stringify(shaderErrors));};
+const scene=new T.Scene(),camera=new T.PerspectiveCamera(42,800/720,.08,18000);scene.background=new T.Color(0x9eb7c9);scene.fog=new T.FogExp2(0x9eb7c9,.00024);
+const sun=new T.DirectionalLight(0xffe6cf,3*.76),hemi=new T.HemisphereLight(0xc8dfff,0x64605a,3*.78);scene.add(sun,hemi);const composer=new EffectComposer(r);composer.addPass(new RenderPass(scene,camera));composer.addPass(new OutputPass());
+const phase={value:0},elapsed={value:0};
+const gltf=await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(asset),group=gltf.scene;group.rotation.y=Math.PI;group.position.set(b.frame.anchorEN[0],1.97,b.frame.anchorEN[1]-320);group.updateMatrixWorld(true);scene.add(group);
+let target;group.traverse(o=>{if(o.isMesh){o.visible=o.material?.name==='Aurora curved gold glass';if(o.visible)target=o;}});if(!target)throw Error('No native target');
+const source=target.material,observed=await new T.TextureLoader().loadAsync(panel);observed.colorSpace=T.SRGBColorSpace;const n=nightMaterial(source,null,observed,true,null);applyDayColorBalance(source,source.name,phase);
+const signMap=await loadAuroraSignV1(sign),aurora=installAuroraFacadeV1(group,{phase,clock:elapsed,signMap,media:1});
+function mode(m){const day=m==='day';phase.value=day?0:m==='dusk'?.48:1;const az=(day?260:265)*Math.PI/180,el=(day?16:m==='dusk'?-3:-12)*Math.PI/180;
+ sun.position.set(-Math.sin(az)*Math.cos(el),Math.sin(el),Math.cos(az)*Math.cos(el)).multiplyScalar(700);
+ sun.intensity=(day?3:m==='dusk'?.45:.12)*.76;hemi.intensity=(day?3:m==='dusk'?1.15:.46)*.78;scene.background.setHex(day?0x9eb7c9:m==='dusk'?0x687d9f:0x493f3b);scene.fog.color.copy(scene.background);scene.fog.density=day?.00024:m==='dusk'?.00029:.00020;r.toneMappingExposure=day?1.1:m==='dusk'?1.08:1.10;
+ n.userData.neonPhase.value=m==='dusk'?.52:1;n.color.copy(source.color).multiplyScalar(m==='dusk'?.84:.55);
+}
+function draw(variant,m,view){mode(m);aurora.setEnabled(variant==='candidate');if(variant==='baseline')target.material=m==='day'?source:n;
+ const station=view==='midriver'?b.stations.ferry_midpoint:b.stations.reveal;
+ const e=station[0],s=station[1]+(view==='translated'?12:0);camera.position.set(...toWorld(e,s,1.65));const aim=new T.Vector3(...toWorld(850,350,92));camera.lookAt(aim);camera.fov=view==='midriver'?42:22;camera.updateProjectionMatrix();r.info.autoReset=false;r.info.reset();composer.render();if(shaderErrors.length)throw Error(JSON.stringify(shaderErrors));
+ return {variant,mode:m,view,position:camera.position.toArray(),quaternion:camera.quaternion.toArray(),fov:camera.fov,triangles:r.info.render.triangles,calls:r.info.render.calls,shaderErrors:shaderErrors.length};}
+window.auroraProof={draw,revision:T.REVISION,metrics:aurora.metrics,shaderErrors,scope:'native gold facade only, exact existing source geometry and optional new surface, no city context, no bloom, matched ACES OutputPass',finish(){aurora.dispose();composer.dispose();}};window.auroraProofReady=true;

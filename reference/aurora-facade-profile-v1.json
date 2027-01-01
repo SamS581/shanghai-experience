@@ -1,0 +1,1568 @@
+{
+  "status": "local source pattern qualified; native exact alignment; whole-building geolocation and BRDF not newly surveyed",
+  "sourceNativeSHA256": "71679a273d76b28579a76ca2bfc6210081ef79c0393b024e551892ec0791a4ef",
+  "nativeScopeSHA256": "a406244de5c980a582618a06537877ac7b11398bfcbd13a721769d4a3bd651e3",
+  "sources": [
+    {
+      "name": "Aurora_Plaza.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Aurora_Plaza.jpg",
+      "authorLicense": "Baycrest; CC BY-SA 2.5",
+      "sha256": "4e5a32e0d481b01cdd47feabb020507f00c36853067fa5e9484616f6446a0b2b",
+      "byteSize": 629504,
+      "role": "train-local-band",
+      "previewWH": [
+        600,
+        900
+      ],
+      "stripXYXY": [
+        282,
+        298,
+        258,
+        765
+      ],
+      "peakCount": 28,
+      "acceptedAdjacentBandCount": 24,
+      "medianPeriodPreviewPx": 18.125,
+      "medianStripeDutyFWHM": 0.25,
+      "stripeRGB": [
+        104.0,
+        127.25,
+        140.5
+      ],
+      "fieldRGB": [
+        141.5,
+        134.75,
+        85.5
+      ],
+      "samples": [
+        {
+          "centerYPreviewPx": 286.0,
+          "periodPreviewPx": 19.25,
+          "fractionFWHM": 0.23376623376623376,
+          "stripeRGB": [
+            95.5,
+            127.0,
+            148.0
+          ],
+          "fieldRGB": [
+            141.0,
+            136.0,
+            94.0
+          ]
+        },
+        {
+          "centerYPreviewPx": 337.5,
+          "periodPreviewPx": 18.0,
+          "fractionFWHM": 0.25,
+          "stripeRGB": [
+            95.0,
+            123.5,
+            145.5
+          ],
+          "fieldRGB": [
+            124.5,
+            118.5,
+            86.5
+          ]
+        },
+        {
+          "centerYPreviewPx": 355.5,
+          "periodPreviewPx": 18.0,
+          "fractionFWHM": 0.2222222222222222,
+          "stripeRGB": [
+            97.0,
+            128.0,
+            149.0
+          ],
+          "fieldRGB": [
+            127.0,
+            122.5,
+            89.0
+          ]
+        },
+        {
+          "centerYPreviewPx": 373.5,
+          "periodPreviewPx": 18.75,
+          "fractionFWHM": 0.26666666666666666,
+          "stripeRGB": [
+            100.0,
+            127.0,
+            147.5
+          ],
+          "fieldRGB": [
+            135.0,
+            128.5,
+            92.0
+          ]
+        },
+        {
+          "centerYPreviewPx": 393.0,
+          "periodPreviewPx": 18.25,
+          "fractionFWHM": 0.2465753424657534,
+          "stripeRGB": [
+            102.0,
+            127.0,
+            147.0
+          ],
+          "fieldRGB": [
+            143.5,
+            135.5,
+            90.0
+          ]
+        },
+        {
+          "centerYPreviewPx": 410.0,
+          "periodPreviewPx": 17.75,
+          "fractionFWHM": 0.2535211267605634,
+          "stripeRGB": [
+            106.0,
+            131.0,
+            147.0
+          ],
+          "fieldRGB": [
+            142.5,
+            138.0,
+            92.0
+          ]
+        },
+        {
+          "centerYPreviewPx": 428.5,
+          "periodPreviewPx": 17.75,
+          "fractionFWHM": 0.22535211267605634,
+          "stripeRGB": [
+            104.5,
+            129.0,
+            145.5
+          ],
+          "fieldRGB": [
+            141.0,
+            137.0,
+            92.5
+          ]
+        },
+        {
+          "centerYPreviewPx": 445.5,
+          "periodPreviewPx": 17.0,
+          "fractionFWHM": 0.2647058823529412,
+          "stripeRGB": [
+            104.0,
+            130.0,
+            145.0
+          ],
+          "fieldRGB": [
+            142.0,
+            135.0,
+            90.0
+          ]
+        },
+        {
+          "centerYPreviewPx": 462.5,
+          "periodPreviewPx": 18.25,
+          "fractionFWHM": 0.2465753424657534,
+          "stripeRGB": [
+            108.5,
+            133.5,
+            145.0
+          ],
+          "fieldRGB": [
+            144.0,
+            136.0,
+            89.0
+          ]
+        },
+        {
+          "centerYPreviewPx": 482.0,
+          "periodPreviewPx": 18.75,
+          "fractionFWHM": 0.26666666666666666,
+          "stripeRGB": [
+            106.0,
+            129.0,
+            144.5
+          ],
+          "fieldRGB": [
+            144.0,
+            135.0,
+            88.0
+          ]
+        },
+        {
+          "centerYPreviewPx": 500.0,
+          "periodPreviewPx": 20.0,
+          "fractionFWHM": 0.25,
+          "stripeRGB": [
+            101.5,
+            126.5,
+            140.0
+          ],
+          "fieldRGB": [
+            143.0,
+            136.0,
+            93.5
+          ]
+        },
+        {
+          "centerYPreviewPx": 522.0,
+          "periodPreviewPx": 20.75,
+          "fractionFWHM": 0.24096385542168675,
+          "stripeRGB": [
+            106.0,
+            126.5,
+            140.0
+          ],
+          "fieldRGB": [
+            121.0,
+            114.5,
+            81.5
+          ]
+        },
+        {
+          "centerYPreviewPx": 541.5,
+          "periodPreviewPx": 18.75,
+          "fractionFWHM": 0.24,
+          "stripeRGB": [
+            104.0,
+            127.0,
+            141.0
+          ],
+          "fieldRGB": [
+            132.0,
+            125.0,
+            84.0
+          ]
+        },
+        {
+          "centerYPreviewPx": 559.5,
+          "periodPreviewPx": 18.0,
+          "fractionFWHM": 0.2777777777777778,
+          "stripeRGB": [
+            106.0,
+            128.0,
+            140.5
+          ],
+          "fieldRGB": [
+            145.0,
+            137.5,
+            86.0
+          ]
+        },
+        {
+          "centerYPreviewPx": 577.5,
+          "periodPreviewPx": 17.75,
+          "fractionFWHM": 0.28169014084507044,
+          "stripeRGB": [
+            107.0,
+            130.5,
+            140.5
+          ],
+          "fieldRGB": [
+            145.5,
+            137.0,
+            83.0
+          ]
+        },
+        {
+          "centerYPreviewPx": 595.0,
+          "periodPreviewPx": 18.25,
+          "fractionFWHM": 0.273972602739726,
+          "stripeRGB": [
+            107.0,
+            127.5,
+            137.5
+          ],
+          "fieldRGB": [
+            142.0,
+            131.0,
+            84.5
+          ]
+        },
+        {
+          "centerYPreviewPx": 614.0,
+          "periodPreviewPx": 18.0,
+          "fractionFWHM": 0.25,
+          "stripeRGB": [
+            111.5,
+            130.0,
+            138.0
+          ],
+          "fieldRGB": [
+            148.0,
+            134.5,
+            85.0
+          ]
+        },
+        {
+          "centerYPreviewPx": 631.0,
+          "periodPreviewPx": 17.75,
+          "fractionFWHM": 0.28169014084507044,
+          "stripeRGB": [
+            106.0,
+            127.5,
+            137.0
+          ],
+          "fieldRGB": [
+            148.0,
+            136.0,
+            84.0
+          ]
+        },
+        {
+          "centerYPreviewPx": 649.5,
+          "periodPreviewPx": 18.75,
+          "fractionFWHM": 0.24,
+          "stripeRGB": [
+            107.0,
+            128.0,
+            133.5
+          ],
+          "fieldRGB": [
+            146.0,
+            135.5,
+            82.0
+          ]
+        },
+        {
+          "centerYPreviewPx": 668.5,
+          "periodPreviewPx": 18.25,
+          "fractionFWHM": 0.2465753424657534,
+          "stripeRGB": [
+            62.5,
+            80.5,
+            87.5
+          ],
+          "fieldRGB": [
+            112.0,
+            105.5,
+            62.5
+          ]
+        },
+        {
+          "centerYPreviewPx": 686.0,
+          "periodPreviewPx": 17.0,
+          "fractionFWHM": 0.2647058823529412,
+          "stripeRGB": [
+            54.0,
+            74.5,
+            90.0
+          ],
+          "fieldRGB": [
+            97.0,
+            92.0,
+            57.5
+          ]
+        },
+        {
+          "centerYPreviewPx": 702.5,
+          "periodPreviewPx": 17.0,
+          "fractionFWHM": 0.2647058823529412,
+          "stripeRGB": [
+            54.0,
+            75.0,
+            87.5
+          ],
+          "fieldRGB": [
+            101.5,
+            96.0,
+            59.0
+          ]
+        },
+        {
+          "centerYPreviewPx": 720.0,
+          "periodPreviewPx": 18.5,
+          "fractionFWHM": 0.21621621621621623,
+          "stripeRGB": [
+            53.0,
+            73.0,
+            87.0
+          ],
+          "fieldRGB": [
+            96.0,
+            89.0,
+            61.0
+          ]
+        },
+        {
+          "centerYPreviewPx": 739.5,
+          "periodPreviewPx": 18.0,
+          "fractionFWHM": 0.25,
+          "stripeRGB": [
+            57.0,
+            75.5,
+            90.0
+          ],
+          "fieldRGB": [
+            105.0,
+            98.5,
+            61.5
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Aurora_Plaza_Shanghai_20051010.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Aurora_Plaza_Shanghai_20051010.jpg",
+      "authorLicense": "Shizhao; CC BY-SA 3.0",
+      "sha256": "0ceb7261a043286895bc91fb6642bba62fa426740c114e23805f683eeafeab9b",
+      "byteSize": 1748234,
+      "role": "independent-local-band",
+      "previewWH": [
+        675,
+        900
+      ],
+      "stripXYXY": [
+        337,
+        358,
+        223,
+        493
+      ],
+      "peakCount": 12,
+      "acceptedAdjacentBandCount": 10,
+      "medianPeriodPreviewPx": 21.812855113636363,
+      "medianStripeDutyFWHM": 0.23794781070322865,
+      "stripeRGB": [
+        216.25,
+        220.5,
+        235.5
+      ],
+      "fieldRGB": [
+        229.5,
+        211.5,
+        173.75
+      ],
+      "samples": [
+        {
+          "centerYPreviewPx": 253.3622159090909,
+          "periodPreviewPx": 20.454545454545453,
+          "fractionFWHM": 0.25,
+          "stripeRGB": [
+            211.0,
+            214.5,
+            227.5
+          ],
+          "fieldRGB": [
+            232.5,
+            212.0,
+            176.0
+          ]
+        },
+        {
+          "centerYPreviewPx": 273.1775568181818,
+          "periodPreviewPx": 21.09375,
+          "fractionFWHM": 0.24242424242424243,
+          "stripeRGB": [
+            217.5,
+            217.0,
+            232.5
+          ],
+          "fieldRGB": [
+            202.0,
+            180.0,
+            136.5
+          ]
+        },
+        {
+          "centerYPreviewPx": 295.5497159090909,
+          "periodPreviewPx": 21.732954545454547,
+          "fractionFWHM": 0.23529411764705882,
+          "stripeRGB": [
+            210.5,
+            215.5,
+            230.0
+          ],
+          "fieldRGB": [
+            231.0,
+            210.0,
+            171.5
+          ]
+        },
+        {
+          "centerYPreviewPx": 316.6434659090909,
+          "periodPreviewPx": 20.61434659090909,
+          "fractionFWHM": 0.23255813953488372,
+          "stripeRGB": [
+            212.0,
+            219.0,
+            235.0
+          ],
+          "fieldRGB": [
+            219.5,
+            203.0,
+            166.0
+          ]
+        },
+        {
+          "centerYPreviewPx": 336.77840909090907,
+          "periodPreviewPx": 21.253551136363633,
+          "fractionFWHM": 0.24060150375939848,
+          "stripeRGB": [
+            213.0,
+            219.0,
+            235.0
+          ],
+          "fieldRGB": [
+            226.0,
+            209.0,
+            176.5
+          ]
+        },
+        {
+          "centerYPreviewPx": 359.1505681818182,
+          "periodPreviewPx": 22.37215909090909,
+          "fractionFWHM": 0.22857142857142856,
+          "stripeRGB": [
+            217.5,
+            224.0,
+            239.5
+          ],
+          "fieldRGB": [
+            229.0,
+            213.5,
+            173.0
+          ]
+        },
+        {
+          "centerYPreviewPx": 381.52272727272725,
+          "periodPreviewPx": 22.052556818181817,
+          "fractionFWHM": 0.2318840579710145,
+          "stripeRGB": [
+            215.5,
+            222.0,
+            239.5
+          ],
+          "fieldRGB": [
+            230.5,
+            214.0,
+            177.5
+          ]
+        },
+        {
+          "centerYPreviewPx": 403.2556818181818,
+          "periodPreviewPx": 21.89275568181818,
+          "fractionFWHM": 0.26277372262773724,
+          "stripeRGB": [
+            217.0,
+            223.0,
+            236.0
+          ],
+          "fieldRGB": [
+            224.0,
+            211.0,
+            172.0
+          ]
+        },
+        {
+          "centerYPreviewPx": 425.3082386363636,
+          "periodPreviewPx": 22.212357954545453,
+          "fractionFWHM": 0.2302158273381295,
+          "stripeRGB": [
+            219.0,
+            225.0,
+            239.0
+          ],
+          "fieldRGB": [
+            230.0,
+            213.5,
+            177.0
+          ]
+        },
+        {
+          "centerYPreviewPx": 447.68039772727275,
+          "periodPreviewPx": 22.052556818181817,
+          "fractionFWHM": 0.2608695652173913,
+          "stripeRGB": [
+            220.0,
+            226.0,
+            242.0
+          ],
+          "fieldRGB": [
+            232.0,
+            215.0,
+            174.5
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Aurora_Plaza_on_2022-07-16.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Aurora_Plaza_on_2022-07-16.jpg",
+      "authorLicense": "\u5317\u7eac\u7684\u661f\u7a7a; CC BY-SA 4.0",
+      "sha256": "d1ec508187749aa7ff3c05254b30b7b7eb075d02f66d7943dc33b0e71d6b0408",
+      "byteSize": 2413302,
+      "role": "night-media-local",
+      "previewWH": [
+        675,
+        900
+      ],
+      "stripXYXY": [
+        200,
+        240,
+        302,
+        618
+      ],
+      "peakCount": 63,
+      "acceptedAdjacentBandCount": 61,
+      "medianPeriodPreviewPx": 5.2455357142857135,
+      "medianStripeDutyFWHM": 0.43902439024390244,
+      "stripeRGB": [
+        187.0,
+        208.0,
+        255.0
+      ],
+      "fieldRGB": [
+        2.0,
+        3.0,
+        111.0
+      ],
+      "samples": [
+        {
+          "centerYPreviewPx": 308.0267857142857,
+          "periodPreviewPx": 4.6875,
+          "fractionFWHM": 0.38095238095238093,
+          "stripeRGB": [
+            97.0,
+            100.0,
+            212.0
+          ],
+          "fieldRGB": [
+            1.0,
+            2.0,
+            116.0
+          ]
+        },
+        {
+          "centerYPreviewPx": 312.9375,
+          "periodPreviewPx": 4.910714285714286,
+          "fractionFWHM": 0.4090909090909091,
+          "stripeRGB": [
+            115.0,
+            122.0,
+            229.0
+          ],
+          "fieldRGB": [
+            2.0,
+            2.0,
+            102.0
+          ]
+        },
+        {
+          "centerYPreviewPx": 317.8482142857143,
+          "periodPreviewPx": 4.799107142857142,
+          "fractionFWHM": 0.4186046511627907,
+          "stripeRGB": [
+            93.0,
+            97.0,
+            210.0
+          ],
+          "fieldRGB": [
+            1.0,
+            3.0,
+            122.0
+          ]
+        },
+        {
+          "centerYPreviewPx": 322.5357142857143,
+          "periodPreviewPx": 5.580357142857142,
+          "fractionFWHM": 0.36,
+          "stripeRGB": [
+            103.0,
+            111.0,
+            219.0
+          ],
+          "fieldRGB": [
+            1.0,
+            3.0,
+            101.0
+          ]
+        },
+        {
+          "centerYPreviewPx": 329.00892857142856,
+          "periodPreviewPx": 5.580357142857142,
+          "fractionFWHM": 0.32,
+          "stripeRGB": [
+            131.0,
+            136.0,
+            239.0
+          ],
+          "fieldRGB": [
+            2.0,
+            2.0,
+            78.0
+          ]
+        },
+        {
+          "centerYPreviewPx": 333.69642857142856,
+          "periodPreviewPx": 4.687499999999999,
+          "fractionFWHM": 0.42857142857142855,
+          "stripeRGB": [
+            110.0,
+            115.0,
+            219.0
+          ],
+          "fieldRGB": [
+            0.0,
+            2.0,
+            113.0
+          ]
+        },
+        {
+          "centerYPreviewPx": 338.38392857142856,
+          "periodPreviewPx": 4.687499999999999,
+          "fractionFWHM": 0.2857142857142857,
+          "stripeRGB": [
+            137.0,
+            142.0,
+            245.0
+          ],
+          "fieldRGB": [
+            2.0,
+            1.0,
+            109.0
+          ]
+        },
+        {
+          "centerYPreviewPx": 343.07142857142856,
+          "periodPreviewPx": 5.468749999999999,
+          "fractionFWHM": 0.3673469387755102,
+          "stripeRGB": [
+            132.0,
+            137.0,
+            240.0
+          ],
+          "fieldRGB": [
+            2.0,
+            3.0,
+            114.0
+          ]
+        },
+        {
+          "centerYPreviewPx": 349.32142857142856,
+          "periodPreviewPx": 5.357142857142856,
+          "fractionFWHM": 0.375,
+          "stripeRGB": [
+            125.0,
+            134.0,
+            232.0
+          ],
+          "fieldRGB": [
+            2.0,
+            2.0,
+            87.0
+          ]
+        },
+        {
+          "centerYPreviewPx": 353.7857142857143,
+          "periodPreviewPx": 4.241071428571428,
+          "fractionFWHM": 0.3684210526315789,
+          "stripeRGB": [
+            127.0,
+            131.0,
+            240.0
+          ],
+          "fieldRGB": [
+            1.0,
+            1.0,
+            126.0
+          ]
+        },
+        {
+          "centerYPreviewPx": 357.80357142857144,
+          "periodPreviewPx": 4.352678571428571,
+          "fractionFWHM": 0.41025641025641024,
+          "stripeRGB": [
+            142.0,
+            143.0,
+            253.0
+          ],
+          "fieldRGB": [
+            2.0,
+            3.0,
+            141.0
+          ]
+        },
+        {
+          "centerYPreviewPx": 362.49107142857144,
+          "periodPreviewPx": 5.357142857142856,
+          "fractionFWHM": 0.3333333333333333,
+          "stripeRGB": [
+            145.0,
+            148.0,
+            247.0
+          ],
+          "fieldRGB": [
+            1.0,
+            1.0,
+            134.0
+          ]
+        },
+        {
+          "centerYPreviewPx": 368.5178571428571,
+          "periodPreviewPx": 5.357142857142856,
+          "fractionFWHM": 0.4166666666666667,
+          "stripeRGB": [
+            154.0,
+            159.0,
+            250.0
+          ],
+          "fieldRGB": [
+            2.0,
+            2.0,
+            88.0
+          ]
+        },
+        {
+          "centerYPreviewPx": 373.2053571428571,
+          "periodPreviewPx": 4.352678571428571,
+          "fractionFWHM": 0.46153846153846156,
+          "stripeRGB": [
+            147.0,
+            152.0,
+            247.0
+          ],
+          "fieldRGB": [
+            1.0,
+            1.0,
+            124.0
+          ]
+        },
+        {
+          "centerYPreviewPx": 377.2232142857143,
+          "periodPreviewPx": 4.017857142857142,
+          "fractionFWHM": 0.3333333333333333,
+          "stripeRGB": [
+            165.0,
+            170.0,
+            255.0
+          ],
+          "fieldRGB": [
+            1.0,
+            3.0,
+            139.0
+          ]
+        },
+        {
+          "centerYPreviewPx": 381.24107142857144,
+          "periodPreviewPx": 5.357142857142857,
+          "fractionFWHM": 0.375,
+          "stripeRGB": [
+            164.0,
+            169.0,
+            255.0
+          ],
+          "fieldRGB": [
+            2.0,
+            3.0,
+            126.0
+          ]
+        },
+        {
+          "centerYPreviewPx": 387.9375,
+          "periodPreviewPx": 5.357142857142857,
+          "fractionFWHM": 0.2916666666666667,
+          "stripeRGB": [
+            187.0,
+            190.0,
+            255.0
+          ],
+          "fieldRGB": [
+            2.0,
+            3.0,
+            97.0
+          ]
+        },
+        {
+          "centerYPreviewPx": 391.9553571428571,
+          "periodPreviewPx": 4.241071428571428,
+          "fractionFWHM": 0.42105263157894735,
+          "stripeRGB": [
+            167.0,
+            171.0,
+            255.0
+          ],
+          "fieldRGB": [
+            2.0,
+            3.0,
+            132.0
+          ]
+        },
+        {
+          "centerYPreviewPx": 396.41964285714283,
+          "periodPreviewPx": 4.4642857142857135,
+          "fractionFWHM": 0.45,
+          "stripeRGB": [
+            143.0,
+            145.0,
+            239.0
+          ],
+          "fieldRGB": [
+            0.0,
+            1.0,
+            120.0
+          ]
+        },
+        {
+          "centerYPreviewPx": 400.88392857142856,
+          "periodPreviewPx": 5.468749999999999,
+          "fractionFWHM": 0.3673469387755102,
+          "stripeRGB": [
+            143.0,
+            148.0,
+            244.0
+          ],
+          "fieldRGB": [
+            2.0,
+            3.0,
+            137.0
+          ]
+        },
+        {
+          "centerYPreviewPx": 407.35714285714283,
+          "periodPreviewPx": 5.357142857142856,
+          "fractionFWHM": 0.375,
+          "stripeRGB": [
+            165.0,
+            167.0,
+            249.0
+          ],
+          "fieldRGB": [
+            0.0,
+            1.0,
+            105.0
+          ]
+        },
+        {
+          "centerYPreviewPx": 411.5982142857143,
+          "periodPreviewPx": 4.352678571428571,
+          "fractionFWHM": 0.41025641025641024,
+          "stripeRGB": [
+            155.0,
+            155.0,
+            245.0
+          ],
+          "fieldRGB": [
+            1.0,
+            1.0,
+            125.0
+          ]
+        },
+        {
+          "centerYPreviewPx": 416.0625,
+          "periodPreviewPx": 4.241071428571428,
+          "fractionFWHM": 0.3684210526315789,
+          "stripeRGB": [
+            205.0,
+            208.0,
+            255.0
+          ],
+          "fieldRGB": [
+            1.0,
+            0.0,
+            132.0
+          ]
+        },
+        {
+          "centerYPreviewPx": 420.0803571428571,
+          "periodPreviewPx": 5.357142857142857,
+          "fractionFWHM": 0.2916666666666667,
+          "stripeRGB": [
+            205.0,
+            215.0,
+            255.0
+          ],
+          "fieldRGB": [
+            1.0,
+            2.0,
+            116.0
+          ]
+        },
+        {
+          "centerYPreviewPx": 426.7767857142857,
+          "periodPreviewPx": 5.691964285714285,
+          "fractionFWHM": 0.35294117647058826,
+          "stripeRGB": [
+            214.0,
+            251.0,
+            255.0
+          ],
+          "fieldRGB": [
+            1.0,
+            3.0,
+            98.0
+          ]
+        },
+        {
+          "centerYPreviewPx": 431.46428571428567,
+          "periodPreviewPx": 4.575892857142856,
+          "fractionFWHM": 0.5365853658536586,
+          "stripeRGB": [
+            155.0,
+            244.0,
+            255.0
+          ],
+          "fieldRGB": [
+            7.0,
+            58.0,
+            146.0
+          ]
+        },
+        {
+          "centerYPreviewPx": 435.92857142857144,
+          "periodPreviewPx": 4.352678571428571,
+          "fractionFWHM": 0.5128205128205128,
+          "stripeRGB": [
+            169.0,
+            251.0,
+            255.0
+          ],
+          "fieldRGB": [
+            3.0,
+            40.0,
+            135.0
+          ]
+        },
+        {
+          "centerYPreviewPx": 440.16964285714283,
+          "periodPreviewPx": 5.2455357142857135,
+          "fractionFWHM": 0.5106382978723404,
+          "stripeRGB": [
+            191.0,
+            252.0,
+            255.0
+          ],
+          "fieldRGB": [
+            0.0,
+            35.0,
+            123.0
+          ]
+        },
+        {
+          "centerYPreviewPx": 446.41964285714283,
+          "periodPreviewPx": 5.357142857142856,
+          "fractionFWHM": 0.4583333333333333,
+          "stripeRGB": [
+            207.0,
+            255.0,
+            255.0
+          ],
+          "fieldRGB": [
+            0.0,
+            20.0,
+            101.0
+          ]
+        },
+        {
+          "centerYPreviewPx": 450.88392857142856,
+          "periodPreviewPx": 4.352678571428571,
+          "fractionFWHM": 0.5641025641025641,
+          "stripeRGB": [
+            190.0,
+            255.0,
+            255.0
+          ],
+          "fieldRGB": [
+            0.0,
+            65.0,
+            99.0
+          ]
+        },
+        {
+          "centerYPreviewPx": 455.125,
+          "periodPreviewPx": 4.6875,
+          "fractionFWHM": 0.5238095238095238,
+          "stripeRGB": [
+            182.0,
+            254.0,
+            255.0
+          ],
+          "fieldRGB": [
+            0.0,
+            57.0,
+            100.0
+          ]
+        },
+        {
+          "centerYPreviewPx": 460.25892857142856,
+          "periodPreviewPx": 5.357142857142857,
+          "fractionFWHM": 0.4583333333333333,
+          "stripeRGB": [
+            177.0,
+            251.0,
+            255.0
+          ],
+          "fieldRGB": [
+            23.0,
+            107.0,
+            142.0
+          ]
+        },
+        {
+          "centerYPreviewPx": 465.83928571428567,
+          "periodPreviewPx": 5.2455357142857135,
+          "fractionFWHM": 0.46808510638297873,
+          "stripeRGB": [
+            182.0,
+            254.0,
+            255.0
+          ],
+          "fieldRGB": [
+            0.0,
+            19.0,
+            100.0
+          ]
+        },
+        {
+          "centerYPreviewPx": 470.75,
+          "periodPreviewPx": 4.575892857142857,
+          "fractionFWHM": 0.4878048780487805,
+          "stripeRGB": [
+            193.0,
+            255.0,
+            255.0
+          ],
+          "fieldRGB": [
+            2.0,
+            66.0,
+            114.0
+          ]
+        },
+        {
+          "centerYPreviewPx": 474.99107142857144,
+          "periodPreviewPx": 4.129464285714285,
+          "fractionFWHM": 0.5945945945945946,
+          "stripeRGB": [
+            187.0,
+            253.0,
+            255.0
+          ],
+          "fieldRGB": [
+            0.0,
+            37.0,
+            108.0
+          ]
+        },
+        {
+          "centerYPreviewPx": 479.00892857142856,
+          "periodPreviewPx": 5.357142857142857,
+          "fractionFWHM": 0.5416666666666666,
+          "stripeRGB": [
+            176.0,
+            254.0,
+            255.0
+          ],
+          "fieldRGB": [
+            0.0,
+            45.0,
+            98.0
+          ]
+        },
+        {
+          "centerYPreviewPx": 485.7053571428571,
+          "periodPreviewPx": 5.580357142857142,
+          "fractionFWHM": 0.48,
+          "stripeRGB": [
+            193.0,
+            254.0,
+            255.0
+          ],
+          "fieldRGB": [
+            5.0,
+            19.0,
+            113.0
+          ]
+        },
+        {
+          "centerYPreviewPx": 490.16964285714283,
+          "periodPreviewPx": 4.6875,
+          "fractionFWHM": 0.47619047619047616,
+          "stripeRGB": [
+            169.0,
+            254.0,
+            255.0
+          ],
+          "fieldRGB": [
+            0.0,
+            37.0,
+            97.0
+          ]
+        },
+        {
+          "centerYPreviewPx": 495.0803571428571,
+          "periodPreviewPx": 4.4642857142857135,
+          "fractionFWHM": 0.5,
+          "stripeRGB": [
+            199.0,
+            251.0,
+            255.0
+          ],
+          "fieldRGB": [
+            2.0,
+            22.0,
+            122.0
+          ]
+        },
+        {
+          "centerYPreviewPx": 499.0982142857143,
+          "periodPreviewPx": 5.357142857142857,
+          "fractionFWHM": 0.4583333333333333,
+          "stripeRGB": [
+            204.0,
+            253.0,
+            255.0
+          ],
+          "fieldRGB": [
+            0.0,
+            23.0,
+            106.0
+          ]
+        },
+        {
+          "centerYPreviewPx": 505.79464285714283,
+          "periodPreviewPx": 5.580357142857142,
+          "fractionFWHM": 0.36,
+          "stripeRGB": [
+            206.0,
+            251.0,
+            255.0
+          ],
+          "fieldRGB": [
+            14.0,
+            46.0,
+            123.0
+          ]
+        },
+        {
+          "centerYPreviewPx": 510.25892857142856,
+          "periodPreviewPx": 4.4642857142857135,
+          "fractionFWHM": 0.45,
+          "stripeRGB": [
+            195.0,
+            255.0,
+            255.0
+          ],
+          "fieldRGB": [
+            0.0,
+            18.0,
+            102.0
+          ]
+        },
+        {
+          "centerYPreviewPx": 514.7232142857142,
+          "periodPreviewPx": 4.4642857142857135,
+          "fractionFWHM": 0.45,
+          "stripeRGB": [
+            197.0,
+            252.0,
+            253.0
+          ],
+          "fieldRGB": [
+            2.0,
+            11.0,
+            109.0
+          ]
+        },
+        {
+          "centerYPreviewPx": 519.1875,
+          "periodPreviewPx": 5.580357142857142,
+          "fractionFWHM": 0.48,
+          "stripeRGB": [
+            214.0,
+            252.0,
+            255.0
+          ],
+          "fieldRGB": [
+            0.0,
+            9.0,
+            122.0
+          ]
+        },
+        {
+          "centerYPreviewPx": 525.8839285714286,
+          "periodPreviewPx": 5.46875,
+          "fractionFWHM": 0.32653061224489793,
+          "stripeRGB": [
+            223.0,
+            251.0,
+            255.0
+          ],
+          "fieldRGB": [
+            3.0,
+            6.0,
+            115.0
+          ]
+        },
+        {
+          "centerYPreviewPx": 530.125,
+          "periodPreviewPx": 4.4642857142857135,
+          "fractionFWHM": 0.45,
+          "stripeRGB": [
+            179.0,
+            247.0,
+            255.0
+          ],
+          "fieldRGB": [
+            0.0,
+            17.0,
+            118.0
+          ]
+        },
+        {
+          "centerYPreviewPx": 534.8125,
+          "periodPreviewPx": 4.575892857142856,
+          "fractionFWHM": 0.43902439024390244,
+          "stripeRGB": [
+            224.0,
+            254.0,
+            255.0
+          ],
+          "fieldRGB": [
+            1.0,
+            12.0,
+            129.0
+          ]
+        },
+        {
+          "centerYPreviewPx": 539.2767857142857,
+          "periodPreviewPx": 5.580357142857142,
+          "fractionFWHM": 0.36,
+          "stripeRGB": [
+            229.0,
+            252.0,
+            255.0
+          ],
+          "fieldRGB": [
+            0.0,
+            5.0,
+            122.0
+          ]
+        },
+        {
+          "centerYPreviewPx": 545.9732142857142,
+          "periodPreviewPx": 5.46875,
+          "fractionFWHM": 0.32653061224489793,
+          "stripeRGB": [
+            248.0,
+            250.0,
+            255.0
+          ],
+          "fieldRGB": [
+            2.0,
+            3.0,
+            110.0
+          ]
+        },
+        {
+          "centerYPreviewPx": 550.2142857142857,
+          "periodPreviewPx": 4.4642857142857135,
+          "fractionFWHM": 0.45,
+          "stripeRGB": [
+            195.0,
+            195.0,
+            255.0
+          ],
+          "fieldRGB": [
+            3.0,
+            2.0,
+            111.0
+          ]
+        },
+        {
+          "centerYPreviewPx": 554.9017857142857,
+          "periodPreviewPx": 4.575892857142856,
+          "fractionFWHM": 0.43902439024390244,
+          "stripeRGB": [
+            231.0,
+            230.0,
+            254.0
+          ],
+          "fieldRGB": [
+            2.0,
+            1.0,
+            122.0
+          ]
+        },
+        {
+          "centerYPreviewPx": 559.3660714285713,
+          "periodPreviewPx": 5.580357142857142,
+          "fractionFWHM": 0.44,
+          "stripeRGB": [
+            243.0,
+            236.0,
+            255.0
+          ],
+          "fieldRGB": [
+            2.0,
+            0.0,
+            107.0
+          ]
+        },
+        {
+          "centerYPreviewPx": 566.0625,
+          "periodPreviewPx": 5.691964285714285,
+          "fractionFWHM": 0.47058823529411764,
+          "stripeRGB": [
+            255.0,
+            252.0,
+            255.0
+          ],
+          "fieldRGB": [
+            4.0,
+            1.0,
+            84.0
+          ]
+        },
+        {
+          "centerYPreviewPx": 570.75,
+          "periodPreviewPx": 4.575892857142856,
+          "fractionFWHM": 0.4878048780487805,
+          "stripeRGB": [
+            255.0,
+            239.0,
+            255.0
+          ],
+          "fieldRGB": [
+            40.0,
+            9.0,
+            82.0
+          ]
+        },
+        {
+          "centerYPreviewPx": 575.2142857142857,
+          "periodPreviewPx": 4.4642857142857135,
+          "fractionFWHM": 0.5,
+          "stripeRGB": [
+            223.0,
+            150.0,
+            241.0
+          ],
+          "fieldRGB": [
+            32.0,
+            0.0,
+            81.0
+          ]
+        },
+        {
+          "centerYPreviewPx": 579.6785714285713,
+          "periodPreviewPx": 5.691964285714285,
+          "fractionFWHM": 0.43137254901960786,
+          "stripeRGB": [
+            234.0,
+            145.0,
+            239.0
+          ],
+          "fieldRGB": [
+            63.0,
+            1.0,
+            85.0
+          ]
+        },
+        {
+          "centerYPreviewPx": 586.5982142857142,
+          "periodPreviewPx": 5.803571428571428,
+          "fractionFWHM": 0.4230769230769231,
+          "stripeRGB": [
+            228.0,
+            138.0,
+            237.0
+          ],
+          "fieldRGB": [
+            29.0,
+            2.0,
+            60.0
+          ]
+        },
+        {
+          "centerYPreviewPx": 591.2857142857142,
+          "periodPreviewPx": 4.910714285714285,
+          "fractionFWHM": 0.4090909090909091,
+          "stripeRGB": [
+            124.0,
+            112.0,
+            203.0
+          ],
+          "fieldRGB": [
+            22.0,
+            0.0,
+            70.0
+          ]
+        },
+        {
+          "centerYPreviewPx": 596.4196428571429,
+          "periodPreviewPx": 5.46875,
+          "fractionFWHM": 0.4489795918367347,
+          "stripeRGB": [
+            253.0,
+            172.0,
+            253.0
+          ],
+          "fieldRGB": [
+            13.0,
+            1.0,
+            53.0
+          ]
+        },
+        {
+          "centerYPreviewPx": 602.2232142857142,
+          "periodPreviewPx": 5.46875,
+          "fractionFWHM": 0.5306122448979592,
+          "stripeRGB": [
+            223.0,
+            171.0,
+            208.0
+          ],
+          "fieldRGB": [
+            50.0,
+            0.0,
+            22.0
+          ]
+        },
+        {
+          "centerYPreviewPx": 607.3571428571429,
+          "periodPreviewPx": 6.0267857142857135,
+          "fractionFWHM": 0.4444444444444444,
+          "stripeRGB": [
+            200.0,
+            133.0,
+            220.0
+          ],
+          "fieldRGB": [
+            47.0,
+            1.0,
+            45.0
+          ]
+        }
+      ]
+    }
+  ],
+  "primary": {
+    "CVU": "https://www.skyscrapercenter.com/shanghai/aurora-plaza-pudong/2145",
+    "heightM": 185,
+    "occupiedTopM": 158.2,
+    "floorsAboveGround": 37,
+    "contractor": "https://www.hkexnews.hk/listedco/listconews/sehk/2011/0420/ltn20110420049.pdf#page=152",
+    "mediaFloors": [
+      19,
+      33
+    ],
+    "mediaAreaM2GreaterThan": 3000,
+    "construction": "structural-silicone unitized curtain wall"
+  },
+  "authoredInferred": {
+    "floorPitchM": 4.394444444444444,
+    "blueBandDuty": 0.25,
+    "mainBandLowestCenterM": 14.5,
+    "mainBandHighestCenterM": 146.33333333333331,
+    "paneWidthM": 1.68,
+    "roofMechanicalBandRangeM": [
+      146,
+      160
+    ],
+    "crownBaseM": 160,
+    "mediaRangeM": [
+      79.1,
+      145.01666666666665
+    ],
+    "mediaLineCount": 63,
+    "mediaLinePitchM": 1.046296296296296,
+    "mediaDuty": 0.43902439024390244,
+    "mediaArcMarginEachFraction": 0.035
+  },
+  "rights": "All photos private reference only; measurement values and independently authored material/geometry only, no source image pixels in runtime."
+}
