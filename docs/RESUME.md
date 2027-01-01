@@ -55,3 +55,8 @@ For the optional source-light and daytime color/atmosphere candidate restore
 Checkpoint-Pudong-source-light-atmosphere-01.json and its dependencies. See
 docs/PUDONG-SOURCE-LIGHT-AND-ATMOSPHERE.md for exact flag combinations and
 reproducible tests. Do not select as default based on conditional photo metrics.
+
+For the combined V7 roam diagnostic, recover the exact dependencies and
+private runtime manifest described in docs/ACT34-UNIFIED-V7.md.
+Compiled runtime is locally serverable; no runtime network dependency.
+Do not promote to main on the basis of navigation alone.

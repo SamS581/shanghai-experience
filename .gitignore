@@ -8,3 +8,6 @@ assets/maps.js
 private-assets/
 
 .slice-components/
+
+.slice-components-v6/
+private-review/

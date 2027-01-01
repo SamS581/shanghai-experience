@@ -1,0 +1,22 @@
+{
+  "baseCommit":"81a818c93b363b0964f4244dd4da9d0c4dfa5d5a",
+  "baseTree":"327d2060eed297eacafe31c47cbe7f446955a239",
+  "originalJointCommit":"d3fd939b959058dcdea8d67bf7d5753ac3fad00d",
+  "originalHeritage":"816bd93b6c6ed43305e19b347f44d0aee7134d85",
+  "candidateHeritage":"1e790ebfd05ea3d738b3a24ccb7d4529a2c9c076",
+  "candidateTree":"a17725aedffe69f0829c5f8e893222d80046720e",
+  "ferryF01":"fca3e9b339d5412ee35a31cfca286d52fb1267d3",
+  "eastInputs":{
+    "pudong-CP1424-web-meshopt.glb":"52d1ac52bd2dd015b2eff29b6ae8151507fcf5295013cf22026d4e3a348250d7",
+    "pudong-night-panels.jpg":"605f7aea29aa35535f2a07c38e9c07865268e8cb2b73f5e9e348ceac58446af2",
+    "bank-tree-components.json":"68c763608a1e2290da7930a30f4fe73796266b1e6a77e3351642c920fb34e55b"
+  },
+  "ownerPrivatePacks":{
+    "act3-heritage-v2-materials.zip":"0b5cd36eebb71d79d1731fe1fd5b84a25b692a888434d2df9420b0f5c7f617d1",
+    "act3-heritage-v3-materials.zip":"b18ab35a71489ef0200ece7c7b87b243d302dfaf7b0091f2f8358c324d80bb8d",
+    "act3-heritage-v5-materials.zip":"86696b42253e0ae74d3611603845c916a247582400b3730c8954aa84d77c7e79",
+    "act3-heritage-v5-source-controls.zip":"de3d8178f901d449ec0efbccaaccdac10a720740f829e177f5a8d9b5761c71b3",
+    "act3-heritage-v6-source-controls.zip":"a0b545348579943a31cd1f9ad125ace3c34033650b1de5d678e012576beabb20",
+    "act3-heritage-v6-seat-materials.zip":"619a3a6065ab78f66729535e95065a610f7c93c73912c624069dcab3585d484a"
+  }
+}

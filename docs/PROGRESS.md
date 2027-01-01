@@ -81,3 +81,7 @@ Independent clear-sky 2025 daytime reference (Ernest Jourdier, CC BY 4.0)
 original hash verified, reserved from the 2024 material fit. Pose not fitted.
 Source register and private Checkpoint-Pudong-independent-day-01.json support
 the next independent color/geometry validation; no render improvement claimed.
+
+### Act 3–4 combined roam diagnostic V7
+
+The exact V6 source-derived heritage joint and improved east-city source-light model are combined in a separate playable diagnostic. Actual browser traversal covered 243.0675 m, preserving free look and 1.65 m eye height; the ferry supports local movement throughout its authored 82 s crossing. Both boundary tests passed and the whole run was offline. The blue-hour palette uses measured colors from a clearly attributed reference, not a projected photo. See [integration notes](ACT34-UNIFIED-V7.md). Private Drive 03_compiled_builds_and_bundles/Shanghai-Act34-Roam-V7.zip, 04_visual_proofs_and_renders/Shanghai-Act34-Roam-V7-Views.jpg and 05_manifests_and_checkpoints/Checkpoint-Act34-Roam-V7.json. Not a complete tour or quality gate: the ferry/piers aren't joined, geometry, surfaces, city context and living detail still visibly look synthetic. Keep prior main playable.

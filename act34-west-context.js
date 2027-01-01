@@ -3,10 +3,11 @@
 import * as T from 'three'
 import {mergeGeometries} from 'three/examples/jsm/utils/BufferGeometryUtils.js'
 import {bundFrame,toWorld} from './bund-frame.js'
+import {makeWestContextTerrain} from './joined-terrain.js'
 import heritage from './.slice-components/reference/bund-heritage-source.json' with {type:'json'}
 const source=bundFrame,ids=new Set(heritage.buildings.map(b=>b.id));
 const P=(e,s,h=0)=>new T.Vector3(...toWorld(e,s,h))
-export function addWestContext(scene){
+export function addWestContext(scene,{terrainPlan=null}={}){
  const group=new T.Group();group.name='OSM provisional west-bank context';scene.add(group)
  const batches=new Map();const colors=[0x86817b,0x9b9082,0xa69b8a,0x6a7074,0x777e7f]
  const mats=colors.map((c,i)=>new T.MeshStandardMaterial({color:c,roughness:.80,metalness:i>2?.08:0}))
@@ -28,13 +29,14 @@ export function addWestContext(scene){
  let count=0;for(const b of source.context){if(b.bank!=='west'||ids.has(b.id)||b.ring.length<3||!Number.isFinite(b.height))continue
   const p=b.ring.map(x=>P(x[0],x[1]));const shape=new T.Shape(p.map(x=>new T.Vector2(x.x,-x.z)));
   const g=new T.ExtrudeGeometry(shape,{depth:b.height,bevelEnabled:false,steps:1});g.rotateX(-Math.PI/2);
+  if(terrainPlan){const n=b.ring.length,e=b.ring.reduce((s,p)=>s+p[0],0)/n,s=b.ring.reduce((z,p)=>z+p[1],0)/n;g.translate(0,terrainPlan.landGrade(e,s),0);}
   // Public OSM map footprints with provisional heights. Context surfaces are
   // simple, not representative of actual heritage detail.
   let ix=Math.abs(Array.from(b.id).reduce((a,c)=>a*17+c.charCodeAt(0),0))%mats.length;add(mats[ix],g);count++;
  }
  const landMat=new T.MeshStandardMaterial({color:0x736d65,roughness:.92}),seaMat=new T.MeshStandardMaterial({color:0x83817b,roughness:.82});let land=[],wall=[],ix=[];
  for(const [s,e] of source.shoreline){land.push(...P(-640,s,-.18).toArray(),...P(e,s,-.18).toArray());wall.push(...P(e,s,-.18).toArray(),...P(e,s,-3.65).toArray());}for(let i=0;i<source.shoreline.length-1;i++){let j=2*i;ix.push(j,j+2,j+1,j+1,j+2,j+3)}
- for(const [data,m] of [[land,landMat],[wall,seaMat]]){const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(data,3));g.setIndex(ix);g.computeVertexNormals();m.side=T.DoubleSide;group.add(new T.Mesh(g,m))}
+ if(terrainPlan)group.add(...makeWestContextTerrain(terrainPlan,landMat,seaMat));else for(const [data,m] of [[land,landMat],[wall,seaMat]]){const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(data,3));g.setIndex(ix);g.computeVertexNormals();m.side=T.DoubleSide;group.add(new T.Mesh(g,m))}
  for(const [m,g] of batches){group.add(new T.Mesh(mergeGeometries(g),m));g.forEach(x=>x.dispose())}
  return {group,count,setMode(mode){light.value=mode==='night'?1:mode==='dusk'?.48:0}}
 }
