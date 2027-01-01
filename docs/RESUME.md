@@ -91,3 +91,15 @@ before building any entry that imports the latest shared preview.
 Verify against the private recovery manifest before choosing an
 integrated candidate. Older exact V13–V15 private compiled snapshots
 are separately preserved.
+
+### Fast exact V15 compiled recovery (review and integration)
+The V15 compiled ZIP in the private checkpoint store is an exact review-input
+recovery shortcut, not a replacement for raw asset authoring sources. After
+cloning the calibration-branch history and installing pinned npm dependencies,
+download and SHA-256 verify `Shanghai-Act34-Roam-V15.zip` from its private
+manifest. Run `python tools/restore_act34_v15_compiled.py /path/to/ZIP`.
+The script verifies the entire ZIP, all 157 internal file checksums and pinned
+source object identities, restores only private runtime assets and source
+components, and refuses to replace conflicting existing asset bytes. Then
+restore the V16 object-space atlas from its separately verified private
+manifest and run `python tools/restore_act34_v16_components.py` for V16.
