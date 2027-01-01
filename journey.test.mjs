@@ -1,7 +1,8 @@
+import {legacyDeckZ} from './ferry.js'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {narrator,beats} from './narration.js'
-import {advance,drift,act,height,ease} from './route.js'
+import {advance,drift,act,height} from './route.js'
 
 for(const track of [false,true]){
  test('all captions play during drift with '+(track?'landmark tracking':'the initial heading'),()=>{
@@ -11,7 +12,7 @@ for(const track of [false,true]){
   for(let t=0;t<1200&&p.s<657;t+=dt){
    advance(p,...drift(p,dt),dt)
    const i=act(p.s),[x,y,z]=beats[i].target
-   const worldS=p.s+600*ease(p.boat/82)
+   const worldS=p.s-legacyDeckZ(p.boat/82)
    const cameraY=height(p.s,p.lift)+1.65
    const yaw=track?Math.atan2(p.x-x,z-worldS):.51
    const pitch=track?Math.atan2(y-cameraY,Math.hypot(p.x-x,z-worldS)):.342

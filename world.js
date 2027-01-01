@@ -1,4 +1,5 @@
 import {storefronts} from './storefronts.js'
+import {buildCrossing} from './ferry.js'
 import {surface as scannedMaterial} from './materials.js'
 import {bicycles} from './cyclists.js'
 import {trees} from './plane-trees.js'
@@ -194,11 +195,13 @@ for(let i=322;i<477;i+=2){
  for(let j=0;j<4;j++)pole(cream,-3.65,.52,i+j*.5,.16,.93,.16)
  if(i%12===0){pole(iron,3.6,2,i,.12,4,.12);oval(lamp,3.6,4,i,.52,.73,.52)}
 }
-parent=deck
-box(0x677076,0,-.56,492.5,7,1.12,25);box(0x862c22,0,-1.6,492.5,6.6,1.2,24)
-for(let k of [-3.23,3.23]){
- for(let i=480;i<=505;i++)pole(cream,k,.55,i,.07,1.1,.07)
- for(let y of [.4,.72,1.1])box(cream,k,y,492.5,.1,.08,25)
+const ferry=buildCrossing()
+ferry.vessel.position.set(0,1.8,-492.5)
+deck.add(ferry.vessel)
+for(const [pier,end] of [[ferry.west,1],[ferry.east,-1]]){
+ pier.position.set(0,end>0?.9:3.3,end>0?-474:-1111)
+ for(const mesh of pier.children)mesh.geometry.applyMatrix4(new T.Matrix4().makeShear(0,0,0,0,0,end>0?-.15:-.25))
+ scene.add(pier)
 }
 parent=scene
 box(0x343541,0,-3,1440,2400,5,670)
@@ -225,8 +228,8 @@ for(let i=0;i<110;i++){
 tower(122,1305,381,74,.68);tower(-115,1380,492,70,.15)
 pole(0x999495,-92,230,1150,5,468,5)
 for(let h of [85,260,345])oval(0xb64561,-92,h,1150,h===345?22:47,h===345?22:47,h===345?22:47)
-for(let i=505;i<646;i++){
- const x=center(i),y=Math.min(8,(i-505)*.4),ny=Math.min(8,y+.4)
+for(let i=517;i<646;i++){
+ const x=center(i),y=Math.min(8,4.8+(i-517)*.4),ny=Math.min(8,y+.4)
  box(0x6a7280,x,-.25+(y+ny)/2,i+600.5,i<525?4:8,.5,1.2,0,0,Math.atan(ny-y))
  for(let side of [-1,1]){
  const k=side*(i<525?1.88:3.64)
@@ -289,6 +292,7 @@ for(let k=0;k<50;k++){
 }
 const ride=bicycles(scene)
 function update(s,t,boat,weather){
+ ferry.update(boat/82)
  ride(s,t)
  wind.value=t;distantCity.visible=s>340
  wet.visible=s>=175&&s<370;wet.layers.set(1)
