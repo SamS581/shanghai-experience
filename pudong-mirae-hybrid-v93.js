@@ -43,7 +43,7 @@ export function attachMiraeV93Appearance(material,phase,role,appearance){
  nAnchor*=mix(1.,nRelative,${role==='glass'?'mix(.65,.35,weightNight)':'mix(.20,.10,weightNight)'});
  ${role==='glass'?`// Real source gives occupancy and regional room color. Fine blind/ceiling
  // relief remains local and energy-neutral; do not generate new lit rooms.
- float fx=fract(muv.x/2.1),fy=fract((muv.y-32.5)/4.05);float detail=(.91+.18*cos(fx*17.4)*cos(fx*17.4))*(.96+.08*smoothstep(.35,.8,fy));nAnchor*=detail;`:''}
+ float v93x=fract(muv.x/2.1),v93y=fract((muv.y-32.5)/4.05);float v93Detail=(.91+.18*cos(v93x*17.4)*cos(v93x*17.4))*(.96+.08*smoothstep(.35,.8,v93y));nAnchor*=v93Detail;`:''}
  ${role==='media'?`float hx=muv.x/.83;float fw=max(.006,fwidth(hx));float duty=v93Duty;
  float cov=clamp((v93Led(hx+fw*.5,duty)-v93Led(hx-fw*.5,duty))/fw,0.,1.);
  nAnchor=mix(v93Unfog(v93Dark,v93NightFog,nightPath),v93Unfog(v93Bright,v93NightFog,nightPath),cov);`:''}
