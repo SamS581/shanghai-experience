@@ -79,3 +79,15 @@ revision in `reference/act34-v12-pins.json`, restore the three generated
 sign assets from the private heritage V10 manifest, run
 `python tools/restore_act34_v12_components.py`, and follow
 `docs/ACT34-ROAM-V12.md`. Main and earlier runtime remain separate.
+
+For contemporary lower-side ferry and geographic connector,
+restore V11, V12 and F03B pinned components, then
+`python tools/restore_act34_v15_components.py`, with sky derivatives
+from the private SkyWaterV4 reference pack. Source V15
+`docs/ACT34-ROAM-V15.md` records nominal-tide route and independent
+proof. For optional V16 waterfront candidate restore its exact private
+object-space atlas and run `python tools/restore_act34_v16_components.py`
+before building any entry that imports the latest shared preview.
+Verify against the private recovery manifest before choosing an
+integrated candidate. Older exact V13–V15 private compiled snapshots
+are separately preserved.

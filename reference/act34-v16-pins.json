@@ -1,0 +1,9 @@
+{
+  "base": "e0f05de9387be9dbeb340b6ab83e7c51089e49b3",
+  "waterfront": {
+    "commit": "1e95f0e9e252d00e487c7b2abf81e699fba15d48",
+    "blobs": {"pudong-waterfront-quality.js":"0522e36cc77b7709adb8f20702a356413d98bc15"},
+    "asset": {"path":"private-assets/pudong-waterfront-globes-v3.png","sha256":"61b45f1b6680b65d104941201859c5479ec3b8e3100038e2a41c461f16d15322","bytes":1296967},
+    "scope": "Source-informed physical MAP / Convention Centre, optional V3. Native exact dedicated/observed triangles; no F02B or stale-proxy overlap."
+  }
+}
