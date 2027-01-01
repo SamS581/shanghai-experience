@@ -149,3 +149,13 @@ are combined via opt-in parameters. Four actual root eye-height views
 and 3 cached per-mode local HDR environment probes pass; all 1,455
 terminal floor probes and prior native geometry gates pass. Existing
 default untouched, realism still substantially incomplete.
+
+### Optional V13 native geographic connector
+Independent F03 provides a truthful 611.619m Bund-to-pier connection;
+root native overlap audit showed 250.5m already supported, so only
+new deck after S270 is added. Root joined native 3,672 floor rays,
+zero failures, exact centerline seam and 1.90mm elevation mismatch
+to F02. Root actual traversal proof in progress. V13 remains a distinct
+candidate built on V11, preserving separately verified V12 material
+improvements for future integration. The F04 contemporary electric
+vessel is independently verified and lower-side berth work remains.

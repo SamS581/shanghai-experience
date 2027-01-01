@@ -7,7 +7,7 @@ import {makeWestContextTerrain} from './joined-terrain.js'
 import heritage from './.slice-components/reference/bund-heritage-source.json' with {type:'json'}
 const source=bundFrame,ids=new Set(heritage.buildings.map(b=>b.id));
 const P=(e,s,h=0)=>new T.Vector3(...toWorld(e,s,h))
-export function addWestContext(scene,{terrainPlan=null}={}){
+export function addWestContext(scene,{terrainPlan=null,excludeIds=[]}={}){
  const group=new T.Group();group.name='OSM provisional west-bank context';scene.add(group)
  const batches=new Map();const colors=[0x86817b,0x9b9082,0xa69b8a,0x6a7074,0x777e7f]
  const mats=colors.map((c,i)=>new T.MeshStandardMaterial({color:c,roughness:.80,metalness:i>2?.08:0}))
@@ -26,7 +26,7 @@ export function addWestContext(scene,{terrainPlan=null}={}){
   };m.customProgramCacheKey=()=> 'west-inferred-context-grammar-v1';
  }
  function add(m,g){let x=batches.get(m)||[];x.push(g);batches.set(m,x)}
- let count=0;for(const b of source.context){if(b.bank!=='west'||ids.has(b.id)||b.ring.length<3||!Number.isFinite(b.height))continue
+ let count=0;for(const b of source.context){if(b.bank!=='west'||ids.has(b.id)||excludeIds.includes(b.id)||b.ring.length<3||!Number.isFinite(b.height))continue
   const p=b.ring.map(x=>P(x[0],x[1]));const shape=new T.Shape(p.map(x=>new T.Vector2(x.x,-x.z)));
   const g=new T.ExtrudeGeometry(shape,{depth:b.height,bevelEnabled:false,steps:1});g.rotateX(-Math.PI/2);
   if(terrainPlan){const n=b.ring.length,e=b.ring.reduce((s,p)=>s+p[0],0)/n,s=b.ring.reduce((z,p)=>z+p[1],0)/n;g.translate(0,terrainPlan.landGrade(e,s),0);}

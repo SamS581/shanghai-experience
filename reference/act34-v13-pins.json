@@ -1,0 +1,13 @@
+{
+  "base": "ba849d77dae331f16c9010ea49d217cbb23d0fb8",
+  "connector": {
+    "commit": "c4d05362b7bea0e17295b07460a74e37041bdf14",
+    "blobs": {
+      "connector-route.js": "09451156ad7c003a63ca1b2af80b28077e5ac3fc",
+      "connector-world.js": "c2864f45c64e833ccfd18b92891c2871ccb0af7c",
+      "reference/ferry-bund-connector.json": "505e5f5f849f71d81ba99807953e71fd504d23ad"
+    },
+    "privateManifest": "Checkpoint-F03-connector.json",
+    "texturePackSHA256": "a70f8c68566cec8d8964b7f8a1f0f6e4471524c839ed4866db728b2b7bd36c50"
+  }
+}
