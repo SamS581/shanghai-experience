@@ -622,3 +622,12 @@ reverse onto connector seam, held movement no bounce, .54m steered
 retreat and guided recross to terminal2.048m. Zero blocked moves, native
 5,313 support checks and no request/browser errors. This is not full
 Bund/ferry/whole journey visual coverage; continue source fidelity.
+
+Native optional production HTTP delivery helper verified on localhost
+against exact observed V44 request-file set. Brotli-managed immutable
+sidecars with decoded SHA equality, correct MIME/Vary/ETag/HEAD/Range and
+identity fallback. Actual encoded response body cold 22,539,489 B vs
+declared decoded 27,892,934 B (−19.19%), total after atlas 29,480,615 B vs
+34,836,494 B. This is a native HTTP replay, not a fresh actual browser
+transfer measurement or external deployment. Still above 12 MiB. No
+source bytes or render changed. See ACT34-STATIC-HTTP-V1.md.
