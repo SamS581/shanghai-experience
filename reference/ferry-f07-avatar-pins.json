@@ -1,0 +1,154 @@
+{
+  "origin": "Microsoft Rocketbox Avatar Library",
+  "originCommit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+  "conversionCommit": "2fd9ec82fbe1613d40ae38aadcca3f410725f740",
+  "license": "MIT",
+  "licenseNotice": "docs/F07-ROCKETBOX-LICENSE.md",
+  "conversionNotice": "docs/F07-THIRD-PARTY-NOTICES.md",
+  "scope": "Reuse exact root heritage converted GLBs, no new downloaded or source photo assets. Original source skeletal motion only. All 12 placements authored, unmeasured occupant count.",
+  "models": [
+    {
+      "name": "mei_casual.glb",
+      "sourceURL": "https://raw.githubusercontent.com/memoriesrohit/avatar-studio/2fd9ec82fbe1613d40ae38aadcca3f410725f740/models/mei_casual.glb",
+      "sourceBytes": 13817888,
+      "sourceSHA256": "8f4a07abd526c5bbd06ecedeea939ef493d513deeb49861d26b59a6ab5ae4e36",
+      "bytes": 3947264,
+      "sha256": "c30339ccb9acb7473c34a4a49017f6ff49424a1735bc531294dfc459cf4c0406",
+      "meshes": 4,
+      "triangles": 9208,
+      "joints": 80,
+      "clips": {
+        "Idle": {
+          "durationS": 15.533333778381348,
+          "sourceForwardM": 0.0,
+          "sourceLateralM": 0.0,
+          "sourceSpeedMps": 0.0,
+          "rootHorizontalCentered": true
+        },
+        "Walk": {
+          "durationS": 1.2000000476837158,
+          "sourceForwardM": 1.4544944763183594,
+          "sourceLateralM": 0.07680454105138779,
+          "sourceSpeedMps": 1.21207868210162,
+          "rootHorizontalCentered": true
+        },
+        "Talk": {
+          "durationS": 27.33333396911621,
+          "sourceForwardM": 0.0,
+          "sourceLateralM": 0.0,
+          "sourceSpeedMps": 0.0,
+          "rootHorizontalCentered": true
+        }
+      }
+    },
+    {
+      "name": "kenji_formal.glb",
+      "sourceURL": "https://raw.githubusercontent.com/memoriesrohit/avatar-studio/2fd9ec82fbe1613d40ae38aadcca3f410725f740/models/kenji_formal.glb",
+      "sourceBytes": 11636840,
+      "sourceSHA256": "7246b4e2c7d1579fce6b53f223d133109a98c0243fda619a983f069460ecfe53",
+      "bytes": 2971616,
+      "sha256": "31de4df0c6c1635e074c49f6c4bd485ce6185cc4214f82d0f01708b8f93ac4a9",
+      "meshes": 4,
+      "triangles": 7448,
+      "joints": 80,
+      "clips": {
+        "Idle": {
+          "durationS": 11.666666984558105,
+          "sourceForwardM": 0.0,
+          "sourceLateralM": 0.0,
+          "sourceSpeedMps": 0.0,
+          "rootHorizontalCentered": true
+        },
+        "Walk": {
+          "durationS": 1.2000000476837158,
+          "sourceForwardM": 1.2127317190170288,
+          "sourceLateralM": -0.056355223059654236,
+          "sourceSpeedMps": 1.0106097256895015,
+          "rootHorizontalCentered": true
+        },
+        "Talk": {
+          "durationS": 35.53333282470703,
+          "sourceForwardM": 8.9433160610497e-05,
+          "sourceLateralM": -3.8844533264636993e-05,
+          "sourceSpeedMps": 2.5168807286298892e-06,
+          "rootHorizontalCentered": true
+        }
+      }
+    },
+    {
+      "name": "emma_casual.glb",
+      "sourceURL": "https://raw.githubusercontent.com/memoriesrohit/avatar-studio/2fd9ec82fbe1613d40ae38aadcca3f410725f740/models/emma_casual.glb",
+      "sourceBytes": 12722000,
+      "sourceSHA256": "dc825893bdb47fa25fe3017ab0c923018b57003a7d734a5206366fb95036769a",
+      "bytes": 3473100,
+      "sha256": "919fb4468e3fdecf7b5fbd45cdff289e50d7ff8223c8433562090e066a77e3e8",
+      "meshes": 4,
+      "triangles": 8732,
+      "joints": 80,
+      "clips": {
+        "Idle": {
+          "durationS": 15.533333778381348,
+          "sourceForwardM": 0.0,
+          "sourceLateralM": 0.0,
+          "sourceSpeedMps": 0.0,
+          "rootHorizontalCentered": true
+        },
+        "Walk": {
+          "durationS": 1.2000000476837158,
+          "sourceForwardM": 1.4544944763183594,
+          "sourceLateralM": 0.07680454105138779,
+          "sourceSpeedMps": 1.21207868210162,
+          "rootHorizontalCentered": true
+        },
+        "Talk": {
+          "durationS": 27.33333396911621,
+          "sourceForwardM": 0.0,
+          "sourceLateralM": 0.0,
+          "sourceSpeedMps": 0.0,
+          "rootHorizontalCentered": true
+        }
+      }
+    },
+    {
+      "name": "ethan_casual.glb",
+      "sourceURL": "https://raw.githubusercontent.com/memoriesrohit/avatar-studio/2fd9ec82fbe1613d40ae38aadcca3f410725f740/models/ethan_casual.glb",
+      "sourceBytes": 13101540,
+      "sourceSHA256": "88b282a080bc1d35d17f9b428afdd14404abda84e0f651424db4fa7e1dbb6ce5",
+      "bytes": 3180928,
+      "sha256": "294bb3ffd472a580333bd64e2f78b2a68071593eb2b9204c6a58979067a5eb5c",
+      "meshes": 4,
+      "triangles": 7440,
+      "joints": 80,
+      "clips": {
+        "Idle": {
+          "durationS": 11.666666984558105,
+          "sourceForwardM": 0.0,
+          "sourceLateralM": 0.0,
+          "sourceSpeedMps": 0.0,
+          "rootHorizontalCentered": true
+        },
+        "Walk": {
+          "durationS": 1.2000000476837158,
+          "sourceForwardM": 1.2127317190170288,
+          "sourceLateralM": -0.056355223059654236,
+          "sourceSpeedMps": 1.0106097256895015,
+          "rootHorizontalCentered": true
+        },
+        "Talk": {
+          "durationS": 35.53333282470703,
+          "sourceForwardM": 8.9433160610497e-05,
+          "sourceLateralM": -3.8844533264636993e-05,
+          "sourceSpeedMps": 2.5168807286298892e-06,
+          "rootHorizontalCentered": true
+        }
+      }
+    }
+  ],
+  "behaviorSources": [
+    "https://m.thepaper.cn/newsDetail_forward_28137955",
+    "https://imagepphcloud.thepaper.cn/pph/image/314/627/851.jpg",
+    "https://imagepphcloud.thepaper.cn/pph/image/314/627/858.jpg",
+    "https://www.shanghai.gov.cn/nw4411/20240718/13501d14b6064922bc1f0b88b204f694.html?siteId=1",
+    "https://www.51ldb.com/shsldb/lbxw/content/9df5eaac-4c6a-49b1-849d-71dad4537283.html"
+  ]
+}
