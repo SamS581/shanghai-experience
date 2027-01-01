@@ -1,0 +1,5 @@
+---
+name: blender-asset-bake
+description: Author and validate real-scale hero geometry, source-derived detail and reproducible headless Blender bakes.
+---
+Pin Blender 4.3.2 when available; `blender --version`; use headless `blender --background --python tools/blender/<asset>.py`. Verify input registration and material licenses before modeling, source uncertainty and hidden-side estimates explicitly. Build clean normals, scale one metre/unit, export glTF +Y up, source-derived bevels, UV0 metric density and nonoverlapping UV1 for light maps. Bake indirect-only and AO independently at suitable texel density, fixed seed and disclosed samples/denoising; never bake changing sunlight into a shared multi-mood albedo. Standard glTF occlusionTexture uses linear data; a separate indirect map requires explicit UV1 runtime binding. Preserve anchors/collision and LOD silhouette. Inspect GLB through pinned gltf-transform CLI and check actual decoded render; no new arbitrary procedural block replacement. Generate heavy masters and manifests in private Drive, scripts only in Git.

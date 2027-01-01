@@ -4,3 +4,6 @@ review/
 
 assets/cache/
 assets/maps.js
+.references/
+private/
+private-assets/
