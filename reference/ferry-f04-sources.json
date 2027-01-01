@@ -1,0 +1,82 @@
+{
+  "milestone": "F04",
+  "identity": "Shanghai Ferry 11 (上海轮渡11), contemporary electric passenger vessel; 12 is paired service, not separately surveyed.",
+  "retrievedDate": "2027-01-01",
+  "primarySources": [
+    {
+      "title": "Shanghai SASAC: Jiushi Tourism builds electric ferries",
+      "url": "https://www.gzw.sh.gov.cn/shgzw_zxzx_gqdt/20250421/36fe74d810904cfdbb6a7eacd4405954.html",
+      "date": "2025-04-21",
+      "evidence": "Shanghai Ferry 11/12 trial on Dongjin since April 15, 2025, first guests at 07:00 at Dongchang, up to 200 passengers on trial, heritage exhibits on lower deck.",
+      "rights": "Reference only; no embedded source photo or verbatim reproduction."
+    },
+    {
+      "title": "China Water Transport News: first electric passenger ferry Shanghai Ferry 11",
+      "url": "https://www.zgsyb.com/news.html?aid=688752",
+      "date": "2024-07-17",
+      "evidence": "Length 27 m, moulded beam 10.6 m, depth 2.4 m, draught 1.6 m; visual nominal measures, not lines plan.",
+      "rights": "Reference only."
+    },
+    {
+      "title": "Shanghai Shipping Exchange: July 2024 launch",
+      "url": "https://www.sse.net.cn/cninfo/HotInfo/202407/t20240717_1392275.jsp",
+      "date": "2024-07-17",
+      "evidence": "Operator-stated steel main hull, aluminum alloy upper structure and rounded bilge hull shape.",
+      "rights": "Reference only."
+    },
+    {
+      "title": "Shanghai municipal government launch photo",
+      "url": "https://www.shanghai.gov.cn/nw4411/20240718/13501d14b6064922bc1f0b88b204f694.html",
+      "date": "2024-07-18",
+      "imageURL": "https://www.shanghai.gov.cn/cmsres/b1/b1d570bf9c384c8d86ddb8210ab50342/ff0095670c02d44ba1b152a2b9e5dccc.jpg",
+      "evidence": "Rounded white superstructure, red-orange continuous band, perimeter rails, large rounded observation windows.",
+      "rights": "Photo visually consulted as reference only; direct image not distributed."
+    },
+    {
+      "title": "Shanghai Observer aerial/interior report: 360 degree views",
+      "url": "https://sghexport.shobserver.com/html/baijiahao/2024/07/20/1381996.html",
+      "date": "2024-07-20",
+      "imageURL": "https://sghimages.shobserver.com/img/catch/2024/07/20/a1be1726-1bac-40c2-b791-7dc3870ff2d6.jpg",
+      "evidence": "Two-tier white and orange silhouette, large glass windows, taller forward wheelhouse, aft open upper deck. Skylight, ring walkway and comfortable orange seat upholstery confirmed in text.",
+      "rights": "News photo reference only; artwork reconstructed as original 3D surfaces."
+    },
+    {
+      "title": "Shanghai Observer photo report",
+      "url": "https://www.shobserver.cn/sgh/detail?id=1379926",
+      "date": "2024-07-17",
+      "imageURLs": [
+        "https://sghimages.shobserver.com/img/catch/2024/07/17/2040563a-be18-4879-b3f0-74ce652f70ea.jpg",
+        "https://sghimages.shobserver.com/img/catch/2024/07/17/ef696af8-70f7-4540-b33f-f38942fb00f2.jpg"
+      ],
+      "evidence": "Central lower side boarding opening alongside dock; upper rounded metal window frames; paired orange benches, white enclosure, overhead linear lights, exhibition panels.",
+      "rights": "Presented as private visual research only, no photos in Git/runtime."
+    },
+    {
+      "title": "Xinmin report on opening",
+      "url": "https://news.xinmin.cn/2024/07/17/32695970.html",
+      "date": "2024-07-17",
+      "evidence": "Glass skylight and curtain wall, exterior circular corridor, heritage exhibits and modern passenger cabin.",
+      "rights": "Reference only."
+    },
+    {
+      "title": "Huangpu district news center: summer ferry guide",
+      "url": "https://m.thepaper.cn/newsDetail_forward_33333157",
+      "date": "2026-06",
+      "evidence": "District report says Ferry 11 operates Mon–Fri 12:00–18:30 on Dongjin, approximately every 15 min; separate schedules subject to change.",
+      "rights": "Reference only."
+    },
+    {
+      "title": "Shanghai Observer Dongjin summer operation",
+      "url": "https://www.jfdaily.com/wx/detail.do?id=1129495",
+      "date": "2026-06",
+      "evidence": "Published daily Dongjin service 07:00–18:30, paired electric vessels weekdays 12:00–18:30.",
+      "rights": "Reference only."
+    }
+  ],
+  "dimensionsMetres": {"length": 27, "beam": 10.6, "mouldedDepth": 2.4, "draft": 1.6},
+  "sourceSupportedFeatures": ["orange-white two-level profile", "large rounded teal glazing", "taller forward wheelhouse", "panoramic upper skylight", "wraparound upper exterior deck", "orange seating", "interior history exhibits", "central lower side gangway access", "white painted steel/aluminium, stainless perimeter rails"],
+  "interpretedFeatures": ["exact deck elevations and corner radii", "window bay count and sizes", "finer panel seams and weathering", "stair location and layout", "seat and poster module arrangement", "exact rail heights", "two symmetric lower side doors, one observed", "local docking orientation and door side", "light placement and color", "scripted 82-second trip", "wake appearance, not fluid simulation"],
+  "scheduleConflict": "The project brief's 19:15 twilight crossing is an authored narrative time and not stated current service. A historically literal option using the 2026 summer report is a weekday before 18:30, e.g. 18:15 or 18:25 if an actual departure is confirmed; preserve evening light as an artistic progression. Do not promise actual ferry availability at 19:15.",
+  "sourcePhotosEmbedded": false,
+  "photorealisticAcceptance": false
+}
