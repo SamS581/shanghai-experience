@@ -41,3 +41,23 @@ responses. All 3,672 connector, 1,641 terminal and 162 Nanjing support
 checks passed, PC1 geometry unchanged, zero browser/error/external requests
 at native gate. Actual image tests are reported separately; native
 bootstrap alone does not prove visual parity or release readiness.
+
+### Actual combined full Nanjing Mid dusk pair
+The whole-scene V44 initial + exact upgraded image pair passed at the
+same actual 1.65m eye, 640×410 pose as V42. Both actual frames submit
+4,564,815 triangles /922 calls, versus V42 6,775,585/893. The initial
+proxy JPEG matches V43's earlier tiny distant difference: RGB MAE
+.031279/255, 32 of 262,400 pixels >8, max23. After exact atlas upgrade,
+the final JPEG is byte-identical to baseline V42 SHA
+096c336b069f6561591dc18de823426536a39d3cbf4a1ae9e67840fadb31685c.
+Cold 27,892,934 B (25.68% lower), full after upgrade 34,836,494 B;
+one initial HDR current dusk, 27 exact canonical fetches, no duplicate
+large city geometry. Zero browser errors, failed or external requests.
+Actual atlas conversion leaves all 813 mesh objects, 789 geometries,
+6,138,160 referenced logical triangles (includes hidden original
+instances) and 388,086,920 source geometry bytes unchanged.
+Discovered uploaded texture handles (110 of 135 renderer allocations)
+estimate 195,515,704 B initially and 309,242,180 B full, NOT full
+resident VRAM. The strict 1M/250/12 MiB limits still fail. Only one exact
+full static dusk view is proved, not translated, other moods, throttled
+route, hardware FPS or lifelike appearance. Production main unchanged.

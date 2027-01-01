@@ -593,3 +593,11 @@ planting off-frustum triangles removed. Actual discovered native texture
 handles 110/137; conservative 309,242,180 B for those handles, not total
 resident VRAM. Strict budget still failed, further draw/geometry and
 translated/multi-mode quality gates pending.
+
+V44 combined actual pair now passed: cold 27.89MB (−25.68%), final
+34.84MB, both actual views 4.56M triangles/922 calls (−32.63% triangles
+vs V42). Full exact atlas JPEG byte-identical, initial proxy only 32
+pixels >8. One initial HDR and full native route/material checks passed,
+no browser errors. Next delivery gate is delayed reversible free-look
+route plus translated/day/night proof; current scene still fails target
+budget/photorealism.
