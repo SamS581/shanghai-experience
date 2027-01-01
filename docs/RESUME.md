@@ -110,3 +110,6 @@ See `docs/ACT34-ROAM-V17.md` for precise feature flags and scope.
 For V18 wet-stone option restore the verified V12 private texture overlay,
 fetch the source pins in `reference/act34-v18-pins.json`, run
 `python tools/restore_act34_v18_components.py` and follow `docs/ACT34-ROAM-V18.md`.
+For optional V19 mall also restore exact V5 private sign mask, fetch source
+pin `reference/act34-v19-pins.json`, run `tools/restore_act34_v19_components.py`.
+See V19 doc. Do not select solely on compiled source or native boot proof.

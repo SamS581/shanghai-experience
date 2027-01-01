@@ -1,0 +1,16 @@
+{
+  "mall": {
+    "commit": "0b29a2473ce1552930121cda0f92c28b54a466db",
+    "tree": "db6b95dabd4888d4df4aaee0895bf97152ce65c1",
+    "directory": ".slice-components-waterfront-v5",
+    "blobs": {
+      "pudong-superbrand-mall-v5.js": "20099cfe2689b182e9b7452360c85b6f1e111f3e"
+    }
+  },
+  "assets": {
+    "private-assets/pudong-superbrand-sign-v5.png": {
+      "bytes": 14190,
+      "sha256": "7f529ac8c575c9f310e722a157249ccb1a397b135fa19b24813def17f84a5414"
+    }
+  }
+}

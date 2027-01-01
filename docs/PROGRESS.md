@@ -250,3 +250,14 @@ V18 wet-stone staging: exact independently rendered V12 61-line physical
 band model and verified granite maps imported after local light material
 hooks. Three standalone matched real views improved surface detail with no
 native geometry or support changes. Root integrated views still pending.
+
+V16 local-probe-disabled actual integrated west/east dusk images recorded
+and archived, representative geometry does load and render, but broad
+architecture/vegetation still visibly synthetic. Remaining night captures
+interrupted for V18 renderer slot. Private checkpoint
+`Checkpoint-Act34-V16-partial-dusk.json` holds exact proof hashes. V18 staged
+source includes independently verified wet stone, F06 passenger appearance,
+V11 pedestrians and mapped F03C context; full native audit passed with
+all flags before actual look review. V19 optional V5 actual Super Brand Mall
+source is staged separately. Old foreground proxies still occlude substantial
+mall from west; adjacent podium trial is under separate evidence review.
