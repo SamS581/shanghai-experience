@@ -56,3 +56,12 @@ The first awaited-material package render fixes the previous untextured pavement
 [Act 3–4 joined diagnostic 01](ACT34-JOINT-DIAGNOSTIC-01.md). This is an
 inspection candidate, not an accepted photorealistic slice or completed
 walkthrough. Full-close-context and actual boarding remain unresolved.
+
+### Pudong architectural registration candidate
+Reconstructed Shanghai Tower with the architect's taper/twist parameters and
+re-registered four major tower axes to mapped footprints and published heights.
+1,430 native objects are unchanged. Thirteen diagnostic and six conditional
+photo-pose WebGL captures passed; independent pose results were mixed and
+night glass appears too dim. The new model is optional, not selected. See
+[Pudong architectural registration](PUDONG-ARCHITECTURAL-REGISTRATION.md).
+The private artifact manifest is Checkpoint-Pudong-architectural-heroes-01.json.

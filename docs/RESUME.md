@@ -45,3 +45,8 @@ passes representative joint views. Once the source ZIP is verified, use
 `tools/restore_act34_components.py`, build, test, then pack. Do not copy
 uncommitted source from other workstreams. The local-server package contains
 owner-private photo derivatives; keep it private.
+
+For the optional architectural tower candidate restore the private
+Checkpoint-Pudong-architectural-heroes-01.json manifest and exact original
+source; see docs/PUDONG-ARCHITECTURAL-REGISTRATION.md. Keep the prior v3
+model available; this diagnostic is not selected.

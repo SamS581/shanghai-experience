@@ -8,13 +8,13 @@ const tint=(name)=>{
  const n=name.toLowerCase();if(n.includes('pearl'))return 1;if(n.includes('shanghai tower'))return 2;if(n.includes('swfc'))return 3;if(n.includes('jin mao')||n.includes('crown silver'))return 4;if(n.includes('aurora')||n.includes('shangri'))return 5;if(n.includes('citi'))return 6;
  if(/(tree|leaves|leaf|trunk|planting|foliage|vegetation|retaining|ground|soil|paving|riverfront concrete|stone edge|bank walk|canopy|terrain)/.test(n))return 0;return 7
 }
-export function nightMaterial(source,citiPanel=null,observedPanels=null){
+export function nightMaterial(source,citiPanel=null,observedPanels=null,architecturalAxes=false){
  const m=source.clone();const mode=tint(source.name);const panelCode=source.name==="Aurora curved gold glass"?1:source.name==="Mirae curved glass upper trial"?2:source.name==="River hotel bays"?3:source.name==="East corner silver glazing"||source.name==="Aurora shadow return"?4:0;m.name=source.name+' — reference-conditioned night';m.emissiveMap=null;m.emissive.set(1,1,1);m.emissiveIntensity=1;m.color.multiplyScalar(.55);m.roughness=Math.max(.35,m.roughness);m.userData.nightStyle=mode;m.userData.neonPhase={value:1};
  m.onBeforeCompile=shader=>{
-  shader.uniforms.neonStyle={value:mode};shader.uniforms.neonPhase=m.userData.neonPhase;shader.uniforms.neonPanels={value:observedPanels};shader.uniforms.neonUsePanels={value:observedPanels?1.:0.};shader.uniforms.neonPanelCode={value:panelCode};shader.uniforms.neonCitiPanel={value:citiPanel};shader.uniforms.neonUsePanel={value:citiPanel?1.:0.};for(const [k,v] of Object.entries(nightPalette))shader.uniforms['neon_'+k]={value:lin(v)}
+  shader.uniforms.neonStyle={value:mode};shader.uniforms.neonAxisST={value:new T.Vector2(...(architecturalAxes?[-1428.516,-913.2358]:[-1436.7074,-906.4488]))};shader.uniforms.neonAxisSW={value:new T.Vector2(...(architecturalAxes?[-1596.9804,-799.6575]:[-1634.5126,-794.0792]))};shader.uniforms.neonAxisJM={value:new T.Vector2(...(architecturalAxes?[-1441.4130,-724.7647]:[-1507.9361,-722.2869]))};shader.uniforms.neonAxisPearl={value:new T.Vector2(...(architecturalAxes?[-856.6357,-208.8238]:[-870.9382,-200.8951]))};shader.uniforms.neonPhase=m.userData.neonPhase;shader.uniforms.neonPanels={value:observedPanels};shader.uniforms.neonUsePanels={value:observedPanels?1.:0.};shader.uniforms.neonPanelCode={value:panelCode};shader.uniforms.neonCitiPanel={value:citiPanel};shader.uniforms.neonUsePanel={value:citiPanel?1.:0.};for(const [k,v] of Object.entries(nightPalette))shader.uniforms['neon_'+k]={value:lin(v)}
   shader.vertexShader=shader.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vNeonPos;varying vec3 vNeonNormal;').replace('#include <project_vertex>','#include <project_vertex>\nvNeonPos=(modelMatrix*vec4(transformed,1.)).xyz;vNeonNormal=normalize(mat3(modelMatrix)*normal);')
   shader.fragmentShader=shader.fragmentShader.replace('#include <common>',`#include <common>
-    varying vec3 vNeonPos;varying vec3 vNeonNormal;uniform float neonStyle,neonPhase;uniform sampler2D neonPanels;uniform float neonUsePanels,neonPanelCode;uniform sampler2D neonCitiPanel;uniform float neonUsePanel;uniform vec3 neon_pearlRed,neon_pearlBright,neon_sphere,neon_swfcBlue,neon_shanghaiBlue,neon_gold,neon_warmBright,neon_sky,neon_water;
+    varying vec3 vNeonPos;varying vec3 vNeonNormal;uniform float neonStyle,neonPhase;uniform vec2 neonAxisST,neonAxisSW,neonAxisJM,neonAxisPearl;uniform sampler2D neonPanels;uniform float neonUsePanels,neonPanelCode;uniform sampler2D neonCitiPanel;uniform float neonUsePanel;uniform vec3 neon_pearlRed,neon_pearlBright,neon_sphere,neon_swfcBlue,neon_shanghaiBlue,neon_gold,neon_warmBright,neon_sky,neon_water;
     float nhash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
     vec3 atlasPanel(float index,float u,float v){return texture2D(neonPanels,vec2((index+(8.+clamp(u,0.,1.)*496.)/512.)/6.,(8.+clamp(v,0.,1.)*1008.)/1024.)).rgb;}
     float pulse(float v,float a,float b){float w=max(.025, min(.22,fwidth(v)*.65));return smoothstep(a-w,a+w,v)*(1.-smoothstep(b-w,b+w,v));}`)
@@ -22,7 +22,7 @@ export function nightMaterial(source,citiPanel=null,observedPanels=null){
      vec3 w=vNeonPos;vec3 an=abs(normalize(vNeonNormal));float h=w.y-1.97;float s=neonStyle;
      // Exact geographic axes remain fixed; inferred lower-shell and observed upper-shell
      // materials of the same building receive a common lighting grammar.
-     vec2 st=w.xz-vec2(-1436.7074,-906.4488);vec2 sw=w.xz-vec2(-1634.5126,-794.0792);vec2 jm=w.xz-vec2(-1507.9361,-722.2869);vec2 pp=w.xz-vec2(-870.9382,-200.8951);
+     vec2 st=w.xz-neonAxisST;vec2 sw=w.xz-neonAxisSW;vec2 jm=w.xz-neonAxisJM;vec2 pp=w.xz-neonAxisPearl;
      if(length(st)<57. && h>40.)s=2.;if(length(sw)<46. && h>40.)s=3.;if(length(jm)<42. && h>36.)s=4.;if(length(pp)<44. && h>45.)s=1.;
      float u=an.x>an.z?w.z:w.x;vec2 cell=vec2(u/2.5,h/3.6),f=fract(cell),q=floor(cell);float rr=nhash(q+floor(w.xz/48.));float facade=1.-smoothstep(.72,.93,an.y);
      float win=pulse(f.x,.14,.87)*pulse(f.y,.18,.77)*facade;
@@ -102,5 +102,5 @@ export function nightMaterial(source,citiPanel=null,observedPanels=null){
      }
      totalEmissiveRadiance=emit*neonPhase;`)
  }
- m.customProgramCacheKey=()=> 'pudong-night-grammar-v3-'+mode+'-'+panelCode+'-'+(citiPanel?1:0)+'-'+(observedPanels?1:0);return m
+ m.customProgramCacheKey=()=> 'pudong-night-grammar-v3-'+mode+'-'+panelCode+'-'+(citiPanel?1:0)+'-'+(observedPanels?1:0)+'-'+(architecturalAxes?1:0);return m
 }
