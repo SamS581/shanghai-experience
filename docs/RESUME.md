@@ -227,3 +227,14 @@ Run node --test palace-corner-v42.test.mjs (writes private-review/v42-native).
 Build V42 ESM, pack V42, actual tools/verify_act34_v42_joined.py.
 
 At the full-roadmap review, before promoting any Act34 full-scene candidate, run `python tools/test_act34_release_budget.py` and `python tools/check_act34_release_budget.py <actual-full-report.json>`. A nonzero gate is expected for V39 and is not a test crash; no release promotion. See ROADMAP-IMPLEMENTATION-AUDIT.md for prioritized next work. Actual full-report verification must run with scope all; preserve prior exact checkpoints.
+
+V43 staged skyline + exact-lazy wire candidate source and one actual dusk
+parity checkpoint are on the calibration branch (V42 baseline unchanged).
+Restore the V42 runtime as before; staged private skyline proxy/full atlas
+pair is pinned in skyline-staged-v39.js, under staged-skyline-assets/.
+Rebuild `npx esbuild act34-roam-v43-staged.js --bundle --minify --format=esm --outfile=staged-dist/act34-roam-v43-staged.js`.
+Run `node --test skyline-staged-v39.test.mjs pinned-wire-texture-pool.test.mjs`
+and `python tools/verify_act34_v43_staged.py --out private-review/v43-stage --one`.
+Explicit query skylineLOD=2048&wiretextures=v1 only; do not set main default
+or claim whole-route parity yet. New throttled route proof is
+tools/verify_act34_v43_throttled_route.py, still pending actual test.

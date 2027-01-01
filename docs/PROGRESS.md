@@ -576,3 +576,12 @@ V42 actual full-scene proof completed (three eye-height renders and all native r
 Actual V42 submission profiler now matches the full uninstrumented 6,775,585 triangles /893 calls exactly, including 2 separate full reflection cameras; frame is byte-identical. Heritage and prior-bank 737,104-triangle instanced foliage dominate. Added exact render-camera draw-range trimming (no source geometry/index copies) and exact spatial prior-tree partition (shared original arrays, every instance retained); eight native tests pass. Actual combined comparison pending, no production default changed. See ACT34-NATIVE-SUBMISSION-PROFILE.md.
 
 Additional exact CPU frustum projection estimates 737,104→480,720 prior-bank planting triangles per primary and reflection pass (modeled 34.8% fewer, 3→15 calls each). Deferred HDR mode controller separately implemented against V42 (four native lifecycle tests, pinned build works); predicted two noncurrent 529457B requests avoided, pending actual mode parity. No production defaults changed.
+
+V43 optional staged skyline+exact wire source integrated: actual cold
+declared HTTP 28,941,118 B vs V42 37,530,148 B (22.89% lower). One actual
+full-scene NanjingMid dusk initial proxy has RGB MAE .03128/255 (32 pixels
+max channel >8); after exact full atlas the matched JPEG is byte-identical.
+Same 6,775,585 submitted triangles /893 calls, unchanged native geometry
+and route support; full total 35,880,596 B. No errors. Whole-route
+throttled readiness/free-look/continuous reverse seam test prepared, not
+yet executed. Source V43 optional, previous main remains unchanged.

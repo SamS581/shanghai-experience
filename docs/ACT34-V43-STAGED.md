@@ -123,3 +123,19 @@ whole production release gates remain unverified. Root may integrate as
 explicit opt-in only, do not change defaults. Private actual comparison
 report and source-derived renders archived with exact SHA manifest.
 
+
+## Additional required continuous public-view gate
+
+Fixed-view source parity is not the whole journey. A new
+`python tools/verify_act34_v43_throttled_route.py --out private-review/v43-cold-route --views`
+harness intentionally holds only the full-resolution atlas response during
+a cold entry at street approach. It uses actual guided route movement,
+backward look with heading unchanged, a supported connector stop before
+terminal entry, manual reverse with detail still pending, and a released
+atomic full atlas. Then it checks unchanged camera/route state during
+upgrade and actual cross/reverse/recross of the connector/terminal seam
+with no direct state mutation. Optional --from-end scopes the preceding
+land segment out and must not be reported as full journey. Native and
+rendered gate pending; preserve shared skyline/collision and full look
+agency even when loading stalls. Ferry sailing and east disembarkation
+remain separate exact V15 replay plus updated full V43 regression.
