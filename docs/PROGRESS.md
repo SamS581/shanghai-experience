@@ -112,3 +112,12 @@ explicitly rejected in V10. Agent F02B exact source correction tested
 independently; V11 root correction is a separate candidate.
 
 V11 guarded terminal correction: actual WebCrypto native asset hash and 22 index faces verified in root city; all retained data untouched, 1,455 terminal support and main walk/traffic gates pass. Agent F02B separately proves two actual corrected east images and pixel-identical west, root actual view screenshot still in progress. Opt-in candidate, no fictitious full Bund-to-pier link.
+
+### Act 3–4 V11 local terminal integration
+Controlled duplicate-proxy on/off renders and complete local runtime
+terminal-to-deck-to-terminal traversal passed; 1,455 exact native floor
+samples, no blocked moves and zero external requests. F02B independently
+validated geometry imported with exact asset hash. Private V11 compiled
+zip and proof archive are recorded by filename in the recovery manifest.
+The Bund-to-pier connection and a real contemporary vessel remain separate
+work, and photorealism is still unmet.
