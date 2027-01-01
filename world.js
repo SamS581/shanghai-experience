@@ -1,3 +1,4 @@
+import {trees} from './plane-trees.js'
 import {streetscape} from './corner.js'
 import {mansion} from './wukang.js'
 import * as T from 'three'
@@ -80,29 +81,9 @@ for(let i=0;i<14;i++){
  box(wood,10,3.7,s,2.6,.15,5.94,0,.19)
 }
 sign('CAFÉ  武康',9,3.8,14,-Math.PI/2,5,1)
-const leaves=tex(512,512,g=>{
- for(let j=0;j<620;j++){
- let a=rand()*6.28,r=220*Math.sqrt(rand())
- g.save();g.translate(256+Math.cos(a)*r,256+Math.sin(a)*r);g.rotate(rand()*6.28)
- g.fillStyle=['#465722','#687433','#87903e','#919849','#414e25'][j%5]
- g.beginPath();g.moveTo(0,14)
- for(let [x,y] of [[-18,8],[-11,1],[-24,-10],[-7,-9],[0,-26],[7,-9],[24,-10],[11,1],[18,8]])g.lineTo(x,y)
- g.fill();g.restore()
- }
-})
-const leaf=mat(0xffffff,{map:leaves,side:T.DoubleSide,alphaTest:.47}),plane=new T.PlaneGeometry()
+const {planeTree,leaf,depth,wind}=trees({mat,part,tex,box,pole})
 box(0x95836b,0,9,-23,95,18,6)
-function planeTree(x,s){
- const bark=0x756451
- pole(bark,x,1.66,s,.52,3.5,.57)
- for(let i=0;i<8;i++){
- const a=i*2.4,tx=x+Math.sin(a)*(2+rand()*2),z=-s+Math.cos(a)*3,y=5+rand()*4
- beam(bark,[x,2.45,-s],[(tx+x)/2,4.7,(z-s)/2],.23)
- beam(bark,[(tx+x)/2,4.7,(z-s)/2],[tx,y,z],.13)
- for(let j=0;j<18;j++)part(plane,leaf,tx+rand()*3-1.5,y+rand()*2,-z+rand()*3-1.5,1.55+rand(),1.7+rand(),1,rand()*6,rand()*2,rand()*3)
- }
-}
-for(let s=-6;s<97;s+=12){planeTree(3.55,s);if(s!==6&&s!==18&&s!==30)planeTree(-3.55,s+2)}
+for(let s=-6;s<97;s+=12){planeTree(3.55,s===6?10:s);if(s!==6&&s!==18&&s!==30)planeTree(-3.55,s+2)}
 streetscape({box,pole,oval,mat,tex,part,beam,planeTree})
 const waves=tex(256,256,(g,w,h)=>{
  const image=g.createImageData(w,h)
@@ -275,12 +256,14 @@ for(let x=-12;x<=12;x+=3){
 }
 for(let z=1252;z<1262;z+=3)box(iron,0,545.9,z,24,.16,.08)
 box(0x293443,0,550.6,1262,25,.5,22)
+const distantCity=new T.Group();scene.add(distantCity);parent=distantCity
 for(let i=0;i<250;i++){
  let x=rand()*1800-900,s=rand()*290-20,h=15+rand()*62
  if(Math.abs(x)<60)continue
  box(curtain,x,h*.5,s,23,h,26)
  box(lamp,x,h+.2,s,19,.35,.4)
 }
+parent=scene
 for(let j=0;j<20;j++){
  const z=320+j*7.5
  for(let k=0;k<8;k++)box(lamp,6,.1,z+k*.7,.16,.1,.32)
@@ -291,6 +274,7 @@ for(let side of [-1,1]){
 }
 for(const {geo,color,parent,items} of batches.values()){
  const m=new T.InstancedMesh(geo,color.isMaterial?color:mat(color),items.length)
+ if(color===leaf)m.customDepthMaterial=depth
  m.userData.zone=Math.floor(-items[0].elements[14]/60);items.forEach((v,i)=>m.setMatrixAt(i,v));m.castShadow=true;m.receiveShadow=true;parent.add(m)
 }
 function craft(scale){
@@ -307,6 +291,7 @@ for(let k=0;k<50;k++){
  deck.add(spr);wake.push(spr)
 }
 function update(s,t,boat,weather){
+ wind.value=t;distantCity.visible=s>340
  wet.visible=s>=175&&s<370;wet.layers.set(1)
  paving.opacity=weather===1||weather===2?.99:.65
  shower.visible=weather===3||(!weather&&s>214&&s<245)

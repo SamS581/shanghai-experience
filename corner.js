@@ -86,8 +86,8 @@ export function streetscape({box,pole,oval,mat,tex,part,beam,planeTree}){
  plaque('淮 海 中 路','HUAIHAI RD. (M)',-3.39,14.95,.36)
  pole(steel,-22.87,1.67,23,.082,3.35,.082)
  plaque('武 康 路','WUKANG RD.',-22.87,22.94,.64)
- for(let x of [-3.61,3.61])for(let s=2;s<94;s+=18){
- if(s===20&&x<0)continue
+ for(let x of [-3.61,3.61])for(let s=6;s<94;s+=18){
+ if(s<=24&&x<0)continue
  pole(steel,x,2.87,s,.108,5.74,.108)
  pole(steel,x,.34,s,.27,.68,.27)
  beam(steel,[x,5.6,-s],[x*1.41,6.14,-s],.09)
