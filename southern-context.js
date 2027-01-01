@@ -11,7 +11,7 @@ const P=(e,s,y)=>new T.Vector3(...toWorld(e,s,y)),V=a=>new T.Vector3(...a),L=(a,
 const rng=s=>()=>((s=Math.imul(s,1664525)+1013904223>>>0)/4294967296),m=(c,r=.7,metal=0,o={})=>new T.MeshStandardMaterial({color:c,roughness:r,metalness:metal,...o});
 const H=Object.freeze({'1156865543':{levels:32,height:101.2,source:'published 32 levels and 3m typical floor height; 101.2m body, authored 19m tiered crown above'},'1156865542':{levels:7,height:26.4,source:'published 7-storey classical stone frontage; height estimated'},'439877626':{levels:10,height:38.2,source:'mapped 10 levels; original postal archive 11-storey reported'},'378107164':{levels:7,height:28.2,source:'municipal exterior photo shows 6 primary levels and rooftop; 7 modeled bands, height inferred'}});
 const classicIds=new Set(['178408810','178408816','178408821','178408827','378107164','1156865542','378107108']);
-const modernIds=new Set(['1156865543','439877626','378107238']);
+const modernIds=new Set(['439877626','378107238']);
 function makeKit(group){
  let batches=new Map();let mergedChunks=new Map();let counts={boxes:0,triangles:0,panels:0};
  function add(mat,g,scale=2){if(g.index){let n=g.toNonIndexed();g.dispose();g=n}let a=batches.get(mat)||[];a.push(g);batches.set(mat,a);counts.triangles+=g.attributes.position.count/3;if(a.length>=128){let c=mergeGeometries(a,false);if(!c)throw Error('F03C merge chunk failed');a.forEach(x=>x.dispose());let q=mergedChunks.get(mat)||[];q.push(c);mergedChunks.set(mat,q);batches.set(mat,[])}}
@@ -51,7 +51,7 @@ async function materials(base){
 function edgeNormal(a,b,ccw){let u=P(...b,0).sub(P(...a,0)).normalize();return new T.Vector3(ccw?u.z:-u.z,0,ccw?-u.x:u.x)}
 function ringArea(r){return r.slice(0,-1).reduce((a,p,i)=>a+(p[0]*r[i+1][1]-r[i+1][0]*p[1]),0)/2}
 function modelBuilding(k,mat,b,baseY,mode){
- const rg=b.en,id=b.id,area=Math.abs(ringArea(rg)),ccw=ringArea(rg)>0,center=rg.slice(0,-1).reduce((s,p)=>[s[0]+p[0]/(rg.length-1),s[1]+p[1]/(rg.length-1)],[0,0]),rand=rng(Number(id)%4294967295),specific=H[id],mappedH=parseFloat(b.tags.height||''),mappedN=parseInt(b.tags['building:levels']||''),n=specific?.levels||(Number.isFinite(mappedN)?mappedN:Math.min(7,Math.max(3,Math.round(3+area/500+rand()*2)))),h=specific?.height||(Number.isFinite(mappedH)?mappedH:n*(3.25+rand()*.45)),classic=classicIds.has(id),modern=modernIds.has(id),near=classic||modern||(center[0]>65&&center[1]>500&&center[1]<705),height=Math.min(175,Math.max(6,h)),material=classic?(id==='378107164'?mat.ochre:id==='178408821'?mat.red:mat.pale):modern?mat.modern[(+id)%mat.modern.length]:mat.neutral[(+id)%mat.neutral.length],farMat=mat.far[(+id)%mat.far.length],fh=height/n;
+ const rg=b.en,id=b.id,area=Math.abs(ringArea(rg)),ccw=ringArea(rg)>0,center=rg.slice(0,-1).reduce((s,p)=>[s[0]+p[0]/(rg.length-1),s[1]+p[1]/(rg.length-1)],[0,0]),rand=rng(Number(id)%4294967295),specific=H[id],mappedH=parseFloat(b.tags.height||''),mappedN=parseInt(b.tags['building:levels']||''),n=specific?.levels||(Number.isFinite(mappedN)?mappedN:Math.min(7,Math.max(3,Math.round(3+area/500+rand()*2)))),h=specific?.height||(Number.isFinite(mappedH)?mappedH:n*(3.25+rand()*.45)),classic=classicIds.has(id),modern=modernIds.has(id),isGuangming=id==='1156865543',near=isGuangming||classic||modern||(center[0]>65&&center[1]>500&&center[1]<705),height=Math.min(175,Math.max(6,h)),material=isGuangming?mat.ochre:classic?(id==='378107164'?mat.ochre:id==='178408821'?mat.red:mat.pale):modern?mat.modern[(+id)%mat.modern.length]:mat.neutral[(+id)%mat.neutral.length],farMat=mat.far[(+id)%mat.far.length],fh=height/n;
  // True footprint envelope (no axis-aligned approximating rectangle).
  k.add(mat.roof,groundGeometry([rg],baseY+height,3));
  if(!near){for(let j=0;j<rg.length-1;j++)k.panel(farMat,rg[j],rg[j+1],baseY,baseY+height);return {id,height,levels:n,style:'unobserved context',source:specific?.source||(Number.isFinite(mappedH)?'OSM height':Number.isFinite(mappedN)?'OSM levels with authored floor height':'estimated height')}}
@@ -63,10 +63,10 @@ function modelBuilding(k,mat,b,baseY,mode){
   const W=(mm,l,r,y0,y1,depth=0)=>{if(r-l>1e-4&&y1-y0>.005)k.panel(mm,L(a,b,l),L(a,b,r),baseY+y0,baseY+y1,depth,normal)};
   let bays=Math.max(1,Math.round(w/(modern?2.45:classic?3.7:3.25))),bayW=w/bays;
   if(id==='378107164'&&w>25)bays=w>33?10:7,bayW=w/bays;
-  let frac=modern?.73:classic?.51:.59;
+  let frac=isGuangming?.44:modern?.73:classic?.51:.59;
   k.panel(mat.black,a,b,baseY,baseY+height,-.31,normal);
-  for(let f=0;f<n;f++){let low=f*fh,high=(f+1)*fh,base=f===0,wp=base&&classic?.65:frac,bot=low+(base?.08:.18)*fh,top=high-(base?.14:.24)*fh;
-   let tone=classic&&f<2?mat.baseStone:material;
+  for(let f=0;f<n;f++){let low=f*fh,high=(f+1)*fh,base=f===0,wp=base&&(classic||isGuangming)?.65:frac,bot=low+(base?.08:.18)*fh,top=high-(base?.14:.24)*fh;
+   let tone=(classic||isGuangming)&&f<2?mat.baseStone:material;
    W(tone,0,1,low,bot);W(tone,0,1,top,high);
    for(let j=0;j<bays;j++){
     let left=j/bays,right=(j+1)/bays,mid=(left+right)/2,di=wp/(2*bays),l=mid-di,r=mid+di,win=rand()<.10?mat.warm[(j+f)%2]:mat.glass[Math.floor(rand()*mat.glass.length)];
@@ -77,7 +77,7 @@ function modelBuilding(k,mat,b,baseY,mode){
     let rel=classic?.075:.045;
     B(tone,l,(bot+top)/2,-.10,.08,top-bot,.28);B(tone,r,(bot+top)/2,-.10,.08,top-bot,.28);
     B(mat.mullion,mid,(bot+top)/2,-.21,.055,top-bot,.045);
-    if(classic||base)B(mat.mullion,mid,bot+(top-bot)*.63,-.21,bayW*wp,.055,.05);
+    if(classic||base||isGuangming&&f<2)B(mat.mullion,mid,bot+(top-bot)*.63,-.21,bayW*wp,.055,.05);
     if(classic){B(mat.pale,mid,bot-.05,.055,bayW*wp+.25,.13,.30);B(mat.pale,mid,top+.035,.035,bayW*wp+.12,.11,.21);if(f===0&&id==='378107164'&&j%3===0){ // three prominent arched portal motifs, simplified profile
       let cy=top-.60,span=bayW*wp*.55,pts=[];for(let i=0;i<=12;i++){let t=Math.PI*i/12,p=A(mid+Math.cos(t)*span/w,cy+Math.sin(t)*.55,.18);pts.push(p)}for(let i=1;i<pts.length;i++)k.pipe(mat.pale,pts[i-1],pts[i],.105,8);
      }}
@@ -85,14 +85,25 @@ function modelBuilding(k,mat,b,baseY,mode){
    }
    if(classic&&(f===1||f===n-2||f===n-1)){B(mat.pale,.5,high-.12,.15,w,.23,.47);B(tone,.5,high-.28,.095,w,.11,.33)}
    if(classic&&f===0){B(mat.baseStone,.5,.18,.09,w,.25,.23);B(mat.baseStone,.5,.47,.06,w,.10,.19)}
-   if(!classic)B(tone,.5,high-.04,.035,w,.10,.16)
+   if(isGuangming){if(f<2||f===n-3)B(mat.pale,.5,high-.10,.11,w,.17,.34);else if(f%8===0)B(mat.baseStone,.5,high-.06,.06,w,.10,.18);}
+   else if(!classic)B(tone,.5,high-.04,.035,w,.10,.16)
   }
   if(classic&&w>8){ // continuous pilaster order and classical cornice, not a survey of fine ornaments
    for(let j=1;j<bays;j++)if(j%2===0||id==='378107164')B(mat.pale,j/bays,fh*3+.4,.14,.30,fh*3.1,.35);
    B(mat.pale,.5,height-.25,.20,w,.34,.65);B(mat.baseStone,.5,height-.53,.19,w,.14,.44);
    for(let z=0;z<w;z+=.75)B(mat.pale,(z+.25)/w,height-.53,.27,.25,.19,.28);
   }
-  if(modern){B(material,.5,height-.20,.09,w,.25,.30);for(let j=0;j<bays;j++)B(mat.mullion,(j+.5)/bays,height/2,.095,.07,height-.15,.19)}
+  if(isGuangming){
+   for(let j=0;j<=bays;j++)B(mat.ochre,j/bays,height/2,.055,j===0||j===bays?.34:.105,height-.06,.23);
+   B(mat.pale,.5,height-.20,.13,w,.39,.66);B(mat.baseStone,.5,fh*2,.11,w,.24,.50);
+   // Reference photographs show a more ornamental entry on the stone base.
+   // Author only a shallow arched molding, not a fictional traversable doorway.
+   if(w>12){let cx=.5,cy=fh*1.12,r=Math.min(2.35,w*.18),pts=[];
+    for(let i=0;i<=24;i++){let t=Math.PI*i/24;pts.push(A(cx+Math.cos(t)*r/w,cy+Math.sin(t)*r*.67,.21));}
+    for(let i=1;i<pts.length;i++)k.pipe(mat.pale,pts[i-1],pts[i],.105,9);
+    for(let sign of [-1,1])B(mat.pale,cx+sign*r/w,cy*.5,.23,.37,cy,.41);
+   }
+  }else if(modern){B(material,.5,height-.20,.09,w,.25,.30);for(let j=0;j<bays;j++)B(mat.mullion,(j+.5)/bays,height/2,.095,.07,height-.15,.19)}
  }
  if(id==='1156865543'){
   // Published contemporary image shows a layered, curved blue-green glass
@@ -105,7 +116,7 @@ function modelBuilding(k,mat,b,baseY,mode){
   }
   k.pipe(mat.metal,[C.x,baseY+height+17,C.z],[C.x,baseY+height+19,C.z],.12,9);
  }
- return {id,height:id==='1156865543'?height+19:height,levels:n,style:classic?'source-conditioned classical':modern?'source-conditioned commercial':'authored context bays',source:specific?.source||(Number.isFinite(mappedH)?'OSM height':Number.isFinite(mappedN)?'OSM levels with authored floor height':'estimated context height')}
+ return {id,height:id==='1156865543'?height+19:height,levels:n,style:isGuangming?'reference-conditioned stone grid and tiered crown':classic?'source-conditioned classical':modern?'source-conditioned commercial':'authored context bays',source:specific?.source||(Number.isFinite(mappedH)?'OSM height':Number.isFinite(mappedN)?'OSM levels with authored floor height':'estimated context height')}
 }
 export async function buildSouthernContextF03C(scene,{rootY=0,deckY=-.13,textureBase='./private-assets/f03-textures/',startS=270,includeExtension=true,mode='dusk'}={}){
  if(startS!==src.startS)throw Error('F03C exact source clipping starts S270; alternate trim not proven')
