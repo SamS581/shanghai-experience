@@ -7,3 +7,6 @@ Use mesh-first authoring with photographic calibration. [PlayCanvas streamed spl
 Compress links, preserve the reveal. At 1.35 m/s 480 m takes 356 s. Add a skywalk, 82 s ferry and 15 s lift and a brisk traversal still falls short of 15 minutes. Tune guided speed around 0.75 m/s with viewpoints and optional pauses. Measure the continuous route separately from user dwell. Never slow manual walking to enforce duration.
 ## 004 · Provenance
 Public code and reproducible scripts on GitHub. Keep source captures and review bundles in the designated Drive folder. Version snapshots against commit IDs. No unlicensed archive substitutes. Distinguish placeholder line studies from historical evidence.
+
+## 005 · 2027-01-01 · Corner geometry
+Use a shared tangent frame for the wings and the circular nose at Wukang. Sweep the slabs and trim along the outside edge so each layer closes irrespective of projection. Leave the openings and balcony rails as geometry for silhouette and near-field shadows. See [measurements and remaining assumptions](WUKANG.md).
