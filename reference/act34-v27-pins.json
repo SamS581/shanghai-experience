@@ -1,0 +1,14 @@
+{
+  "customs": {
+    "commit": "17b75b1368b748b3e8744c463a5d83ba37dc118a",
+    "tree": "4f9e6306d66441020f6758a9db47a0efdaada5be",
+    "directory": ".slice-c13",
+    "blobs": {
+      "heritage-geometry.js": "daf5727cb51a4a4fd602dd88d6c5a6199c3f4527",
+      "customs13.js": "3475a4d9d6a5aa844aa4c32178e22b577c72e2f7",
+      "customs13-light.js": "28a8994be52465687882d091c4a34048553f8c96",
+      "bank12.js": "1323a94f933a15d14e43533eff2efb35f2719bbc"
+    },
+    "upstreamBankGeometrySHA256": "f0d888ea9f4ef4b3a1c70c186da7ba7b76d3b5999d4832d13eb8a5e150747cd2"
+  }
+}

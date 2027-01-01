@@ -21,3 +21,18 @@ terminal, pedestrian, tower and cargo checks. Chromium then crashed
 when rendering the whole city with optional actors enabled. No actual
 candidate image was obtained; the option remains disabled unless
 `infiniteSky=1` is requested. Further scoped proof is necessary.
+
+## Scoped actual shader proof
+The original sky stroke was reproduced in a minimal, actual WebGL render
+using precisely the V22 sky shader and cropped weather texture, 640×410,
+identical cargo camera pose. At three known stroke pixels (66,22),
+(64,100), (62,155), the finite sphere returned identical erroneous RGB
+92,113,129; adjacent sky values differ naturally. The one-triangle
+candidate produced values within 2 levels of the local sky median,
+removing all three strokes in this scoped image. An 80 m camera
+translation with the same orientation changed 30.53% of finite-sphere
+pixels, versus zero pixels (byte-identical framebuffer) for the actual
+infinite projection. Full city/reflector integration remains under
+separate test. Private proof Act34-V24-sky-scoped-proof.zip and
+Checkpoint-Act34-V24-V26-scoped.json. Reproduce the isolated test with
+esbuild sky-projection-review.js and tools/verify_sky_projection_scoped.py.

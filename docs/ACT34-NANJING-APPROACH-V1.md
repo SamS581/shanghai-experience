@@ -71,3 +71,23 @@ pass source path, pole clearance and 64-second continuous guidance
 across the seam; actual root browser validation still pending at this
 checkpoint. Full photorealism not claimed. The additional optional
 `infiniteSky=1` projection trial defaults off.
+
+## Actual V26 runtime scoped walk
+
+Full-scene software Chromium stalled during the first V25 walking-height
+draw; stopped after native boot evidence. A subsequent actual V26
+root runtime with west-only rendering scope (water, east skyline,
+southern context and actors disabled equally, not a new fake scene)
+passed all 162 native new-path probes, 3,672 connector + 1,641 terminal
+probes, 8.52m minimum mapped guide clearance, and 18mm maximum adjacent
+source route floor step. Starting eye height 1.65m over native grade;
+continuous guided 28s traveled 37.8m while gaze was turned 20°; after
+64s total traveled 86.4m into the existing crossing, no blocked moves,
+same viewer gaze at 98°. Two actual scoped walking images and zero
+browser/failed/external requests. Stylized hotels, no crowd and missing
+far bank plainly remain; the lamp geometry and paving read as a coherent
+walkable street. This is native path/geometry and scoped material proof,
+not selection for a fully realistic scene. Root F09 V2 installation
+also passed native 2463 actor-frame/72m trail audit, zero invalid,
+disabled on the land approach. Reproduce with
+`python tools/verify_act34_v25_nanjing.py --version 26 --scoped-west --out private-review/v25-nanjing/scoped`.

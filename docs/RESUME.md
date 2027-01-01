@@ -138,3 +138,6 @@ private research manifest; it is not needed for runtime.
 V26 exact optional Act4 wake=f09v2 needs no new runtime textures. Run
 tools/restore_act34_v26_components.py using pinned F09 source commit;
 build/pack V26 as docs/ACT34-ROAM-V26.md describes.
+V27 optional customs13=1 uses V26 and existing bank12-stone assets;
+fetch exact commit in reference/act34-v27-pins.json then run
+tools/restore_act34_v27_components.py. See docs/ACT34-ROAM-V27.md.

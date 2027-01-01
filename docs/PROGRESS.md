@@ -379,3 +379,19 @@ step 18mm. Existing 3672 connector and 1641 terminal gates also pass;
 actual walking-height frames are still in render. V26 integrates optional
 exact F09 V2 child verified near-stern foam shader; compiled 177-file
 candidate checksummed, full joined visual qualification pending.
+
+Actual scoped V26 street walk now passes 86.4m continuous guided movement
+into the existing crossing at 1.65m native eye height, zero blocked moves
+and independent 20-degree gaze. Two real west-only framebuffer views
+show the new directional paving and correct side relationship of hotel
+frontages; stylized geometry, no crowd and absent distant context remain.
+Full combined first V25 draw stalled, not accepted. V24 scoped actual
+sky shader confirms meridian artifact elimination and translation
+invariance (80m shift, candidate framebuffer byte-identical).
+F09 V2 root boot passes exact 2463 frame native wake audit.
+
+V27 source-pins verified Codex Customs House and No.14 geometry/light
+from 17b75b1, reuses three existing Bank12 stone textures and excludes
+only two overlapping context parts when enabled. Root V27 compile
+passes; actual root proof pending. Main and V15 complete-walk fallback
+unchanged. Codex is now improving near Nanjing-facing hotel architecture.
