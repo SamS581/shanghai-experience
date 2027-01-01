@@ -506,3 +506,11 @@ underdetailed frontage. Keep optional. Root texture pool adoption passed
 content transfer, still far over 12MiB initial target. See
 ACT34-STREAMING-PLAN.md; source-backed HR2B front and compact V17 crowd
 experiments remain separate until quality/budget qualified.
+V36 root optional HR2B frontage integration compiled, exact committed
+agent source; independent 15 actual matched views and PNG/KTX proof pass,
+but root shared IBL variant not visual-tested. More accurate signage,
+recessed architectural profiles and clean stone. V36 keeps HN1 fallback,
+all existing native geometry and source licenses. State-offul streaming
+foundation independently committed d902c6877735460ad55f2dd559e706ba0d686477,
+actual V35 cold 100 paths/83 unique hashes; 2.23MB potential exact network
+dedup, source-backed visible skyline LOD and ESM split required.

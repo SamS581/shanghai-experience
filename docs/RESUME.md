@@ -189,3 +189,8 @@ V35 filename. `node --test nanjing-paving-v35.test.mjs` then
 `python tools/verify_act34_v35_paving.py --scope west --out private-review/v35`.
 True shared reflector must pass native scope and full-scene review, no
 extra reflection target; previous V1 baseline remains by omitting query.
+V36 root candidate: retrieve HR2B clean-granite six file asset bundle
+and exact source from reference/act34-v36-hr2b-pins.json, add to V35 runtime,
+bundle ESM act34-roam-v36.js; tools/pack_act34_roam_v36.py verifies all
+material files. `hotel=hr2b` shared root IBL, `hr2codec=png` fallback
+comparison, `hotel=hn1` previous. Actual root proof pending. 

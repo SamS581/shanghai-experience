@@ -1,0 +1,36 @@
+{
+  "sourceCommit": "4115df6d1df6a0a4ffb26784e85351adf1d6f398",
+  "sources": {
+    "nanjing-hotel-approach-hr2b.js": "b0fe0ffa5acfde7b7e9f294a0fbe8a0d827eaaa7be0a24d32b7cdac0a308fec3",
+    "peace-hotel-reflection-hr2b.js": "5c5c35d10a5a376c97b0c2a9d268ba9164d69b548ae2301a3c64fb46bf2f4414",
+    "reference/peace-hr2b-glyphs.json": "1f337a6f9010771372883dc8be44a39e6f13f84ec83bd96722f9f8e4eee27ad4",
+    "reference/peace-hotel-hr2.json": "203b1926870885901b126a71997d1db682f3057fae47ca742047341034c1be60",
+    "reference/nanjing-hotel-approach-hn1.json": "ce64e9277fabfd6096bb0c83fe55884bc00fc3b17ca75fea05467627c8909d9a"
+  },
+  "assets": {
+    "hr2-materials/hr2-granite-color.ktx2": {
+      "bytes": 65925,
+      "sha256": "e6b14612c976de6fcf725f2788d9e11e0e3da72f32bbca25932d7b9be204d6eb"
+    },
+    "hr2-materials/hr2-granite-color.png": {
+      "bytes": 405989,
+      "sha256": "5a952f4eabfa743f11bcfec1a1a9216cd8179334f1695b5ec7988a19a1fea827"
+    },
+    "hr2-materials/hr2-granite-normal.ktx2": {
+      "bytes": 64407,
+      "sha256": "635a64a3f6a23c83a3c524c3ffff87a07d0826c5c820680bd7a5e97a04d72056"
+    },
+    "hr2-materials/hr2-granite-normal.png": {
+      "bytes": 37906,
+      "sha256": "0213c463446a5b7af333d5c32d2f55a9a195a8a65c16175de5dee057fa8d9b07"
+    },
+    "hr2-materials/hr2-granite-roughness.ktx2": {
+      "bytes": 224514,
+      "sha256": "df318b530f2dbd2d0fcda7fd10b29654af62d66008dc8250b27077ddd2b74072"
+    },
+    "hr2-materials/hr2-granite-roughness.png": {
+      "bytes": 191353,
+      "sha256": "74818a8a27a992108d9c244e5125b9d768aca4c1b52fec70adb49394c50f0fc2"
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "baseCommit":"f21380d15aaa44f625638fc1ada854bf70f14e86",
+  "pipelinePilot":"ffb40e28d79a575047487d0a9486b9a87945a867",
+  "sourceId":"177998986",
+  "faceIndex":4,
+  "sourcePhoto":{"url":"https://youimg1.c-ctrip.com/target/0100x1200083ebo4j2081.jpg","sha256":"4a532bd5a0fe579d03f1fbbae19ceaf633735041cbba59ab2a2124268d87cd59","resolution":[1440,1080]},
+  "restoration":{"article":"https://m.thepaper.cn/baijiahao_26000920","photo":"https://imagepphcloud.thepaper.cn/pph/image/286/658/822.jpg","sha256":"35a0545ef824535927aa2d0798f9c7267ebdc616e453a48e009a862446a2cc9a"},
+  "readout":{"cropOriginalXYXY":[310,330,880,800],"cropScaled":[855,705],"fasciaCornersCropXY":[[169,247],[619,486],[619,533],[169,347]],"valanceCornersCropXY":[[169,347],[619,533],[610,579],[161,442]],"rectifiedSize":[1000,150],"englishInkBoundsPx":[300,10,665,111],"valanceInkBoundsPx":[350,21,565,107],"englishWidthFraction":0.365,"englishHeightFraction":0.6733,"valanceWidthFraction":0.215,"valanceHeightFraction":0.5733},
+  "translatedDimensionsFromHN1":{"canopyWidthM":6.35,"fasciaHeightM":0.35,"englishWidthM":2.318,"englishHeightM":0.236,"valanceHeightM":0.33,"valanceCombinedWidthM":1.365,"valanceInkHeightM":0.189,"raisedCJKApproxWidthM":3.70,"raisedCJKApproxHeightM":0.61},
+  "observed":["Actual raised gold English letters on central long fascia, only ~36.5% long face, black dark carved oval grille visible beside them, actual high standing gold Chinese characters above outer canopy roof, small white Fairmont plus Chinese lettering on green valance rather than broad gold words, underside dark square grille and globe fixtures, actual round pale clock in fanlight, multiple reflective glazing panes and physically deep dark shared vestibule, lower white sheer curtain stretch and darker spandrel louvres on adjacent shop, warm rough grey stone, white hotel-marked flags plus red Chinese national flag."],
+  "uncertainty":"Approximate manually selected four corners on single oblique photo, not camera-calibrated. Dimension derived relative to prior HN1 authored 6.35m facade/canopy, not surveyed. Hidden vestibule and interiors authored source-consistent approximations, no source imagery embedded or distributed. Raised glyph shapes are independently typeset from local redistributable font outlines, not copied sign/logo artwork."
+}
