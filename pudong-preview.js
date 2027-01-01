@@ -51,7 +51,19 @@ if(contextVariant){water.material.fragmentShader=water.material.fragmentShader.r
 if(waterStudy){applyDirectionalWater(water);if(params.has('riverchop')||window.PUDONG_RIVER_CHOP===true)applyRiverChop(water);}
 const architectureTrial=params.has('architecture')||window.PUDONG_ARCHITECTURAL_VARIANT===true;const heroPhase={value:0};
 const asset=architectureTrial?'pudong-architectural-heroes-meshopt.glb':params.has('meshopt')?'pudong-CP1424-web-meshopt.glb':'pudong-CP1424-web-candidate.glb';
-const g=await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(window.PUDONG_PRIVATE_GLB_URL||'./private-assets/'+asset);const group=g.scene;group.rotation.y=Math.PI;group.position.set(b.frame.anchorEN[0],1.97,b.frame.anchorEN[1]-320);scene.add(group)
+const assetURL=window.PUDONG_PRIVATE_GLB_URL||'./private-assets/'+asset;
+const gltfLoader=new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
+let g,citySHA=null,cityRemediation=null;
+if(window.PUDONG_CITY_REMEDIATOR){
+ const response=await fetch(assetURL);if(!response.ok)throw Error('Missing native city');
+ const bytes=await response.arrayBuffer();
+ const digest=await crypto.subtle.digest('SHA-256',bytes);
+ citySHA=Array.from(new Uint8Array(digest)).map(x=>x.toString(16).padStart(2,'0')).join('');
+ g=await gltfLoader.parseAsync(bytes,new URL('.',new URL(assetURL,location.href)).href);
+}else g=await gltfLoader.loadAsync(assetURL);
+const group=g.scene;group.rotation.y=Math.PI;group.position.set(b.frame.anchorEN[0],1.97,b.frame.anchorEN[1]-320);scene.add(group);
+if(window.PUDONG_CITY_REMEDIATOR)cityRemediation=window.PUDONG_CITY_REMEDIATOR(group,citySHA);
+
 // Inferred distant context only: make previously flat backup faces legible, with
 // restrained floor/bay structure based on metre-space rather than stretched photos.
 // This does not claim surveyed fenestration. Source-observed materials stay unchanged.
@@ -134,6 +146,6 @@ function photoDepth(config){
  r.toneMapping=T.NoToneMapping;r.outputColorSpace=T.LinearSRGBColorSpace;r.render(scratch,camera);
  r.toneMapping=oldTone;r.outputColorSpace=oldColor;
 }
-window.pudongReview={bankLife,contextArchitecture,photoCoverage,photoDepth,draw,drawPose,drawPhysicalCamera,stations,water,composer,heroMeshes,renderer:r,scene,camera,model:group,atPixel(x,y){const ray=new T.Raycaster();ray.setFromCamera(new T.Vector2(x/innerWidth*2-1,1-y/innerHeight*2),camera);const hit=ray.intersectObject(group,true)[0];if(!hit)return null;return {object:hit.object.name,material:hit.object.material.name,uv:hit.uv?.toArray(),position:hit.point.toArray(),face:hit.faceIndex,color:hit.object.material.color.toArray(),map:!!hit.object.material.map,normal:hit.normal?.toArray()}}};draw();
+window.pudongReview={cityRemediation,bankLife,contextArchitecture,photoCoverage,photoDepth,draw,drawPose,drawPhysicalCamera,stations,water,composer,heroMeshes,renderer:r,scene,camera,model:group,atPixel(x,y){const ray=new T.Raycaster();ray.setFromCamera(new T.Vector2(x/innerWidth*2-1,1-y/innerHeight*2),camera);const hit=ray.intersectObject(group,true)[0];if(!hit)return null;return {object:hit.object.name,material:hit.object.material.name,uv:hit.uv?.toArray(),position:hit.point.toArray(),face:hit.faceIndex,color:hit.object.material.color.toArray(),map:!!hit.object.material.map,normal:hit.normal?.toArray()}}};draw();
 const text=document.querySelector('#hint');text.textContent='Private geographic skyline candidate · diagnostic only';
 addEventListener('keydown',e=>{const code={'1':'reveal','2':'south','3':'ferry','4':'arrival'}[e.key];if(code)draw(code,lastMode);if(e.key==='n')draw('reveal',lastMode==='day'?'dusk':lastMode==='dusk'?'night':'day')});

@@ -101,3 +101,14 @@ Root V8 three actual matched pairs pass (6 renders, no failed/external requests 
 V8 final exact extracted input PASS (real movement 0.956205 m, unchanged 90°/4° gaze, native support and pointer release, no browser/failed/external requests). Private V8 proof archive includes the six paired full-resolution actual views and audit JSON. Candidate remains visibly synthetic.
 
 East context V3: Wanxiang, Foxconn, Bank of Shanghai now have distinct sourced physical structures; 41,024 new triangles replace three generic native primitives and 16 isolated old roof triangles. Eight final actual V3, eight matched baseline views passed; geometric pose conditional not a survey. Alternative irregular river and source-informed native-supported distant bank life (83 lamps, 103 visitors, 61 walking) passed ten actual views each. MAP/Convention V2 arch/glass/lighting candidate passed ten actual views; broader fallback remains experimental, too bright in first night view. See docs/PUDONG-EAST-CONTEXT-RIVER-V3.md. Main untouched. 
+
+V10 combined streetscape: exact V9 western façade/canopy and illustrative
+20-vehicle road context, east V3 mapped architectures, new river and distant
+bank. Four actual full scene views and native route/traffic checks passed.
+Exact extracted V10 input movement 1.20366m with gaze retained, no
+browser/failed/external requests. F02 optional local terminal support
+1,455 probes passes, but eastern duplicate city proxy visual clash is
+explicitly rejected in V10. Agent F02B exact source correction tested
+independently; V11 root correction is a separate candidate.
+
+V11 guarded terminal correction: actual WebCrypto native asset hash and 22 index faces verified in root city; all retained data untouched, 1,455 terminal support and main walk/traffic gates pass. Agent F02B separately proves two actual corrected east images and pixel-identical west, root actual view screenshot still in progress. Opt-in candidate, no fictitious full Bund-to-pier link.

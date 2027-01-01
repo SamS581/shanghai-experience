@@ -1,0 +1,27 @@
+{
+  "rootPrior": "66a46759320f3df93150a8ee63028de81a9cd0d2",
+  "heritageV9": {
+    "commit": "80784d2daca9674e79c0f37b832135fea686e636",
+    "tree": "b4462c668374e5adb65e8b614de719b7fae333eb",
+    "files": [
+      "heritage-geometry.js",
+      "heritage-street.js",
+      "heritage-traffic-v9.js",
+      "reference/bund-heritage-source.json",
+      "reference/bund-heritage-road-v3.json"
+    ],
+    "privateManifest": "Checkpoint-Act3-heritage-frontage-v9.json"
+  },
+  "ferryF02": {
+    "commit": "9e5888addfc0143d1c427ac738ae2426a4bf38c9",
+    "tree": "a9208e58e962dba27c884782b5767eca1a5ec132",
+    "blobs": {
+      "ferry-terminal.js": "079cb4139d3efb831a73a43cd1b54b13bf555db7",
+      "terminal-route.js": "c0a868549761c6ec1ac6d48a65d7c24771f5197b",
+      "reference/ferry-terminals.json": "7ff763dc659bea6d7326027f8adf212e9350cc0a"
+    },
+    "scope": "Opt-in separate terminal walk. East native city occlusion under active diagnosis. No deep texture inputs.",
+    "correctionCommit": "d999f78752e5f81c3c80cab1cb65b0d652802e3b",
+    "correctionBlob": "1bb7cf559251bb8a1e459d91e25ea690f26939fe"
+  }
+}

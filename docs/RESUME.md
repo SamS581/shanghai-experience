@@ -68,3 +68,7 @@ The archive is a rejected calibration diagnostic, not new runtime input.
 For the V8 western frontage candidate, see docs/ACT34-ROAM-V8.md and
 reference/act34-heritage-v7-pins.json. Restore the private V7 frontage
 materials and exact Git object; do not overwrite earlier V6 assets.
+
+V10 assembly: see docs/ACT34-ROAM-V10.md; restore components using exact
+pins reference/act34-v10-pins.json, previous private V8 verified artifact
+manifest, and source branch V9/F02 manifests. Keep older builds intact.
