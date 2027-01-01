@@ -185,3 +185,14 @@ seam projection and reverse entry verified. Actual render archive
 includes weak reverse landward view, where current south context is
 incomplete. Active F03C land-side context and independently verified
 F04/F05 contemporary lower-side berth are next, not promoted as final.
+
+### Optional authentic sky/weather analogue and night river appearance
+Source-checked CC0 real pure-sky photographs (not a city panorama) now
+provide direction-dependent calibrated twilight sky and planar water
+reflection. Dusk-only, night byte-identical; separate haze candidate.
+Night river V4 physically timed short-wave cross spectrum and calibrated
+actual planar reflection improve luminance distribution across both
+reserved 2026 photos plus the training source. Actual 18 paired views
+and unchanged dusk pass. Both candidate flags remain separate until
+integrated full scene visual acceptance; source documents explain
+estimated radiance and remaining repetitive ripples.
