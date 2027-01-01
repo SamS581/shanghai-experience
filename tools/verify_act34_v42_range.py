@@ -61,7 +61,7 @@ try:
      v=p.evaluate("""([station,mode])=>{return {view:act34Review.select(station,mode),paving:act34Review.paving33Audit(),reflection:act34Review.nanjingReflection35Audit(),textureShare:act34Review.textureShareAudit(),hr2b:act34Review.hr2bAudit()}}""",[station,mode])
      v['submissionProfile']=p.evaluate('''()=>{const r=submissionProfile.report();submissionProfile.restore();return r;}''')
      v['staticRangeCull']=p.evaluate('staticRangeCull.audit()');assert v['staticRangeCull']['fallbacks']==0
-     v['softwareWallSeconds']=time.monotonic()-t;v['resourceBudget']=p.evaluate('pudongReview.resourceBudgetAudit()');out['frames'].append(v);save()
+     v['softwareWallSeconds']=time.monotonic()-t;v['resourceBudget']=p.evaluate('pudongReview.resourceBudgetAudit()');v['uploadedTextures']=p.evaluate('''async ()=>{const {auditUploadedTextureHandles}=await import('/tools/act34-uploaded-texture-audit.js');const R=pudongReview;return auditUploadedTextureHandles(R.scene,R.renderer);}''');out['frames'].append(v);save()
      assert abs(v['view']['eyeHeight']-1.65)<.002 and v['hr2b']['enabled'] and not v['textureShare']['error']
      (a.out/f'{station}-{mode}.jpg').write_bytes(base64.b64decode(p.evaluate("document.querySelector('canvas').toDataURL('image/jpeg',.96).split(',')[1]")))
      print(station,mode,v['view']['triangles'],v['view']['calls'],flush=True)

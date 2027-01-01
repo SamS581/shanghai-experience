@@ -65,3 +65,14 @@ renderer result; the code prints the source and per-view audit. Use
 source and baseline report present. Actual combined candidate must verify
 visual parity and actual draw trade-offs. The new source LOD research
 should reduce geometry/calls further rather than claim this alone meets 1M.
+
+New actual-upload review estimator enumerates only native renderer-owned
+WebGLTexture handles referenced by the scene, deduplicating by actual
+handle rather than Texture object identity. Explicit compressed/native mip
+byte payloads are counted directly; ordinary color allocations are
+conservatively estimated from dimensions, type and integer mip chain.
+It reports how many renderer texture handles cannot be discovered from
+scene/material references, unknown dimensions and conflicting estimates.
+Never call this hardware-resident VRAM or treat omitted internal targets
+as zero. Two mock cases passed; real candidate frame audit added to
+range/planting and lazy HDR harnesses.
