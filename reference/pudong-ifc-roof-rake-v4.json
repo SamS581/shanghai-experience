@@ -1,0 +1,858 @@
+{
+  "qualifiedCameraCount": 0,
+  "status": "REJECTED_FOR_SELECTION",
+  "reason": "No source-disjoint camera meets frozen thresholds; never claim triangulation or select candidate. Fixed coverage roof-shape sensitivity only.",
+  "sourceNativeHash": "71679a273d76b28579a76ca2bfc6210081ef79c0393b024e551892ec0791a4ef",
+  "manualMarks": {
+    "day2026cc0": {
+      "north": [
+        [
+          739,
+          355
+        ],
+        [
+          746,
+          356
+        ],
+        [
+          754,
+          358
+        ],
+        [
+          762,
+          361
+        ],
+        [
+          770,
+          365
+        ]
+      ],
+      "south": [
+        [
+          800,
+          363
+        ],
+        [
+          808,
+          361
+        ],
+        [
+          816,
+          358
+        ]
+      ]
+    },
+    "day2024ccby": {
+      "north": [
+        [
+          681,
+          450
+        ],
+        [
+          687,
+          450
+        ],
+        [
+          693,
+          451
+        ],
+        [
+          699,
+          451
+        ]
+      ],
+      "south": [
+        [
+          717,
+          442
+        ],
+        [
+          725,
+          438
+        ],
+        [
+          735,
+          435
+        ],
+        [
+          745,
+          431
+        ],
+        [
+          753,
+          429
+        ],
+        [
+          761,
+          430
+        ],
+        [
+          769,
+          432
+        ]
+      ]
+    },
+    "day2023ccby": {
+      "north": [
+        [
+          779,
+          388
+        ],
+        [
+          789,
+          386
+        ],
+        [
+          798,
+          388
+        ],
+        [
+          808,
+          392
+        ],
+        [
+          817,
+          396
+        ]
+      ],
+      "south": [
+        [
+          862,
+          389
+        ],
+        [
+          872,
+          387
+        ],
+        [
+          882,
+          385
+        ],
+        [
+          892,
+          384
+        ]
+      ]
+    },
+    "day2026poland": {
+      "north": [
+        [
+          725,
+          454
+        ],
+        [
+          735,
+          452
+        ],
+        [
+          745,
+          454
+        ],
+        [
+          755,
+          457
+        ],
+        [
+          765,
+          462
+        ]
+      ],
+      "south": [
+        [
+          785,
+          454
+        ],
+        [
+          795,
+          450
+        ],
+        [
+          805,
+          448
+        ],
+        [
+          815,
+          446
+        ],
+        [
+          825,
+          444
+        ]
+      ]
+    }
+  },
+  "inferredDropBoundsM": {
+    "north": [
+      6,
+      18
+    ],
+    "south": [
+      4,
+      16
+    ]
+  },
+  "conditionalTrainBestDropM": {
+    "north": null,
+    "south": null
+  },
+  "trainFixedCoverageSweep": {
+    "north": {
+      "6.0": [
+        {
+          "view": "day2026cc0",
+          "valid": 5,
+          "total": 5
+        },
+        {
+          "view": "day2024ccby",
+          "valid": 1,
+          "total": 4
+        }
+      ],
+      "6.5": [
+        {
+          "view": "day2026cc0",
+          "valid": 5,
+          "total": 5
+        },
+        {
+          "view": "day2024ccby",
+          "valid": 1,
+          "total": 4
+        }
+      ],
+      "7.0": [
+        {
+          "view": "day2026cc0",
+          "valid": 5,
+          "total": 5
+        },
+        {
+          "view": "day2024ccby",
+          "valid": 1,
+          "total": 4
+        }
+      ],
+      "7.5": [
+        {
+          "view": "day2026cc0",
+          "valid": 5,
+          "total": 5
+        },
+        {
+          "view": "day2024ccby",
+          "valid": 1,
+          "total": 4
+        }
+      ],
+      "8.0": [
+        {
+          "view": "day2026cc0",
+          "valid": 5,
+          "total": 5
+        },
+        {
+          "view": "day2024ccby",
+          "valid": 1,
+          "total": 4
+        }
+      ],
+      "8.5": [
+        {
+          "view": "day2026cc0",
+          "valid": 5,
+          "total": 5
+        },
+        {
+          "view": "day2024ccby",
+          "valid": 1,
+          "total": 4
+        }
+      ],
+      "9.0": [
+        {
+          "view": "day2026cc0",
+          "valid": 5,
+          "total": 5
+        },
+        {
+          "view": "day2024ccby",
+          "valid": 1,
+          "total": 4
+        }
+      ],
+      "9.5": [
+        {
+          "view": "day2026cc0",
+          "valid": 5,
+          "total": 5
+        },
+        {
+          "view": "day2024ccby",
+          "valid": 1,
+          "total": 4
+        }
+      ],
+      "10.0": [
+        {
+          "view": "day2026cc0",
+          "valid": 5,
+          "total": 5
+        },
+        {
+          "view": "day2024ccby",
+          "valid": 1,
+          "total": 4
+        }
+      ],
+      "10.5": [
+        {
+          "view": "day2026cc0",
+          "valid": 5,
+          "total": 5
+        },
+        {
+          "view": "day2024ccby",
+          "valid": 1,
+          "total": 4
+        }
+      ],
+      "11.0": [
+        {
+          "view": "day2026cc0",
+          "valid": 5,
+          "total": 5
+        },
+        {
+          "view": "day2024ccby",
+          "valid": 1,
+          "total": 4
+        }
+      ],
+      "11.5": [
+        {
+          "view": "day2026cc0",
+          "valid": 5,
+          "total": 5
+        },
+        {
+          "view": "day2024ccby",
+          "valid": 1,
+          "total": 4
+        }
+      ],
+      "12.0": [
+        {
+          "view": "day2026cc0",
+          "valid": 5,
+          "total": 5
+        },
+        {
+          "view": "day2024ccby",
+          "valid": 1,
+          "total": 4
+        }
+      ],
+      "12.5": [
+        {
+          "view": "day2026cc0",
+          "valid": 5,
+          "total": 5
+        },
+        {
+          "view": "day2024ccby",
+          "valid": 1,
+          "total": 4
+        }
+      ],
+      "13.0": [
+        {
+          "view": "day2026cc0",
+          "valid": 5,
+          "total": 5
+        },
+        {
+          "view": "day2024ccby",
+          "valid": 1,
+          "total": 4
+        }
+      ],
+      "13.5": [
+        {
+          "view": "day2026cc0",
+          "valid": 5,
+          "total": 5
+        },
+        {
+          "view": "day2024ccby",
+          "valid": 1,
+          "total": 4
+        }
+      ],
+      "14.0": [
+        {
+          "view": "day2026cc0",
+          "valid": 5,
+          "total": 5
+        },
+        {
+          "view": "day2024ccby",
+          "valid": 1,
+          "total": 4
+        }
+      ],
+      "14.5": [
+        {
+          "view": "day2026cc0",
+          "valid": 5,
+          "total": 5
+        },
+        {
+          "view": "day2024ccby",
+          "valid": 1,
+          "total": 4
+        }
+      ],
+      "15.0": [
+        {
+          "view": "day2026cc0",
+          "valid": 5,
+          "total": 5
+        },
+        {
+          "view": "day2024ccby",
+          "valid": 1,
+          "total": 4
+        }
+      ],
+      "15.5": [
+        {
+          "view": "day2026cc0",
+          "valid": 5,
+          "total": 5
+        },
+        {
+          "view": "day2024ccby",
+          "valid": 1,
+          "total": 4
+        }
+      ],
+      "16.0": [
+        {
+          "view": "day2026cc0",
+          "valid": 5,
+          "total": 5
+        },
+        {
+          "view": "day2024ccby",
+          "valid": 1,
+          "total": 4
+        }
+      ],
+      "16.5": [
+        {
+          "view": "day2026cc0",
+          "valid": 5,
+          "total": 5
+        },
+        {
+          "view": "day2024ccby",
+          "valid": 1,
+          "total": 4
+        }
+      ],
+      "17.0": [
+        {
+          "view": "day2026cc0",
+          "valid": 5,
+          "total": 5
+        },
+        {
+          "view": "day2024ccby",
+          "valid": 1,
+          "total": 4
+        }
+      ],
+      "17.5": [
+        {
+          "view": "day2026cc0",
+          "valid": 5,
+          "total": 5
+        },
+        {
+          "view": "day2024ccby",
+          "valid": 1,
+          "total": 4
+        }
+      ],
+      "18.0": [
+        {
+          "view": "day2026cc0",
+          "valid": 5,
+          "total": 5
+        },
+        {
+          "view": "day2024ccby",
+          "valid": 1,
+          "total": 4
+        }
+      ]
+    },
+    "south": {
+      "4.0": [
+        {
+          "view": "day2026cc0",
+          "valid": 2,
+          "total": 3
+        },
+        {
+          "view": "day2024ccby",
+          "valid": 5,
+          "total": 7
+        }
+      ],
+      "4.5": [
+        {
+          "view": "day2026cc0",
+          "valid": 2,
+          "total": 3
+        },
+        {
+          "view": "day2024ccby",
+          "valid": 5,
+          "total": 7
+        }
+      ],
+      "5.0": [
+        {
+          "view": "day2026cc0",
+          "valid": 2,
+          "total": 3
+        },
+        {
+          "view": "day2024ccby",
+          "valid": 5,
+          "total": 7
+        }
+      ],
+      "5.5": [
+        {
+          "view": "day2026cc0",
+          "valid": 2,
+          "total": 3
+        },
+        {
+          "view": "day2024ccby",
+          "valid": 5,
+          "total": 7
+        }
+      ],
+      "6.0": [
+        {
+          "view": "day2026cc0",
+          "valid": 2,
+          "total": 3
+        },
+        {
+          "view": "day2024ccby",
+          "valid": 5,
+          "total": 7
+        }
+      ],
+      "6.5": [
+        {
+          "view": "day2026cc0",
+          "valid": 2,
+          "total": 3
+        },
+        {
+          "view": "day2024ccby",
+          "valid": 5,
+          "total": 7
+        }
+      ],
+      "7.0": [
+        {
+          "view": "day2026cc0",
+          "valid": 2,
+          "total": 3
+        },
+        {
+          "view": "day2024ccby",
+          "valid": 5,
+          "total": 7
+        }
+      ],
+      "7.5": [
+        {
+          "view": "day2026cc0",
+          "valid": 2,
+          "total": 3
+        },
+        {
+          "view": "day2024ccby",
+          "valid": 5,
+          "total": 7
+        }
+      ],
+      "8.0": [
+        {
+          "view": "day2026cc0",
+          "valid": 2,
+          "total": 3
+        },
+        {
+          "view": "day2024ccby",
+          "valid": 5,
+          "total": 7
+        }
+      ],
+      "8.5": [
+        {
+          "view": "day2026cc0",
+          "valid": 2,
+          "total": 3
+        },
+        {
+          "view": "day2024ccby",
+          "valid": 5,
+          "total": 7
+        }
+      ],
+      "9.0": [
+        {
+          "view": "day2026cc0",
+          "valid": 2,
+          "total": 3
+        },
+        {
+          "view": "day2024ccby",
+          "valid": 5,
+          "total": 7
+        }
+      ],
+      "9.5": [
+        {
+          "view": "day2026cc0",
+          "valid": 2,
+          "total": 3
+        },
+        {
+          "view": "day2024ccby",
+          "valid": 5,
+          "total": 7
+        }
+      ],
+      "10.0": [
+        {
+          "view": "day2026cc0",
+          "valid": 2,
+          "total": 3
+        },
+        {
+          "view": "day2024ccby",
+          "valid": 5,
+          "total": 7
+        }
+      ],
+      "10.5": [
+        {
+          "view": "day2026cc0",
+          "valid": 2,
+          "total": 3
+        },
+        {
+          "view": "day2024ccby",
+          "valid": 5,
+          "total": 7
+        }
+      ],
+      "11.0": [
+        {
+          "view": "day2026cc0",
+          "valid": 2,
+          "total": 3
+        },
+        {
+          "view": "day2024ccby",
+          "valid": 5,
+          "total": 7
+        }
+      ],
+      "11.5": [
+        {
+          "view": "day2026cc0",
+          "valid": 2,
+          "total": 3
+        },
+        {
+          "view": "day2024ccby",
+          "valid": 5,
+          "total": 7
+        }
+      ],
+      "12.0": [
+        {
+          "view": "day2026cc0",
+          "valid": 2,
+          "total": 3
+        },
+        {
+          "view": "day2024ccby",
+          "valid": 5,
+          "total": 7
+        }
+      ],
+      "12.5": [
+        {
+          "view": "day2026cc0",
+          "valid": 2,
+          "total": 3
+        },
+        {
+          "view": "day2024ccby",
+          "valid": 5,
+          "total": 7
+        }
+      ],
+      "13.0": [
+        {
+          "view": "day2026cc0",
+          "valid": 2,
+          "total": 3
+        },
+        {
+          "view": "day2024ccby",
+          "valid": 5,
+          "total": 7
+        }
+      ],
+      "13.5": [
+        {
+          "view": "day2026cc0",
+          "valid": 2,
+          "total": 3
+        },
+        {
+          "view": "day2024ccby",
+          "valid": 5,
+          "total": 7
+        }
+      ],
+      "14.0": [
+        {
+          "view": "day2026cc0",
+          "valid": 2,
+          "total": 3
+        },
+        {
+          "view": "day2024ccby",
+          "valid": 5,
+          "total": 7
+        }
+      ],
+      "14.5": [
+        {
+          "view": "day2026cc0",
+          "valid": 2,
+          "total": 3
+        },
+        {
+          "view": "day2024ccby",
+          "valid": 5,
+          "total": 7
+        }
+      ],
+      "15.0": [
+        {
+          "view": "day2026cc0",
+          "valid": 2,
+          "total": 3
+        },
+        {
+          "view": "day2024ccby",
+          "valid": 5,
+          "total": 7
+        }
+      ],
+      "15.5": [
+        {
+          "view": "day2026cc0",
+          "valid": 2,
+          "total": 3
+        },
+        {
+          "view": "day2024ccby",
+          "valid": 5,
+          "total": 7
+        }
+      ],
+      "16.0": [
+        {
+          "view": "day2026cc0",
+          "valid": 2,
+          "total": 3
+        },
+        {
+          "view": "day2024ccby",
+          "valid": 5,
+          "total": 7
+        }
+      ]
+    }
+  },
+  "results": {
+    "day2026cc0": {
+      "role": "train",
+      "towers": {
+        "south": {
+          "qualifiedFixedCoverage": false,
+          "reason": "no fixed-coverage train fit"
+        },
+        "north": {
+          "qualifiedFixedCoverage": false,
+          "reason": "no fixed-coverage train fit"
+        }
+      }
+    },
+    "day2024ccby": {
+      "role": "train",
+      "towers": {
+        "south": {
+          "qualifiedFixedCoverage": false,
+          "reason": "no fixed-coverage train fit"
+        },
+        "north": {
+          "qualifiedFixedCoverage": false,
+          "reason": "no fixed-coverage train fit"
+        }
+      }
+    },
+    "day2023ccby": {
+      "role": "holdout",
+      "towers": {
+        "south": {
+          "qualifiedFixedCoverage": false,
+          "reason": "no fixed-coverage train fit"
+        },
+        "north": {
+          "qualifiedFixedCoverage": false,
+          "reason": "no fixed-coverage train fit"
+        }
+      }
+    },
+    "day2026poland": {
+      "role": "holdout",
+      "towers": {
+        "south": {
+          "qualifiedFixedCoverage": false,
+          "reason": "no fixed-coverage train fit"
+        },
+        "north": {
+          "qualifiedFixedCoverage": false,
+          "reason": "no fixed-coverage train fit"
+        }
+      }
+    }
+  }
+}

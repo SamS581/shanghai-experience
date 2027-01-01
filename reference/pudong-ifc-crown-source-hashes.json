@@ -1,0 +1,57 @@
+[
+  {
+    "name": "ccby-day2024-reference-only.jpg",
+    "sha256": "538e9384e2aacfc4c462005c0e876a6b06bf94fdce41c5ba8717f91c5bd38d6c",
+    "bytes": 1767475
+  },
+  {
+    "name": "ccby-day2025-reference-only.jpg",
+    "sha256": "a2680d96fd05c6f4c49f4cc6ab910cbecb51a88330390e238908f9b2f3db98da",
+    "bytes": 5368902
+  },
+  {
+    "name": "ccby-day2023-reference-only.jpg",
+    "sha256": "d5678bfce9a00054d166109c7bc687c5c16dc1d774813afcd9a7c009f9231207",
+    "bytes": 1521810
+  },
+  {
+    "name": "ccbypoland-day2026-reference-only.jpg",
+    "sha256": "36f521b0ebe1fa35e349daf6a9cc6621d665ccf233b1e8709e4c27233c3eb1ea",
+    "bytes": 2437093
+  },
+  {
+    "name": "cc0-ifc-close1-reference-only.jpg",
+    "sha256": "e88b288c853be12d1ec51dbfbe6198acb4ed4bd9b816b75a0b0007397eb53a8b",
+    "bytes": 1318750
+  },
+  {
+    "name": "cc0-ifc-close3-reference-only.jpg",
+    "sha256": "227a5232947b58102ac4af6ac8cd520a312b2e1b5c14b64ac9bbe185a1ced4e8",
+    "bytes": 1227068
+  },
+  {
+    "name": "ccby-aerial-shanghai2016-reference-only.jpg",
+    "sha256": "6cea24f0e67ba9a9d10fcc68c5fc90daf13c7637b7171b752742e43111821cde",
+    "bytes": 2306112
+  },
+  {
+    "name": "ccby-pearl-ifc2011-reference-only.jpg",
+    "sha256": "dbd7041012f763e31c9d1fb5eedb9031eb7e3b7d32808768046f58c01b1a82a9",
+    "bytes": 2996379
+  },
+  {
+    "name": "cc0-night3-reference-only.jpg",
+    "sha256": "5b4b23998d64c376d7f5fa9645acfe158ba29ca8d43bf10e928f6ba634e6e5ef",
+    "bytes": 2892375
+  },
+  {
+    "name": "cc0-night4-reference-only.jpg",
+    "sha256": "e109a321c8c64232bf5e5b36c187f16217a5e6541f2ab807f1fa63bc5df8ebb7",
+    "bytes": 7837895
+  },
+  {
+    "name": "cc0-day-reference-only.jpg",
+    "sha256": "e42bd635f209f143c0f0d1e8cf6a9ea0d9f219a87b5614733f74a18fca7d53eb",
+    "bytes": 3968408
+  }
+]
