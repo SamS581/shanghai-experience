@@ -1,0 +1,49 @@
+# V12 source-fitted wet stone | Act 3 western bank
+Experimental independent continuation from heritage V10 `8d6018b63bfaa75c3d391201207d41762f3037a7`, tested in a separate joined V15 source checkout. Existing root/main unchanged. An explicit opt-in material, not a reconstruction of individual pavers, not an actual wetness survey, and not a final photorealism claim.
+
+## What the actual source says
+The older project joined its independently fitted pavement observations into a 1520 × 6801 alpha-masked atlas (7.5 cm/texel; bounds east/south −12,−208 to 102,302.075 m; 10,798.90 m² observed). Reference atlas [andreymaznyak / Mapillary, CC BY-SA 4.0](https://github.com/SamS581/shanghai-bund/blob/0a090f1efd29860b18255d3424ed6adf26b099ba/public/mapillaryRoute490/ground.webp); [original calibration and bounds](https://github.com/SamS581/shanghai-bund/blob/0a090f1efd29860b18255d3424ed6adf26b099ba/data/reconstruction/mapillary-490-ground.json). The SHA256 is verified exactly: `99af8fdf4831b99d53e3a21605275729739812c6ecadc3d69f0f69247f6ab169`. Source analysis only, no source imagery in runtime and no old repo modifications.
+
+At central walkway, the source clearly shows alternating broad and narrow dark stone bands crossing the walkway. Prior V6 guessed thin 0.4 m bands on an 8.2 m rhythm for two independent spans. Numerical fit V12 instead searches actual source pixels against adjacent light-grey stone, fits line center, width and slope on alternate lateral samples, tests contrast on reserved lateral samples, and rejects under-supported or duplicate lines. 61 accepted lines span −174.7875 to267.875 m (522 training lateral supports,532 reserved); median absolute local grayscale contrast .18906 train, .17465 reserved. This is a geometric/material pattern fit, **not** an independent held-out photo or new field survey. Central representative sequence has 5.2m median band spacing, narrow ~0.6–0.675m and wide ~1.5m bands, mostly slightly tilted. No extrapolated repeating band between the unqualified −109 to−48 m source gap. Fitted widths, orientations and projected extension across the existing deck outside the analyzed lateral interval remain approximate. Source-fit contact sheet exposes one nonideal steep fit near station −124.45 in reveal. Preserve it as a clearly labeled candidate; no exact survey claim.
+
+## Native physical stone
+- 2048×2048 registered **actual CC0 Poly Haven Granite Tile 04** neutralized diffuse, tangent-space normal and roughness. [Asset](https://polyhaven.com/a/granite_tile_04), [license](https://polyhaven.com/license). Each original provider JPEG MD5 checked: 697337cdfe1302253da449acb2984db1, b2d432f809dc9a4351c46fa1c09dbdd5, 457394c89bd773036a5ba15f15e2b761. Grain and grout seams retained; neutral gray correction removes the scan's brown tint with no source-photo shadows baked. Source and converted hashes in private material manifest. Actual local construction pattern separate from native scan. Fine pavers approximate ~.55m squares from existing 2.75m UV repetition over 5 scan units; source 7.5cm ortho lacks individual grout-width certainty.  
+- Source stripe lookup at the existing physical promenade in exact common EN mesh world coordinates. 2048×6 nearest-neighbor float LUT stores 3 nearest physical equations at each longitudinal station; anti-aliased shader evaluates perpendicular distance and width, fades inferred extension at 10–12m lateral offset. Diffuse dark stripe ratio applied in linear color; no stretched camera projection or copied source-image texture. Geometry, rails, grade, road and navigation remain unchanged. V6 narrow guessed stripe geometry isn't removed: its color/depth writes are disabled in wetstone mode but raycast geometry preserved. No new overlay/depth surfaces.  
+- Same actual single mirrored scene reflector remains, no additional render pass, photograph reflection, or duplicated water. Material wetness derives from same world-coordinate noise mask used by the existing reflector. Approximate water film dims diffuse at most 20% and drives scan roughness toward .21; dielectric metalness=0, no glow. Day/night adjust film amount, not a dated measured wetness distribution. One existing V10 local irradiance probe and fixed other assets stay unchanged in the actual comparison.
+- Current limitations include incomplete near architectural detail, sparse foliage, no pedestrians in this exact V15 baseline, unverified individual stone material composition, geometric curb detail inherited, gaps in reliable source stripe fit and some local geometry not surveyed. No claim of source-exact paving in all regions.
+
+## Reproduction and opt-in
+Source archive `Shanghai-Act3-Heritage-WetStone-V12-Source.zip` contains CC0 scan inputs, source atlas with license/attribution, and provider JSON. Runtime-only overlay `Shanghai-Act34-Heritage-WetStone-V12-Overlay.zip` (exact base V15 runtime ZIP SHA634bc77472b7e65e47cbe213236d0eac29266c9de6a23319d7b58f083b0834c1) merges only additional files into Act34RoamV15 without replacing baseline files. Verified six new files exact after extraction.
+```bash
+unzip Shanghai-Act3-Heritage-WetStone-V12-Source.zip -d private/source-stage
+python scripts/heritage-v12-fit-stripes.py private/source-stage/source/ground.webp --out reference/heritage-v12-stripes.json
+python scripts/heritage-v12-granite.py private/source-stage/source private/heritage-v12-assets
+npm test
+# Rehydrate the exact root V15 source independently; use its component pin docs.
+python scripts/heritage-v12-join-adapter.py /path/to/isolated-v15
+cd /path/to/isolated-v15
+npx esbuild act34-heritage-wetstone-v12.js --bundle --minify --format=esm --outfile=dist/act34-heritage-wetstone-v12.js
+# Copy candidate material package into isolated runtime.
+python /path/to/heritage-v12/scripts/heritage-v12-native-audit.py --out private-review/wetstone --views centralWest,centralWestShift,heritage
+```
+For the already compiled packages: extract both into the same local parent, serve the merged Act34RoamV15 folder with python -m http.server 8789; open `act34-heritage-wetstone-v12.html?frontage=v10&blueglass=1&stalecontext=1&wetstone=1`. Omit wetstone=1 for baseline. Compiled package verification covers hashes and extraction; native render proof is recorded separately.
+
+All 28 source tests passed, including finite exact lookup support and real-source stripe bounds/spacing. Actual native pre-audit of V15 confirms 963 upper floor probes (max offset 15mm),183 crossing,15 seam (max 0.098mm),12 road and root one rail/one wet reflector state. Final native A/B visual result must be evaluated before selecting.
+
+## Actual matched native selection
+Three 800×520 framebuffer A/B pairs at identical true modeled walking eye positions (centralWest EN14.2167,7; translated centralWestShift EN14.5,12; heritage EN12.550708,−132.59435). Compare original V15/V10 materials against V12 via one actual renderer and same cached V10 local irradiance probe. All eye heights exactly 1.65m. Same model, lights, geometry, camera and water time; no extra reflection target. No page errors, browser failed or external requests. All native pre/post route audit fields exactly equal, including 963 upper floor,183 crossing,15 seam,12 road and one rail; triangle and draw-call counts exactly equal for each pair (3,781,555/331;3,815,091/335;2,747,051/266 software native). Hardware frame rate unmeasured.
+
+| View | Full frame changed (>8 max RGB channel) | Fixed low band median RGB | Upper rows byte-identical |
+|---|---:|---|---|
+| centralWest | 24.11% | 69,71,68 → 77,85,91 | first335 |
+| centralWestShift | 23.85% | 69,71,69 → 78,86,91 | first335 |
+| heritage | 5.70% | 72,74,71 → 81,89,94 | first470 |
+
+**Visual decision:** useful optional source-backed improvement over guessed stripe pattern and lower-resolution gray-brown slab scan. The actual lower frame now shows alternation of broad dark bands and more believable continuous gray stone; fine joint structure persists during translation and the upper building views are identical. Surface remains recognizably CG, its blue-hour color is a little blue, and the water film is an approximation. The original source-fit proof exposes one questionable line angle in the northern reveal; this is not a survey-grade stripe reconstruction. Do not select as production art or imply independent photo accuracy. Existing root V15 full scene remains unchanged; root V17/V18 may import the exact source after its separate joined proof.
+
+Exact selected optional source `33994273c51b2e842dfa2582eaaea91ba2c456c3`, tree `124390a32af253bdcca3e97bb3bd163ea8dd8d1b`.
+- Runtime overlay exact 4,654,446 B SHA256 `39e2976e61116631dcd5f54d40fd9908502eb307b0632fae7de00b2b82c2e5a8`. Original V15 all157 files and V12 all6 new runtime inputs were exact after extracting both; native render proof used exact isolated source-compiled JS (identical hash to overlay JS).
+- Source ZIP 10,723,354 B SHA256 `f078e78ab4f786a90bb277df2dadb018b107a22e6313a7171aaffbd6b90c3237`.
+- Visual proof grid 601,041 B SHA256 `bfd1db5a60efbdcce7f9104b05456c6bd39b6afa0292c80b109271f2c7b20089`; complete proof ZIP 3,719,064 B SHA256 `1bfde4cf1b8cf96fd0f57957f334dd4a86df4bc4ec90a2ba1184b73ecd950904`. All native original screenshots plus source-fit attribution sheet, stats and tests retained privately. No private URLs in Git.
+
+Integration: import `addHeritageWetStoneV12` from its own component source directory, call after `addHeritageLightV10` with actual ground/Reflector and opt-in `{enabled:query.get('wetstone')==='1',path:'./heritage-v12-assets'}`. For each draw mode call `wetStone?.setMode(args[5])` before `R.drawPose`. `wetStone.audit()` reports state, source pattern count, physical topology, exact 2K map slots. `wetStone.setEnabled(on)` supports matched A/B. The shader wraps the prior V10 callback/cache key rather than replacing it.
