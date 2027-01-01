@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "date": "2027-01-01",
+  "evidence": [
+    {
+      "source": "Shanghai Yangpu District Media Center, contemporary Ferry 11 underway, 20 July 2024",
+      "url": "https://m.thepaper.cn/newsDetail_forward_28137955",
+      "underwayPhoto": "https://imagepphcloud.thepaper.cn/pph/image/314/627/852.jpg",
+      "lowSpeedPhoto": "https://imagepphcloud.thepaper.cn/pph/image/314/627/850.jpg",
+      "observed": "Actual white and orange modern Ferry 11 under way: dense broken near-stern white turbulence extends a few hull-widths, intertwining rather than a solid flat stripe; narrow pale bow/side turbulence hugs the hull and rapidly dissipates. Calm farther olive-grey river does not carry a broad painted white V. At low speed, visible side disturbance is weak.",
+      "limitation": "Photographic visual morphology only. No raw photos, borrowed image pixels, surveyed wake scale, actual measured fluid elevations, inferred propulsion machinery or real-time date/tide reconstruction."
+    },
+    {
+      "source": "Legolas1024, Shanghai Ferry @ Huangpu River 2011, Wikimedia Commons, CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Shanghai_Ferry_@_Huangpu_River_2011.jpg",
+      "observed": "Older passenger ferry shows largely subdued distant wake and irregular short river surface wavelets; useful as morphology cross-check, not evidence for contemporary vessel configuration.",
+      "limitation": "Reference only; no pixels or derivatives embedded."
+    },
+    {
+      "source": "Ship Wakes in Optical Images, Journal of Atmospheric and Oceanic Technology, 2018",
+      "url": "https://journals.ametsoc.org/view/journals/atot/35/8/jtech-d-18-0021.1.xml",
+      "observed": "Near-hull and stern turbulence can form separate bright lines; divergent wave pattern depends on hull, speed, draft, water depth and ambient waves.",
+      "limitation": "Qualitative separation of turbulence versus wave response only; remote coastal observations not a calibrated Huangpu model."
+    },
+    {
+      "source": "Identification of ship wake structures by a time–frequency method, Journal of Fluid Mechanics, 2015",
+      "url": "https://www.cambridge.org/core/journals/journal-of-fluid-mechanics/article/identification-of-ship-wake-structures-by-a-timefrequency-method/8CC5138CA9A6AE339C320A55F74393E9",
+      "observed": "A classical idealized deep-water wake has transverse and divergent wavefronts; actual shallow-water wedge angles vary.",
+      "limitation": "No claim exact Kelvin angle or fluid dynamics. Visual wave/foam parameters consciously authored."
+    }
+  ]
+}

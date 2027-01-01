@@ -1,0 +1,11 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import * as T from 'three';
+import {F09,domainAudit,wakeState,sternAt,closestWake} from './ferry-wake-f09-domain.js';
+import {installF09Wake} from './ferry-wake-f09.js';
+import {Water} from 'three/examples/jsm/objects/Water.js';
+test('all 2,463 actor frames use bounded actual historical stern trajectory',()=>{let a=domainAudit();assert.equal(a.actorFrames,2463);assert.equal(a.invalid,0);assert.ok(a.maxLengthErrorM<.014);assert.ok(a.maxHistoryLengthM<=72);assert.ok(a.maxPastAgeSeconds<21);});
+test('all actor paths retain actual past positions, not dragged stern decals',()=>{for(let t of [9,20,41,73])for(let s of wakeState(t)){for(let j=1;j<s.count;j++){let h=s.points[j],p=sternAt(s.v,t-h.age),error=Math.hypot(p[0]-h.xz[0],p[1]-h.xz[1]);assert.ok(error<.014);let q=closestWake(h.xz,s);assert.ok(q.r<1e-6&&Math.abs(q.d-h.d)<.002);}}});
+test('docked player wake suppressed, optional cargo suppression, high aft support smooth',()=>{for(let t of [0,1,80,82])assert.equal(wakeState(t)[0].active,0);let a=wakeState(41,false);assert.equal(a[0].active,1);assert.equal(a[1].active,0);assert.equal(a[2].active,0);});
+test('localized shader patch is reversible, preserves original water parameters and mesh exactly, no duplicate install',()=>{let mesh=new Water(new T.PlaneGeometry(10,10)),m=mesh.material;let original=m.fragmentShader,u=Object.keys(m.uniforms),geom=mesh.geometry,base=Object.fromEntries(u.map(k=>[k,m.uniforms[k]])),f=installF09Wake(mesh,{enabled:false});assert.equal(m.uniforms.f09Enable.value,0);assert.equal(mesh.geometry,geom);for(let k of u)assert.equal(m.uniforms[k],base[k]);assert.ok(m.fragmentShader.includes('f09WakeField'));assert.throws(()=>installF09Wake(mesh));f.setEnabled(true);f.update(41);assert.equal(m.uniforms.f09Enable.value,1);assert.equal(m.uniforms.f09Trail.value.length,39);assert.equal(m.uniforms.f09Meta.value[0].w,1);f.restore();assert.equal(m.fragmentShader,original);assert.deepEqual(Object.keys(m.uniforms),u);});
+test('unsupported shader is rejected without mutation',()=>{let m=new T.ShaderMaterial();let s=m.fragmentShader;assert.throws(()=>installF09Wake(m));assert.equal(m.fragmentShader,s);assert.deepEqual(Object.keys(m.uniforms),[]);});
