@@ -4,6 +4,7 @@
 import * as T from 'three';
 import {bundFrame,toWorld,fromWorld} from './bund-frame.js';
 import data from './reference/pudong-mirae-native-ring-v9.json' with {type:'json'};
+import {loadMiraeHybridData,validateMiraeHybridData,createMiraeHybridAppearance,attachMiraeHybridAppearance} from './pudong-mirae-hybrid-v92.js';
 const ID='448242492',R=bundFrame.context.find(q=>q.id===ID).ring;
 const B=-1.3671777817673387,H=178.53046313745017;
 const P=data.ring.map(q=>new T.Vector3(...toWorld(...q.native,B)));
@@ -95,14 +96,17 @@ function masonry(phase){const m=new T.MeshStandardMaterial({name:'Mirae low hori
  `).replace('#include <emissivemap_fragment>',`#include <emissivemap_fragment>
  float base=exp(-max(0.,muv.y)/12.);totalEmissiveRadiance=vec3(.072,.042,.019)*(base*.65+.12)*smoothstep(.10,.95,miraePhase);
  `);};m.customProgramCacheKey=()=> 'mirae-podium-v9';return m;}
-export async function addMiraeV9(scene,native,{signURL='./private-assets/pudong-mirae-sign-v9.png',coherent=false}={}){
+export async function addMiraeV9(scene,native,{signURL='./private-assets/pudong-mirae-sign-v9.png',coherent=false,hybrid=false,hybridURL='./private-assets/pudong-mirae-hybrid-v92.json',hybridData=null}={}){
+ if(hybrid&&!coherent)throw Error('Mirae hybrid requires coherent physical crown/lettering');
+ const samples=hybrid?(hybridData?validateMiraeHybridData(hybridData):await loadMiraeHybridData(hybridURL)):null,appearance=hybrid?createMiraeHybridAppearance(samples):null;
  const scope=suppressMiraeNative(native),root=new T.Group();root.name='Mirae Asset Tower native-plan physically recessed curtain wall V9';scene.add(root);
  const phase={value:0},gs=new Map(),signs=[];let windows=0,ledStrips=0,podiumStrips=0;
  // A single batched buffer per physically distinct material. No overlapping
  // full facade behind each pane; all glass/frames/spandrels occupy disjoint areas.
- function surf(a,b,c,d,m,uv){let t=gs.get(m);if(!t){t={pos:[],uv:[],indices:[]};gs.set(m,t);}const i=t.pos.length/3;t.pos.push(...a.toArray(),...b.toArray(),...c.toArray(),...d.toArray());t.uv.push(...uv);t.indices.push(i,i+1,i+2,i,i+2,i+3);}
- function triangle(a,b,c,m,uv){let t=gs.get(m);if(!t){t={pos:[],uv:[],indices:[]};gs.set(m,t);}const i=t.pos.length/3;t.pos.push(...a.toArray(),...b.toArray(),...c.toArray());t.uv.push(...uv);t.indices.push(i,i+1,i+2);}
+ function surf(a,b,c,d,m,uv,ap=null){let t=gs.get(m);if(!t){t={pos:[],uv:[],indices:[],day:[],night:[],weight:[]};gs.set(m,t);}const i=t.pos.length/3;t.pos.push(...a.toArray(),...b.toArray(),...c.toArray(),...d.toArray());t.uv.push(...uv);t.indices.push(i,i+1,i+2,i,i+2,i+3);if(hybrid){const q=ap||appearance.neutral;for(let j=0;j<4;j++){t.day.push(...q.day);t.night.push(...q.night);t.weight.push(...q.weight);}}}
+ function triangle(a,b,c,m,uv){let t=gs.get(m);if(!t){t={pos:[],uv:[],indices:[],day:[],night:[],weight:[]};gs.set(m,t);}const i=t.pos.length/3;t.pos.push(...a.toArray(),...b.toArray(),...c.toArray());t.uv.push(...uv);t.indices.push(i,i+1,i+2);if(hybrid)for(let j=0;j<3;j++){t.day.push(0,0,0);t.night.push(0,0,0);t.weight.push(0,0);}}
  const glass=glassMaterial(phase,coherent),spandrel=metalMaterial('Mirae dark continuous floor spandrels',phase,0x26373e,.61,coherent?2:0,coherent),mullion=metalMaterial('Mirae narrow physical curtain wall mullions',phase,0x4a5d63,.82,coherent?2:0,coherent),reveal=metalMaterial('Mirae dark recessed glazing reveal',phase,0x16262d,.27,coherent?2:0,coherent),crown=metalMaterial('Mirae dark curved crown panel',phase,0x26363f,.78,coherent?2:0,coherent),led=metalMaterial('Mirae narrow red crown light bars',phase,0x39464d,.9,1,coherent),crownLEDBack=coherent?metalMaterial('Mirae crown light-backed dark physical panel',phase,0x26363f,.78,1,true):crown,base=masonry(phase),joint=metalMaterial('Mirae thin podium joint lines',phase,0x534d46,.20),roof=metalMaterial('Mirae dark roof cap',phase,0x29353a,.22);
+ if(hybrid){for(const [m,role] of [[glass,'glass'],[spandrel,'spandrel'],[mullion,'frame'],[reveal,'frame'],[crown,'crown'],[led,'media'],[crownLEDBack,'media']])attachMiraeHybridAppearance(m,phase,role,appearance);}
  const tex=await new T.TextureLoader().loadAsync(signURL);tex.colorSpace=T.SRGBColorSpace;tex.anisotropy=4;
  function sign(name){const mat=new T.MeshBasicMaterial({name,color:0xbdb9b2,map:tex,alphaTest:.035,side:T.DoubleSide,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-4});signs.push(mat);return mat;}
  const sEN=sign('Mirae Asset factual English roof letters'),sCN=sign('Mirae Asset factual Chinese roof letters');
@@ -111,8 +115,8 @@ export async function addMiraeV9(scene,native,{signURL='./private-assets/pudong-
  for(let k=0;k<P.length;k++){
   const A=P[k],Q=P[(k+1)%P.length],D=Q.clone().sub(A),len=D.length(),u=D.clone().normalize(),n=new T.Vector3(-u.z,0,u.x); // polygon clockwise in X/Z, outward left
   const at=(x,y,d=0)=>A.clone().addScaledVector(u,x).addScaledVector(n,d).setY(y);
-  const surface=(x0,x1,y0,y1,d,m,uv=null)=>{if(x1-x0<1e-5||y1-y0<1e-5)return;maxOut=Math.max(maxOut,d);surf(at(x0,y0,d),at(x1,y0,d),at(x1,y1,d),at(x0,y1,d),m,uv||[L[k]+x0,y0,L[k]+x1,y0,L[k]+x1,y1,L[k]+x0,y1]);};
-  const revealRect=(x0,x1,y0,y1,d0,d1,m)=>{const u0=L[k]+x0,u1=L[k]+x1;surf(at(x0,y0,d0),at(x0,y0,d1),at(x0,y1,d1),at(x0,y1,d0),m,[u0,y0,u0,y0,u0,y1,u0,y1]);surf(at(x1,y0,d1),at(x1,y0,d0),at(x1,y1,d0),at(x1,y1,d1),m,[u1,y0,u1,y0,u1,y1,u1,y1]);surf(at(x0,y0,d0),at(x1,y0,d0),at(x1,y0,d1),at(x0,y0,d1),m,[u0,y0,u1,y0,u1,y0,u0,y0]);surf(at(x0,y1,d1),at(x1,y1,d1),at(x1,y1,d0),at(x0,y1,d0),m,[u0,y1,u1,y1,u1,y1,u0,y1]);};
+  const surface=(x0,x1,y0,y1,d,m,uv=null,ap=null)=>{if(x1-x0<1e-5||y1-y0<1e-5)return;maxOut=Math.max(maxOut,d);surf(at(x0,y0,d),at(x1,y0,d),at(x1,y1,d),at(x0,y1,d),m,uv||[L[k]+x0,y0,L[k]+x1,y0,L[k]+x1,y1,L[k]+x0,y1],ap);};
+  const revealRect=(x0,x1,y0,y1,d0,d1,m,ap=null)=>{const u0=L[k]+x0,u1=L[k]+x1;surf(at(x0,y0,d0),at(x0,y0,d1),at(x0,y1,d1),at(x0,y1,d0),m,[u0,y0,u0,y0,u0,y1,u0,y1],ap);surf(at(x1,y0,d1),at(x1,y0,d0),at(x1,y1,d0),at(x1,y1,d1),m,[u1,y0,u1,y0,u1,y1,u1,y1],ap);surf(at(x0,y0,d0),at(x1,y0,d0),at(x1,y0,d1),at(x0,y0,d1),m,[u0,y0,u1,y0,u1,y0,u0,y0],ap);surf(at(x0,y1,d1),at(x1,y1,d1),at(x1,y1,d0),at(x0,y1,d0),m,[u0,y1,u1,y1,u1,y1,u0,y1],ap);};
   // Three commercial levels form a visually coherent stone-clad podium.
   // Their precise hidden layout is inferred; repeated shallow actual-type horizontal joints.
   const strips=18;for(let j=0;j<strips;j++){const lo=B+(pod-B)*j/strips,hi=B+(pod-B)*(j+1)/strips;surface(0,len,lo,hi-.07,0,base);surface(0,len,hi-.07,hi,-.035,joint);podiumStrips++;}
@@ -120,21 +124,27 @@ export async function addMiraeV9(scene,native,{signURL='./private-assets/pudong-
   const N=Math.max(1,Math.round(len/2.13)),pw=len/N;
   for(let j=0;j<rows;j++){
    const lo=pod+j*dy,hi=lo+dy,bottom=lo+dy*.19,top=hi-dy*.27;
-   surface(0,len,lo,bottom,0,spandrel);surface(0,len,top,hi,0,spandrel);
+   if(!hybrid){surface(0,len,lo,bottom,0,spandrel);surface(0,len,top,hi,0,spandrel);}
    for(let i=0;i<N;i++){const a=i*pw,b=(i+1)*pw,l=a+.055,r=b-.055;
-    if(r-l<=.09){surface(a,b,bottom,top,0,mullion);continue;}
-    surface(a,l,bottom,top,0,mullion);surface(r,b,bottom,top,0,mullion);
+    if(hybrid&&samples.edges[k].panesPerFloor!==N)throw Error('Mirae physical pane correspondence mismatch');
+    const ga=hybrid?appearance.pane(k,j,i,'glass'):null,sa=hybrid?appearance.pane(k,j,i,'spandrel'):null,fa=hybrid?appearance.pane(k,j,i,'frame'):null;
+    // Split only the old coplanar disjoint spandrel strips to assign a
+    // robust source sample per adjacent physical pane. No shift or overlap.
+    if(hybrid){surface(a,b,lo,bottom,0,spandrel,null,sa);surface(a,b,top,hi,0,spandrel,null,sa);}
+    if(r-l<=.09){surface(a,b,bottom,top,0,mullion,null,fa);continue;}
+    surface(a,l,bottom,top,0,mullion,null,fa);surface(r,b,bottom,top,0,mullion,null,fa);
     // Recess 12cm behind the physical outer ring, separate actual metal reveals.
-    revealRect(l,r,bottom,top,0,-.12,reveal);surface(l,r,bottom,top,-.12,glass);windows++;
+    revealRect(l,r,bottom,top,0,-.12,reveal,fa);surface(l,r,bottom,top,-.12,glass,null,ga);windows++;
    }
   }
   // Dark mechanical head below the media crown, observed night source.
-  surface(0,len,officeTop,crownLo,0,crown);
-  const visible=(k>=28||k<=7),K=Math.max(1,Math.round(len/.83)),w=len/K;
+  const visible=(k>=28||k<=7),crownAp=hybrid?appearance.crownPane(k,false):null,mediaAp=hybrid?appearance.crownPane(k,visible):null;
+  surface(0,len,officeTop,crownLo,0,crown,null,crownAp);
+  const K=Math.max(1,Math.round(len/.83)),w=len/K;
   for(let i=0;i<K;i++){const a=i*w,b=(i+1)*w,mid=(a+b)/2,l=mid-.058,r=mid+.058;
-   surface(a,l,crownLo,H-.28,0,visible?crownLEDBack:crown);surface(r,b,crownLo,H-.28,0,visible?crownLEDBack:crown);surface(l,r,crownLo,H-.28,0,visible?led:mullion);if(visible)ledStrips++;
+   surface(a,l,crownLo,H-.28,0,visible?crownLEDBack:crown,null,mediaAp);surface(r,b,crownLo,H-.28,0,visible?crownLEDBack:crown,null,mediaAp);surface(l,r,crownLo,H-.28,0,visible?led:mullion,null,mediaAp);if(visible)ledStrips++;
   }
-  surface(0,len,H-.28,H,0,mullion);
+  surface(0,len,H-.28,H,0,mullion,null,crownAp);
   // Fixed source-observed bilingual name positions from native arc projected
   // onto conditional day photograph. No sign on unobserved eastern wall.
   for(const [x0,x1,m,v0,v1,u0,u1] of (coherent?[[155.,176.5,sCN,.025,.435,.30,.70],[184.,208.,sEN,.56,.89,.21,.80]]:[[155.,176.5,sCN,0,.5,0,1],[184.,208.,sEN,.5,1,0,1]])){
@@ -143,7 +153,7 @@ export async function addMiraeV9(scene,native,{signURL='./private-assets/pudong-
   }
  }
  const contour=P.map(v=>new T.Vector2(v.x,v.z));for(const ids of T.ShapeUtils.triangulateShape(contour,[])){let [a,b,c]=ids.map(i=>P[i].clone().setY(H));if(new T.Vector3().crossVectors(b.clone().sub(a),c.clone().sub(a)).y<0)[b,c]=[c,b];triangle(a,b,c,roof,[a.x,a.z,b.x,b.z,c.x,c.z]);}
- for(const [m,t] of gs){const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(t.pos,3));g.setAttribute('uv',new T.Float32BufferAttribute(t.uv,2));g.setIndex(t.indices);g.computeVertexNormals();g.computeBoundingSphere();root.add(new T.Mesh(g,m));}
- const metrics={id:ID,scope,nativePlanRetained:true,worldHeight:H,actualHeightM:H-B,perimeterM:total,officeLevels:rows,sourceAboveGroundCount:'31/32 source counting discrepancy, 3 podium + 28 office plus mechanical crown',podiumTopM:pod,crownBottomM:crownLo,crownHeightM:H-crownLo,recessDepthM:.12,officeWindowPanes:windows,physicalCrownLightBars:ledStrips,physicalPodiumStrips:podiumStrips,signMaxOutwardM:maxOut,triangles:root.children.reduce((s,o)=>s+o.geometry.index.count/3,0),drawCalls:root.children.length,hiddenSidesInferred:true,coherentAppearance:coherent};
+ for(const [m,t] of gs){const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(t.pos,3));g.setAttribute('uv',new T.Float32BufferAttribute(t.uv,2));if(hybrid){if(t.day.length!==t.pos.length||t.night.length!==t.pos.length||t.weight.length!==2*t.pos.length/3)throw Error('Mirae hybrid attribute count mismatch');g.setAttribute('aMiraeDay',new T.Float32BufferAttribute(t.day,3));g.setAttribute('aMiraeNight',new T.Float32BufferAttribute(t.night,3));g.setAttribute('aMiraeWeight',new T.Float32BufferAttribute(t.weight,2));}g.setIndex(t.indices);g.computeVertexNormals();g.computeBoundingSphere();root.add(new T.Mesh(g,m));}
+ const metrics={id:ID,scope,nativePlanRetained:true,worldHeight:H,actualHeightM:H-B,perimeterM:total,officeLevels:rows,sourceAboveGroundCount:'31/32 source counting discrepancy, 3 podium + 28 office plus mechanical crown',podiumTopM:pod,crownBottomM:crownLo,crownHeightM:H-crownLo,recessDepthM:.12,officeWindowPanes:windows,physicalCrownLightBars:ledStrips,physicalPodiumStrips:podiumStrips,signMaxOutwardM:maxOut,triangles:root.children.reduce((s,o)=>s+o.geometry.index.count/3,0),drawCalls:root.children.length,hiddenSidesInferred:true,coherentAppearance:coherent,hybridSourceAppearance:hybrid,hybridSummary:hybrid?{measuredDayPanes:samples.summary.observedDayPaneColors,measuredDaySpandrels:samples.summary.observedDaySpandrelColors,measuredDayCrownEdges:samples.summary.observedDayCrownEdges,nightLocalApproxPanes:samples.summary.nightLocalApproxPanes,nightOccupiedPanes:samples.summary.nightOccupiedPanes,sourceNightCrownStats:samples.summary.sourceNightCrownStats,physicalPaneCount:samples.summary.physicalPanes}:null};
  return {group:root,metrics,setMode(mode){const k=mode==='night'?1:mode==='dusk'?.48:0;phase.value=k;for(const m of signs)m.color.setRGB(...(mode==='day'?[.64,.66,.66]:mode==='dusk'?[1.0,1.02,1.0]:[3.0,3.0,2.75]));}};
 }

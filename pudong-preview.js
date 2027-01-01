@@ -104,7 +104,7 @@ const ventTower=params.get('waterfrontvent')==='1'?await addVentTowerV4(scene,gr
 const mallV5=params.get('waterfrontmall')==='1'?await addSuperBrandMallV5(scene,group,{darkMedia:params.get('waterfrontdarkmedia')==='1'}):null;
 const adjacentV6=params.get('waterfrontpodium')==='1'?addAdjacentPodiumV6(scene,group):null;
 const riverWing=params.get('riverwing')==='1'?await addRiverWingV8(scene,group,{coherent:params.get('riverwingcoherent')==='1'}):null;
-const mirae=params.get('mirae')==='1'?await addMiraeV9(scene,group,{coherent:params.get('miraecoherent')==='1'}):null;
+const mirae=params.get('mirae')==='1'?await addMiraeV9(scene,group,{coherent:params.get('miraecoherent')==='1',hybrid:params.get('miraehybrid')==='1'}):null;
 const rows=b.shoreline.filter(q=>q[0]>-620&&q[0]<650);const lamps=new T.InstancedMesh(new T.SphereGeometry(.22,8,6),new T.MeshBasicMaterial({color:new T.Color().setRGB(2.6,2.0,1.3)}),rows.length*3);let ni=0;const node=new T.Object3D();for(let i=0;i<rows.length-1;i++){const a=rows[i],c=rows[i+1];for(let j=0;j<3;j++){const f=j/3;node.position.set(...toWorld(a[2]+2+(c[2]-a[2])*f,a[0]+(c[0]-a[0])*f,-.5));node.updateMatrix();lamps.setMatrixAt(ni++,node.matrix)}}lamps.count=ni;lamps.visible=false;scene.add(lamps);
 const modes={day:{angle:16,azimuth:260,color:0x9eb7c9,density:.00024,light:3,hemi:3,exp:1.1},dusk:{angle:-3,azimuth:265,color:0x687d9f,density:.00029,light:.45,hemi:1.15,exp:1.08},night:{angle:-12,azimuth:265,color:0x493f3b,density:.00020,light:.12,hemi:.46,exp:1.10}}
 let lastMode=null
