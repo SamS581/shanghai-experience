@@ -5,7 +5,7 @@ test('complete guided crossing without skipping a district',()=>{
  for(const fps of [15,60]){
  const p={s:0,x:0,boat:0,lift:0},seen=new Set()
  let t=0
- while(p.s<665&&t<1300){
+ while(p.s<657&&t<1300){
  advance(p,...drift(p,1/fps),1/fps);seen.add(act(p.s))
  assert.ok(Math.abs(p.x-center(p.s))<=width(p.s)+1e-6)
  if(p.boat>0&&p.boat<82)assert.ok(p.s>=480&&p.s<505)

@@ -1,4 +1,5 @@
 import * as T from 'three'
+import {Reflector} from 'three/examples/jsm/objects/Reflector.js'
 import {Water} from 'three/examples/jsm/objects/Water.js'
 import {center,ease} from './route.js'
 export function world(scene){
@@ -67,7 +68,7 @@ function lantern(x,y,s){
 function street(s,n,w){
  for(let j=0;j<n;j+=4)for(let x=-w;x<w;x+=4)box(stone,x+2,-.12,s+j+2,4,.24,4)
 }
-street(-24,128,4);street(100,12,4);street(168,312,4)
+street(-24,128,4);street(100,12,4);street(168,72,4);street(320,160,4)
 box(0x56514b,0,-.22,40,130,.2,150)
 for(let side of [-1,1]){
  for(let j=-16;j<95;j+=4)box(cream,side*4,.005,j,.22,.07,3.96)
@@ -199,6 +200,28 @@ for(let i=0;i<10;i++)for(let side of [-1,1]){
  lantern(side*3.8,2.63,s)
  if(i%3===0)sign(['小笼包','茶楼','豫园','点心'][i/3],side*4.77,4.2,s,-side*Math.PI/2,4,1)
 }
+const wet=new Reflector(new T.PlaneGeometry(14,80),{color:0x555563,textureWidth:512,textureHeight:256})
+wet.rotation.x=-Math.PI/2;wet.position.set(0,-.015,-280);scene.add(wet)
+const paving=mat(0x847b81,{map:stone.map,transparent:true,opacity:.65,depthWrite:false,roughness:.27})
+for(let s=240;s<320;s+=4)for(let x=-6;x<=6;x+=4)box(paving,x,-.06,s+2,4,.12,4)
+const puff=tex(128,128,g=>{
+ const grad=g.createRadialGradient(64,64,0,64,64,64)
+ grad.addColorStop(0,'#ffefe0aa');grad.addColorStop(1,'#ffffff00')
+ g.fillStyle=grad;g.fillRect(0,0,128,128)
+})
+const steam=[]
+for(let s=191;s<237;s+=11){
+ box(wood,4.27,.52,s,1,1,2.4)
+ for(let j=0;j<4;j++)pole(0xce9852,4.25,1.08+j*.14,s,.68,.13,.68)
+ for(let i=0;i<10;i++){
+ const cloud=new T.Sprite(new T.SpriteMaterial({map:puff,depthWrite:false}))
+ scene.add(cloud);steam.push({cloud,s,i})
+ }
+}
+const rain=new T.BufferGeometry(),drops=[]
+for(let i=0;i<460;i++){let x=rand()*18-9,z=rand()*26-13,y=rand()*12;drops.push(x,y,z,x+.018,y+.22,z)}
+rain.setAttribute('position',new T.Float32BufferAttribute(drops,3))
+const shower=new T.LineSegments(rain,new T.LineBasicMaterial({transparent:true,opacity:.32,color:0xb5cdee}));scene.add(shower)
 for(let side of [-1,1])for(let i=0;i<8;i++){
  const h=14+rand()*26,s=245+i*10
  box(0x635858,side*13,h/2,s,12,h,10)
@@ -308,8 +331,36 @@ for(const {geo,color,parent,items} of batches.values()){
  const m=new T.InstancedMesh(geo,color.isMaterial?color:mat(color),items.length)
  m.userData.zone=Math.floor(-items[0].elements[14]/60);items.forEach((v,i)=>m.setMatrixAt(i,v));m.castShadow=true;m.receiveShadow=true;parent.add(m)
 }
-function update(s,t){
- water.forEach((m,i)=>{m.visible=i===0?s>50&&s<245:s>265;m.material.uniforms.time.value=t*.32})
+function craft(scale){
+ const group=new T.Group()
+ for(let [x,y,z,w,h,d,c] of [[0,0,0,10,2,47,0x481f22],[0,1.1,0,9,.5,46,0x3c4748],[0,3,-15,8,4,9,cream],[0,5,-15,8.5,.4,9.5,iron],[0,4,-15,8.3,.57,9.1,lamp],[0,6,-15,.16,4,.16,iron],[0,8,-15,.45,.45,.45,lamp]]){
+ const mesh=new T.Mesh(boxG,c.isMaterial?c:mat(c));mesh.scale.set(w,h,d);mesh.position.set(x,y,z);group.add(mesh)
+ }
+ group.scale.setScalar(scale);group.rotation.y=1.57;scene.add(group);return group
+}
+const barges=[craft(.85),craft(1.3)]
+const wake=[]
+for(let k=0;k<50;k++){
+ const spr=new T.Sprite(new T.SpriteMaterial({map:puff,depthWrite:false}))
+ deck.add(spr);wake.push(spr)
+}
+function update(s,t,boat,weather){
+ wet.visible=s>=175&&s<370;wet.layers.set(1)
+ paving.opacity=weather===1||weather===2?.99:.65
+ shower.visible=weather===3||(!weather&&s>214&&s<245)
+ shower.position.set(0,-(t*7%3),-s-5)
+ for(const {cloud,i,s:z} of steam){
+ const f=(t*.39+i*.1)%1
+ cloud.visible=Math.abs(s-z)<35;cloud.position.set(4.2-f*.67,1.64+f*2.15,-z+.23*Math.sin(t+i));cloud.scale.setScalar(.52+f*1.35);cloud.material.opacity=.52*(1-f)
+ }
+ barges.forEach((m,i)=>{m.visible=s>300;m.position.set(((t*4+i*500)%1000-500)*(i?1:-1),-2.45,-693-i*231)})
+ wake.forEach((m,i)=>{
+ const f=(t*.29+i*.032)%1
+ m.visible=boat>0&&boat<82;m.position.set((i%2?1:-1)*(2.6+f*7),-2.29,-481+f*36)
+ m.scale.set(2+f*5,.45+f,1);m.material.opacity=(1-f)*Math.sin(boat*Math.PI/82)
+ })
+
+ water.forEach((m,i)=>{m.visible=i===0?s>60&&s<175:s>=265;m.material.uniforms.time.value=t*.32})
  for(const m of scene.children){
  let z=m.userData.zone
  if(z===undefined)continue

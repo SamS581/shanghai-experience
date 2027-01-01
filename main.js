@@ -7,7 +7,7 @@ renderer.toneMapping=T.ACESFilmicToneMapping
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFShadowMap
 const scene=new T.Scene(),cam=new T.PerspectiveCamera(64,1,.05,3500)
 function resize(){renderer.setPixelRatio(Math.min(1.5,devicePixelRatio));renderer.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()}
-onresize=resize;resize()
+onresize=resize;resize();cam.layers.enable(1)
 const env=world(scene),sun=new T.DirectionalLight(0xffdb9f,3),sky=new T.HemisphereLight(0xe4efff,0xae8773,1.58)
 scene.add(sky,sun,sun.target);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048)
 Object.assign(sun.shadow.camera,{left:-36,right:36,top:36,bottom:-36,near:.1,far:170})
@@ -180,7 +180,7 @@ function draw(now){
  let j=Math.floor(light)
  scene.background.copy(palette[j]).lerp(palette[Math.min(4,j+1)],light-j)
  dome.position.copy(cam.position);dome.material.uniforms.zenith.value.set(0x589ad0).lerp(new T.Color(0x02071b),clamp(light/3))
- env.update(p.s,t)
+ env.update(p.s,t,p.boat,$("dial").selectedIndex)
  scene.fog.color.copy(scene.background);scene.fog.density=.012-.01135*ease((p.s-285)/80)
  sky.intensity=1.68-.98*clamp(light/2);sun.intensity=3.1-2.95*clamp(light/2)
  sun.position.copy(cam.position).add(new T.Vector3(40,42-7*light,28));sun.target.position.copy(cam.position)
