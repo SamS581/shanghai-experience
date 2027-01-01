@@ -1,0 +1,262 @@
+{
+  "rootBaselineCommit": "c5a1a35071202cc3759d7e43cd29bfa290e7803b",
+  "rootPreviewBlob": "80293d6244364e7817132389c57a582f9e4b07ea",
+  "imports": [
+    {
+      "bytes": 2549,
+      "sha256": "5743df3d95c9c4f5af469bba8d90dd3c1adc1bc71beac365d56d0806231494bf",
+      "sourceTreePath": "root-baseline/sky-infinite-projection.js"
+    },
+    {
+      "bytes": 3075,
+      "sha256": "30ee7db75691f76956badd3e1abc1699da0f53469049e77ecbde9c16f1c45811",
+      "sourceTreePath": "root-baseline/east-sky-ibl-v1.js"
+    },
+    {
+      "bytes": 106442,
+      "sha256": "d16b10db3b717c1e9c50a9909494018d9fc623244968f14a851698e5d37d474b",
+      "sourceTreePath": "root-baseline/reference/bund-frame.json"
+    },
+    {
+      "bytes": 997,
+      "sha256": "a3d006e2436e6d8dc19b8ac2ea15d95f86b261994cc2bc7d2da47e84d829701f",
+      "sourceTreePath": "root-baseline/bund-frame.js"
+    },
+    {
+      "bytes": 4356,
+      "sha256": "24d4e2f70af3168fd89474293bf1e75e15cd6366e42e2403c9d6683ff0617d2d",
+      "sourceTreePath": "root-baseline/pudong-architectural-glazing.js"
+    },
+    {
+      "bytes": 4241,
+      "sha256": "bca749bb02e51d559c739a7d624d926839260366264066a3abc5031c3a2c3640",
+      "sourceTreePath": "root-baseline/pudong-bank-planting.js"
+    },
+    {
+      "bytes": 12271,
+      "sha256": "7ee53c30483c82272a315dce2319a9e83515a08f5e9a6986c4bc266d8e9f88f0",
+      "sourceTreePath": "root-baseline/pudong-river-heroes.js"
+    },
+    {
+      "bytes": 11328,
+      "sha256": "e859b5e0df266b1c0ee2caf88f1e8a14df28df66eeab4ca362ff2a20692a7e64",
+      "sourceTreePath": "root-baseline/pudong-night-materials.js"
+    },
+    {
+      "bytes": 6047,
+      "sha256": "22c4ef5d4a6058a6a58dcf08c4d0d57a599e1608c5f8a291b5268f04e525b54c",
+      "sourceTreePath": "root-baseline/pudong-local-photo-light.js"
+    },
+    {
+      "bytes": 1858,
+      "sha256": "89d35b121dbc94aad1d8498e4d3ced7751b5e6ea1b21a16314b0ff98e6d867b8",
+      "sourceTreePath": "root-baseline/reference/pudong-night-sky-fit.json"
+    },
+    {
+      "bytes": 4625,
+      "sha256": "86f997b8b2c503e7d01a10bf4ac84e89557bbb302e882232a218d4217b3c62fd",
+      "sourceTreePath": "root-baseline/pudong-atmospheric-study.js"
+    },
+    {
+      "bytes": 3970,
+      "sha256": "ab18f63ccb3b3af5d937d1ad2259d57d9ee42b70ab73bcd6d773676bbdefc271",
+      "sourceTreePath": "root-baseline/reference/pudong-day-appearance.json"
+    },
+    {
+      "bytes": 2518,
+      "sha256": "432ba4f41a7cec75e12b04abf8b9df4b417ba5c4e32783a664dc8302a2367009",
+      "sourceTreePath": "root-baseline/pudong-day-color-balance.js"
+    },
+    {
+      "bytes": 7074,
+      "sha256": "72aafb86fcb8f0d0adb6e4789d4318940f0387cb362b4ac6147f8d545aaea423",
+      "sourceTreePath": "root-baseline/reference/pudong-twilight-appearance.json"
+    },
+    {
+      "bytes": 4651,
+      "sha256": "6a81dd8b0d0823d2415e686f09e05e5a07b0a41af119819b35518dc7107cd09f",
+      "sourceTreePath": "root-baseline/pudong-bluehour-study.js"
+    },
+    {
+      "bytes": 4927,
+      "sha256": "a9403f4bf348664b5efc2a8b3ead7f79d4e5fbae27234ec05a86d5af7e87ba76",
+      "sourceTreePath": "root-baseline/pudong-blueglass-v2.js"
+    },
+    {
+      "bytes": 3056,
+      "sha256": "bec5eba2a6b042bf2bb225968eb59f4ac36da76ca5ebdde83d181dcba0e22b48",
+      "sourceTreePath": "root-baseline/pudong-stale-context.js"
+    },
+    {
+      "bytes": 1815,
+      "sha256": "b6ffc9e6ebce23cf893d34e3ea21d1838beb118eda143d05587ad5dad1bda253",
+      "sourceTreePath": "root-baseline/pudong-photographic-sky.js"
+    },
+    {
+      "bytes": 2673,
+      "sha256": "bf74dd41c7811cb90fa5ab833489b140ce2bb5b5b5c8a48f640b1fe490c2c5fe",
+      "sourceTreePath": "root-baseline/pudong-river-refl-v4.js"
+    },
+    {
+      "bytes": 34,
+      "sha256": "8b0e7ac46b03ad406fdc00239f7e2c255f30913a0d37ea364752e2d1abdfea36",
+      "sourceTreePath": "root-baseline/.slice-components-waterfront-v3/bund-frame.js"
+    },
+    {
+      "bytes": 18355,
+      "sha256": "475c1c5441250963aa2846b1fe97d72b1a391617f699177824b2e3410b8433fb",
+      "sourceTreePath": "root-baseline/.slice-components-waterfront-v3/pudong-waterfront-quality.js"
+    },
+    {
+      "bytes": 34,
+      "sha256": "8b0e7ac46b03ad406fdc00239f7e2c255f30913a0d37ea364752e2d1abdfea36",
+      "sourceTreePath": "root-baseline/.slice-components-waterfront-v4/bund-frame.js"
+    },
+    {
+      "bytes": 7084,
+      "sha256": "91944b14a4448f4b1e877628e51008259ad448e89d88fe5e087f4dc855a70439",
+      "sourceTreePath": "root-baseline/.slice-components-waterfront-v4/pudong-vent-tower-v4.js"
+    },
+    {
+      "bytes": 34,
+      "sha256": "8b0e7ac46b03ad406fdc00239f7e2c255f30913a0d37ea364752e2d1abdfea36",
+      "sourceTreePath": "root-baseline/.slice-components-waterfront-v7/bund-frame.js"
+    },
+    {
+      "bytes": 17037,
+      "sha256": "e99233f749cbf7dccf724c81085e9bf50b028d784b09146520c2e289ee1785c5",
+      "sourceTreePath": "root-baseline/.slice-components-waterfront-v7/pudong-superbrand-mall-v5.js"
+    },
+    {
+      "bytes": 34,
+      "sha256": "8b0e7ac46b03ad406fdc00239f7e2c255f30913a0d37ea364752e2d1abdfea36",
+      "sourceTreePath": "root-baseline/.slice-components-waterfront-v6/bund-frame.js"
+    },
+    {
+      "bytes": 9169,
+      "sha256": "4a0132024163383998c4513c072d6e6d3c4c48b54c6d50a0ce9b55802668506d",
+      "sourceTreePath": "root-baseline/.slice-components-waterfront-v6/pudong-adjacent-podium-v6.js"
+    },
+    {
+      "bytes": 34,
+      "sha256": "8b0e7ac46b03ad406fdc00239f7e2c255f30913a0d37ea364752e2d1abdfea36",
+      "sourceTreePath": "root-baseline/.slice-components-waterfront-v81/bund-frame.js"
+    },
+    {
+      "bytes": 1550,
+      "sha256": "ebfb8b3e2f9b9e1f3cce1b32824bc48f3a625e4c05cedfccc60e2001729779f7",
+      "sourceTreePath": "root-baseline/.slice-components-waterfront-v81/reference/pudong-riverwing-roof-fit-v8.json"
+    },
+    {
+      "bytes": 15312,
+      "sha256": "4c1d06a1a1e175f923b41150c4fb624012d167a2d787cbdd8dad7b96c81cfec4",
+      "sourceTreePath": "root-baseline/.slice-components-waterfront-v81/pudong-riverwing-hotel-v8.js"
+    },
+    {
+      "bytes": 5237,
+      "sha256": "506ee800fb8c6c2aa6bb39e476673cd59ae46f2c2060fac78e4db04efd72150e",
+      "sourceTreePath": "root-baseline/pudong-context-fallback.js"
+    },
+    {
+      "bytes": 6627,
+      "sha256": "83521585ca381274c92c210ac414cfd10c7fdfdddb7c6af28a6f53294b015efd",
+      "sourceTreePath": "root-baseline/pudong-bank-life.js"
+    },
+    {
+      "bytes": 2789,
+      "sha256": "b08e9aae7a7e8c7a0ea03358e520af9e102c245668a3f0576a20ff623595a768",
+      "sourceTreePath": "root-baseline/pudong-river-chop.js"
+    },
+    {
+      "bytes": 15578,
+      "sha256": "7a04feb3ae1758426af61c4db21bcd3cd6c63a7f0828bc6319840009c4be4dbd",
+      "sourceTreePath": "root-baseline/pudong-context-architecture.js"
+    },
+    {
+      "bytes": 4733,
+      "sha256": "66a68188591ea6d9d163f2ff9f6ece2ad083788add342b5a1cb617a497797769",
+      "sourceTreePath": "root-baseline/pudong-cfic-study.js"
+    },
+    {
+      "bytes": 25165,
+      "sha256": "33f84f451b7b5b57e209c0295878d3efc5213bbafd4043def1b6560ef140f7df",
+      "sourceTreePath": "root-baseline/pudong-preview-v24.js"
+    },
+    {
+      "bytes": 2796,
+      "sha256": "5e4ad586371d325a527b51848b63a701d8ede3cbcf2f170c13dc6f89499c52ff",
+      "sourceTreePath": "f10-branch/reference/f10-spectral-map-pins.json"
+    },
+    {
+      "bytes": 7051,
+      "sha256": "9fe3eaf24f5178489244fb4900dc01aecc205c12d67047c42e18967dee3c5f00",
+      "sourceTreePath": "f10-branch/ferry-water-f10.js"
+    },
+    {
+      "bytes": 106442,
+      "sha256": "d16b10db3b717c1e9c50a9909494018d9fc623244968f14a851698e5d37d474b",
+      "sourceTreePath": "f10-branch/reference/bund-frame.json"
+    },
+    {
+      "bytes": 997,
+      "sha256": "a3d006e2436e6d8dc19b8ac2ea15d95f86b261994cc2bc7d2da47e84d829701f",
+      "sourceTreePath": "f10-branch/bund-frame.js"
+    },
+    {
+      "bytes": 33973,
+      "sha256": "aed66d31d4261f85834ba340b83bd44e605d14b1794521a6cf85332b6c5d923e",
+      "sourceTreePath": "f10-branch/reference/ferry-terminals.json"
+    },
+    {
+      "bytes": 6596,
+      "sha256": "bbec5171d5cd109b27a80bf0905a6e09ad5b9399fd5aac7d9914aa5f29440017",
+      "sourceTreePath": "f10-branch/terminal-route.js"
+    },
+    {
+      "bytes": 3275,
+      "sha256": "3ee56a22a84338ea99d54b30621cb7ba86be0735c4cafbe76cf03327219488fc",
+      "sourceTreePath": "f10-branch/ferry-f04-domain.js"
+    },
+    {
+      "bytes": 12799,
+      "sha256": "b6b7a8c1330b268e157f6a64413ac3ede1267366348542b493cc587c74741016",
+      "sourceTreePath": "f10-branch/ferry-side-berth-f05-domain.js"
+    },
+    {
+      "bytes": 3415,
+      "sha256": "aa8cedea01d1c113601b45bff6f618fceb19d5928e197d021553a13ab78e014e",
+      "sourceTreePath": "f10-branch/ferry-traffic-f08-domain.js"
+    },
+    {
+      "bytes": 4386,
+      "sha256": "5d3eb25fc17914aa4dc6f9b41327a0b8f26fb17c046e36904b42eccc8f1cd069",
+      "sourceTreePath": "f10-branch/ferry-wake-f09-domain.js"
+    },
+    {
+      "bytes": 9531,
+      "sha256": "dec00cdc2c0c62edc17a73a34ed1abbcddc04804a8fc96d455108a1e99584d92",
+      "sourceTreePath": "f10-branch/ferry-wake-f09-v2.js"
+    },
+    {
+      "bytes": 21264,
+      "sha256": "d293029107d27740a6f0b5e9dc70a53594d7aeb3e96fb248d40d846915ec1955",
+      "sourceTreePath": "f10-branch/ferry-contemporary-f04.js"
+    },
+    {
+      "bytes": 20944,
+      "sha256": "435b57b9c45902c89a083faadd58c8e94cb4f5b22e82dcec675997fb0c882fff",
+      "sourceTreePath": "f10-branch/ferry-appearance-f06.js"
+    },
+    {
+      "bytes": 1048,
+      "sha256": "7a07b773167da3054d3cc5a771585012ba5e9e639b04afcc218c6f872eb6a692",
+      "sourceTreePath": "f10-branch/reference/f10-conditional-source2-camera.json"
+    },
+    {
+      "bytes": 2830,
+      "sha256": "13611318ea420c5f9c3601a7a079df343de86eef2a7909b2eacc7e60d118d3b5",
+      "sourceTreePath": "f10-branch/ferry-f10-review.js"
+    }
+  ],
+  "scope": "Local source dependency pins for reproducible proof from root source commit plus F10 branch; no private paths or source art."
+}

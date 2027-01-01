@@ -1,0 +1,37 @@
+{
+  "source": "CC0 source 2; DvTor8303; 2026-04-17; conditional pose",
+  "sourceSHA256": "8f8e3f708113c9de77c909881994006e72e2b38debd144df6be52904c4e9aa51",
+  "camera": {
+    "cameraSourceENY": [
+      316.03034171683913,
+      1.2416028778563442,
+      -34.242075095954824
+    ],
+    "rotationWorldToCamera": [
+      [
+        0.1475817894877666,
+        0.02714348744278622,
+        0.9886773217289005
+      ],
+      [
+        0.3513635059186161,
+        -0.9358567391690333,
+        -0.02675538189752944
+      ],
+      [
+        0.9245341000310194,
+        0.35133373712376004,
+        -0.14765264318150723
+      ]
+    ],
+    "focal": 776.8321450049768,
+    "centre": [
+      535.0,
+      319.5
+    ],
+    "width": 1200,
+    "height": 749,
+    "radialUnapplied": 0.04221752715559439
+  },
+  "scope": "Existing geometry-conditioned source2 pose; geotag and exact source camera height/crop not independently established. Same previously evaluated physical source camera for controlled before/after water; no source-aligned pixel accuracy claim."
+}

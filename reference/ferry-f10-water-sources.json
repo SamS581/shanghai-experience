@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "date": "2027-01-01",
+  "evidence":[
+    {
+      "source":"Lloyd Tudor, Pudong skyline at dusk, 10 February 2024, CC BY-SA 4.0",
+      "url":"https://commons.wikimedia.org/wiki/File:Pudong_skyline_at_dusk.jpg",
+      "thumb":"https://upload.wikimedia.org/wikipedia/commons/thumb/4/46/Pudong_skyline_at_dusk.jpg/1280px-Pudong_skyline_at_dusk.jpg",
+      "role":"Dusk morphology and color target only; uncalibrated elevated camera. Visually observed dark blue-grey water, narrow localized illuminated vertical ribbons broken into fine ripples. Reference crops are privately labeled; no source pixels used in textures."
+    },
+    {
+      "source":"Quintin Soloviev, Shanghai China skyline, 7 April 2024, CC BY 4.0",
+      "url":"https://commons.wikimedia.org/wiki/File:Shanghai,_China_skyline.jpg",
+      "thumb":"https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/Shanghai%2C_China_skyline.jpg/1280px-Shanghai%2C_China_skyline.jpg",
+      "role":"Geotagged muted daylight background reference, actual irregular dense short surface wavelets; stronger fine horizontal elongation near foreground."
+    },
+    {
+      "source":"DvTor8303, Pudong skyline at night from Huangpu River 20260417 (2), CC0",
+      "url":"https://commons.wikimedia.org/wiki/File:Pudong_skyline_at_night_from_Huangpu_River_20260417_(2).jpg",
+      "originalSHA256":"8f8e3f708113c9de77c909881994006e72e2b38debd144df6be52904c4e9aa51",
+      "role":"Actual near/far reflection morphology and conditional-source-camera render comparison. Existing geometry-conditioned source pose not fully calibrated against independent measurements; same source already used to inform architecture, not independent validation."
+    },
+    {
+      "source":"DvTor8303, Pudong skyline at night from Huangpu River 20260417 (3), CC0",
+      "url":"https://commons.wikimedia.org/wiki/File:Pudong_skyline_at_night_from_Huangpu_River_20260417_(3).jpg",
+      "originalSHA256":"5b4b23998d64c376d7f5fa9645acfe158ba29ca8d43bf10e928f6ba634e6e5ef",
+      "role":"Cross-check of real darker/red/gold medium-scale reflection bands and irregular horizontal chops. Not used to derive texture pixels or fit numerical shader coefficients."
+    },
+    {
+      "source":"Shanghai debut Ferry 11 contemporary district media 2024",
+      "url":"https://m.thepaper.cn/newsDetail_forward_28137955",
+      "underwayPhoto":"https://imagepphcloud.thepaper.cn/pph/image/314/627/852.jpg",
+      "role":"Independent near-water texture/wake observation: actual olive-grey irregular short ripples, narrow local white turbulence. Reference only."
+    },
+    {
+      "source":"Mark Finch, Effective Water Simulation from Physical Models, GPU Gems chapter 1",
+      "url":"https://developer.nvidia.com/gpugems/gpugems/part-i-natural-effects/chapter-1-effective-water-simulation-physical-models",
+      "role":"Spatially varying wave surface normals at multiple scales, physiological reflection response, normal map mipmapping. Used as technique context; original deterministic implementation."
+    },
+    {
+      "source":"Cox and Munk, Measurement of the Roughness of the Sea Surface from Photographs of the Sun's Glitter, JOSA 44(11), 1954",
+      "url":"https://www.wip.osapublishing.org/josa/abstract.cfm?uri=josa-44-11-838",
+      "role":"Physical contextual support for statistical normal/slope distributions and unresolved facet reflection. No claim measured Huangpu wind or direct conversion from photographs."
+    }
+  ]
+}
