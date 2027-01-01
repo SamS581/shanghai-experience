@@ -36,3 +36,12 @@ the previous meshopt GLB are sufficient for the diagnostic. The full source
 photo and original Blender file are necessary only for regeneration. Check
 actual Drive SHA before using any candidate. Earlier v1/v2 archives remain
 available unchanged.
+
+For the first joined Act 3–4 inspection diagnostic, recover the pinned code
+inputs and private asset checksums specified in
+`docs/ACT34-JOINT-DIAGNOSTIC-01.md`. The two independent branches remain active;
+the integration intentionally uses exact prior commits until newer work
+passes representative joint views. Once the source ZIP is verified, use
+`tools/restore_act34_components.py`, build, test, then pack. Do not copy
+uncommitted source from other workstreams. The local-server package contains
+owner-private photo derivatives; keep it private.

@@ -43,3 +43,16 @@ not the integrated tour. Independently verified heritage v2
 `816bd93b6c6ed43305e19b347f44d0aee7134d85` materially differentiates Peace/Bank/
 Palace with source-based geometry and wet-stone reflection; keep its main
 unchanged and continue the source-supported Customs/adjacent frontage.
+
+### Act 3–4 joint metric diagnostic 01
+
+Integrated pinned heritage v2, ferry F01, Pudong waterfront v3, 119 mapped
+context buildings, a provisional textured deck-edge rail/seawall and two
+reflection passes with explicit recursion protection. The dated intermediate
+corrected scene rendered eight human-eye-height positions without errors
+including translated ferry and both banks; exact extracted local-server
+package passed all eight views with no browser errors or failed requests.
+The first awaited-material package render fixes the previous untextured pavement initial frame. See
+[Act 3–4 joined diagnostic 01](ACT34-JOINT-DIAGNOSTIC-01.md). This is an
+inspection candidate, not an accepted photorealistic slice or completed
+walkthrough. Full-close-context and actual boarding remain unresolved.

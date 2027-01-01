@@ -6,3 +6,5 @@ assets/cache/
 assets/maps.js
 
 private-assets/
+
+.slice-components/
