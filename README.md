@@ -1,0 +1,15 @@
+# Shanghai · Dusk to Neon
+
+Five connected Shanghai scenes for a first-person WebGL2 walk. Early playable prototype. Street and tower meshes are scale studies. Historical comparisons are pending source clearance.
+
+## Run locally
+
+Use Node 24 and Python 3.12. Run `npm ci`, `npm test`, `npm run build`, then `python pack.py`. Open dist/Shanghai-Dusk-to-Neon.html in a desktop browser. It contains the renderer and assets. Alternatively run `python -m http.server 8000` and visit http://localhost:8000. Speech support depends on browser voices.
+
+Drag to look. WASD, a touch stick or tapping the ground moves within the path. G starts or stops guided drift. Manual keyboard movement stops drift. B shows the route. Open Postcard, frame and capture. Select a thumbnail to download. Each act keeps its most recent photo in local browser storage if available. Look back on arrival at the observation bay. Use the two menus after arrival to revisit scenes and change the lighting.
+
+## Validation
+
+Install Python Playwright, set CHROME to a Chromium executable, and run `python smoke.py` and `python verify.py`. The latter starts a temporary local server and captures eight reproducible viewpoints to review/. The special ?review mode renders on request for software testing. Use ordinary URLs for interactive walks.
+
+[Architecture](docs/ARCHITECTURE.md) · [Decision record](docs/DECISIONS.md) · [Checkpoint 01](docs/REVIEW-01.md)
