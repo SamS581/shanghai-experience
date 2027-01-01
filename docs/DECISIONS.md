@@ -92,3 +92,15 @@ Subsequent work must reduce calls and reflection overhead (without
 disappearing real detail), select individually proved source-preserving
 LOD farther away, then advance high-quality lighting/material/living-world
 proof. No hardware FPS claims from software rendering.
+
+## ADR: Borrow exact mode PMREM for physical lighting
+**Status:** V45 optional review candidate, native lifecycle verified;
+actual A/B and visual selection pending. Share the scene's renderer-owned,
+source-normalized mode-specific PMREM between existing local Palace/Peace
+material consumers and the V30 physical authored-material rig. This
+avoids a second eager 3-mode load/generation and prevents stale-mode
+substitution. Preserve all V44 exact streaming and native visibility
+flags. Enable relative IBL/contact AO only in controlled matched visual
+review, keep selected HDR bloom and no additional day shadows until
+source/appearance/cost proof. The borrower never disposes shared
+environment resources. No global environment override or copied imagery.
