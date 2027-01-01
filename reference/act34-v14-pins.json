@@ -1,0 +1,14 @@
+{
+  "base": "bf4d1413f4ea989e9a834baa93220e6474894c18",
+  "west": "reference/act34-v12-pins.json",
+  "connector": {
+    "commit": "d7b79adfacc5077ba0508522f8523a61eabf3781",
+    "recoveryCommit": "40574e5092acd4ad15ee4358d0189c7a5f7b7510",
+    "blobs": {
+      "connector-route.js": "dc1dfd1e8b179f2573ebd3465c0afbed5fcb53c8",
+      "connector-world.js": "7f850f56b4a0283413a639b0aaa0a94d615b7438",
+      "reference/ferry-bund-connector.json": "505e5f5f849f71d81ba99807953e71fd504d23ad"
+    },
+    "privateManifest": "Checkpoint-F03B-connector.json"
+  }
+}

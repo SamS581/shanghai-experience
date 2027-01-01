@@ -175,3 +175,13 @@ exact byte-identical. Private verified recovery manifests saved.
 Next join V12 materials with V13/F03B geometry, check the forward
 and reverse terminal seam and authentic contemporary F04 lower-side
 berth separately. No final photorealism claim.
+
+### Combined Act 3–4 V14
+A source-backed V12 material and F03B connected geometry variant passes
+the actual route from streetApproach to connector, Jinling terminal,
+historical proxy ferry and Dongchang terminal. Zero blocked moves;
+3672 joined native rays, 1.896mm center seam elevation. Valid lateral
+seam projection and reverse entry verified. Actual render archive
+includes weak reverse landward view, where current south context is
+incomplete. Active F03C land-side context and independently verified
+F04/F05 contemporary lower-side berth are next, not promoted as final.
