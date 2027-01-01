@@ -1,0 +1,129 @@
+{
+  "schema": 1,
+  "base": "13aafab2cebd362c838efd61b20b84cbeb617070",
+  "building": {
+    "id": "177998982",
+    "name": "Peace Hotel South Building",
+    "ringEdges": [
+      17,
+      26
+    ],
+    "pathEN": [
+      [
+        -79.67,
+        -115.31
+      ],
+      [
+        -78.93,
+        -116.43
+      ],
+      [
+        -78.76,
+        -117.6
+      ],
+      [
+        -79.25,
+        -119.29
+      ],
+      [
+        -80.02,
+        -120.56
+      ],
+      [
+        -81.3,
+        -121.64
+      ],
+      [
+        -82.72,
+        -121.98
+      ],
+      [
+        -84.38,
+        -121.79
+      ],
+      [
+        -85.31,
+        -121.24
+      ],
+      [
+        -85.94,
+        -120.35
+      ],
+      [
+        -85.93,
+        -119.46
+      ]
+    ],
+    "distancesM": [
+      0,
+      1.3423859355639878,
+      2.5246718569890767,
+      4.284274084766717,
+      5.769467674841756,
+      7.444221388078422,
+      8.904358367953943,
+      10.575196480997809,
+      11.655659344774268,
+      12.746072110656984,
+      13.636128288659249
+    ],
+    "arcLengthM": 13.636128288659249,
+    "joinEastEdge": 16,
+    "joinNanjingEdge": 27,
+    "nominalH": 28.7
+  },
+  "pose": {
+    "width": 640,
+    "height": 410,
+    "worldEN": [
+      -118.06163622111475,
+      -128.04055570477962,
+      1.5380000039935093
+    ],
+    "bearing": 80,
+    "pitch": 4,
+    "fov": 51
+  },
+  "sources": [
+    {
+      "url": "https://www.swatch-art-peace-hotel.com/en/building",
+      "role": "official site location and architectural restoration"
+    },
+    {
+      "url": "https://www.swatch-art-peace-hotel.com/sites/default/files/files/module/file-box/peacehotel_2018_web.pdf",
+      "sha256": "e699dc53e41a7b4ff0b5e49445532bc6d25e90b8f3ac30c9c98cf3c63d543a05",
+      "role": "published operator plan p.11 (printed20\u201321), identifies north-east polygonal kitchen corner and exact adjacent facade bay rhythm; not dimensioned survey"
+    },
+    {
+      "url": "https://www.swatch-art-peace-hotel.com/sites/default/files/images/module/slider-box/dsc_1386.jpg",
+      "sha256": "e2c806d819ad63a814ea58cb8de195b2f6b1114e894904005e2c837697b734f4",
+      "role": "official independent day/evening/roof view of corner composition; reference-only"
+    },
+    {
+      "url": "https://www.swatch-art-peace-hotel.com/sites/default/files/images/module/slider-box/swatch-art-peace-hotel-outside-11_0.jpg",
+      "sha256": "0cad19be850d7aa73e2b65d771fc66891e0393dd65f5ccdcfe0ed1814568d945",
+      "role": "official independent day/evening/roof view of corner composition; reference-only"
+    },
+    {
+      "url": "https://www.swatch-art-peace-hotel.com/sites/default/files/images/module/slider-box/dsc_1714.jpg",
+      "sha256": "deca65f7666057bf02030cd66acb4c31a57be70af0b27fb3cfbe368c41f49a19",
+      "role": "official independent day/evening/roof view of corner composition; reference-only"
+    },
+    {
+      "url": "https://www.swatch-art-peace-hotel.com/sites/default/files/images/module/slider-box/jim_3644.jpg",
+      "sha256": "dc1f2a2a36332772fb5f0d8bfb653a4516873e9a34cf3a60465d18af195cffb2",
+      "role": "official independent day/evening/roof view of corner composition; reference-only"
+    }
+  ],
+  "readout": {
+    "windowsAcrossCorner": 3,
+    "rows": 5,
+    "topRowShape": "arched",
+    "fourthRowPediment": "triangle",
+    "lowerRows": "rectangular",
+    "ground": "three small vertically arched display windows in rusticated grey granite",
+    "upper": "white narrow brick infill, red-brown framed projecting bays and continuous five strong horizontal cornice bands",
+    "crown": "octagonal pale-brick lantern, arched window per face, blue-green standing-seam dome; existing crown preserved for this candidate"
+  },
+  "uncertainty": "Operator plan and independent current photos verify motif/layout but not exact dimensions; 13.636m arc is mapped footprint, source dimensions authored bounded against mapped edge. No photo textures; no added building."
+}
