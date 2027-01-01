@@ -8,7 +8,7 @@ for q in ['.slice-components','.slice-components-v6','.slice-components-v9','.sl
  src=a.base_join/q;dst=a.out/q
  if dst.exists():continue
  shutil.copytree(src,dst,symlinks=True)
-for q in ['node_modules','private-assets','heritage-v12-assets']:
+for q in ['node_modules','private-assets','heritage-v12-assets','heritage-v10-assets']:
  dst=a.out/q
  if not dst.exists():dst.symlink_to(a.base_join/q,target_is_directory=True)
 # Exact prior committed wetstone source and patterns, rather than potentially newer root module.
