@@ -42,3 +42,16 @@ Private proofs: `04_visual_proofs_and_renders/Shanghai-F02-terminal-proofs.zip` 
 | Checkpoint-F02-terminal.json | 2,780 | 644c8abdd7fecde16f92eb598aeb790bb7d28da1a2ebfbd62138ed0f2e674814 |
 
 Proof image and archive metadata readback matched local SHA and size with owner-private visibility.
+
+## F02B — exact mapped duplicate repair
+
+The earlier city overlap is identified, not merely hidden: 35 native camera rays at the east facade all intersect `Distant unobserved bays`, faces 14656,14658,14659, with vertex EN [1213.851,826.769], [1222.597,835.279], [1239.382,851.354] matching the mapped OSM10639412 v7 terminal ring within the quantized mesh tolerance. The proxy was ~26.48 m high, blocking the new modeled entry. `ferry-city-conflict.js` accepts only the exact existing compiled city GLB SHA256 `71679a273d76b28579a76ca2bfc6210081ef79c0393b024e551892ec0791a4ef`, exact sole material name, 17,153 triangle count and contiguous 22-face set 14656–14677, whose transformed vertices all lie inside/on the mapped OSM polygon within 0.22 m and height range -1.60 to 25.35. No boundary-ambiguous triangles. The GLB is preserved unchanged; only an in-memory clone of its relevant primitive index buffer is changed. All attributes preserved, every retained index in original order, every unrelated mesh geometry identity unchanged. This rejects any source or transforms that do not exactly match the audit.
+
+Actual browser native render verification corrected both near Dongchang views: 138,974 and 166,770 pixels respectively changed by more than eight levels (not a reference-image error metric), and the west gangway view is pixel-identical (zero changed pixels). The exact drawn city triangles decrease by 22, maintaining the remaining geometry. The standalone optional `?repair=1` review computes WebCrypto SHA-256 from the actual GLB bytes before applying the helper. Full Node tests 18/18, including wrong-hash rejection, wrong-index-count rejection and positive preserved-index/attributes/other-mesh assertion, plus native browser actual exact-source gate. All 1,455 existing native support rays unchanged.
+
+Visual disposition: the earlier east city proxy conflict is corrected, not a claim of final lifelike realism. Local walls/rails remain clean and synthetic, no authentic current vessel and boarding sequence proven, no untouched 738 m shore connection built. All repaired visual proofs use LITE diagnostic shading (no reflective water/shadows); full default/hardware performance remains pending.
+
+Private proof artifacts, owner-private SHA/size readback verified:
+- `04_visual_proofs_and_renders/F02B-proxy-removal-comparison.jpg`: 370,464 bytes; SHA256 `5e91ab8243d0fd454b5be35e2e7e125d7bf70e8f466eacfa582c354574afa671`
+- `04_visual_proofs_and_renders/Shanghai-F02B-proxy-removal-proofs.zip`: 2,267,794 bytes; SHA256 `ba9774982925caee5e9227e87b3f14871b4c76c4d049a1496f7be1770197b41f`
+- `03_compiled_builds_and_bundles/Shanghai-F02B-terminal-candidate.zip`: 8,377,630 bytes; SHA256 `4875aca2a0ff005e1e9eb64f4e8b3be1bbf559dd3166c8445022f2ac0713671d`. Open review HTML on localhost with `?repair=1` (add `&lite=1` for the diagnostic shading).
