@@ -14,3 +14,9 @@ test('whole route stays on mapped land with conservative road and footprint sepa
 test('portable connector movement preserves lateral input, no teleport and reaches F02 west endpoint',()=>{
  const c=makeConnectorTraversal();for(let i=0;i<CONNECTOR_LENGTH/.5;i++){let p=c.advance(.5,i===8?.35:0);assert.equal(p.blocked,false)}assert.equal(c.state.stage,'west-terminal');assert.equal(c.state.arc,CONNECTOR_LENGTH);assert.ok(Math.abs(c.state.lateral-.35)<1e-8);let p=c.advance(-1,0);assert.equal(p.stage,'connector');assert.equal(p.arc,CONNECTOR_LENGTH-1)
 })
+test('seam projection cannot silently reinterpret lateral coordinates across different path headings',async()=>{
+ const {connectorToTerminalJoin}=await import('./connector-route.js');
+ let a=connectorToTerminalJoin(0);assert.equal(a.canTransition,true);assert.ok(a.horizontalError<1e-8);assert.ok(a.heightDifference<1e-8);
+ let b=connectorToTerminalJoin(.35);assert.equal(b.canTransition,false);assert.ok(b.projectedArc<0);
+ let c=connectorToTerminalJoin(-.35);assert.equal(c.canTransition,true);assert.ok(c.horizontalError<1e-8);assert.ok(c.heightDifference<.08);assert.ok(c.projectedArc>0);assert.notEqual(c.projectedLateral,-.35)
+})

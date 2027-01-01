@@ -1,0 +1,80 @@
+{
+  "source": "https://commons.wikimedia.org/wiki/File:Asia_Building,_Shanghai_20250501.jpg",
+  "author": "Suicasmo",
+  "license": "CC0 1.0",
+  "source_sha1": "6b279e089fcf64be6e4bd7128446dfb3c5543690",
+  "source_sha256": "e7eabfef7d528ccf3d787607e6ac0b2bcb6461b5b5fe19b44d5972da3c06add9",
+  "source_bytes": 6714198,
+  "dimensions": [
+    5184,
+    3456
+  ],
+  "capture": "2025-05-01 08:59:24 Canon EOS M2 f/10 ISO100 18mm",
+  "limits": "Small visual material samples under source exposure/daylight, not absolute albedo, no facade projection, no correction selected from this palette alone",
+  "regions": {
+    "upper_pale_stone": {
+      "rects_native_pixels": [
+        [
+          1536,
+          1441,
+          1636,
+          1460
+        ],
+        [
+          1517,
+          1922,
+          1632,
+          1944
+        ]
+      ],
+      "sample_pixels": 4430,
+      "median_srgb": [
+        184.0,
+        182.0,
+        170.0
+      ],
+      "p10_srgb": [
+        179.0,
+        177.0,
+        165.0
+      ],
+      "p90_srgb": [
+        192.0,
+        191.0,
+        185.0
+      ]
+    },
+    "lower_warm_stone": {
+      "rects_native_pixels": [
+        [
+          1534,
+          2583,
+          1622,
+          2608
+        ],
+        [
+          1593,
+          3044,
+          1678,
+          3055
+        ]
+      ],
+      "sample_pixels": 3135,
+      "median_srgb": [
+        170.0,
+        147.0,
+        128.0
+      ],
+      "p10_srgb": [
+        165.0,
+        141.0,
+        116.0
+      ],
+      "p90_srgb": [
+        176.0,
+        153.0,
+        135.0
+      ]
+    }
+  }
+}

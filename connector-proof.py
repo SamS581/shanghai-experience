@@ -3,14 +3,14 @@ import argparse,os,json,threading,base64
 from pathlib import Path
 from http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler
 from playwright.sync_api import sync_playwright
-ap=argparse.ArgumentParser();ap.add_argument('--review',default='private-review');ap.add_argument('--lite',action='store_true');ap.add_argument('--flat',action='store_true');ap.add_argument('--no-city',action='store_true');ap.add_argument('--baseline',action='store_true');ap.add_argument('--names',default='root,waterfront,promenade,signalApproach,signalView,signalShift,pierApproach,terminalSeam');ap.add_argument('--size',default='768,512');a=ap.parse_args();out=Path(a.review);out.mkdir(exist_ok=True,parents=True)
+ap=argparse.ArgumentParser();ap.add_argument('--review',default='private-review');ap.add_argument('--lite',action='store_true');ap.add_argument('--flat',action='store_true');ap.add_argument('--heritage',action='store_true');ap.add_argument('--no-city',action='store_true');ap.add_argument('--baseline',action='store_true');ap.add_argument('--names',default='root,waterfront,promenade,signalApproach,signalView,signalShift,pierApproach,terminalSeam');ap.add_argument('--size',default='768,512');a=ap.parse_args();out=Path(a.review);out.mkdir(exist_ok=True,parents=True)
 class H(SimpleHTTPRequestHandler):
  def log_message(self,*a):pass
-srv=ThreadingHTTPServer(('127.0.0.1',0),H);threading.Thread(target=srv.serve_forever,daemon=True).start();base=f'http://127.0.0.1:{srv.server_port}';proof={'screens':[],'errors':[],'failed':[],'external':[],'lite':a.lite,'flat':a.flat,'city':not a.no_city,'baseline':a.baseline}
+srv=ThreadingHTTPServer(('127.0.0.1',0),H);threading.Thread(target=srv.serve_forever,daemon=True).start();base=f'http://127.0.0.1:{srv.server_port}';proof={'screens':[],'errors':[],'failed':[],'external':[],'lite':a.lite,'flat':a.flat,'heritage':a.heritage,'city':not a.no_city,'baseline':a.baseline}
 with sync_playwright() as pt:
  b=pt.chromium.launch(executable_path=os.environ.get('CHROME','/tmp/chromium'),headless=True,args=['--no-sandbox','--disable-dev-shm-usage','--enable-unsafe-swiftshader','--use-angle=swiftshader','--disable-gpu-sandbox'])
  w,h=map(int,a.size.split(','));p=b.new_page(viewport={'width':w,'height':h});p.on('pageerror',lambda e:(proof['errors'].append(str(e)),print('PAGE ERROR',e,flush=True)));p.on('requestfailed',lambda r:proof['failed'].append(r.url));p.on('request',lambda r:proof['external'].append(r.url) if not(r.url.startswith(base) or r.url.startswith('blob:'+base+'/')) else None);p.on('console',lambda msg:print('CONSOLE',msg.type,msg.text,flush=True) if msg.type in ['error','warning'] else None)
- p.goto(base+f'/connector-review.html?capture=1&lite={int(a.lite)}&flat={int(a.flat)}&city={int(not a.no_city)}&baseline={int(a.baseline)}');p.wait_for_function('window.f03Review != null',timeout=120000);print('READY',flush=True)
+ p.goto(base+f'/connector-review.html?capture=1&lite={int(a.lite)}&flat={int(a.flat)}&heritage={int(a.heritage)}&city={int(not a.no_city)}&baseline={int(a.baseline)}');p.wait_for_function('window.f03Review != null',timeout=120000);print('READY',flush=True)
  if not a.baseline:
   proof['audit']=p.evaluate('f03Review.audit()');print('NATIVE AUDIT',proof['audit'],flush=True)
  for name in a.names.split(','):

@@ -84,8 +84,8 @@ export function makeGutzlaffTower(mats){const ring=connectorSource.ways['4407302
  k.pipe(mats.black,[x-2.0,46.6,z],[x+2.0,48.5,z],.045,8);k.pipe(mats.black,[x-2.0,48.5,z],[x+2.0,46.6,z],.045,8);for(let j=0;j<4;j++){let t=j*Math.PI/2;k.pipe(mats.black,[x,48.2,z],[x+2.05*Math.cos(t),40.88,z+2.05*Math.sin(t)],.014,6)}
  k.finish();g.userData={osmWay:'440730276',documentedHeight:49.8,documentedMast:9,modeledAnnexWidth:w,modeledAnnexDepth:d,confidence:'mapped footprint and documented total height; decorative geometry and shaft location inferred from published views'};return g;
 }
-function makeContextBuildings(scene,mat){const g=new T.Group();g.name='OSM outer land context massing (review only, heights estimated)';let k=groupKit(g);
- for(let item of connectorSource.buildingContext){if(item.id==='440730276')continue;let ring=item.en;if(ring.length<4)continue;let center=ring.reduce((a,p)=>[a[0]+p[0]/ring.length,a[1]+p[1]/ring.length],[0,0]);if(center[1]<10)continue;let h=parseFloat(item.tags.height||'0');if(!(h>0))h=(parseInt(item.tags['building:levels']||'6')||6)*3.65;h=Math.min(75,Math.max(7,h));let col=item.tags['name:en']?.includes('Bank')?mat.citywall:mat.citywall;
+function makeContextBuildings(scene,mat,{excludeSouthernHeroes=false}={}){const g=new T.Group();g.name='OSM outer land context massing (review only, heights estimated)';let k=groupKit(g);
+ for(let item of connectorSource.buildingContext){if(item.id==='440730276'||excludeSouthernHeroes&&['178410323','178410325'].includes(item.id))continue;let ring=item.en;if(ring.length<4)continue;let center=ring.reduce((a,p)=>[a[0]+p[0]/ring.length,a[1]+p[1]/ring.length],[0,0]);if(center[1]<10)continue;let h=parseFloat(item.tags.height||'0');if(!(h>0))h=(parseInt(item.tags['building:levels']||'6')||6)*3.65;h=Math.min(75,Math.max(7,h));let col=item.tags['name:en']?.includes('Bank')?mat.citywall:mat.citywall;
  const pos=[],uv=[],idx=[];for(let i=1;i<ring.length;i++){let a=ring[i-1],b=ring[i],q=[P(...a,-.25),P(...b,-.25),P(...a,h),P(...b,h)],l=length(a,b),off=pos.length/3;for(let v of q){pos.push(...v.toArray());uv.push(v.x/1.6,v.y/1.6)}idx.push(off,off+1,off+2,off+2,off+1,off+3)
  // Context bays provide depth/shadow, not exact historic facade reconstruction.
  if(l>5){let A=P(...a,0),B=P(...b,0),D=B.clone().sub(A),n=Math.max(2,Math.round(l/3.3)),u=D.clone().normalize(),normal=new T.Vector3(-u.z,0,u.x);let C=P(...center,0),M=A.clone().add(B).multiplyScalar(.5);if(normal.dot(M.clone().sub(C))<0)normal.negate();let yaw=Math.atan2(-u.z,u.x),floors=Math.max(2,Math.round(h/3.65)),fh=h/floors;for(let row=0;row<floors;row++){for(let j=0;j<n;j++){let p=A.clone().addScaledVector(D,(j+.5)/n).addScaledVector(normal,.025);p.y=(row+.52)*fh;k.box(mat.cityglass,...p.toArray(),Math.min(l/n*.53,1.58),fh*.59,.06,yaw)}if(row===0||row===floors-1){let p=A.clone().add(B).multiplyScalar(.5).addScaledVector(normal,.08);p.y=(row===0?.85:row+.98)*fh;k.box(mat.trim,...p.toArray(),l,.22,.16,yaw)}}}
@@ -99,15 +99,15 @@ function makeRoadContext(scene,mat){const g=new T.Group();g.name='mapped two-way
  if(rows.length>1)g.add(quadStrip(rows,mat.asphalt,'OSM way '+id));for(let i=1;i<r.length;i++){let a=r[i-1],b=r[i],D=length(a,b);if(Math.min(a[1],b[1])<-95||Math.max(a[1],b[1])>665)continue;let ux=(b[0]-a[0])/D,uy=(b[1]-a[1])/D,nx=-uy,ny=ux;for(let f=.5;f<D;f+=12){let e=a[0]+ux*f,s=a[1]+uy*f;for(let z of [-1.6,1.6]){let p=P(e+nx*z,s+ny*z,-.188),yaw=Math.atan2(ux,uy);k.box(mat.mark,...p.toArray(),.12,.012,Math.min(3.0,D-f+.2),yaw)}}}
  }
  k.finish();scene.add(g);return g}
-function makeBankDetails(group,mat,rows){const g=new T.Group();g.name='source-inspired approximate continuous rail and promenade furnishing';group.add(g);let k=groupKit(g),random=seedRand(717);
+function makeBankDetails(group,mat,rows,{rootY=0,deckY=-.13}={}){const g=new T.Group();g.name='source-inspired approximate continuous rail and promenade furnishing';group.add(g);let k=groupKit(g),random=seedRand(717);
  const top=(q,y,eOffset=0)=>P(q.shore-.48+eOffset,q.s,q.y+y).toArray();
  for(let i=1;i<rows.length;i++){let a=rows[i-1],b=rows[i];for(let y of [.23,.52,.79,1.10])k.pipe(mat.steel,top(a,y),top(b,y),y===1.10?.033:.018,8)}
- let s0=rows[0].s,s1=rows.at(-1).s;for(let s=s0+3;s<s1;s+=3.8){let q=connectorBand(s),v=top(q,0),y=q.y,prev=connectorBand(s-.55),next=connectorBand(s+.55);k.pipe(mat.steel,top(q,.07,-.10),top(q,1.10),.027,8);k.pipe(mat.steel,top(prev,.12,-.16),top(next,1.10),.022,8);
+ let s0=rows[0].s,s1=rows.at(-1).s;for(let s=s0+3;s<s1;s+=3.8){let q=connectorBand(s,{rootY,deckY}),v=top(q,0),y=q.y,prev=connectorBand(s-.55,{rootY,deckY}),next=connectorBand(s+.55,{rootY,deckY});k.pipe(mat.steel,top(q,.07,-.10),top(q,1.10),.027,8);k.pipe(mat.steel,top(prev,.12,-.16),top(next,1.10),.022,8);
  if(Math.floor((s-s0)/3.8)%2===0){let p=P(q.shore-.58,s,y+.53);k.box(mat.wall,...p.toArray(),.76,1.06,.53);p.y=y+1.07;k.box(mat.cap,...p.toArray(),.82,.095,.60)}
  }
- for(let s=s0+10;s<s1-8;s+=24){let q=connectorBand(s);const v=P(q.shore-.84,s,q.y),x=v.x,z=v.z,y=v.y;k.cyl(mat.steel,x,y+.19,z,.17,.13,.38,16);k.cyl(mat.steel,x,y+1.92,z,.07,.044,3.52,12);k.cyl(mat.steel,x,y+3.68,z,.11,.14,.12,12);k.cyl(mat.lamp,x,y+3.98,z,.14,.20,.49,8);k.cyl(mat.steel,x,y+4.24,z,.22,.22,.08,8);k.cyl(mat.steel,x,y+4.34,z,.22,.04,.16,8)
+ for(let s=s0+10;s<s1-8;s+=24){let q=connectorBand(s,{rootY,deckY});const v=P(q.shore-.84,s,q.y),x=v.x,z=v.z,y=v.y;k.cyl(mat.steel,x,y+.19,z,.17,.13,.38,16);k.cyl(mat.steel,x,y+1.92,z,.07,.044,3.52,12);k.cyl(mat.steel,x,y+3.68,z,.11,.14,.12,12);k.cyl(mat.lamp,x,y+3.98,z,.14,.20,.49,8);k.cyl(mat.steel,x,y+4.24,z,.22,.22,.08,8);k.cyl(mat.steel,x,y+4.34,z,.22,.04,.16,8)
  // low seating and raised planting on landward terrace, not the mapped walk strip.
- if(s<480&&q.center-q.west>6.0){let c=P(q.west+1.2,s,q.y),a=connectorBand(s-1.6),b=connectorBand(s+1.6);if(q.center-q.west>8&&s>70){k.box(mat.wall,...[c.x,c.y+.40,c.z],1.45,.8,4.0);k.box(mat.grass,...[c.x,c.y+.82,c.z],1.22,.11,3.75);
+ if(s<480&&q.center-q.west>6.0){let c=P(q.west+1.2,s,q.y),a=connectorBand(s-1.6,{rootY,deckY}),b=connectorBand(s+1.6,{rootY,deckY});if(q.center-q.west>8&&s>70){k.box(mat.wall,...[c.x,c.y+.40,c.z],1.45,.8,4.0);k.box(mat.grass,...[c.x,c.y+.82,c.z],1.22,.11,3.75);
    for(let j=0;j<7;j++){let Pp=[c.x+(random()-.5)*.8,c.y+.95+random()*.15,c.z+(random()-.5)*3];k.sphere(j%2?mat.leaf:mat.leaf2,...Pp,.32,.28,.40,10)}
  }else{k.box(mat.dark,c.x,c.y+.21,c.z,1.2,.42,3.2);for(let j=-2;j<=2;j++)k.box(mat.wood,c.x+j*.21,c.y+.45,c.z,.19,.075,3.2)}
  }
@@ -121,7 +121,7 @@ function makeReviewPlanting(scene,mat){let g=new T.Group();g.name='review-only i
  for(let j=0;j<360;j++){let t=range(0,Math.PI*2),zz=range(-.95,.99),rr=Math.sqrt(1-zz*zz)*Math.pow(rnd(),.52)*R*.89,cy=y+h*.72;rr*=.88+.12*Math.sin(5*t+az);twig([x+Math.cos(t)*rr,cy+zz*h*.24,z+Math.sin(t)*rr],range(.49,.86),j)}
  }
  k.finish();return g}
-export async function buildConnectorF03(scene,{rootY=0,deckY=-.13,textureBase='./private-assets/f03-textures/',includeContext=true,includeTower=true,includeRail=true,includeDeck=true,startAtSouthing=null}={}){
+export async function buildConnectorF03(scene,{rootY=0,deckY=-.13,textureBase='./private-assets/f03-textures/',includeContext=true,includeTower=true,includeRail=true,includeDeck=true,startAtSouthing=null,includeSouthernHeroes=false}={}){
  const root=new T.Group();root.name='F03 mapped connector prototype';scene.add(root);const mat=await texMaterials(textureBase),s0=startAtSouthing??CONNECTOR_ROWS[0].en[1],s1=CONNECTOR_ROWS.at(-1).en[1],ss=[s0-.60,s0];for(let s=Math.ceil(s0/2)*2;s<s1;s+=2)if(s>s0+.001)ss.push(s);for(let s=Math.ceil(s0/10)*10;s<s1;s+=10)for(let v of [s,s+.93])if(v>s0+.001&&v<s1-.001)ss.push(v);
  ss.push(s1,s1+.60);for(let r of CONNECTOR_ROWS)if(r.en[1]>s0&&r.en[1]<s1)ss.push(r.en[1]);ss.sort((a,b)=>a-b);const rows=ss.filter((s,i)=>!i||s-ss[i-1]>.0001).map(s=>connectorBand(s,{rootY,deckY}));
  const floors=[],decks=new T.Group();decks.name='F03 native broad authored floor band';root.add(decks);
@@ -130,8 +130,68 @@ export async function buildConnectorF03(scene,{rootY=0,deckY=-.13,textureBase='.
  if(includeDeck){let plain=[],dark=[],wall=[];for(let i=1;i<rows.length;i++){let a=rows[i-1],b=rows[i],pair=[[a.west,a.s,a.y],[a.east,a.s,a.y]],next=[[b.west,b.s,b.y],[b.east,b.s,b.y]],s=(a.s+b.s)/2;let color=s%10<.93?mat.stripe:mat.stone;
  let mesh=quadStrip([pair,next],color,'native F03 floor '+i);(color===mat.stripe?dark:plain).push(mesh.geometry);wall.push([[a.east,a.s,a.y],[a.east,a.s,deckY-3.55]],[[b.east,b.s,b.y],[b.east,b.s,deckY-3.55]]);
  }for(let [geo,material,label] of [[plain,mat.stone,'native F03 pale stone floor'],[dark,mat.stripe,'native F03 transverse dark stone floor']]){if(geo.length){let merged=mergeGeometries(geo,false);if(!merged)throw Error('F03 floor merge failed');let o=new T.Mesh(merged,material);o.name=label;o.receiveShadow=true;decks.add(o);floors.push(o);geo.forEach(x=>x.dispose())}}let wallRows=rows.map(a=>[[a.east,a.s,a.y],[a.east,a.s,deckY-3.55]]);decks.add(quadStrip(wallRows,mat.wall,'mapped shoreline vertical surface · grade inferred'))}
- if(includeRail)makeBankDetails(root,mat,rows);
+ if(includeRail)makeBankDetails(root,mat,rows,{rootY,deckY});
  const tower=includeTower?makeGutzlaffTower(mat):null;if(tower)root.add(tower)
- let context=null;if(includeContext){context=new T.Group();root.add(context);context.name='optional local OSM review context';let broad=rows.map(a=>[[a.west-220,a.s,rootY-.21],[a.west,a.s,a.y-.015]]);context.add(quadStrip(broad,mat.wall,'landward context ground plate'));makeRoadContext(context,mat);makeContextBuildings(context,mat);makeReviewPlanting(context,mat);}
- root.updateMatrixWorld(true);return {root,mat,rows,floors,decks,tower,context,source:connectorSource,length:CONNECTOR_LENGTH,limits:'OSM metric plan; widths, grades, rail/paving, plant positions inferred; no actual grade/access or full body collision claim'}
+ let context=null;if(includeContext){context=new T.Group();root.add(context);context.name='optional local OSM review context';let broad=rows.map(a=>[[a.west-220,a.s,rootY-.21],[a.west,a.s,a.y-.015]]);context.add(quadStrip(broad,mat.wall,'landward context ground plate'));makeRoadContext(context,mat);makeContextBuildings(context,mat,{excludeSouthernHeroes:includeSouthernHeroes});makeReviewPlanting(context,mat);}
+ const southern=includeSouthernHeroes?makeSouthernHeritageHeroes(root,mat):null;root.updateMatrixWorld(true);return {root,mat,rows,floors,decks,tower,context,southern,source:connectorSource,length:CONNECTOR_LENGTH,limits:'OSM metric plan; widths, grades, rail/paving, plant positions inferred; no actual grade/access or full body collision claim'}
+}
+
+// Southern architectural pair: exact OSM front edge and building envelope;
+// original clean physical forms from direct 2025/architectural photos. No
+// photographic image is used as a diffuse facade. Heights/depths approximate.
+export function makeSouthernHeritageHeroes(scene,mat){
+ const root=new T.Group();root.name='F03B Bund No.1 Asia Building and No.2 Shanghai Club photo-morphology study';scene.add(root)
+ const ivory=m(0xd0c7b5,.77,0,{map:mat.wall.map,normalMap:mat.wall.normalMap,normalScale:new T.Vector2(.11,.11),roughnessMap:mat.wall.roughnessMap}),stone=m(0xc5ac91,.79,0,{map:mat.wall.map,normalMap:mat.wall.normalMap,normalScale:new T.Vector2(.16,.16),roughnessMap:mat.wall.roughnessMap}),shadow=m(0x413b32,.80),column=m(0xb98d72,.63,0,{map:mat.shaft.map}),glass=m(0x31464b,.21,.35,{envMapIntensity:.35}),cream=m(0xe0d5bf,.76),redstone=m(0xb58a72,.69),roofmat=m(0x596360,.82),metal=m(0x252a2a,.48,.42);
+ function build(id,frontEdge,isAsia){const item=connectorSource.buildingContext.find(b=>b.id===id),ring=item.en,A=ring[frontEdge],B=ring[frontEdge+1],W=length(A,B),half=W/2,center=L(A,B,.5),g=new T.Group();root.add(g);g.name=(isAsia?'Asia Building, No.1':'Shanghai Club, No.2')+' · OSM matched frontage';g.position.copy(P(...center,0));const xx=P(...B,0).sub(P(...A,0)).normalize(),zz=xx.clone().cross(up).normalize();g.quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(xx,up,zz));g.updateMatrixWorld(true);
+ const k=groupKit(g),H=isAsia?31.8:25.4,upper=isAsia?30.9:24.0,bay=isAsia?W*.143:W*.121;
+ // Source photos show tripartite front. Use segmented widths rather than
+ // repeating one façade module across the entire historic building.
+ const endWidth=isAsia?W*.295:W*.195,sideMid=(half+half-endWidth)/2,central=W-2*endWidth;
+ const sideBays=isAsia?2:1,open=[];
+ function opening(at,lo,hi,width,shape='rect',detail='standard'){open.push({at,lo,hi,w:width,shape,detail})}
+ if(isAsia){for(let sign of [-1,1])for(let j of [-.25,.25]){let x=sign*sideMid+j*endWidth;opening(x,.85,4.2,2.4,'rect','base');opening(x,5.1,9.0,2.6,'arch','base');for(let y of [10.45,14.4,18.3,23.0,27.0])opening(x,y,y+2.55,2.05,'rect',y>=23?'pediment':'standard')}
+ for(let j=-1;j<=1;j++){let x=j*central/3;opening(x,10.45,13.3,central/3-.72,'rect','loggia');opening(x,14.35,17.2,central/3-.72,'rect','loggia');opening(x,18.15,21.5,central/3-.80,'arch','loggia');opening(x,23.15,30.05,central/3-.64,'rect','deepLoggia')}
+ opening(0,.35,8.35,3.8,'arch','main');for(let sign of [-1,1])opening(sign*central*.32,5.1,9.1,2.4,'arch','base');
+ }else{for(let sign of [-1,1]){let x=sign*sideMid;opening(x,.55,2.95,2.65,'rect','base');opening(x,3.3,7.8,3.5,'arch','base');opening(x,9.15,13.25,2.5,'rect','pediment');opening(x,14.15,16.9,2.5,'rect','standard');opening(x,21.1,23.55,3.3,'arch','gable')}
+ for(let j=-2;j<=2;j++){let x=j*central/5;opening(x,9.10,13.8,central/5*.57,'rect',j%2?'archPediment':'pediment');opening(x,14.25,17.1,central/5*.62,'rect','standard');for(let a of [-.24,0,.24])opening(x+a*central/5,21.10,23.50,central/5*.19,'arch','attic')}
+ opening(0,.6,6.8,4.4,'arch','main');for(let sign of [-1,1]){opening(sign*central*.34,1.05,4.5,2.2,'rect','base');opening(sign*central*.34,5.05,7.2,2.0,'rect','base')}}
+ function cutWidth(o,y){if(y<o.lo||y>o.hi)return 0;if(o.shape!=='arch')return o.w;let r=o.w/2,spring=o.hi-r;if(y<=spring)return o.w;return 2*Math.sqrt(Math.max(0,r*r-(y-spring)**2))}
+ // Masonry apertures generated in thin horizontal courses. Back shell retains
+ // physical depth and materials; no photo is stretched over these openings.
+ let ys=[0,H];for(let y=.45;y<H;y+=.45)ys.push(y);for(let o of open){ys.push(o.lo,o.hi);if(o.shape==='arch')for(let i=0;i<16;i++)ys.push(o.hi-o.w/2+i*o.w/32)}
+ ys.sort((a,b)=>a-b);for(let i=1;i<ys.length;i++){let lo=ys[i-1],hi=ys[i],y=(lo+hi)/2;if(hi-lo<.005)continue;let intervals=[[-half,half]];for(let o of open){let a=cutWidth(o,y);if(a<.002)continue;let l=o.at-a/2,r=o.at+a/2;intervals=intervals.flatMap(([p,q])=>q<=l||r<=p?[[p,q]]:[[p,Math.min(q,l)],[Math.max(p,r),q]].filter(t=>t[1]-t[0]>.005))}
+ let col=y<(isAsia?9.8:8.4)?stone:ivory;for(let [a,b] of intervals){k.box(col,(a+b)/2,y,-.15,b-a,hi-lo-.012,.36);if(y<9.5)for(let x=a+.55;x<b-.1;x+=1.24){/* coarse rustication joints represented by course shadow gaps */}}}
+ // Recessed windows with real geometric reveals and multi-pane mullions.
+ for(let o of open){const h=o.hi-o.lo,mid=(o.lo+o.hi)/2,dep=o.detail.toLowerCase().includes('loggia')?.82:.27,r=o.w/2;
+  for(let sign of [-1,1])k.box(cream,o.at+sign*(r+.10),mid,-.075,.16,h,.23)
+  // Rectangular part & segmental arch fill are separate physical surfaces.
+  if(o.shape==='arch'){let y0=o.hi-r;if(y0>o.lo)k.box(glass,o.at,(o.lo+y0)/2,-dep,o.w-.08,y0-o.lo,.05);let pts=[];for(let j=0;j<=24;j++){let a=Math.PI*j/24;pts.push([o.at+r*Math.cos(a),y0+r*Math.sin(a),.04])}k.curve(cream,pts,.095);let G=new T.BufferGeometry(),p=[[o.at,y0,-dep],...pts.map(p=>[p[0],p[1],-dep])],idx=[];for(let j=1;j<p.length-1;j++)idx.push(0,j,j+1);G.setAttribute('position',new T.Float32BufferAttribute(p.flat(),3));G.setIndex(idx);G.computeVertexNormals();G.setAttribute('uv',new T.Float32BufferAttribute(p.flatMap(v=>[v[0],v[1]]),2));glass.side=T.DoubleSide;k.add(glass,G)
+   for(let j=-1;j<=1;j++){let x=o.at+j*o.w*.24,top=y0+Math.sqrt(Math.max(0,r*r-(x-o.at)**2));k.box(metal,x,(o.lo+top)/2,-dep+.028,.056,top-o.lo,.05)}
+  }else{k.box(glass,o.at,mid,-dep,o.w-.05,h-.05,.06);for(let j=-1;j<=1;j++)k.box(metal,o.at+j*o.w*.24,mid,-dep+.034,.055,h,.06);k.box(metal,o.at,mid+.08,-dep+.034,o.w,.058,.06);k.box(cream,o.at,o.hi+.07,.04,o.w+.19,.13,.20)}
+  k.box(cream,o.at,o.lo-.055,.06,o.w+.26,.12,.32)
+  if(o.detail==='pediment'||o.detail==='archPediment'){let v=o.w*.65;let pts=o.detail==='pediment'?[[o.at-v,o.hi+.18,.17],[o.at,o.hi+.70,.17],[o.at+v,o.hi+.18,.17]]:Array.from({length:15},(_,j)=>{let t=Math.PI*j/14;return [o.at+Math.cos(t)*v,o.hi+.14+Math.sin(t)*.43,.17]});k.curve(cream,pts,.086)}
+  if(o.detail.toLowerCase().includes('loggia')||(!isAsia&&o.lo>9&&o.lo<11)){let depth=.40,yy=o.lo+.52;k.box(cream,o.at,o.lo+.04,depth,o.w+.06,.13,.35);for(let j=-4;j<=4;j++){let x=o.at+j*o.w/9;k.cyl(cream,x,yy,depth,.065,.09,.75,10)}k.box(cream,o.at,o.lo+.94,depth,o.w+.06,.12,.18)}
+ }
+ // Explicit large-scale classical orders from source images.
+ let pilasterY=isAsia?26.55:13.12,pilasterH=isAsia?7.1:8.25,columns=isAsia?[-central*.47,-central*.19,-central*.13,central*.13,central*.19,central*.47]:Array.from({length:6},(_,i)=>(i-2.5)*central/5.15);
+ for(let x of columns){let y=pilasterY-pilasterH/2,r=isAsia?.35:.43;k.cyl(redstone,x,pilasterY,.45,r*1.05,r*.87,pilasterH,28);k.cyl(cream,x,y-.06,.45,r*1.18,r*1.18,.25,28);k.box(cream,x,y-.21,.45,r*2.7,.22,r*2.7);k.cyl(cream,x,y+pilasterH+.03,.45,r*1.07,r*1.28,.26,28);k.box(cream,x,y+pilasterH+.20,.45,r*2.8,.22,r*2.8);for(let sign of [-1,1]){let pts=[];for(let j=0;j<=25;j++){let t=j/25*4*Math.PI,rr=.15*(1-j/33);pts.push([x+sign*(r*.75+Math.cos(t)*rr),y+pilasterH+.03+Math.sin(t)*rr,.45+r])}k.curve(cream,pts,.035)}}
+ for(let y of (isAsia?[.3,9.55,21.85,30.55,31.25]:[.3,8.35,18.15,20.23,24.5])){k.box(cream,0,y,.10,W+.12,.23,.46);k.box(ivory,0,y+.23,.15,W+.26,.11,.62);if(y>18)for(let x=-half+.25;x<half;x+=.55)k.box(cream,x,y-.15,.27,.25,.20,.27)}
+ // prominent base arcade and decorative central portal.
+ let rr=isAsia?2.45:2.55,cy=isAsia?7.8:5.7;let pts=[];for(let j=0;j<=26;j++){let t=Math.PI*j/26;pts.push([rr*Math.cos(t),cy+rr*.69*Math.sin(t),.67])}k.curve(cream,pts,.18);for(let sign of [-1,1]){let x=sign*(rr+.12);k.cyl(isAsia?column:cream,x,cy*.5,.70,.38,.34,cy,30);k.box(cream,x,.26,.70,1.18,.44,1.0);if(!isAsia){let oval=[];for(let j=0;j<=30;j++){let t=j*Math.PI*2/30;oval.push([sign*4.2+.65*Math.cos(t),6.3+.65*Math.sin(t),.13])}k.curve(cream,oval,.10,true);k.sphere(glass,sign*4.2,6.3,-.17,.54,.54,.03,18)}}
+ // Two distinct silhouette pavilions; Asia's stepped segmental parapets,
+ // Club's documented open Baroque cupolas and lantern caps.
+ for(let sign of [-1,1]){let x=sign*sideMid;
+ if(isAsia){for(let j=0;j<3;j++){let w=endWidth-1.1*j;k.box(cream,x,31.55+j*.62, -.85,w,.65,2.2-j*.35)}let pts=[];for(let j=0;j<=24;j++){let t=Math.PI*j/24;pts.push([x+Math.cos(t)*2.65,31.5+Math.sin(t)*1.12,-.14])}k.curve(ivory,pts,.12);k.box(glass,x,31.68,-.19,3.9,.45,.06);
+ }else{let y=25.3,r=1.28;k.box(cream,x,y-.50,-.80,3.65,1.1,3.7);k.cyl(cream,x,y+.14,-.80,1.65,1.42,.34,8);for(let j=0;j<8;j++){let t=j*Math.PI/4;let X=x+Math.cos(t)*r,Z=-.80+Math.sin(t)*r;k.cyl(cream,X,y+1.75,Z,.14,.12,3.1,16);let a=t+Math.PI/4,A=[X,y+2.4,Z],B=[x+Math.cos(a)*r,y+2.4,-.80+Math.sin(a)*r],C=L(A,B,.5);C[1]=y+3.18;k.curve(cream,[A,C,B],.13)}
+  k.cyl(cream,x,y+3.45,-.80,1.55,1.44,.32,24);k.sphere(cream,x,y+4.13,-.80,1.44,1.00,1.44,28);k.cyl(cream,x,y+5.23,-.80,.24,.14,.46,24);k.sphere(cream,x,y+5.66,-.80,.20,.37,.20,16);
+ }}
+ // Whole volume from exact OSM ring with non-front walls. Solid roofs/side
+ // walls remain approximate; avoid duplicate generic front wall.
+ const roof=polygonMesh(ring,H,roofmat,'mapped heritage roof proxy '+id);root.add(roof);
+ for(let i=0;i<ring.length-1;i++){if(i===frontEdge)continue;let a=ring[i],b=ring[i+1],pos=[P(...a,0),P(...b,0),P(...a,H),P(...b,H)],G=new T.BufferGeometry();G.setAttribute('position',new T.Float32BufferAttribute(pos.flatMap(v=>v.toArray()),3));G.setIndex([0,1,2,1,3,2]);G.computeVertexNormals();G.setAttribute('uv',new T.Float32BufferAttribute([0,0,length(a,b)/1.6,0,0,H/1.6,length(a,b)/1.6,H/1.6],2));ivory.side=T.DoubleSide;let o=new T.Mesh(G,ivory);o.castShadow=true;o.receiveShadow=true;root.add(o)}
+ // Dark unobtrusive rear of the east loggia at source-supported depth.
+ k.box(shadow,0,H/2,-1.30,W-.22,H-.25,.12);
+ k.finish();g.userData={osmWay:id,osmFrontEdge:frontEdge,frontWidthM:W,photoMorphology:isAsia?'three central arcades & upper paired columns, two end pavilions':'tripartite facade, six Ionic columns, twin Baroque cupolas',heightStatus:'authored proportions from photo, not surveyed'};return g;
+ }
+ const asia=build('178410323',2,true),club=build('178410325',4,false);return {root,asia,club}
 }

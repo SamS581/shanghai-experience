@@ -45,3 +45,14 @@ export function connectorBand(s,{rootY=0,deckY=-.13}={}){
 }
 export function makeConnectorTraversal({rootY=0,deckY=-.13}={}){let state={arc:0,lateral:0,stage:'connector'};return {advance(ds=0,dx=0){if(![ds,dx].every(Number.isFinite))throw Error('finite input required');const arc=clamp(state.arc+ds,0,CONNECTOR_LENGTH),p=connectorSample(arc,state.lateral+dx,{rootY,deckY});if(p.roadClearance<6.2||p.shoreClearance<.65||p.footprintClearance<.65)return {...state,blocked:true};state={arc,lateral:p.lateral,stage:arc>=CONNECTOR_LENGTH-1e-8&&ds>0?'west-terminal':'connector'};return {...state,blocked:false}},inspect(p){state={...state,...p};return {...state}},get state(){return {...state}}}}
 export function connectorAudit(){let minShore=Infinity,minRoad=Infinity,minFootprint=Infinity,fail=[];for(let a=0;a<CONNECTOR_LENGTH+.3;a+=.25)for(let l of [-1.0,0,1.0]){let p=connectorSample(a,l);minShore=Math.min(minShore,p.shoreClearance);minRoad=Math.min(minRoad,p.roadClearance);minFootprint=Math.min(minFootprint,p.footprintClearance);if(p.shoreClearance<.65||p.roadClearance<6.2||p.footprintClearance<.65)fail.push({arc:a,l,shore:p.shoreClearance,road:p.roadClearance,footprint:p.footprintClearance})}return {length:CONNECTOR_LENGTH,mappedGateLength:MAP_GATE_LENGTH,rootTie:ROOT_TIE_LENGTH,spur:SPUR_LENGTH,rootStart:rootConnectorStart,end:CONNECTOR_ROWS.at(-1).en,minShore,minRoad,minFootprint,fail};}
+
+// Connector's final tangent differs from F02's initial tangent. Never copy a
+// numeric lateral offset across two different local frames as a world position.
+// Allow an exact projection on the first F02 segment only if it lies on the
+// segment and within its width; otherwise let user align to the center/no snap.
+export function connectorToTerminalJoin(lateral=0,{rootY=0,deckY=-.13}={}){
+ const p=connectorSample(CONNECTOR_LENGTH,lateral,{rootY,deckY}),a=sampleTerminal('west',0,0,deckY),b=sampleTerminal('west',1,0,deckY),de=b.en[0]-a.en[0],ds=b.en[1]-a.en[1],d=len(a.en,b.en),v=[p.en[0]-a.en[0],p.en[1]-a.en[1]],arc=(v[0]*de+v[1]*ds)/d,l=(-v[0]*ds+v[1]*de)/d;
+ if(arc < -1e-6||arc>1.55||Math.abs(l)>1.55)return {canTransition:false,reason:'align at connector centerline before entering F02; no lateral snap',connector:p,projectedArc:arc,projectedLateral:l};
+ const t=sampleTerminal('west',Math.max(0,arc),l,deckY),distance=len(t.en,p.en),heightDifference=Math.abs(t.floor-p.floor);
+ return {canTransition:distance<1e-6&&heightDifference<.08,connector:p,terminal:t,projectedArc:arc,projectedLateral:l,horizontalError:distance,heightDifference};
+}
