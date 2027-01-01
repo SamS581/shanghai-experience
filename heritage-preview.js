@@ -6,7 +6,7 @@ import {addCapturedPlazaFeature} from './heritage-plaza.js';
 import poses from './reference/heritage-camera-calibration.json' with {type:'json'};
 import road3 from './reference/bund-heritage-road-v3.json' with {type:'json'};
 async function preview(){
-const P=new URLSearchParams(location.search),site=P.get('site')||'peace',baseline=P.get('baseline')==='1',eye=P.get('eye')||'0',street6=P.get('variant')==='6',street5=P.get('variant')==='5'||street6,street4=P.get('variant')==='4'||street5,block3=P.get('variant')==='3'||street4,detail=P.get('variant')==='2'||block3;
+const P=new URLSearchParams(location.search),site=P.get('site')||'peace',baseline=P.get('baseline')==='1',eye=P.get('eye')||'0',frontage7=P.get('variant')==='7',street6=P.get('variant')==='6'||frontage7,street5=P.get('variant')==='5'||street6,street4=P.get('variant')==='4'||street5,block3=P.get('variant')==='3'||street4,detail=P.get('variant')==='2'||block3;
 const controls=street4?await (await fetch('/private/v4-sources/street-controls.json')).json():null;
 const street=controls?createStreetProfile(controls,street5,street6):null;
 const plazaControls=street6?await (await fetch('/private/v6-sources/plaza-controls.json')).json():null;
@@ -55,7 +55,7 @@ if(detail){
 }
 const planting=street4?addHeritageStreet(scene,'/private/texture',controls,street):null;
 const plaza=street6?addCapturedPlazaFeature(scene,plazaControls,street,{enabled:P.get('installation')!=='0'}):null;
-const group=createHeritage(scene,{texturePath:'/private/texture',baseline,detail,block3,groundElevation:street?s=>street.grade(s):null});
+const group=createHeritage(scene,{texturePath:'/private/texture',baseline,detail,block3,frontage7,groundElevation:street?s=>street.grade(s):null});
 const camera=new T.PerspectiveCamera(61,innerWidth/innerHeight,.1,2200);
 const e=Number(eye);
 let start,target;
@@ -86,7 +86,7 @@ if(pose){
 
 const manager=T.DefaultLoadingManager;let done=false;manager.onLoad=()=>{r.render(scene,camera);done=true;window.renderOK=true;};
 window.setTimeout(()=>{if(!done){r.render(scene,camera);done=true;window.renderOK=true;}},4000);
-window.stats={detail,block3,street4,street6,walkClearance,plaza:plaza?.stats||null,planting:planting?.stats||null,poseStatus:pose?.status||null,draws:group.children.length,tris:group.children.reduce((a,b)=>a+b.geometry.attributes.position.count/3,0),eye:camera.position.toArray(),target:pose?null:worldEN(...target).toArray(),direction:camera.getWorldDirection(new T.Vector3()).toArray(),fov:camera.fov,baseline};
+window.stats={detail,block3,street4,street6,frontage7,walkClearance,plaza:plaza?.stats||null,planting:planting?.stats||null,poseStatus:pose?.status||null,draws:group.children.length,tris:group.children.reduce((a,b)=>a+b.geometry.attributes.position.count/3,0),eye:camera.position.toArray(),target:pose?null:worldEN(...target).toArray(),direction:camera.getWorldDirection(new T.Vector3()).toArray(),fov:camera.fov,baseline};
 
 }
 preview().catch(error=>{console.error(error);throw error;});

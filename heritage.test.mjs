@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as T from 'three';
-import {createHeritage,worldEN} from './heritage-geometry.js';
+import {createHeritage,worldEN,addHeritageV7Wash} from './heritage-geometry.js';
 test('heritage is built in surveyed-scale shared EN convention, not a photo panel',()=>{
  const anchor=worldEN(12.550708083330177,-132.5943499999389,1.65);
  assert.deepEqual(anchor.toArray(),[0,1.65,-320]);
@@ -40,3 +40,18 @@ test('v3 Customs and HSBC source structure preserves measured anchor pole scale 
  const charts=g.children.filter(o=>o.material.userData.metric);assert.ok(charts.length>=8);
  for(const child of charts)assert.equal(child.geometry.attributes.uv1.count,child.geometry.attributes.position.count);
 });
+
+test('v7 source-aligned No.16–18 frontages are opt-in true meshes and preserve the Customs height',()=>{
+ const s=new T.Scene(),g=createHeritage(s,{block3:true,frontage7:true}),bounds=new T.Box3().setFromObject(g);
+ assert.ok(Math.abs(bounds.max.y-79.1483)<.03);assert.ok(g.children.every(o=>o.geometry.attributes.position.array.every(Number.isFinite)));
+ const swatches=g.children.filter(o=>o.material.userData.metric&&[[.72,.80],[1.05,.74],[.68,.54]].some(x=>JSON.stringify(x)===JSON.stringify(o.material.userData.metric)));
+ assert.equal(swatches.length,3);for(const a of swatches){assert.ok(a.geometry.attributes.position.count>1000);assert.equal(a.geometry.attributes.uv1.count,a.geometry.attributes.position.count)}
+ const prior=createHeritage(new T.Scene(),{block3:true});assert.ok(!prior.children.some(o=>o.material.userData.metric&&o.material.userData.metric[0]===.72));
+ assert.ok(g.children.reduce((sum,o)=>sum+o.geometry.attributes.position.count/3,0)<1500000);
+});
+
+ test('source-observed frontage wash is disabled by default and mode bounded',()=>{
+ const a=addHeritageV7Wash(new T.Scene());assert.equal(a.count,0);
+ const g=addHeritageV7Wash(new T.Scene(),{enabled:true,groundElevation:()=>-1});assert.equal(g.count,6);
+ const lights=g.group.children.filter(x=>x.isSpotLight);g.setMode('day');assert.ok(lights.every(x=>x.intensity===0));g.setMode('night');assert.ok(lights.every(x=>x.intensity>0&&x.intensity<1800));const n=lights.map(x=>x.intensity);g.setMode('dusk');assert.ok(lights.every((x,i)=>Math.abs(x.intensity-n[i]*.60)<1e-8));
+ });

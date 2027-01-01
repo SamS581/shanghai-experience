@@ -1,0 +1,191 @@
+{
+  "schema": "act3-heritage-v7-source-register-1",
+  "sources": [
+    {
+      "key": "nia",
+      "file": "North China Daily News Building 20250501.jpg",
+      "creator": "Suicasmo",
+      "license": "CC0 1.0",
+      "description": "https://commons.wikimedia.org/wiki/File:North_China_Daily_News_Building_20250501.jpg",
+      "bytes": 6935073,
+      "sha256": "0a7efe74f0c8acd24f115123c70f538793a07249a44cc430028c85ced58cd7b7",
+      "dimensions": [
+        3456,
+        5184
+      ]
+    },
+    {
+      "key": "bund18",
+      "file": "Chartered Bank Building, Shanghai 20250501.jpg",
+      "creator": "Suicasmo",
+      "license": "CC0 1.0",
+      "description": "https://commons.wikimedia.org/wiki/File:Chartered_Bank_Building,_Shanghai_20250501.jpg",
+      "bytes": 7853488,
+      "sha256": "cec784eb2b74d317a29a25f2ce5ee682f55eced576429993dd1a6bedb4416312",
+      "dimensions": [
+        5184,
+        3456
+      ]
+    },
+    {
+      "key": "taiwan",
+      "file": "Bank of Taiwan Building, Shanghai 20250501.jpg",
+      "creator": "Suicasmo",
+      "license": "CC0 1.0",
+      "description": "https://commons.wikimedia.org/wiki/File:Bank_of_Taiwan_Building,_Shanghai_20250501.jpg",
+      "bytes": 6800274,
+      "sha256": "6d798f947c4e9210569ee72aa93f14652a13240ad8f5552e21c6ebb95d00ae52",
+      "dimensions": [
+        3456,
+        5184
+      ]
+    }
+  ],
+  "materialControls": [
+    {
+      "name": "nia",
+      "sourceSha256": "0a7efe74f0c8acd24f115123c70f538793a07249a44cc430028c85ced58cd7b7",
+      "previewCorners": [
+        [
+          482,
+          575
+        ],
+        [
+          509,
+          573
+        ],
+        [
+          509,
+          603
+        ],
+        [
+          482,
+          604
+        ]
+      ],
+      "previewDimensions": [
+        800,
+        1200
+      ],
+      "nativeCropDimensions": [
+        116,
+        125
+      ],
+      "outputDimensions": [
+        232,
+        250
+      ],
+      "sha256": "dfcba2934c378eb32f9377f3a412a61d389d07fd638744e86ab1aeb78ef13de4",
+      "medianSrgb": [
+        200.0,
+        191.0,
+        173.0
+      ],
+      "file": "frontage-nia-v7.webp"
+    },
+    {
+      "name": "taiwan",
+      "sourceSha256": "6d798f947c4e9210569ee72aa93f14652a13240ad8f5552e21c6ebb95d00ae52",
+      "previewCorners": [
+        [
+          341,
+          720
+        ],
+        [
+          385,
+          719
+        ],
+        [
+          385,
+          751
+        ],
+        [
+          341,
+          751
+        ]
+      ],
+      "previewDimensions": [
+        800,
+        1200
+      ],
+      "nativeCropDimensions": [
+        190,
+        133
+      ],
+      "outputDimensions": [
+        380,
+        266
+      ],
+      "sha256": "54f1212bf53ad86bca596cbf10a177af5d4a0abaf641495a3197cdf3702bad2c",
+      "medianSrgb": [
+        197.0,
+        192.0,
+        180.0
+      ],
+      "file": "frontage-taiwan-v7.webp"
+    },
+    {
+      "name": "bund18",
+      "sourceSha256": "cec784eb2b74d317a29a25f2ce5ee682f55eced576429993dd1a6bedb4416312",
+      "previewCorners": [
+        [
+          277,
+          322
+        ],
+        [
+          302,
+          323
+        ],
+        [
+          301,
+          341
+        ],
+        [
+          276,
+          341
+        ]
+      ],
+      "previewDimensions": [
+        1200,
+        800
+      ],
+      "nativeCropDimensions": [
+        108,
+        82
+      ],
+      "outputDimensions": [
+        216,
+        164
+      ],
+      "sha256": "c9537c13ecd03f670ccde68af21a0e57835484381fa22f9e52a3cf5ce5216805",
+      "medianSrgb": [
+        204.0,
+        202.0,
+        194.0
+      ],
+      "file": "frontage-bund18-v7.webp"
+    }
+  ],
+  "referenceOnly": [
+    {
+      "name": "ECADI project architect 2022 post-renovation",
+      "url": "https://www.thepaper.cn/newsDetail_forward_19192093",
+      "license": "copyright retained, visual reference only, no bytes embedded",
+      "observation": "15-1 former public service center; max 27m; retained historical exterior; entrance geometry"
+    },
+    {
+      "name": "ECADI project architect 2024 river-facing photo",
+      "url": "https://www.thepaper.cn/newsDetail_forward_27220815",
+      "image": "https://imagepphcloud.thepaper.cn/pph/image/302/910/940.jpg",
+      "license": "reference-only, no photograph embedded",
+      "observation": "nine-axis stone fa\u00e7ade, recesses, actual front entrance"
+    },
+    {
+      "name": "Siyuwj, 2019-10-17 08",
+      "url": "https://commons.wikimedia.org/wiki/File:The_Bund_at_night,_2019-10-17_08.jpg",
+      "license": "CC BY-SA 4.0, reference only",
+      "observation": "amber facade washes at Russo and 15-1, no photometry or fixture count"
+    }
+  ],
+  "semanticWarning": "Current China Merchants Bank mapped at No.16 is historic Bank of Taiwan, not the gothic historic China Merchants Bank at No.6. Source of No.6 examined and rejected."
+}
