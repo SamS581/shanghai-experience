@@ -1,0 +1,208 @@
+{
+  "baseline": {
+    "views": {
+      "reveal-dusk": {
+        "triangles": 2171010,
+        "calls": 269,
+        "camera": [
+          8.333017653683328e-08,
+          1.65,
+          -319.99999999993895
+        ]
+      },
+      "river-inspect-dusk": {
+        "triangles": 2166572,
+        "calls": 187,
+        "camera": [
+          -317.44929191666984,
+          1.65,
+          -387.5943499999389
+        ]
+      },
+      "translated-inspect-night": {
+        "triangles": 2166530,
+        "calls": 182,
+        "camera": [
+          -287.44929191666984,
+          1.65,
+          -342.5943499999389
+        ]
+      },
+      "conditional-20260417-day": {
+        "triangles": 2137714,
+        "camera": [
+          12.455528914039204,
+          1.1980082645813284,
+          -253.79172499968766
+        ],
+        "quaternion": [
+          0.04733275489534788,
+          0.6483888650359892,
+          -0.024330894602398387,
+          0.7594468365719919
+        ],
+        "fov": 36.402980931642965
+      },
+      "conditional-20260417-night2": {
+        "triangles": 2157914,
+        "camera": [
+          -303.47963363350897,
+          3.211602877856344,
+          -418.3522749039841
+        ],
+        "quaternion": [
+          0.12670252022425144,
+          0.7468418794896123,
+          -0.12656263976508436,
+          0.6404338971548429
+        ],
+        "fov": 51.476141938815495
+      }
+    },
+    "scope": null,
+    "errors": [],
+    "failed": [],
+    "external": []
+  },
+  "candidate": {
+    "views": {
+      "reveal-dusk": {
+        "triangles": 2065830,
+        "calls": 271,
+        "camera": [
+          8.333017653683328e-08,
+          1.65,
+          -319.99999999993895
+        ]
+      },
+      "river-inspect-dusk": {
+        "triangles": 2061392,
+        "calls": 189,
+        "camera": [
+          -317.44929191666984,
+          1.65,
+          -387.5943499999389
+        ]
+      },
+      "translated-inspect-night": {
+        "triangles": 2061350,
+        "calls": 184,
+        "camera": [
+          -287.44929191666984,
+          1.65,
+          -342.5943499999389
+        ]
+      },
+      "conditional-20260417-day": {
+        "triangles": 2032534,
+        "camera": [
+          12.455528914039204,
+          1.1980082645813284,
+          -253.79172499968766
+        ],
+        "quaternion": [
+          0.04733275489534788,
+          0.6483888650359892,
+          -0.024330894602398387,
+          0.7594468365719919
+        ],
+        "fov": 36.402980931642965
+      },
+      "conditional-20260417-night2": {
+        "triangles": 2052734,
+        "camera": [
+          -303.47963363350897,
+          3.211602877856344,
+          -418.3522749039841
+        ],
+        "quaternion": [
+          0.12670252022425144,
+          0.7468418794896123,
+          -0.12656263976508436,
+          0.6404338971548429
+        ],
+        "fov": 51.476141938815495
+      }
+    },
+    "scope": {
+      "triangles": 41120,
+      "drawCalls": 15,
+      "chartSource": "fixed scene-space globe chart, three CC0 chart quadrants",
+      "scope": {
+        "Convention stone": {
+          "id": "40778072",
+          "original": 101,
+          "removed": 101,
+          "retained": 0,
+          "partial": 0,
+          "height": [
+            -1.3671777817673387,
+            12.107415559093909
+          ],
+          "unchangedAttributes": true
+        },
+        "Northern bank observed surfaces": {
+          "id": "40778072",
+          "original": 15578,
+          "removed": 15556,
+          "retained": 22,
+          "partial": 0,
+          "height": [
+            -1.3671777817673387,
+            48.0396644680572
+          ],
+          "unchangedAttributes": true
+        },
+        "Museum framed river window": {
+          "id": "803292747",
+          "original": 2,
+          "removed": 2,
+          "retained": 0,
+          "partial": 0,
+          "height": [
+            -1.3671777817673387,
+            28.65516176716909
+          ],
+          "unchangedAttributes": true
+        },
+        "Museum pale stone": {
+          "id": "803292747",
+          "original": 44,
+          "removed": 44,
+          "retained": 0,
+          "partial": 0,
+          "height": [
+            -1.3671777817673387,
+            28.65516176716909
+          ],
+          "unchangedAttributes": true
+        }
+      }
+    },
+    "errors": [],
+    "failed": [],
+    "external": []
+  },
+  "changes": {
+    "reveal-dusk": {
+      "changedPixelRatio8": 0.07467881944444445,
+      "MAE": 0.0148201366194626
+    },
+    "river-inspect-dusk": {
+      "changedPixelRatio8": 0.34458680555555554,
+      "MAE": 0.06300481118373275
+    },
+    "translated-inspect-night": {
+      "changedPixelRatio8": 0.5585017361111111,
+      "MAE": 0.09673173111837328
+    },
+    "conditional-20260417-day": {
+      "changedPixelRatio8": 0.0485309381237525,
+      "MAE": 0.006179579403284933
+    },
+    "conditional-20260417-night2": {
+      "changedPixelRatio8": 0.38096350689808633,
+      "MAE": 0.06173057177180322
+    }
+  }
+}
