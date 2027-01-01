@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "date": "2027-01-01",
+  "evidence": [
+    {
+      "source": "Shanghai Municipal Transport Commission and Planning/Natural Resources Bureau, Shanghai inland port layout plan 2025–2035 public draft (July 2025)",
+      "url": "https://www.shanghai.gov.cn/cmsres/24/2480b71dcf1f424d94b28c7e648b74ee/e0d2b4c39a47ed3fe891f3e14571970c.pdf#page=15",
+      "evidence": "Representative inland dry-bulk design classes, 500t length 47m beam 8.8m draft 2.1m; 1000t length 64m beam 10.8m draft 2.7m.",
+      "limitation": "Reference vessel envelope only, not a particular actual vessel afloat or exact train-day draft."
+    },
+    {
+      "source": "Shanghai municipal marine transport educational article, syndicated Sina, 19 Aug 2024",
+      "url": "https://finance.sina.com.cn/jjxw/2024-08-19/doc-incketiy4370134.shtml",
+      "photoReference": "https://n.sinaimg.cn/sinakd20240819s/107/w1028h679/20240819/7c54-5d3183248f479bf393957c75a3b7e8fb.jpg",
+      "evidence": "Photographic large dry-bulk hull, long low deck/hold, wheelhouse near stern, dark steel red antifouling, small dry bulk open hatch or tarpaulin; commuter crossing ferry uses daytime double arrow and local horizontal green pair at night.",
+      "limitation": "The photo is not the 47 or 64m example. The exact freeboard, deck details, livery, lamp geometry and loads are visually authored. Reference only, no source photos embedded."
+    },
+    {
+      "source": "Shanghai Maritime Safety Administration interview, 7 Nov 2024",
+      "url": "https://www.sh.msa.gov.cn/zxftzxft/102626.jhtml",
+      "evidence": "Core Huangpu has intersecting through-shipping and passenger routes including ferry services, evening/tidal peak overlaps.",
+      "limitation": "Supports traffic mix, not lane positions, actual AIS, times or speed."
+    },
+    {
+      "source": "Shanghai Yangpu district media, Shanghai Ferry 11 contemporary photo story, 20 July 2024",
+      "url": "https://m.thepaper.cn/newsDetail_forward_28137955",
+      "photoReference": "https://imagepphcloud.thepaper.cn/pph/image/314/627/852.jpg",
+      "evidence": "Actual electric ferry underway with narrow white propwash and fainter diverging water disturbance, source reference for wake shape.",
+      "limitation": "Visual morphology only; cargo wakes and duration are inferred. No photograph used in assets."
+    },
+    {
+      "source": "Shanghai SASAC, Dongjin electric vessels 11 and 12 trial operation, 21 April 2025",
+      "url": "https://www.gzw.sh.gov.cn/shgzw_zxzx_gqdt/20250421/36fe74d810904cfdbb6a7eacd4405954.html",
+      "evidence": "Actual twin contemporary 11/12 vessels on Dongjin crossing.",
+      "limitation": "No fictitious opposing service route or exact 19:15 schedule selected; F04/F05 player ferry unchanged."
+    },
+    {
+      "source": "IMO MSC.253(83), Navigation light performance standards referring to COLREG Rule 21",
+      "url": "https://wwwcdn.imo.org/localresources/en/KnowledgeCentre/IndexofIMOResolutions/MSCResolutions/MSC.253%2883%29.pdf#page=3",
+      "evidence": "General navigation light appearance categories; illustrative red/green side and white directional mast/stern lights.",
+      "limitation": "Visual implementation only, not an assurance of China inland maritime lighting rules or vessel compliance."
+    }
+  ],
+  "map": {
+    "source": "reference/bund-frame.json, preexisting OSM-derived shoreline cross-sections; OpenStreetMap contributors ODbL 1.0",
+    "note": "The constant-speed paths are smoothed authored centerlines within the mapped channel, not actual navigation lanes. No route or geography changed."
+  }
+}
