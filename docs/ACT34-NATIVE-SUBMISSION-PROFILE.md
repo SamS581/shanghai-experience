@@ -52,3 +52,16 @@ then run `python tools/verify_act34_v42_range.py --scope all --one --planting-ch
 Compare exact camera view against this baseline. Verify actual primary
 and each reflection counter, identical or genuinely equivalent pixels,
 no extra missing native source geometry. Full release still fails budget.
+
+A native CPU source reconstruction using the actual 736-component JSON,
+original instancing RNG/meshes, exact recorded Nanjing world-pose and mirror
+plane equations predicts 480,720 submitted planting tris (15 chunk calls)
+per pass versus 737,104 (3 calls), for all three fixed baseline stations.
+That is 34.8% fewer planting triangles / 769,152 fewer total modeled
+submissions across the primary and both reflections, with 36 extra modeled
+draws. This is an exact geometric/frustum prediction, not an actual
+renderer result; the code prints the source and per-view audit. Use
+`node tools/estimate-bank-planting-chunks.mjs` with the pinned private
+source and baseline report present. Actual combined candidate must verify
+visual parity and actual draw trade-offs. The new source LOD research
+should reduce geometry/calls further rather than claim this alone meets 1M.
