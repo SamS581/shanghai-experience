@@ -1,0 +1,270 @@
+{
+  "nativeGLBSHA256": "71679a273d76b28579a76ca2bfc6210081ef79c0393b024e551892ec0791a4ef",
+  "sourcePayloadSHA256": "a3c29347970faf48d121c514bfab4d743d3d829bb1169a1a5a29db8d1e2651d2",
+  "sourceImageSize": [
+    5712,
+    4284
+  ],
+  "exactNativeWorldPlan": true,
+  "edge": 36,
+  "priorFloorIndex": 23,
+  "edgeEndpointsEN": [
+    [
+      882.1275661025068,
+      260.835886715293
+    ],
+    [
+      882.6003588513088,
+      267.9277779473251
+    ]
+  ],
+  "edgeLengthM": 7.107633518288215,
+  "twoTierHeightM": 8.107142857142858,
+  "tierHeightM": 4.053571428571429,
+  "physicalBottomY": 125.73214285714286,
+  "priorPaneCountPerTier": 3,
+  "priorPaneWidthM": 2.3692111727627383,
+  "priorGlassInsetM": 0.12,
+  "priorMullionHalfWidthM": 0.055,
+  "priorGlassLowerFraction": 0.19,
+  "priorGlassUpperFraction": 0.73,
+  "selection": {
+    "edge": 36,
+    "floorIndex": 23,
+    "edgeLengthM": 7.107633518288215,
+    "priorPaneCount": 3,
+    "supportFraction": 1.0,
+    "uniqueSourcePixels": 354,
+    "medianRGB": [
+      75,
+      88,
+      94
+    ],
+    "sourceXYBounds": [
+      3777,
+      2336,
+      3800,
+      2353
+    ]
+  },
+  "secondTier": {
+    "edge": 36,
+    "floorIndex": 24,
+    "edgeLengthM": 7.107633518288215,
+    "priorPaneCount": 3,
+    "supportFraction": 1.0,
+    "uniqueSourcePixels": 337,
+    "medianRGB": [
+      74,
+      87,
+      93
+    ],
+    "sourceXYBounds": [
+      3777,
+      2322,
+      3799,
+      2338
+    ]
+  },
+  "sourceColorRows": [
+    {
+      "row": 0,
+      "pane": 0,
+      "glass": {
+        "rgb": [
+          75,
+          88,
+          94
+        ],
+        "support": 1.0,
+        "uniqueSourcePixels": 45
+      },
+      "spandrel": {
+        "rgb": [
+          73,
+          86,
+          92
+        ],
+        "support": 1.0,
+        "uniqueSourcePixels": 29
+      }
+    },
+    {
+      "row": 0,
+      "pane": 1,
+      "glass": {
+        "rgb": [
+          77,
+          90,
+          96
+        ],
+        "support": 1.0,
+        "uniqueSourcePixels": 45
+      },
+      "spandrel": {
+        "rgb": [
+          74,
+          87,
+          93
+        ],
+        "support": 1.0,
+        "uniqueSourcePixels": 24
+      }
+    },
+    {
+      "row": 0,
+      "pane": 2,
+      "glass": {
+        "rgb": [
+          76,
+          89,
+          95
+        ],
+        "support": 1.0,
+        "uniqueSourcePixels": 49
+      },
+      "spandrel": {
+        "rgb": [
+          75,
+          88,
+          94
+        ],
+        "support": 1.0,
+        "uniqueSourcePixels": 28
+      }
+    },
+    {
+      "row": 1,
+      "pane": 0,
+      "glass": {
+        "rgb": [
+          73,
+          86,
+          92
+        ],
+        "support": 1.0,
+        "uniqueSourcePixels": 51
+      },
+      "spandrel": {
+        "rgb": [
+          74,
+          87,
+          93
+        ],
+        "support": 1.0,
+        "uniqueSourcePixels": 25
+      }
+    },
+    {
+      "row": 1,
+      "pane": 1,
+      "glass": {
+        "rgb": [
+          72,
+          85,
+          91
+        ],
+        "support": 1.0,
+        "uniqueSourcePixels": 51
+      },
+      "spandrel": {
+        "rgb": [
+          75,
+          88,
+          94
+        ],
+        "support": 1.0,
+        "uniqueSourcePixels": 24
+      }
+    },
+    {
+      "row": 1,
+      "pane": 2,
+      "glass": {
+        "rgb": [
+          74,
+          87,
+          94
+        ],
+        "support": 1.0,
+        "uniqueSourcePixels": 49
+      },
+      "spandrel": {
+        "rgb": [
+          75,
+          88,
+          96
+        ],
+        "support": 1.0,
+        "uniqueSourcePixels": 28
+      }
+    }
+  ],
+  "sourceVerticalLumaProfile64": [
+    83.669,
+    84.669,
+    84.669,
+    84.669,
+    85.669,
+    85.669,
+    86.669,
+    86.669,
+    87.669,
+    86.669,
+    86.669,
+    85.669,
+    84.669,
+    83.669,
+    82.669,
+    82.669,
+    83.669,
+    83.669,
+    83.669,
+    83.669,
+    82.669,
+    82.669,
+    81.669,
+    81.669,
+    81.669,
+    81.669,
+    81.669,
+    82.669,
+    82.669,
+    83.669,
+    82.669,
+    83.669,
+    83.669,
+    82.669,
+    82.669,
+    82.669,
+    82.669,
+    83.669,
+    84.669,
+    84.669,
+    86.669,
+    87.669,
+    87.669,
+    88.669,
+    88.669,
+    88.669,
+    88.669,
+    87.669,
+    87.669,
+    86.669,
+    85.669,
+    85.669,
+    85.669,
+    85.669,
+    86.669,
+    86.669,
+    86.669,
+    86.669,
+    86.669,
+    86.669,
+    86.669,
+    86.669,
+    86.669,
+    86.669
+  ],
+  "limitations": "Native UV is affine/trial projection, not independent camera survey. Actual photo provides glass/spandrel appearance and local real band rhythm, but subpixel gasket/mullion cross-section and exact pane pitch/phase not independently resolved. Tier and prior pane division retain existing inferred architecture; new bevel/recess profile is conservative modeled, not surveyed. No raw image pixels exported/runtime."
+}

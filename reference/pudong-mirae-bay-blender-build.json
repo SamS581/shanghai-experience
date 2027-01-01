@@ -1,0 +1,49 @@
+{
+  "blenderVersion": "4.3.2",
+  "sourceReportSHA256": "0c3774896909c795b62c885293e834a7ce1286af233a63ff421fafec07fca32d",
+  "coordinateConvention": "Blender x along exact edge, z up, -y outward; glTF x along edge, y up, +z outward",
+  "sourceEdge": 36,
+  "physicalTierIndices": [
+    23,
+    24
+  ],
+  "baseEnvelopeM": [
+    7.107633518288215,
+    8.107142857142858
+  ],
+  "localBoundsMinXYZ": [
+    0.0,
+    -0.015000000596046448,
+    -2.9802322387695312e-08
+  ],
+  "localBoundsMaxXYZ": [
+    7.107633590698242,
+    0.1899999976158142,
+    8.10714340209961
+  ],
+  "geometricParts": {
+    "pane": 18,
+    "transom": 12,
+    "seam": 12,
+    "backing": 2,
+    "gasket": 4,
+    "steel": 44
+  },
+  "meshVertices": 5152,
+  "triangles": 9936,
+  "UVLayers": [
+    "UV0_metric",
+    "UV1_AO"
+  ],
+  "aoBake": {
+    "engine": "Cycles CPU",
+    "resolution": [
+      1024,
+      1024
+    ],
+    "samples": 32,
+    "paddingPx": 8,
+    "textureColorSpace": "Non-Color"
+  },
+  "sourceFeatureEvidence": "Senior designer Zerafa page and actual photos 019,020B,021 identify stainless projecting fins, brackets, thin transoms and frit detail. Existing exact ring preserved except 0.015m bounded modeled external trim. Glass-covered spandrel, profile dimensions and frit assignment explicitly inferred; no interior or raw source image."
+}

@@ -1,0 +1,302 @@
+{
+  "uvAudit": {
+    "triangles": 9936,
+    "outsideUV1": 0,
+    "degenerateUV1": 0,
+    "pairChecks": 70540,
+    "positiveAreaOverlapPairs": 0,
+    "maxOverlapArea": 0,
+    "overlapExamples": [],
+    "totalPackedUV1TriangleArea": 0.3104544896187464,
+    "metricUV0ProjectionAreaRatioMin": 0.8863031842234192,
+    "metricUV0ProjectionAreaRatioMedian": 0.9238647174328131,
+    "metricUV0ProjectionAreaRatioMax": 1.0000027093002148
+  },
+  "ao": {
+    "resolution": [
+      1024,
+      1024
+    ],
+    "minimum": 0,
+    "maximum": 255,
+    "uniqueValues": 256,
+    "pixelsBelow230": 812963,
+    "sha256": "9774c21fd8d03cba7d44a4496820754a84f53888a7c2ced5f2c2d79e04ad3a1d"
+  },
+  "rawGLB": {
+    "file": "mirae-edge36-two-tier.glb",
+    "bytes": 2535652,
+    "sha256": "0ec3c6229711f08efd7a84c302ce48f774489e4bfaafb24e1ef87df51d90d03e",
+    "extensions": [
+      "KHR_materials_clearcoat"
+    ],
+    "triangles": 9936,
+    "primitives": 5,
+    "materials": [
+      {
+        "name": "Mirae glass-faced opaque frit spandrel inferred",
+        "occlusionTexCoord": 1,
+        "pbr": {
+          "baseColorTexture": {
+            "index": 1
+          },
+          "metallicFactor": 0.019999999552965164,
+          "metallicRoughnessTexture": {
+            "index": 0
+          }
+        },
+        "extensions": [
+          "KHR_materials_clearcoat"
+        ]
+      },
+      {
+        "name": "Mirae clear-tone dark backed green-blue glazing",
+        "occlusionTexCoord": 1,
+        "pbr": {
+          "baseColorFactor": [
+            0.03500000014901161,
+            0.057999998331069946,
+            0.06800000369548798,
+            1
+          ],
+          "metallicFactor": 0.029999999329447746,
+          "roughnessFactor": 0.1899999976158142
+        },
+        "extensions": [
+          "KHR_materials_clearcoat"
+        ]
+      },
+      {
+        "name": "Mirae recessed black EPDM gasket and transom",
+        "occlusionTexCoord": 1,
+        "pbr": {
+          "baseColorFactor": [
+            0.012000000104308128,
+            0.017000000923871994,
+            0.020999999716877937,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.7799999713897705
+        },
+        "extensions": [
+          "KHR_materials_clearcoat"
+        ]
+      },
+      {
+        "name": "Mirae sealed non-visible backing",
+        "occlusionTexCoord": 1,
+        "pbr": {
+          "baseColorFactor": [
+            0.014999999664723873,
+            0.019999999552965164,
+            0.02500000037252903,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.8999999761581421
+        },
+        "extensions": [
+          "KHR_materials_clearcoat"
+        ]
+      },
+      {
+        "name": "Mirae stainless outrigger brushed",
+        "occlusionTexCoord": 1,
+        "pbr": {
+          "baseColorTexture": {
+            "index": 6
+          },
+          "metallicRoughnessTexture": {
+            "index": 7
+          }
+        },
+        "extensions": [
+          "KHR_materials_clearcoat"
+        ]
+      }
+    ],
+    "images": [
+      {
+        "name": "Mirae bay baked contact AO UV1-frit-glass-roughness-linear",
+        "size": [
+          1024,
+          1024
+        ],
+        "sha256": "a5fd0c212241b3e690640872314304655b7be8f6d46b6e84884458eec4421ce8"
+      },
+      {
+        "name": "frit-glass-base-srgb",
+        "size": [
+          1024,
+          1024
+        ],
+        "sha256": "c55791c0a8e6b1d0a4b0d3bd59d03e91dd0416355eeb49b882c658b3187b0b32"
+      },
+      {
+        "name": "mirae-contact-ao-linear",
+        "size": [
+          1024,
+          1024
+        ],
+        "sha256": "9774c21fd8d03cba7d44a4496820754a84f53888a7c2ced5f2c2d79e04ad3a1d"
+      },
+      {
+        "name": "steel-base-srgb",
+        "size": [
+          512,
+          512
+        ],
+        "sha256": "b8fde7e893f7216b59fe7815d46ce68fe24ad1ca771cf2f18ff445e22768e8d1"
+      },
+      {
+        "name": "steel-roughness-linear",
+        "size": [
+          512,
+          512
+        ],
+        "sha256": "35a1145ceac2bc2e8a1ec7cd9eae6dc7d186819297869ce3daff35b78b905228"
+      }
+    ]
+  },
+  "compressedGLB": {
+    "file": "mirae-edge36-two-tier-meshopt.glb",
+    "bytes": 1653384,
+    "sha256": "5f201074370b181c4bb1ec3149e9b9cc55200b23b64759d2f1c5785808ab6cc5",
+    "extensions": [
+      "EXT_meshopt_compression",
+      "KHR_materials_clearcoat",
+      "KHR_mesh_quantization"
+    ],
+    "triangles": 9936,
+    "primitives": 5,
+    "materials": [
+      {
+        "name": "Mirae glass-faced opaque frit spandrel inferred",
+        "occlusionTexCoord": 1,
+        "pbr": {
+          "metallicFactor": 0.019999999552965164,
+          "baseColorTexture": {
+            "index": 0
+          },
+          "metallicRoughnessTexture": {
+            "index": 1
+          }
+        },
+        "extensions": [
+          "KHR_materials_clearcoat"
+        ]
+      },
+      {
+        "name": "Mirae clear-tone dark backed green-blue glazing",
+        "occlusionTexCoord": 1,
+        "pbr": {
+          "baseColorFactor": [
+            0.03500000014901161,
+            0.057999998331069946,
+            0.06800000369548798,
+            1
+          ],
+          "roughnessFactor": 0.1899999976158142,
+          "metallicFactor": 0.029999999329447746
+        },
+        "extensions": [
+          "KHR_materials_clearcoat"
+        ]
+      },
+      {
+        "name": "Mirae recessed black EPDM gasket and transom",
+        "occlusionTexCoord": 1,
+        "pbr": {
+          "baseColorFactor": [
+            0.012000000104308128,
+            0.017000000923871994,
+            0.020999999716877937,
+            1
+          ],
+          "roughnessFactor": 0.7799999713897705,
+          "metallicFactor": 0
+        },
+        "extensions": [
+          "KHR_materials_clearcoat"
+        ]
+      },
+      {
+        "name": "Mirae sealed non-visible backing",
+        "occlusionTexCoord": 1,
+        "pbr": {
+          "baseColorFactor": [
+            0.014999999664723873,
+            0.019999999552965164,
+            0.02500000037252903,
+            1
+          ],
+          "roughnessFactor": 0.8999999761581421,
+          "metallicFactor": 0
+        },
+        "extensions": [
+          "KHR_materials_clearcoat"
+        ]
+      },
+      {
+        "name": "Mirae stainless outrigger brushed",
+        "occlusionTexCoord": 1,
+        "pbr": {
+          "baseColorTexture": {
+            "index": 3
+          },
+          "metallicRoughnessTexture": {
+            "index": 4
+          }
+        },
+        "extensions": [
+          "KHR_materials_clearcoat"
+        ]
+      }
+    ],
+    "images": [
+      {
+        "name": "Mirae bay baked contact AO UV1-frit-glass-roughness-linear",
+        "size": [
+          1024,
+          1024
+        ],
+        "sha256": "a5fd0c212241b3e690640872314304655b7be8f6d46b6e84884458eec4421ce8"
+      },
+      {
+        "name": "frit-glass-base-srgb",
+        "size": [
+          1024,
+          1024
+        ],
+        "sha256": "c55791c0a8e6b1d0a4b0d3bd59d03e91dd0416355eeb49b882c658b3187b0b32"
+      },
+      {
+        "name": "mirae-contact-ao-linear",
+        "size": [
+          1024,
+          1024
+        ],
+        "sha256": "9774c21fd8d03cba7d44a4496820754a84f53888a7c2ced5f2c2d79e04ad3a1d"
+      },
+      {
+        "name": "steel-base-srgb",
+        "size": [
+          512,
+          512
+        ],
+        "sha256": "b8fde7e893f7216b59fe7815d46ce68fe24ad1ca771cf2f18ff445e22768e8d1"
+      },
+      {
+        "name": "steel-roughness-linear",
+        "size": [
+          512,
+          512
+        ],
+        "sha256": "35a1145ceac2bc2e8a1ec7cd9eae6dc7d186819297869ce3daff35b78b905228"
+      }
+    ]
+  },
+  "compressionReduction": 0.3479452227671621,
+  "verifiedGLTFTransformVersion": "4.3.0"
+}

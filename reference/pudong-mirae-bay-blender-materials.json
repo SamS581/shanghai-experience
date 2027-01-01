@@ -1,0 +1,28 @@
+{
+  "tileMetricM": 1,
+  "steelBase": "sRGB",
+  "steelRoughness": "Non-Color",
+  "fritBase": "sRGB",
+  "fritRoughness": "Non-Color",
+  "inferredFritPitchM": 0.008,
+  "inferredDotDiameterM": 0.00496,
+  "limitation": "Authored numeric textures only; original designer photos support material appearance/frit detail but not measured reflectance, steel finish, dot dimensions or exact high-level spandrel treatment.",
+  "images": {
+    "frit-glass-base-srgb.png": {
+      "bytes": 325178,
+      "sha256": "c55791c0a8e6b1d0a4b0d3bd59d03e91dd0416355eeb49b882c658b3187b0b32"
+    },
+    "frit-glass-roughness-linear.png": {
+      "bytes": 198743,
+      "sha256": "30175dce5f4d2b5a957db44ca85aab838b69750b08edca1f017925d596f82f74"
+    },
+    "steel-base-srgb.png": {
+      "bytes": 13372,
+      "sha256": "b8fde7e893f7216b59fe7815d46ce68fe24ad1ca771cf2f18ff445e22768e8d1"
+    },
+    "steel-roughness-linear.png": {
+      "bytes": 19381,
+      "sha256": "1f15390e26b2f954339f5e6b33dddeb795c433e51d9418dd999353d5499a4d95"
+    }
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "architectPrimaryPage": "https://www.zerafaarchitecture.com/mirae.html",
+  "pageSHA256": "b53f58aa521ec177acd4f911c86da71b80408b9fe4412a18b42e4398ec005f53",
+  "sourceSeniorDesigner": "Jason Zerafa (as identified on original project page)",
+  "verifiedFacts": [
+    "Pillow-like tower plan and glazed stainless curtain wall",
+    "Vertical projecting stainless fins offset from glazing; close photos show brackets and thin transom seams",
+    "Photographic close detail with fine dot-frit glass; exact upper-tier assignment and dot dimensions remain inferred",
+    "Three-floor podium undulating silver glazed wall 23m; south-side 4m void, catwalks on floors 2/3, 21m glazed entry walls",
+    "Crown internal funnel contained within enclosure; not a replacement crown here"
+  ],
+  "images": [
+    {
+      "source": "https://www.zerafaarchitecture.com/img/MIRAE/MIRAE%20019.jpg",
+      "sha256": "bb3039d342a1a8621e5f35871176c8e7453171a07c937c685b19f6398fe87e59",
+      "size": [
+        1049,
+        800
+      ],
+      "referenceOnly": true
+    },
+    {
+      "source": "https://www.zerafaarchitecture.com/img/MIRAE/MIRAE%20020B.jpg",
+      "sha256": "574fc226e638e31a0f1c01ac37d1debacb74ca9a13dfa4e860d4ca2066b4fd21",
+      "size": [
+        1103,
+        800
+      ],
+      "referenceOnly": true
+    },
+    {
+      "source": "https://www.zerafaarchitecture.com/img/MIRAE/MIRAE%20021.jpg",
+      "sha256": "9b241c01eff2a647be2f3470bb54d51829316e34b59e615a647765fa16f49e40",
+      "size": [
+        1146,
+        800
+      ],
+      "referenceOnly": true
+    },
+    {
+      "source": "https://www.zerafaarchitecture.com/img/MIRAE/MIRAE%20028B.jpg",
+      "sha256": "84ec10f9ec98bb9179966f97702626a24c4db30f3a49aee2378b00d1df648665",
+      "size": [
+        1263,
+        800
+      ],
+      "referenceOnly": true
+    }
+  ],
+  "rights": "Architect reference-only, no raw source image or photo-derived texture shipped in GLB or Git. Original source day native sampled photo used only numerically. Source photos archived owner-private research."
+}
