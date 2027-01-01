@@ -15,7 +15,7 @@ function eligible(mesh,{minTriangles,minSpan}) {
  return Math.max(s.x,s.z)>=minSpan;
 }
 
-export function partitionStaticMesh(mesh,{cellM=96,minTriangles=256,minSpan=110}={}) {
+export function partitionStaticMesh(mesh,{cellM=96,minTriangles=256,minSpan=110,axis='xz'}={}) {
  if(!(cellM>0))throw Error('Invalid spatial cell size');
  if(!eligible(mesh,{minTriangles,minSpan}))return null;
  const geom=mesh.geometry,position=geom.attributes.position,raw=position.array,index=geom.index?.array??null,n=index?.length??position.count;
@@ -27,7 +27,7 @@ export function partitionStaticMesh(mesh,{cellM=96,minTriangles=256,minSpan=110}
   const a=t(i)*sz,b=t(i+1)*sz,c=t(i+2)*sz;
   const x=(raw[a]+raw[b]+raw[c])/3,y=(raw[a+1]+raw[b+1]+raw[c+1])/3,z=(raw[a+2]+raw[b+2]+raw[c+2])/3;
   const wx=e[0]*x+e[4]*y+e[8]*z+e[12],wz=e[2]*x+e[6]*y+e[10]*z+e[14];
-  const key=`${Math.floor(wx/cellM)},${Math.floor(wz/cellM)}`;let bucket=cells.get(key);if(!bucket){bucket=[];cells.set(key,bucket);}bucket.push(i);
+  const key=axis==='z'?`z${Math.floor(wz/cellM)}`:`${Math.floor(wx/cellM)},${Math.floor(wz/cellM)}`;let bucket=cells.get(key);if(!bucket){bucket=[];cells.set(key,bucket);}bucket.push(i);
  }
  if(cells.size<=1)return null;
  const seen=new Uint8Array(n/3),chunks=[];let tri=0,attributeValues=0,sourceVertices=0,actualVertices=0;
@@ -55,9 +55,9 @@ export function partitionStaticMesh(mesh,{cellM=96,minTriangles=256,minSpan=110}
  return {original:mesh,parent:mesh.parent,index:mesh.parent?.children.indexOf(mesh)??-1,chunks,audit:{sourceTriangles:n/3,chunks:chunks.length,triangleCornerSamples:sourceVertices,exactAttributeValues:attributeValues,sourceVertexCount:position.count,chunkVertexCount:actualVertices,exact:true}};
 }
 
-export function addStaticContextChunks(groups,{enabled=false,cellM=96,minTriangles=256,minSpan=110,exclude=()=>false}={}){
+export function addStaticContextChunks(groups,{enabled=false,cellM=96,minTriangles=256,minSpan=110,axis='xz',exclude=()=>false}={}){
  const entries=[],meshes=[];for(const group of groups.filter(Boolean))group.traverse(o=>{if(o.isMesh&&!exclude(o))meshes.push(o);});
- for(const mesh of meshes){const rec=partitionStaticMesh(mesh,{cellM,minTriangles,minSpan});if(rec)entries.push(rec);}
+ for(const mesh of meshes){const rec=partitionStaticMesh(mesh,{cellM,minTriangles,minSpan,axis});if(rec)entries.push(rec);}
  let active=false;
  function putAt(parent,o,i){parent.add(o);const children=parent.children,at=children.indexOf(o);children.splice(at,1);children.splice(Math.min(Math.max(0,i),children.length),0,o);}
  function setEnabled(on){on=!!on;if(on===active)return;
@@ -67,5 +67,5 @@ export function addStaticContextChunks(groups,{enabled=false,cellM=96,minTriangl
  }
  const totals=entries.reduce((a,r)=>{for(const [k,v] of Object.entries(r.audit))if(typeof v==='number')a[k]=(a[k]??0)+v;return a;},{});
  setEnabled(enabled);
- return {setEnabled,audit:()=>({enabled:active,cellM,sourceMeshes:entries.length,...totals,scope:'Exact spatial triangle partition; same attributes, winding, materials, transforms. Excludes blended/animated/route geometry. No LOD or decimation.',exact:true}),entries};
+ return {setEnabled,audit:()=>({enabled:active,cellM,axis,sourceMeshes:entries.length,...totals,scope:'Exact spatial triangle partition; same attributes, winding, materials, transforms. Excludes blended/animated/route geometry. No LOD or decimation.',exact:true}),entries};
 }

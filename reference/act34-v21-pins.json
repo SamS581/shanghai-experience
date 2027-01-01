@@ -1,0 +1,13 @@
+{
+  "assets": {
+    "private-assets/east-ibl-v1/east-bluehour-relative-v1.hdr": {
+      "sha256": "58d0e446a416f9d2a2f28f6485970f565748e49607816d71636b0fcabf64cfd4",
+      "bytes": 529457
+    },
+    "private-assets/east-ibl-v1/east-ibl-manifest.json": {
+      "sha256": "a57a3ec022eb968c0cde46d6a1c4149d9eff0b9ba2de03ef9ba8dd1ad5cdeea6",
+      "bytes": 954
+    }
+  },
+  "source": "CC0 real sky relative radiance; derivation script tools/prepare_east_sky_ibl.py"
+}

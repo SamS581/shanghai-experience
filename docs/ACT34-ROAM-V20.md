@@ -38,3 +38,27 @@ Restore V19 assets and sources, fetch exact V7 source commit in
 `reference/act34-v20-pins.json`, run `python tools/restore_act34_v20_components.py`.
 Build `npx esbuild act34-roam-v20.js --bundle --format=esm --minify --outfile=dist/act34-roam-v20.js`.
 Run `python tools/verify_act34_v20_chunks.py --out private-review/v20-chunks`.
+
+## Actual 96 m grid review: do not select
+
+All native baseline/chunk audits exactly equal, 31 source static meshes,
+633,454 triangles, 1,900,362 triangle corners, 15,202,896 exact attribute
+values preserved; 694 true-bounds chunks. Actual matched 640×410 walking
+views: west pixel-identical and reverse differed in only three pixels
+(RGB MAE 0.000126 on 0–255, max difference 19), no browser errors/network.
+West: 4,749,103 → 4,745,921 submitted triangles, 765 → 824 calls.
+Reverse: 3,644,733 → 3,062,703 (16.0% fewer triangles), but 430 → 1,027
+calls. The extra call overhead is too high; software timings are order and
+shader-cache dependent, so no speed claim. Keep originals as default.
+Separate candidate `chunkplan=longitudinal` limits partition to large southern
+building/street batches, 192 m longitudinal bands only. It must pass an
+independent actual A/B and be visually unchanged before possible use.
+
+192 m longitudinal candidate actual browser native audits matched exactly:
+9 large source meshes, 517,898 triangle count preserved, 38 chunks,
+1,553,694 exact corners and 12,429,552 exact vertex attribute values.
+During the first explicit render the browser target crashed; no valid frame
+exists for this plan. A concurrent high-detail vegetation rendering was in
+progress, but the cause is not established by this error. Keep it unselected
+until an isolated actual A/B is completed. This is not a speed improvement
+claim and not evidence of appearance loss.

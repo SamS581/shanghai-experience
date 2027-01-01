@@ -119,3 +119,6 @@ license/notices must remain in every actor-enabled delivery.
 V20 optional exact static chunk review and V7 dark-media source require V19
 assets, pinned V7 code and `tools/restore_act34_v20_components.py`; see
 `docs/ACT34-ROAM-V20.md`. No change to underlying native runtime assets.
+For optional V21 sky-IBL, restore exact `Shanghai-east-IBL-v1-CC0-derived.zip`
+from private manifest, verify `reference/act34-v21-pins.json` files and use
+`docs/ACT34-ROAM-V21.md`; dusk visual acceptance still requires actual A/B.

@@ -162,7 +162,8 @@ const rootConnectorY=useF03?groundHit(...rootConnectorStart)?.point.y:null;
 if(useF03&&(!useV6||!Number.isFinite(rootConnectorY)||Math.abs(rootConnectorY)>.012))throw Error('Missing verified root F03 floor seam');
 const connector=useF03?await buildConnectorF03(scene,{rootY:rootConnectorY,deckY,textureBase:'./private-assets/f03-textures/',includeContext:false,includeTower:true,includeRail:true,includeDeck:true,startAtSouthing:270,includeSouthernHeroes:useSouthern}):null;
 const southContext=useSouthernContext?await buildSouthernContextF03C(scene,{rootY:rootConnectorY,deckY,textureBase:'./private-assets/f03-textures/',startS:270}):null;
-const chunkTrial=query.has('chunks')?addStaticContextChunks([context.group,southContext?.buildings,southContext?.street],{enabled:query.get('chunks')==='1',cellM:96,exclude:o=>o.name.includes('context land')||o.name.includes('terrain')||o.name.includes('shore')||o.name.includes('seam')}):null;
+const longitudinalChunks=query.get('chunkplan')==='longitudinal';
+const chunkTrial=query.has('chunks')?addStaticContextChunks(longitudinalChunks?[southContext?.buildings,southContext?.street]:[context.group,southContext?.buildings,southContext?.street],{enabled:query.get('chunks')==='1',cellM:longitudinalChunks?192:96,axis:longitudinalChunks?'z':'xz',minTriangles:longitudinalChunks?12000:256,exclude:o=>o.name.includes('context land')||o.name.includes('terrain')||o.name.includes('shore')||o.name.includes('seam')}):null;
 const connectorWalker=connector?makeConnectorTraversal({rootY:rootConnectorY,deckY}):null;
 function connectorFloor(arc,lateral){
  const p=connectorSample(arc,lateral,{rootY:rootConnectorY,deckY});

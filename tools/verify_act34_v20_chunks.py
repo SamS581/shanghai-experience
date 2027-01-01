@@ -7,10 +7,10 @@ import argparse,threading,http.server,json,base64,time
 from playwright.sync_api import sync_playwright
 from PIL import Image
 import numpy as np
-ap=argparse.ArgumentParser();ap.add_argument('--out',type=Path,required=True);a=ap.parse_args();a.out.mkdir(parents=True,exist_ok=True)
-srv=http.server.ThreadingHTTPServer(('127.0.0.1',0),http.server.SimpleHTTPRequestHandler);threading.Thread(target=srv.serve_forever,daemon=True).start();out={'scope':'V20 full scene with V19 options, no local probe, V7 dark-media OFF; static chunks exact reversible.'}
+ap=argparse.ArgumentParser();ap.add_argument('--out',type=Path,required=True);ap.add_argument('--plan',choices=['grid','longitudinal'],default='grid');a=ap.parse_args();a.out.mkdir(parents=True,exist_ok=True)
+srv=http.server.ThreadingHTTPServer(('127.0.0.1',0),http.server.SimpleHTTPRequestHandler);threading.Thread(target=srv.serve_forever,daemon=True).start();out={'plan':a.plan,'scope':'V20 full scene with V19 options, no local probe, V7 dark-media OFF; static chunks exact reversible.'}
 err=[];failed=[];external=[]
-flags='connector=f03b&terminals=f02&frontage=v10&blueglass=1&stalecontext=1&vessel=f04&waterfront=v3&puresky=overcast&waterv4=1&people=1&southerncontext=f03c&venttower=v4&ferryappearance=f06&wetstone=1&mall=v5&adjacent=v6&ferrypassengers=f07&bootonly=1&probe=0&chunks=review'
+flags='connector=f03b&terminals=f02&frontage=v10&blueglass=1&stalecontext=1&vessel=f04&waterfront=v3&puresky=overcast&waterv4=1&people=1&southerncontext=f03c&venttower=v4&ferryappearance=f06&wetstone=1&mall=v5&adjacent=v6&ferrypassengers=f07&bootonly=1&probe=0&chunks=review'+('&chunkplan=longitudinal' if a.plan=='longitudinal' else '')
 def save():
  (a.out/'report.json').write_text(json.dumps({**out,'errors':err,'failedRequests':failed,'externalRequests':external},indent=2))
 try:

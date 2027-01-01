@@ -295,3 +295,23 @@ batch partition (96 m true-bounds cells, no LOD/decimation) to reduce wasted
 full-scene draw work while preserving quality. Four CPU unit tests pass;
 root native/framebuffer A/B is running, so not selected. Exact V7 dark-media
 material imported as a separate opt-in (day proof only; night/dusk pending).
+
+V20 96 m grid actual root A/B: native audit exact; west framebuffer byte
+identical and reverse only three pixels differ, but draw calls increased
+substantially (430 to 1,027 reverse). 16% fewer reverse triangles is not
+enough to select under this overhead. Original renderer kept; testing a
+coarse 192m longitudinal-only split on large southern context batches.
+
+V21 optional sky-IBL investigation: physically prefiltered dynamic-range
+CC0 sky radiance analogy for seven native glass materials at dusk only,
+retaining all independently fitted materials and existing global lighting.
+Reversible native material unit test passed; actual before/after still
+pending. No global scene environment or new geometry. Previous 96m spatial
+split rejected; coarse longitudinal split is being tested.
+
+V20 coarse longitudinal plan native A/B is exact, 9 source meshes and
+517,898 triangles → 38 true-bounds chunks. Browser target crashed before
+first visual frame during the shared rendering slot. Neither grid nor
+longitudinal split is selected. Private exact rejection and native reports
+preserved. V21 sky IBL is still opt-in only, with actual radiance artifact
+restored and prefilter test to be performed in a bounded east-only review.
