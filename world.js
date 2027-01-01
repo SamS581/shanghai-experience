@@ -314,7 +314,7 @@ function update(s,t,boat,weather){
  for(const m of scene.children){
  let z=m.userData.zone
  if(z===undefined)continue
- m.visible=s<265?Math.abs(z*60-s)<170:s<505?z>=3:true
+ m.visible=s<265?Math.abs(z*60-s)<170:z>=3
  }
 }
 return {deck,lift,eaves,water,moving,update}

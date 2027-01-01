@@ -34,8 +34,8 @@ for(let i=0;i<5;i++){
  $('jump').add(new Option(stops[i],i))
 }
 function goto(i){
- Object.assign(p,{s:[0,108,246,481,510,661][i],x:0,boat:i>=4?82:0,lift:i===5?15:0})
- yaw=i===5?Math.PI:.2;pitch=i===5?-.6:.14;aim=null;setGuide(false);$('strip').hidden=true
+ Object.assign(p,{s:[0,108,246,481,510,657][i],x:0,boat:i>=4?82:0,lift:i===5?15:0})
+ yaw=i===5?Math.PI:i===0?.51:.2;pitch=i===5?-.46:i===0?.342:.14;aim=null;setGuide(false);$('strip').hidden=true
 }
 $('jump').add(new Option('Observatory',5));$('jump').onchange=()=>goto(+$('jump').value)
 const setGuide=b=>{guide=b;$('guide').textContent=b?'Pause drift':'Guide me';$('guide').classList.toggle('on',b);aim=null}
