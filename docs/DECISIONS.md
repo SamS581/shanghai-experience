@@ -104,3 +104,14 @@ flags. Enable relative IBL/contact AO only in controlled matched visual
 review, keep selected HDR bloom and no additional day shadows until
 source/appearance/cost proof. The borrower never disposes shared
 environment resources. No global environment override or copied imagery.
+
+## ADR · 2027-01-01 · Separate surface delivery from final appearance
+
+Retain the calibrated geometry and material identities. Stage the largest
+distant texture families behind verified reduced-size derivatives. The
+first view may sacrifice some distant detail. Full upgrade must match a
+pre-upgrade reference captured with every original loaded, with no GL
+errors. Keep separate figures for encoded cold HTTP bodies, decoded cold
+content, cumulative transfer and referenced texture inventory. Staging
+saves first-view traffic but increases total transfer by preview overhead.
+It does not replace spatial unloading. Keep this on an isolated candidate.

@@ -18,7 +18,9 @@ test('aliases share a fetch, bypass unrelated paths, preserve texture state and 
  const [a,b]=await Promise.all([get('a'),get('./a')]);
  assert.equal(a.image,'a-low');
  assert.notEqual(a,b);a.repeat.set(2,3);
+ let releases=0;a.addEventListener('dispose',()=>releases++);
  const p=api.upgrade();assert.equal(api.upgrade(),p);assert.ok(await p);
+ assert.equal(releases,1);assert.equal(api.audit().live,2);
  assert.deepEqual(log,['a-low','a']);assert.equal(a.image,'a');assert.equal(b.image,'a');
  assert.deepEqual(a.repeat.toArray(),[2,3]);assert.equal(loader.load('a'),'native');
  api.dispose();

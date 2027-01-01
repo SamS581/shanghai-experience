@@ -18,6 +18,7 @@ async function verifiedImage(record,signal){
 // One transaction for the whole family. Each original Texture keeps its UVs,
 // sampler and color space. A failed upgrade leaves every current source intact.
 export function stageSurfaces(levels,{base,load=verifiedImage,Loader=TextureLoader}={}){
+ const retiring=new WeakSet();
  const controller=new AbortController(),jobs=new Map(),groups=new Map();
  let pending=null,closed=false,ready=false,fallbacks=0,failures=0,changed=0;
  for(const {exact,low} of levels){
@@ -38,7 +39,7 @@ export function stageSurfaces(levels,{base,load=verifiedImage,Loader=TextureLoad
    return original.call(this,url,onLoad,onProgress,onError);
   const texture=new Texture(),manager=this.manager;
   g.live.add(texture);
-  texture.addEventListener('dispose',()=>g.live.delete(texture));
+  texture.addEventListener('dispose',()=>{if(!retiring.has(texture))g.live.delete(texture)});
   manager.itemStart(key);
   get(g.low).catch(()=>{fallbacks++;return get(g.exact)}).then(image=>{
    if(closed||!g.live.has(texture))throw Error('Released surface');
@@ -57,7 +58,13 @@ export function stageSurfaces(levels,{base,load=verifiedImage,Loader=TextureLoad
   pending=Promise.all(active.map(g=>get(g.exact))).then(images=>{
    if(closed)return false;
    active.forEach((g,i)=>{
-    for(const texture of g.live){texture.image=images[i];texture.needsUpdate=true;changed++}
+    for(const texture of g.live){
+     // WebGL2 texStorage is immutable. Release the old allocation with
+     // its original Source still bound before changing the dimensions.
+     retiring.add(texture);
+     try{texture.dispose()}finally{retiring.delete(texture)}
+     texture.image=images[i];texture.needsUpdate=true;changed++;
+    }
    });
    ready=true;jobs.clear();return true;
   }).catch(()=>{failures++;return false}).finally(()=>pending=null);

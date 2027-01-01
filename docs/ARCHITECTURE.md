@@ -54,3 +54,15 @@ flags remain experimental until full integrated visual and continuation
 proof. Per-pass actual counters, actual HTTP response lengths, discovered
 native texture handles and physical-hardware measurements are distinct;
 strict release targets are unchanged.
+
+### V48b private street delivery
+
+The Act 3–4 entry layers ten source-pinned preview textures ahead of the
+unchanged V47 imports. The verified loopback server negotiates Brotli,
+gzip and identity. The normal entry renders the street before requesting
+higher texture levels. The diagnostic entry uses bootonly=1 to hold that
+boundary. All active full images are decoded and verified before the
+synchronous swap. Retire old WebGL allocations before changing dimensions.
+The original skyline upgrade remains a separate transaction. The profiler
+attributes actual renderer counter deltas to each target and material
+outside the range-culling wrapper. See ACT34-V48-SURFACE-STREAM.md.
