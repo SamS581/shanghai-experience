@@ -601,3 +601,16 @@ pixels >8. One initial HDR and full native route/material checks passed,
 no browser errors. Next delivery gate is delayed reversible free-look
 route plus translated/day/night proof; current scene still fails target
 budget/photorealism.
+
+V43 actual server-held-atlas connector-from-end replay: 611.619m guided
+progress with 180° look retained, zero blocked support, real .945m
+retreat, exact native 1.65m pending frame, atomic source upgrade retained
+pose and crossed to terminal. Reverse assertion failed because test used
+connector reverse heading while terminal turns 125.75°, and independent
+source analysis exposed a real one-sided signed-seam assumption. V46
+optional corrects actual seam crossing independent of sign, retains
+native forward projection and support, protects against same-held-key
+bounce while allowing steer/guide. Three native source tests pass;
+corrected explicit terminal-heading actual replay pending. No full
+route claim. V45 shared physical mode rig also compiled and lifecycle
+tested; no actual lighting selection.
