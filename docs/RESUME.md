@@ -60,3 +60,7 @@ For the combined V7 roam diagnostic, recover the exact dependencies and
 private runtime manifest described in docs/ACT34-UNIFIED-V7.md.
 Compiled runtime is locally serverable; no runtime network dependency.
 Do not promote to main on the basis of navigation alone.
+
+The independent camera-level audit can be reproduced following
+docs/PUDONG-LEVEL-POSE-AUDIT.md with the private source/geometry manifests.
+The archive is a rejected calibration diagnostic, not new runtime input.
