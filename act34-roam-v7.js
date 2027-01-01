@@ -249,9 +249,9 @@ function tick(t){
  rafId=requestAnimationFrame(tick);
 }
 function startLoop(){if(!rafId){lastT=0;rafId=requestAnimationFrame(tick);}}
-function endLoop(){roaming=false;moveTarget=null;keys.clear();if(rafId)cancelAnimationFrame(rafId);rafId=null;ribbon.visible=false;controller.setGuide(false);}
+function endLoop(){roaming=false;moveTarget=null;keys.clear();if(document.pointerLockElement===canvas)document.exitPointerLock?.();if(rafId)cancelAnimationFrame(rafId);rafId=null;ribbon.visible=false;controller.setGuide(false);}
 const canvas=R.renderer.domElement;
-let pointerDown=null;
+let pointerDown=null,ignoreLockedMoveUntil=0,ignoreFirstLockedMove=false;
 window.addEventListener('keydown',e=>{
  if(!roaming)return;
  if(['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code)){keys.add(e.code);e.preventDefault();}
@@ -264,7 +264,7 @@ window.addEventListener('keyup',e=>keys.delete(e.code));
 canvas.addEventListener('pointerdown',e=>{pointerDown={x:e.clientX,y:e.clientY,lastX:e.clientX,lastY:e.clientY,touch:e.pointerType==='touch'};if(e.pointerType==='touch')canvas.setPointerCapture?.(e.pointerId);});
 canvas.addEventListener('pointermove',e=>{
  if(!roaming)return;
- if(document.pointerLockElement===canvas){controller.look(e.movementX*.12,-e.movementY*.12);return;}
+ if(document.pointerLockElement===canvas){if(ignoreFirstLockedMove){ignoreFirstLockedMove=false;return;}if(performance.now()<ignoreLockedMoveUntil||Math.abs(e.movementX)>160||Math.abs(e.movementY)>160)return;controller.look(e.movementX*.12,-e.movementY*.12);return;}
  if(pointerDown){controller.look((e.clientX-pointerDown.lastX)*.12,-(e.clientY-pointerDown.lastY)*.12);pointerDown.lastX=e.clientX;pointerDown.lastY=e.clientY;}
 });
 canvas.addEventListener('pointerup',e=>{
@@ -276,7 +276,7 @@ canvas.addEventListener('pointerup',e=>{
  ray.setFromCamera(ndc,R.camera);const hit=ray.intersectObject(ground,true)[0];
  if(hit){const en=fromWorld(hit.point.x,hit.point.y,hit.point.z);chooseTarget(en[0],en[1]);}
 });
-document.addEventListener('pointerlockchange',()=>{if(document.pointerLockElement!==canvas)keys.clear();});
+document.addEventListener('pointerlockchange',()=>{if(document.pointerLockElement===canvas){ignoreLockedMoveUntil=performance.now()+150;ignoreFirstLockedMove=true;}else keys.clear();});
 window.addEventListener('blur',()=>keys.clear());
 canvas.style.touchAction='none';
 window.act34Review={select,landStations,deckY,auditJoinedRoute,variant:useV6?'v6':'baseline',eastVariant:eastNew?'source-light':'baseline',roam:{startLandRoam,startDeckRoam,drawRoam,advanceRoam,look:controller.look,setGuide:controller.setGuide,setThread:controller.setThread,cruise:controller.cruise,state:()=>({...controller.state}),chooseTarget,endLoop,nativeDeckSupported,routePath}};select('streetApproach','dusk');

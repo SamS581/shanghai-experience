@@ -54,3 +54,11 @@ manifest. Run npx esbuild act34-roam-v7.js --bundle --format=esm --minify --outf
 npm test; python tools/audit_act34_roam_v7.py --out private-review/unified-roam-v7;
 python tools/pack_act34_roam_v7.py private-review/Shanghai-Act34-Roam-V7.zip.
 Compiled runtime is locally serverable; see README for controls. Keep private.
+
+Input follow-up: the real headless pointer-lock click exposed a synthetic
+large initial movement delta (90°/4° changed to 36°/41.2° without a drag).
+The corrected handler skips lock-transition impulses and rejects
+single-event deltas above 160 pixels; Escape explicitly exits pointer lock.
+Actual click/WASD smoke then starts and ends at 90°/4° and moved 0.81 m
+without browser errors. Software WebGL renders slowly, so duration is
+not hardware walking performance. Code test: tools/audit_act34_input.py.
