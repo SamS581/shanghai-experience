@@ -79,7 +79,7 @@ function materials(path,detail=false,block3=false) {
 }
 let current;
 function append(m,g,mat) {
- g.applyMatrix4(mat);g.computeBoundingBox();if(g.index)g=g.toNonIndexed();
+ g.applyMatrix4(mat);if(current.elevation)g.translate(0,current.elevation,0);g.computeBoundingBox();if(g.index)g=g.toNonIndexed();
  if(g.attributes.uv&&[current.m.stone,current.m.granite].includes(m)){
    const a=g.attributes.position, n=g.attributes.normal, uv=g.attributes.uv;
    // Metric tri-planar axis choice on axis-aligned near facades; no screen/photo projection.
@@ -689,9 +689,10 @@ function publicServiceV3(f,h){
  box(f,wall,L/2,.31,.08,L,.62,.90);
 }
 
-export function createHeritage(scene,{texturePath=null,baseline=false,detail=false,block3=false}={}){
+export function createHeritage(scene,{texturePath=null,baseline=false,detail=false,block3=false,groundElevation=null}={}){
  detail=detail||block3;current={m:materials(texturePath,detail,block3),batch:new Map(),detail,block3};const {m}=current;
  for(const b of source.buildings){
+  current.elevation=groundElevation?groundElevation(b.ring.reduce((z,p)=>z+p[1],0)/b.ring.length):0;
   const ring=b.ring.map(([e,s])=>worldEN(e,s)),center=ring.reduce((a,b)=>a.add(b),V(0,0,0)).multiplyScalar(1/ring.length);
   const peace=b.id==='177998986',customs=b.id==='178407318',bank=b.id==='177995050',palace=b.id==='177998982',hsbc=b.id==='178407325',communications=b.id==='178405872',russo=b.id==='178405875',publicService=b.id==='178405874';
   const faces=ring.map((a,i)=>face(a,ring[(i+1)%ring.length],center));

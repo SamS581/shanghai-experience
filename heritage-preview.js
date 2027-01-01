@@ -1,8 +1,12 @@
 import * as T from 'three';
 import {createHeritage,worldEN} from './heritage-geometry.js';
 import {createHeritageGround} from './heritage-ground.js';
+import {createStreetProfile,addHeritageStreet} from './heritage-street.js';
 import poses from './reference/heritage-camera-calibration.json' with {type:'json'};
-const P=new URLSearchParams(location.search),site=P.get('site')||'peace',baseline=P.get('baseline')==='1',eye=P.get('eye')||'0',block3=P.get('variant')==='3',detail=P.get('variant')==='2'||block3;
+async function preview(){
+const P=new URLSearchParams(location.search),site=P.get('site')||'peace',baseline=P.get('baseline')==='1',eye=P.get('eye')||'0',street5=P.get('variant')==='5',street4=P.get('variant')==='4'||street5,block3=P.get('variant')==='3'||street4,detail=P.get('variant')==='2'||block3;
+const controls=street4?await (await fetch('/private/v4-sources/street-controls.json')).json():null;
+const street=controls?createStreetProfile(controls,street5):null;
 const scene=new T.Scene();scene.background=new T.Color(0x536e8c);scene.fog=new T.FogExp2(0x536e8c,.0007);
 const r=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});r.setSize(innerWidth,innerHeight);r.setPixelRatio(1);r.outputColorSpace=T.SRGBColorSpace;r.toneMapping=T.ACESFilmicToneMapping;r.toneMappingExposure=1.2;document.body.appendChild(r.domElement);
 const amb=new T.HemisphereLight(0xc0d4f1,0x4f4638,1.65);scene.add(amb);
@@ -20,8 +24,8 @@ ground(-170,-360,310,900,new T.MeshStandardMaterial({color:0x354e60,roughness:.2
 if(detail){
  // Remove old flat diagnostic slabs, replace with explicitly OSM-aligned variable strips.
  for(const mesh of scene.children.filter(x=>x.isMesh))scene.remove(mesh);
- createHeritageGround(scene,'/private/texture',{wet:P.get('wet')!=='0',block3});
- ground(90,-360,360,950,new T.MeshStandardMaterial({color:0x444749,roughness:.88}),-.16);
+ createHeritageGround(scene,'/private/texture',{wet:P.get('wet')!=='0',block3,street});
+ ground(90,-360,360,950,new T.MeshStandardMaterial({color:0x444749,roughness:.88}),street4?-6.5:-.16);
  const skyW=256,skyH=128,data=new Float32Array(skyW*skyH*4);
  for(let y=0;y<skyH;y++)for(let x=0;x<skyW;x++){
    const h=-Math.cos(Math.PI*y/(skyH-1)),phi=x/skyW*Math.PI*2;
@@ -35,7 +39,7 @@ if(detail){
  amb.intensity=.80;sun.intensity=1.45;fill.intensity=.32;
  r.shadowMap.enabled=true;r.shadowMap.type=T.PCFSoftShadowMap;
  sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.camera.left=-115;sun.shadow.camera.right=115;sun.shadow.camera.top=105;sun.shadow.camera.bottom=-105;sun.shadow.camera.near=.1;sun.shadow.camera.far=350;sun.shadow.bias=-.00015;sun.shadow.normalBias=.018;
- const aim=site==='customs'||site==='block'||site==='hsbc'?worldEN(-56,142,24):worldEN(-78,-154,22);
+ const aim=site==='streetcentral'?worldEN(-23,15,12):site==='streetsouth'?worldEN(-35,190,10):site==='customs'||site==='block'||site==='hsbc'?worldEN(-56,142,24):worldEN(-78,-154,22);
  sun.target.position.copy(aim);scene.add(sun.target);sun.position.copy(aim).add(new T.Vector3(-95,95,-38));sun.shadow.camera.updateProjectionMatrix();
  function wash(e,s,y,angle,power){
    const l=new T.SpotLight(0xffc78d,power,92,angle,.88,2);l.position.copy(worldEN(e,s,.65));l.target.position.copy(worldEN(e-12,s,y));scene.add(l,l.target);
@@ -46,11 +50,14 @@ if(detail){
  for(let [e,s] of [[-45,112],[-45,126],[-34,182],[-34,194]]){const l=new T.SpotLight(0xffcb98,460,24,Math.PI/3,.88,2);l.position.copy(worldEN(e,s,1.8));l.target.position.copy(worldEN(e-9,s,4.4));scene.add(l,l.target);}
  for(let z of [105,115,125,135])wash(-42,z,24,Math.PI/4.5,1750);for(let z of [153,168,184,199,215,230])wash(-33,z,20,Math.PI/4.5,1500);}
 }
-const group=createHeritage(scene,{texturePath:'/private/texture',baseline,detail,block3});
+const planting=street4?addHeritageStreet(scene,'/private/texture',controls,street):null;
+const group=createHeritage(scene,{texturePath:'/private/texture',baseline,detail,block3,groundElevation:street?s=>street.grade(s):null});
 const camera=new T.PerspectiveCamera(61,innerWidth/innerHeight,.1,2200);
 const e=Number(eye);
 let start,target;
-if(site==='customs'){start=[12-e*3,113+e*5];target=[-65,120,27];}
+if(site==='streetcentral'){start=[9.4-e*2,7+e*5];target=[-40,-4,8];camera.fov=75;camera.updateProjectionMatrix();}
+else if(site==='streetsouth'){start=[45.4-e*2.2,194+e*5.2];target=[-56,186,8];camera.fov=75;camera.updateProjectionMatrix();}
+else if(site==='customs'){start=[12-e*3,113+e*5];target=[-65,120,27];}
 else if(site==='block'){start=[27-e*2,146+e*5];target=[-55,148,19];camera.fov=73;camera.updateProjectionMatrix();}
 else if(site==='hsbc'){start=[38-e*3,188+e*5];target=[-54,184,20];camera.fov=70;camera.updateProjectionMatrix();}
 else if(site==='corner'){start=[-43-e*3,-130+e*4];target=[-82,-155,27];}
@@ -65,4 +72,7 @@ if(pose){
 
 const manager=T.DefaultLoadingManager;let done=false;manager.onLoad=()=>{r.render(scene,camera);done=true;window.renderOK=true;};
 window.setTimeout(()=>{if(!done){r.render(scene,camera);done=true;window.renderOK=true;}},4000);
-window.stats={detail,block3,poseStatus:pose?.status||null,draws:group.children.length,tris:group.children.reduce((a,b)=>a+b.geometry.attributes.position.count/3,0),eye:camera.position.toArray(),target:pose?null:worldEN(...target).toArray(),direction:camera.getWorldDirection(new T.Vector3()).toArray(),fov:camera.fov,baseline};
+window.stats={detail,block3,street4,planting:planting?.stats||null,poseStatus:pose?.status||null,draws:group.children.length,tris:group.children.reduce((a,b)=>a+b.geometry.attributes.position.count/3,0),eye:camera.position.toArray(),target:pose?null:worldEN(...target).toArray(),direction:camera.getWorldDirection(new T.Vector3()).toArray(),fov:camera.fov,baseline};
+
+}
+preview().catch(error=>{console.error(error);throw error;});

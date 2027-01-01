@@ -5,7 +5,7 @@ import {worldEN} from './heritage-geometry.js';
 import road from './reference/bund-heritage-road.json' with {type:'json'};
 import road3 from './reference/bund-heritage-road-v3.json' with {type:'json'};
 // Diagnostic surface only: OSM centerlines/edge paths, not a measured elevation mesh.
-export function createHeritageGround(scene,path,{wet=true,block3=false}={}){
+export function createHeritageGround(scene,path,{wet=true,block3=false,street=null}={}){
  const loader=new T.TextureLoader();
  function pbr(color,id,rough,repeat,metal=0){
   const m=new T.MeshStandardMaterial({color,roughness:rough,metalness:metal});m.userData.repeat=repeat;
@@ -18,12 +18,12 @@ export function createHeritageGround(scene,path,{wet=true,block3=false}={}){
  const pavement=pbr(0xc9cdd0,'pavement_03',.58,2.4,.06),promenade=pbr(0xc7c8c8,'granite_tile_04',.57,2.75,.06),curb=pbr(0x9d9790,'granite_tile_04',.81,1.35), asphalt=pbr(0x85888c,'clean_asphalt',.72,5.0,.07);
  const land=new T.MeshStandardMaterial({color:0x565c55,roughness:.92}),green=new T.MeshStandardMaterial({color:0x344c38,roughness:.95});
  const line=new T.MeshStandardMaterial({color:0xc2c3bd,roughness:.8}),yellow=new T.MeshStandardMaterial({color:0xc9a759,roughness:.81});
- const rows=(block3?road3:road).rows.filter(r=>r.slice(1).every(Number.isFinite));
+ const rows=(block3?road3:road).rows.filter(r=>r.slice(1).every(Number.isFinite)).map(r=>street?[...r.slice(0,3),street.edge(r[0],r[3],r[4]),...r.slice(4)]:r);
  const batches=new Map();
  function add(m,g){let x=batches.get(m)||[];x.push(g);batches.set(m,x);}
  function strip(m,left,right,y){
   let P=[],U=[],I=[];const repeat=m.userData.repeat||1;
-  for(const r of rows){const a=worldEN(left(r),r[0],y),b=worldEN(right(r),r[0],y);P.push(...a.toArray(),...b.toArray());U.push(a.x/repeat,a.z/repeat,b.x/repeat,b.z/repeat);}
+  for(const r of rows){const yy=typeof y==='function'?y(r):y;const a=worldEN(left(r),r[0],yy),b=worldEN(right(r),r[0],yy);P.push(...a.toArray(),...b.toArray());U.push(a.x/repeat,a.z/repeat,b.x/repeat,b.z/repeat);}
   for(let i=0;i<rows.length-1;i++){const j=i*2;I.push(j,j+2,j+1,j+1,j+2,j+3);}
   const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setAttribute('uv',new T.Float32BufferAttribute(U,2));g.setIndex(I);g.computeVertexNormals();
   // West-to-east handedness ensures upward normals regardless of source coordinate sign.
@@ -31,18 +31,20 @@ export function createHeritageGround(scene,path,{wet=true,block3=false}={}){
   add(m,g.toNonIndexed());
  }
  const W=r=>Math.min(r[5],r[6])-3.65,E=r=>Math.max(r[5],r[6])+3.65,C=r=>(r[5]+r[6])/2;
- strip(land,r=>-250,r=>r[2],-.13);
- strip(pavement,r=>W(r)-8,r=>W(r)-.10,.04);
- strip(asphalt,W,E,-.009);
- strip(curb,r=>W(r)-.30,W,.085);strip(curb,E,r=>E(r)+.30,.085);
- strip(pavement,r=>E(r)+.30,r=>r[3],.045);
+ const low=(d=0)=>r=>(street?street.grade(r[0]):0)+d;
+ strip(land,r=>-250,r=>street?r[3]:r[2],low(-.13));
+ strip(pavement,r=>W(r)-8,r=>W(r)-.10,low(.04));
+ strip(asphalt,W,E,low(-.009));
+ strip(curb,r=>W(r)-.30,W,low(.085));strip(curb,E,r=>E(r)+.30,low(.085));
+ strip(pavement,r=>E(r)+.30,r=>r[3],low(.045));
  strip(promenade,r=>r[3],r=>r[4],0);
  // Where the source mapped edge lies landward of the actual walk corridor,
  // represent the observed separation as low planted border (not exact plant species/layout).
- strip(green,r=>Math.min(r[1],r[3]),r=>Math.max(r[1],r[3]),.024);
- strip(yellow,r=>C(r)-.12,r=>C(r)-.045,.007);strip(yellow,r=>C(r)+.045,r=>C(r)+.12,.007);
+ if(!street)strip(green,r=>Math.min(r[1],r[3]),r=>Math.max(r[1],r[3]),.024);
+ if(street){const wall=new T.MeshStandardMaterial({color:0x8c8173,roughness:.85,side:T.DoubleSide});const pts=[],ix=[];for(let r of rows){let e=r[3],s=r[0];pts.push(...worldEN(e,s,street.grade(s)-.10).toArray(),...worldEN(e,s,.28).toArray());}for(let i=0;i<rows.length-1;i++){let j=2*i;ix.push(j,j+2,j+1,j+1,j+2,j+3)}let gg=new T.BufferGeometry();gg.setAttribute('position',new T.Float32BufferAttribute(pts,3));gg.setIndex(ix);gg.computeVertexNormals();add(wall,gg.toNonIndexed());strip(curb,r=>r[3]-.24,r=>r[3]+.28,.29);}
+ strip(yellow,r=>C(r)-.12,r=>C(r)-.045,low(.007));strip(yellow,r=>C(r)+.045,r=>C(r)+.12,low(.007));
  function interp(s,k){let i=rows.findIndex(r=>r[0]>=s);if(i<=0)return rows[Math.max(i,0)][k];const a=rows[i-1],b=rows[i];const t=(s-a[0])/(b[0]-a[0]);return a[k]*(1-t)+b[k]*t;}
- function rect(m,x,s,w,l,y){let g=new T.PlaneGeometry(w,l);g.rotateX(-Math.PI/2);const p=worldEN(x,s,y);g.translate(p.x,p.y,p.z);add(m,g);}
+ function rect(m,x,s,w,l,y){let g=new T.PlaneGeometry(w,l);g.rotateX(-Math.PI/2);const p=worldEN(x,s,y+(street?street.grade(s):0));g.translate(p.x,p.y,p.z);add(m,g);}
  for(let s=rows[0][0]+2;s<rows.at(-1)[0]-2;s+=8){for(const k of [5,6])rect(line,interp(s,k),s,.105,3.8,.010);}
  // East Nanjing mouth at root station south coordinate -132.594m; inferred zebra
  // alignment across mapped north/south carriageway, not a measured exact strip pattern.
@@ -53,7 +55,7 @@ export function createHeritageGround(scene,path,{wet=true,block3=false}={}){
  // One shared planar reflection pass, restricted to road + promenade. This is the
  // translated scene rendered in a mirrored camera, not a city-image decal.
  if(wet){
-   const wetPieces=[...(batches.get(asphalt)||[]),...(batches.get(promenade)||[])].map(g=>{
+   const wetPieces=[...(street?[]:(batches.get(asphalt)||[])),...(batches.get(promenade)||[])].map(g=>{
      const h=g.clone(),p=h.attributes.position;for(let i=0;i<p.count;i++)p.setY(i,0);h.rotateX(Math.PI/2);return h;
    });
    const geom=mergeGeometries(wetPieces,false);
@@ -93,12 +95,12 @@ export function createHeritageGround(scene,path,{wet=true,block3=false}={}){
  const bollards=[];
  // A permanent curbside bollard typology visible in the 2025 Peace/Bank/Palace
  // reference photos. Positions are bounded approximate frontage placements.
- for(let s=-211;s<=(block3?244:-95);s+=3.1){if(Math.abs(s-crossS)<5.5||block3&&s>-94&&s<43)continue;const e=Math.min(interp(s,5),interp(s,6))-4.9;bollards.push(worldEN(e,s));}
+ for(let s=-211;s<=(block3?244:-95);s+=3.1){if(Math.abs(s-crossS)<5.5||block3&&s>-94&&s<43)continue;const e=Math.min(interp(s,5),interp(s,6))-4.9;bollards.push(worldEN(e,s,street?street.grade(s):0));}
  const bodies=new T.InstancedMesh(new T.CylinderGeometry(.085,.096,.88,12),metal,bollards.length),tops=new T.InstancedMesh(new T.CylinderGeometry(.093,.093,.13,12),cap,bollards.length);
- for(let i=0;i<bollards.length;i++){const p=bollards[i];bodies.setMatrixAt(i,new T.Matrix4().makeTranslation(p.x,.44,p.z));tops.setMatrixAt(i,new T.Matrix4().makeTranslation(p.x,.84,p.z));}
+ for(let i=0;i<bollards.length;i++){const p=bollards[i];bodies.setMatrixAt(i,new T.Matrix4().makeTranslation(p.x,p.y+.44,p.z));tops.setMatrixAt(i,new T.Matrix4().makeTranslation(p.x,p.y+.84,p.z));}
  bodies.castShadow=tops.castShadow=true;posts.add(bodies,tops);
  // Curved street-light arms, approximated from photo morphology; no invented signage.
- for(let s of (block3?[-209,-169,-130,-96,62,104,144,184,224]:[-209,-169,-130,-96])){const e=Math.min(interp(s,5),interp(s,6))-5.65,p=worldEN(e,s);
+ for(let s of (block3?[-209,-169,-130,-96,62,104,144,184,224]:[-209,-169,-130,-96])){const e=Math.min(interp(s,5),interp(s,6))-5.65,p=worldEN(e,s,street?street.grade(s):0);
    const pole=new T.Mesh(new T.CylinderGeometry(.07,.14,7.4,12),metal);pole.position.copy(p).add(new T.Vector3(0,3.7,0));pole.castShadow=true;posts.add(pole);
    const curve=new T.CatmullRomCurve3([p.clone().add(new T.Vector3(0,6.65,0)),p.clone().add(new T.Vector3(-.25,7.1,0)),p.clone().add(new T.Vector3(-1.0,7.40,0)),p.clone().add(new T.Vector3(-1.7,7.42,0))]);
    const arm=new T.Mesh(new T.TubeGeometry(curve,16,.061,8,false),metal);posts.add(arm);
