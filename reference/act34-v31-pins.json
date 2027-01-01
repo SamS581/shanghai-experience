@@ -1,0 +1,70 @@
+{
+  "hotel": {
+    "commit": "f21380d15aaa44f625638fc1ada854bf70f14e86",
+    "tree": "e81526e60d3aa0e2010409255e416f4759a90667",
+    "directory": ".slice-hn1",
+    "blobs": {
+      "heritage-geometry-hn1.js": "81b8121a4d5e11f19a32b0d6db7bfe640e54557d",
+      "nanjing-hotel-approach.js": "3942f0939bc9cc32e9f18ed499e21fef4e4eece6",
+      "bank12.js": "1323a94f933a15d14e43533eff2efb35f2719bbc",
+      "reference/nanjing-hotel-approach-hn1.json": "6ce835d171637e0c052ab4f1771be1ced5a3fbe1",
+      "reference/bund-heritage-source.json": "33cd6c99a9c6bd61b2ab65e9ce25510bceffa59b"
+    }
+  },
+  "canopy": {
+    "commit": "2517b23bdf8857dfca40d7834581d831169fe2e7",
+    "tree": "56c576869cba97486ab152b14c5afa232e683c23",
+    "directory": ".slice-v15b",
+    "blobs": {
+      "heritage-canopy-v15.js": "b5a5c16366abc262c542b618fd0da2f43395433a",
+      "heritage-street-v15.js": "a6ca627292c86f1f69f86fed6d06c9d33ab2bae6",
+      "heritage-geometry.js": "83f8699546edc0e649df38a1dee5bc0268fd3b45",
+      "reference/hero-canopy-v15.json": "c1b371c991e3f8c915d26211b3dd1ecac2977cf0",
+      "reference/bund-heritage-road-v3.json": "671aedff3f7b48e658e6493be78732a52fe93cfb",
+      "reference/bund-heritage-source.json": "33cd6c99a9c6bd61b2ab65e9ce25510bceffa59b"
+    }
+  },
+  "water": {
+    "commit": "619efaae7e5a44134212e87d5367b716f6885610",
+    "tree": "08e0abf376e748217d17e8eeb23a90f70fad994c",
+    "directory": ".slice-f10",
+    "blobs": {
+      "ferry-water-f10-v2.js": "985c7a4a7eb6d2d450fc5478093f02b952c4403a",
+      "reference/f10-spectral-map-pins.json": "53b672cea93771d4d6e5e987be8737c306b98c0c"
+    }
+  },
+  "foundation": {
+    "commit": "cc7a0e3a07e1f37d269749033b73f975e24bb84f",
+    "tree": "72538a500f092b6ae587443cd119be32c60837fe",
+    "directory": ".",
+    "blobs": {
+      "tools/static-loaders.js": "158fad3c10c4aedd9a32ba9d942b08cfabaed3cb"
+    }
+  },
+  "assets": {
+    "canopy-v13b-assets/leaf-v13b-diff.webp": {
+      "bytes": 21802,
+      "sha256": "063529306efe29b7729e3b3b4c8e206d8c2db6758704a0094a26abd5f61decdf"
+    },
+    "canopy-v13b-assets/leaf-v13b-rough.webp": {
+      "bytes": 11322,
+      "sha256": "da859dc8933372e76289e1e471e4789c00371aa49b07c9933a8765ff23769293"
+    },
+    "canopy-v13b-assets/leaf-v13b-nor_gl.webp": {
+      "bytes": 33994,
+      "sha256": "b55cb3bbbf5ffbb07f4a9ea57696bac32cd0589474a4adff9b7d89ea85b10228"
+    },
+    "f10-assets/gravity.png": {
+      "bytes": 274820,
+      "sha256": "f065b9cb894107a63a467b46fd13ed5027efd8209cb48bbe7197444abacae03b"
+    },
+    "f10-assets/chop.png": {
+      "bytes": 462151,
+      "sha256": "ebf98381981075af09e056de84e43b91fdd99531bbce4024023ac6f5788a6aa0"
+    },
+    "f10-assets/capillary.png": {
+      "bytes": 383258,
+      "sha256": "f1286970d5f6a7a6df594eba4198c6854b08da42779e43e74a29198bcc78cc89"
+    }
+  }
+}

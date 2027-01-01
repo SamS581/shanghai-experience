@@ -449,3 +449,8 @@ cascade multiplies submitted geometry and exceeds performance ceiling.
 Retain full rig optional and prefer selective bloom in the next joint
 candidate. Phase0 compressed codec + main HTTP/lite controls verified
 separately. Physical source/authoring pipeline now the central priority.
+V31 joint root candidate prepared from exact HN1 distinct hotel façades,
+V15b moderate physical canopy, and dusk-only F10 V2 spectrum, verified
+independently. Reuses Phase0 singleton KTX2/Draco/Meshopt loader + self-
+hosted codecs; selective bloom preferred for this review, other V30
+features optional. Full root actual/native visual gate not yet passed.

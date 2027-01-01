@@ -16,3 +16,17 @@ The builder exposes 9 logical CPUs, 9.7 GiB reported RAM, no /dev/dri or NVIDIA 
 - [Bund walk](https://english.shanghai.gov.cn/en-CityTour/20240124/f7e7a55118fc43b4aa5d191bb18253a3.html) and [Shanghai ferry context](https://english.shanghai.gov.cn/en-Latest-WhatsNew/20261120/9bc15216333f460ea070fdc0720c8724.html). Verify wharf orientation, shoreline baselines and operator geometry before final blocking.
 - [Shanghai Tower](https://en.shanghaitower.com/shagnhai.html) level 118 at 546 m. Glass-backed 15 s ride and adjacent skywalk are narrative compression.
 - All unsurveyed heights, tree spacing, widths, rail profiles, signs and facade rhythms remain estimates. Do not treat authored route lengths as geographic data. Clear historical imagery and record dates before enabling archival comparisons.
+
+## Updated roadmap implementation on calibration branch
+The original main greybox folds travel geography. Independently verified
+Act34 calibration branch uses common WGS-84 metre frame for Bund approach,
+promenade, ferry terminal/crossing and selected native Pudong geometry;
+retain this rather than recreate old audit assumptions. Foundation
+cc7a0e3 verifies main static HTTP/ESM plus Meshopt/KTX2 fixture. Root V31
+prepares same self-hosted loader and exact source assets. Render proof
+uses pinned r188 native half-float composer and confirmed selective
+linear bloom. Physically authored relative environment, contact AO and
+daylight cascaded sun remain scoped options until budget/visual gates.
+Use actual native source-qualified hero GLBs and clean texture/elevation
+work rather than generic box detail. See PHOTOREALISM-MASTERPLAN and
+LIGHTING-V30; preserve private artifacts and main stable.

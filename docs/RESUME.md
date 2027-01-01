@@ -158,3 +158,10 @@ root source from the committed branch and exact package lock. See
 docs/LIGHTING-V30.md, tools/pack_act34_roam_v30.py. Optional lighting30=review
 starts baseline and provides independent feature toggles. Do not promote
 without matched actual native proof; use V29 or V15 fallback.
+V31 optional root HTTP ESM joint candidate: restore V29 and V30 artifacts,
+then exact 196-file V31 checksummed runtime snapshot; use
+tools/restore_act34_v31_components.py for pinned HN1, canopy V15b,
+F10 V2 and foundation singleton decoder source. Six runtime texture
+inputs are verified by reference/act34-v31-pins.json; codec payloads
+self-hosted, reproducible from pinned packages and prepare script.
+Main and V15 fallback retained, root V31 native review pending.
