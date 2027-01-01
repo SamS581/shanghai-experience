@@ -33,3 +33,16 @@ Run npx esbuild act34-roam-v8.js --bundle --format=esm --minify --outfile=dist/a
 Use tools/audit_act34_roam_v8.py and tools/audit_act34_input.py --html act34-roam-v8.html;
 package via tools/pack_act34_roam_v8.py. Keep all private inputs and
 compiled package off Git. Not a complete or photorealistic experience.
+
+Root final matched visual gates: all three real WebGL pairs passed with
+zero browser errors, failed or external requests. Fraction of full-frame
+pixels with any RGB-channel difference >8: heritage 7.77%, central west
+19.17%, translated central west 17.52%. Visual inspection shows a more
+distinct roofline, facade arrangement, arch and stone-grid identity,
+but materials remain dark and simplified and there is no real street
+activity. Geometry selected within the experimental V8 diagnostic only.
+Private image sheet Shanghai-Act34-Roam-V8-Views.jpg. Exact extracted
+runtime native audit and initial gaze passed, but first real keyboard
+smoke observed no displacement within the short software test interval.
+A longer event-driven displacement check is underway: do not claim
+final extracted input pass until its report exists.

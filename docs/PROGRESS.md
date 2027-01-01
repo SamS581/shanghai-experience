@@ -95,3 +95,5 @@ The formerly generic box receives an optional reference-conditioned dark jewel/t
 
 ### V8 western frontage candidate
 The exact final heritage V7 branch is imported as the default in a separate V8 roam diagnostic (not main). This replaces four generic western frontage volumes with a more source-accurate post-renovation building and varied historic elevations. The old V6 geometry remains an explicit comparison. Agent branch passed 22 automated tests, three pair renders and joined native route. Root 17 tests pass; final independent root comparison and extracted-package input audit underway, so no photorealistic acceptance. See [V8 notes](ACT34-ROAM-V8.md).
+
+Root V8 three actual matched pairs pass (6 renders, no failed/external requests or browser errors); no added wash, shape correction selected in experimental V8 only. Exact extracted software input smoke needs completed displacement check. This does not meet realism or hardware performance quality bar.

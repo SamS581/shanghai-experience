@@ -13,7 +13,7 @@ try:
   audit=p.evaluate('act34Review.auditJoinedRoute()')
   p.keyboard.press('3');p.locator('canvas').click(position={'x':450,'y':310},timeout=60000);p.wait_for_timeout(700)
   before=p.evaluate('act34Review.roam.state()');print('before',before,flush=True)
-  p.keyboard.down('w');p.wait_for_timeout(900);p.keyboard.up('w');p.keyboard.press('g');p.wait_for_timeout(1000);p.keyboard.press('b');p.wait_for_timeout(800);p.keyboard.press('Escape');p.evaluate('act34Review.roam.endLoop()')
+  p.keyboard.down('w');p.wait_for_function('(d)=>act34Review.roam.state().distanceM>d+.1',arg=before['distanceM'],timeout=60000);p.keyboard.up('w');p.keyboard.press('g');p.wait_for_timeout(1000);p.keyboard.press('b');p.wait_for_timeout(800);p.keyboard.press('Escape');p.evaluate('act34Review.roam.endLoop()')
   after=p.evaluate('act34Review.roam.drawRoam().state');print('after',after,flush=True)
   assert abs(before['bearing']-90)<.01 and abs(before['pitch']-4)<.01,before
   assert abs(after['bearing']-90)<.01 and abs(after['pitch']-4)<.01,after
