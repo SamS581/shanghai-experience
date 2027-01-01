@@ -206,3 +206,5 @@ movements and network errors. Full-range native floor audit corrected
 to use actual modern route lengths; extracted candidate replay underway.
 Quality still distinctly CG; F06 cabin/surface refinement and source
 southern context/people/east frontage candidates underway independently.
+
+**V15 extracted replay verified.** Exact private compiled archive independently extracted and exercised end-to-end. All 3,672 connector probes and 1,641 terminal probes passed, max terminal floor offset 3.49 mm; all four actual framebuffer images byte-identical to source. Every recorded movement/state/test matched except intentionally expanded terminal probe count. No browser errors, failed or external requests. `Checkpoint-Act34-Roam-V15-Verified.json` in private checkpoint store records proof ZIP and report SHA-256. Root V16 source-pinned waterfront/sky/water integration remains an optional, not-yet-visually-verified candidate.
