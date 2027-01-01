@@ -460,3 +460,13 @@ NanjingStart view now pass (927496 submitted triangles/122 calls,
 not photorealistic. Added resource inventory/deduplication unit fixture to
 identify largest texture and geometry allocations before static stream and
 compression work. No full rendering claim.
+
+V32 optional integration prepared: source-backed V16 organic canopy
+independent actual pair improves branch silhouette, lowers submitted
+triangles ~5.6%. Context BatchedMesh independently verified exact
+geometry/rays, actual scoped submitted triangles -40.7%, one pixel
+raster difference investigated, extension-only fallback. Added buffers
+mean a memory tradeoff; no hardware FPS or root quality selection.
+V31 whole native inventory 788MB estimated referenced texture memory
+(not measured resident), up to 4.73M logical triangles; prioritizing
+KTX2, duplicate texture sharing, and source-real physical asset pilots.

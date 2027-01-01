@@ -165,3 +165,8 @@ F10 V2 and foundation singleton decoder source. Six runtime texture
 inputs are verified by reference/act34-v31-pins.json; codec payloads
 self-hosted, reproducible from pinned packages and prepare script.
 Main and V15 fallback retained, root V31 native review pending.
+V32 candidate needs no new runtime texture assets beyond V31b; restore
+exact source pins by tools/restore_act34_v32_components.py, bundle ESM
+act34-roam-v32.js and pack. Only optional canopy=v16 and contextbatch=v1
+extension-qualified exact renderer changes; actual full root proof still
+needed. See docs/ACT34-ROAM-V32.md.

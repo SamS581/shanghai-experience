@@ -1,0 +1,22 @@
+{
+  "canopy16": {
+    "commit": "7bbb119cdadbedbf7ee6bb14854debd6db7f9c27",
+    "tree": "056c1adcf958d542f45d31303538af2ca17988ff",
+    "directory": ".slice-v16",
+    "blobs": {
+      "heritage-canopy-v16.js": "4698404be1ddcdd7dff2a9660f74d35676f0398d",
+      "heritage-geometry.js": "83f8699546edc0e649df38a1dee5bc0268fd3b45",
+      "reference/hero-canopy-v16.json": "918a85cf9bedd10b1a36e2ea34e9bf41e600feb2",
+      "reference/bund-heritage-source.json": "33cd6c99a9c6bd61b2ab65e9ce25510bceffa59b"
+    }
+  },
+  "batches": {
+    "commit": "c10fd66dc36c18b64fdde5ae683eca65c5c44863",
+    "tree": "ae154bb9308c8184ec56724ac5046e4a8bde85d2",
+    "directory": ".slice-context-batch",
+    "blobs": {
+      "static-context-batches.js": "872d25f5512c2998c4b5c2b0a7caff49b6a8fecb",
+      "static-context-chunks.js": "1b994b295e379f98a62f0837bd7ea8643bf15d62"
+    }
+  }
+}
