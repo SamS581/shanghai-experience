@@ -35,3 +35,7 @@ __pycache__/
 heritage-v12-assets/
 .slice-bank12/
 bank12-stone/
+
+# Private staged texture levels, encoded representations and compiled modules
+/v48-private/
+/staged-dist/

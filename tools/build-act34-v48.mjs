@@ -1,0 +1,37 @@
+// Run from a restored calibration root. No private inputs are fetched.
+import sharp from 'sharp';
+import {build} from 'esbuild';
+import {readFileSync as read, writeFileSync as write, mkdirSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import assert from 'node:assert/strict';
+import {buildStaticDeliveryManifest} from './act34-static-http-v1.mjs';
+const pins=JSON.parse(read('reference/act34-v44-http-manifest-v1.json')).assets;
+const sha=b=>createHash('sha256').update(b).digest('hex');
+const identity=path=>{const b=read(path);return {path,bytes:b.length,sha256:sha(b)}};
+const dir='v48-private';
+mkdirSync(dir,{recursive:true});
+const entries=[],levels=[];
+for(const {path,decodedBytes:bytes,decodedSHA256:sha256} of pins){
+ if(path.includes('act34-roam-v44-'))continue;
+ entries.push({path,bytes,sha256});
+ if(!/^(bank12-stone\/|heritage-v12-assets\/|private-assets\/pudong-(night-panels|waterfront-globes|projected-local-charts.*webp))/.test(path))continue;
+ assert.deepEqual(identity(path),{path,bytes,sha256});
+ const src=sharp(path);
+ const {width,height}=await src.metadata();
+ const preview=dir+'/'+sha256+'.webp';
+ const dataMap=/nor_gl|normal|rough/.test(path);
+ // Preserve RGB channels in linear data maps. Leave the authored depth maps alone.
+ const info=await src.resize({width:256,height:256,fit:'inside',withoutEnlargement:true})
+  .webp(dataMap?{lossless:true,effort:5}:{quality:84,alphaQuality:100}).toFile(preview);
+ const low={...identity(preview),width:info.width,height:info.height};
+ entries.push(low);
+ levels.push({exact:{path,bytes,sha256,width,height},low});
+}
+assert.equal(levels.length,10);
+write(dir+'/levels.json',JSON.stringify(levels,null,2));
+const stem='act34-roam-v48';
+await build({entryPoints:[stem+'.js'],format:'esm',bundle:true,minify:true,outfile:'staged-dist/'+stem+'.js'});
+entries.push(identity(stem+'.html'),identity('staged-dist/'+stem+'.js'));
+const manifest=buildStaticDeliveryManifest({root:'.',encodedRoot:dir+'/encoded',entries});
+write(dir+'/manifest.json',JSON.stringify(manifest,null,2));
+console.log('Full and preview bytes',...['exact','low'].map(k=>levels.reduce((n,x)=>n+x[k].bytes,0)));
