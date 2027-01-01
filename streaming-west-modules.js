@@ -1,0 +1,31 @@
+// Exact selected V36 near-west constructors, no scene mutation merely importing registry.
+export {createHeritage as createHN1Heritage} from './.slice-hn1/heritage-geometry-hn1.js';
+export {createNanjingHotelApproach} from './.slice-hn1/nanjing-hotel-approach.js';
+export {createPeaceHotelHR2B} from './peace-hotel-reflection-hr2b.js';
+export {addNanjingPavingV33} from './nanjing-paving-v33.js';
+export {addNanjingPavingV35} from './nanjing-paving-v35.js';
+export {addNanjingReflectionV35} from './nanjing-reflection-v35.js';
+export {addHeroCanopyV16} from './.slice-v16/heritage-canopy-v16.js';
+export {addHeritageStreet as addV15bStreet} from './.slice-v15b/heritage-street-v15.js';
+export {addBundRailV28} from './bund-rail-v28.js';
+export {customs13} from './.slice-c13/customs13.js';
+export {customsLight} from './.slice-c13/customs13-light.js';
+export {bankWash} from './.slice-bank12/bank12-wash.js';
+export {addHeritageLightV10} from './.slice-components-v11/heritage-light-v10.js';
+export {addHeritageWetStoneV12} from './.slice-components-v12/heritage-wetstone-v12.js';
+export {addHeritageTrafficV9} from './.slice-components-v9/heritage-traffic-v9.js';
+export {createHeritageGround as createV6Ground} from './.slice-components-v6/heritage-ground.js';
+export {createStreetProfile} from './.slice-components-v6/heritage-street.js';
+export {boundedProfile,createJoinedTerrainPlan,cutWestLandFromWater,levelRoadReflectionGeometry} from './joined-terrain.js';
+export {addWestContext} from './act34-west-context.js';
+export {addNanjingApproach} from './nanjing-approach-v1.js';
+export {verifyTextureAssets,createImmutableTexturePool} from './texture-source-sharing.js';
+export {addStaticContextBatches} from './.slice-context-batch/static-context-batches.js';
+export {getStaticLoaders} from './tools/static-loaders.js';
+export {default as road} from './.slice-components/reference/bund-heritage-road.json' with {type:'json'};
+export {default as roadV6} from './.slice-components-v6/reference/bund-heritage-road-v3.json' with {type:'json'};
+export {default as heritageSource} from './.slice-components-v6/reference/bund-heritage-source.json' with {type:'json'};
+
+export {createPeaceHotelV39} from "./peace-hotel-reflection-v39.js";
+export {preparePalaceV37} from "./palace-surface-v39.js";
+export {HDRLoader} from "three/addons/loaders/HDRLoader.js";
