@@ -22,4 +22,4 @@ with sync_playwright() as pt:
 print('DONE',proof['errors'],proof['failed'],proof['external'],flush=True)
 if proof['errors'] or proof['failed'] or proof['external']:raise SystemExit(2)
 if not a.baseline:
- v=proof['audit'];assert not v['fail'] and v['seam']<.015 and v['centerJoin']<.001 and v['maxDelta']<.08 and not v['map']['fail']
+ v=proof['audit'];assert [j['canTransition'] for j in v['joins']]==[True,True,False] and all(j['nativeSupport'] and j['nativeHeightDifference']<.04 for j in v['joins'] if j['canTransition']);assert not v['fail'] and v['seam']<.015 and v['centerJoin']<.001 and v['maxDelta']<.08 and not v['map']['fail']
