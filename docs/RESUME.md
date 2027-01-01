@@ -50,3 +50,8 @@ For the optional architectural tower candidate restore the private
 Checkpoint-Pudong-architectural-heroes-01.json manifest and exact original
 source; see docs/PUDONG-ARCHITECTURAL-REGISTRATION.md. Keep the prior v3
 model available; this diagnostic is not selected.
+
+For the optional source-light and daytime color/atmosphere candidate restore
+Checkpoint-Pudong-source-light-atmosphere-01.json and its dependencies. See
+docs/PUDONG-SOURCE-LIGHT-AND-ATMOSPHERE.md for exact flag combinations and
+reproducible tests. Do not select as default based on conditional photo metrics.

@@ -1,0 +1,78 @@
+{
+  "scope": "LDR sky-only fit source 2+3, source 4 held out, conditional directions. Source3 exposure offset fitted separately; no direct image texture.",
+  "coeff": [
+    [
+      0.048935007702609876,
+      0.037917277534829444,
+      0.03746633929373358
+    ],
+    [
+      0.0006483468693592697,
+      0.0004890313587347405,
+      -0.0027975996950259864
+    ],
+    [
+      0.038038737188931006,
+      0.006905265048468233,
+      -0.011008257527949475
+    ],
+    [
+      0.04956294900692093,
+      0.05232762312483293,
+      0.05025205594489941
+    ],
+    [
+      0.025045965707907288,
+      0.03039301522386678,
+      0.020546523542800118
+    ],
+    [
+      -0.04375556336863381,
+      -0.028622766250274007,
+      -0.03283654936206277
+    ],
+    [
+      0.019638157912095472,
+      0.027425081311448867,
+      0.031700992819955615
+    ]
+  ],
+  "source3ExposureOffset": [
+    -0.038975754162909194,
+    -0.032258873651469885,
+    -0.020439536413794642
+  ],
+  "cloudAmplitude": 0.012295246559504591,
+  "quality": {
+    "2": {
+      "samples": 7235,
+      "baselineLDR_RGB_MAE": 0.1076814286710367,
+      "candidateLDR_RGB_MAE": 0.030774118790128625,
+      "observedElevationDegrees": [
+        10.2,
+        42.4
+      ],
+      "source3ExposureCandidateLDR_RGB_MAE": 0.10627218160293349
+    },
+    "3": {
+      "samples": 6991,
+      "baselineLDR_RGB_MAE": 0.09911731103861243,
+      "candidateLDR_RGB_MAE": 0.03731670345877517,
+      "observedElevationDegrees": [
+        11.1,
+        50.8
+      ],
+      "source3ExposureCandidateLDR_RGB_MAE": 0.03731670345877517
+    },
+    "4": {
+      "samples": 5030,
+      "baselineLDR_RGB_MAE": 0.07166394775156404,
+      "candidateLDR_RGB_MAE": 0.11003190413040678,
+      "observedElevationDegrees": [
+        8.6,
+        63.0
+      ],
+      "source3ExposureCandidateLDR_RGB_MAE": 0.04728523641660077
+    }
+  }
+}

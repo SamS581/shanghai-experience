@@ -65,3 +65,14 @@ photo-pose WebGL captures passed; independent pose results were mixed and
 night glass appears too dim. The new model is optional, not selected. See
 [Pudong architectural registration](PUDONG-ARCHITECTURAL-REGISTRATION.md).
 The private artifact manifest is Checkpoint-Pudong-architectural-heroes-01.json.
+
+### Pudong source-light, atmosphere and day material balance
+Eight geographically gated local night material groups with actual depth and
+source facing tests, 26,818 + 13,730 source pixels from two CC0 photographs;
+directional sky fit and animated wave study; independent geotagged day geometry
+check with mixed anchor/holdout results. Day color fitted to 11 visible
+material groups using a new CC BY photo and actual same-pose WebGL output.
+The broad scene still CG, especially northern geometry and foreground, and
+all modes remain optional pending independent visual validation. See
+[Pudong source-light study](PUDONG-SOURCE-LIGHT-AND-ATMOSPHERE.md). Private
+manifest Checkpoint-Pudong-source-light-atmosphere-01.json.

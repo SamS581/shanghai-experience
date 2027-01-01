@@ -8,13 +8,13 @@ const tint=(name)=>{
  const n=name.toLowerCase();if(n.includes('pearl'))return 1;if(n.includes('shanghai tower'))return 2;if(n.includes('swfc'))return 3;if(n.includes('jin mao')||n.includes('crown silver'))return 4;if(n.includes('aurora')||n.includes('shangri'))return 5;if(n.includes('citi'))return 6;
  if(/(tree|leaves|leaf|trunk|planting|foliage|vegetation|retaining|ground|soil|paving|riverfront concrete|stone edge|bank walk|canopy|terrain)/.test(n))return 0;return 7
 }
-export function nightMaterial(source,citiPanel=null,observedPanels=null,architecturalAxes=false){
+export function nightMaterial(source,citiPanel=null,observedPanels=null,architecturalAxes=false,ifcPanels=null){
  const m=source.clone();const mode=tint(source.name);const panelCode=source.name==="Aurora curved gold glass"?1:source.name==="Mirae curved glass upper trial"?2:source.name==="River hotel bays"?3:source.name==="East corner silver glazing"||source.name==="Aurora shadow return"?4:0;m.name=source.name+' — reference-conditioned night';m.emissiveMap=null;m.emissive.set(1,1,1);m.emissiveIntensity=1;m.color.multiplyScalar(.55);m.roughness=Math.max(.35,m.roughness);m.userData.nightStyle=mode;m.userData.neonPhase={value:1};
  m.onBeforeCompile=shader=>{
-  shader.uniforms.neonStyle={value:mode};shader.uniforms.neonAxisST={value:new T.Vector2(...(architecturalAxes?[-1428.516,-913.2358]:[-1436.7074,-906.4488]))};shader.uniforms.neonAxisSW={value:new T.Vector2(...(architecturalAxes?[-1596.9804,-799.6575]:[-1634.5126,-794.0792]))};shader.uniforms.neonAxisJM={value:new T.Vector2(...(architecturalAxes?[-1441.4130,-724.7647]:[-1507.9361,-722.2869]))};shader.uniforms.neonAxisPearl={value:new T.Vector2(...(architecturalAxes?[-856.6357,-208.8238]:[-870.9382,-200.8951]))};shader.uniforms.neonPhase=m.userData.neonPhase;shader.uniforms.neonPanels={value:observedPanels};shader.uniforms.neonUsePanels={value:observedPanels?1.:0.};shader.uniforms.neonPanelCode={value:panelCode};shader.uniforms.neonCitiPanel={value:citiPanel};shader.uniforms.neonUsePanel={value:citiPanel?1.:0.};for(const [k,v] of Object.entries(nightPalette))shader.uniforms['neon_'+k]={value:lin(v)}
+  shader.uniforms.ifcPanels={value:ifcPanels};shader.uniforms.ifcEnabled={value:ifcPanels?1:0};shader.uniforms.ifcMaterial={value:source.name.startsWith("IFC photographic upper glass trial")?1:0};shader.uniforms.neonStyle={value:mode};shader.uniforms.neonAxisST={value:new T.Vector2(...(architecturalAxes?[-1428.516,-913.2358]:[-1436.7074,-906.4488]))};shader.uniforms.neonAxisSW={value:new T.Vector2(...(architecturalAxes?[-1596.9804,-799.6575]:[-1634.5126,-794.0792]))};shader.uniforms.neonAxisJM={value:new T.Vector2(...(architecturalAxes?[-1441.4130,-724.7647]:[-1507.9361,-722.2869]))};shader.uniforms.neonAxisPearl={value:new T.Vector2(...(architecturalAxes?[-856.6357,-208.8238]:[-870.9382,-200.8951]))};shader.uniforms.neonPhase=m.userData.neonPhase;shader.uniforms.neonPanels={value:observedPanels};shader.uniforms.neonUsePanels={value:observedPanels?1.:0.};shader.uniforms.neonPanelCode={value:panelCode};shader.uniforms.neonCitiPanel={value:citiPanel};shader.uniforms.neonUsePanel={value:citiPanel?1.:0.};for(const [k,v] of Object.entries(nightPalette))shader.uniforms['neon_'+k]={value:lin(v)}
   shader.vertexShader=shader.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vNeonPos;varying vec3 vNeonNormal;').replace('#include <project_vertex>','#include <project_vertex>\nvNeonPos=(modelMatrix*vec4(transformed,1.)).xyz;vNeonNormal=normalize(mat3(modelMatrix)*normal);')
   shader.fragmentShader=shader.fragmentShader.replace('#include <common>',`#include <common>
-    varying vec3 vNeonPos;varying vec3 vNeonNormal;uniform float neonStyle,neonPhase;uniform vec2 neonAxisST,neonAxisSW,neonAxisJM,neonAxisPearl;uniform sampler2D neonPanels;uniform float neonUsePanels,neonPanelCode;uniform sampler2D neonCitiPanel;uniform float neonUsePanel;uniform vec3 neon_pearlRed,neon_pearlBright,neon_sphere,neon_swfcBlue,neon_shanghaiBlue,neon_gold,neon_warmBright,neon_sky,neon_water;
+    varying vec3 vNeonPos;varying vec3 vNeonNormal;uniform float neonStyle,neonPhase;uniform vec2 neonAxisST,neonAxisSW,neonAxisJM,neonAxisPearl;uniform sampler2D ifcPanels;uniform float ifcEnabled,ifcMaterial;uniform sampler2D neonPanels;uniform float neonUsePanels,neonPanelCode;uniform sampler2D neonCitiPanel;uniform float neonUsePanel;uniform vec3 neon_pearlRed,neon_pearlBright,neon_sphere,neon_swfcBlue,neon_shanghaiBlue,neon_gold,neon_warmBright,neon_sky,neon_water;
     float nhash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
     vec3 atlasPanel(float index,float u,float v){return texture2D(neonPanels,vec2((index+(8.+clamp(u,0.,1.)*496.)/512.)/6.,(8.+clamp(v,0.,1.)*1008.)/1024.)).rgb;}
     float pulse(float v,float a,float b){float w=max(.025, min(.22,fwidth(v)*.65));return smoothstep(a-w,a+w,v)*(1.-smoothstep(b-w,b+w,v));}`)
@@ -100,7 +100,22 @@ export function nightMaterial(source,citiPanel=null,observedPanels=null,architec
           emit=mix(emit,atlasPanel(panel,pu,pv)*1.25,fade);
        }
      }
+     // Limited observed upper IFC face charts, source (2), only on native IFC glazing.
+     // Approximate curved shell unwrap of west-facing side; no texture on roof or rear.
+     if(ifcEnabled>.5 && ifcMaterial>.5 && facade>.1){
+       vec2 en=vec2(12.550708-w.x,-452.59435-w.z);
+       float n=step(1045.,en.x);
+       float u=mix((en.y-100.)/49.,(en.y-42.)/51.,n);
+       float v=mix((h-148.)/92.,(h-151.)/99.,n);
+       float west=1.-smoothstep(mix(1019.,1113.,n),mix(1031.,1128.,n),en.x);
+       float gate=pulse(u,0.,1.)*pulse(v,0.,1.)*west*facade;
+       if(gate>0.){
+         vec2 uv=vec2(((1.-n)+(8.+clamp(u,0.,1.)*496.)/512.)/2.,(8.+clamp(v,0.,1.)*1008.)/1024.);
+         vec3 observed=texture2D(ifcPanels,uv).rgb;
+         emit=mix(emit,observed*1.05,gate);
+       }
+     }
      totalEmissiveRadiance=emit*neonPhase;`)
  }
- m.customProgramCacheKey=()=> 'pudong-night-grammar-v3-'+mode+'-'+panelCode+'-'+(citiPanel?1:0)+'-'+(observedPanels?1:0)+'-'+(architecturalAxes?1:0);return m
+ m.customProgramCacheKey=()=> 'pudong-night-grammar-v3-'+mode+'-'+panelCode+'-'+(citiPanel?1:0)+'-'+(observedPanels?1:0)+'-'+(architecturalAxes?1:0)+'-'+(ifcPanels?1:0)+'-'+(source.name.startsWith('IFC photographic upper glass trial')?1:0);return m
 }

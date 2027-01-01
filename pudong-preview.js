@@ -12,16 +12,19 @@ import {architecturalGlazing} from './pudong-architectural-glazing.js'
 import {addBankPlanting} from './pudong-bank-planting.js'
 import {addRiverHeroes} from './pudong-river-heroes.js'
 import {nightMaterial,nightPalette} from './pudong-night-materials.js'
+import {loadLocalPhotoLight,attachLocalPhotoLight} from './pudong-local-photo-light.js'
+import {applyObservedSky,applyDirectionalWater} from './pudong-atmospheric-study.js'
+import {applyDayColorBalance} from './pudong-day-color-balance.js'
 const params=new URLSearchParams(location.search);const contextVariant=params.has('context')||window.PUDONG_CONTEXT_TRIAL===true;
 const r=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});r.setSize(innerWidth,innerHeight);r.setPixelRatio(1);r.toneMapping=T.ACESFilmicToneMapping;r.toneMappingExposure=1.05;document.body.appendChild(r.domElement)
 const scene=new T.Scene(),camera=new T.PerspectiveCamera(42,innerWidth/innerHeight,.08,18000)
-const atmosphereTrial=params.has('atmosphere')||window.PUDONG_ATMOSPHERE===true;
+const atmosphereTrial=params.has('atmosphere')||window.PUDONG_ATMOSPHERE===true;const skyStudy=params.has('skyfit'),waterStudy=params.has('waterstudy'),dayBalance=params.has('daybalance');
 let composer=null,bloom=null;if(atmosphereTrial){composer=new EffectComposer(r);composer.addPass(new RenderPass(scene,camera));bloom=new UnrealBloomPass(new T.Vector2(innerWidth,innerHeight),.32,.68,.52);composer.addPass(bloom);composer.addPass(new OutputPass());}
 // Directional gradients sampled from the owner's previously rendered CP1424 sky.
 // This is an appearance match to that study, not measured sky radiance.
 const sky=new T.Mesh(new T.SphereGeometry(9000,48,24),new T.ShaderMaterial({side:T.BackSide,depthWrite:false,toneMapped:false,uniforms:{low:{value:new T.Color()},mid:{value:new T.Color()},zenith:{value:new T.Color()},right:{value:new T.Color()},day:{value:1}},vertexShader:`varying vec3 v;void main(){v=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,fragmentShader:`varying vec3 v;uniform vec3 low,mid,zenith,right;uniform float day;void main(){vec3 d=normalize(v);float e=clamp(asin(max(0.,d.y))/.55,0.,1.);vec3 c=mix(low,mid,smoothstep(0.,.42,e));c=mix(c,zenith,smoothstep(.35,1.,e));float az=atan(-d.x,d.z);float k=smoothstep(.55,2.1,az);c=mix(c,right,k*day*.75);gl_FragColor=vec4(c,1.);
 #include <colorspace_fragment>
-}` }));scene.add(sky)
+}` }));scene.add(sky);if(skyStudy)applyObservedSky(sky);
 const sun=new T.DirectionalLight(0xffe6cf,1.8);scene.add(sun)
 const hemi=new T.HemisphereLight(0xc8dfff,0x64605a,2.1);scene.add(hemi)
 scene.fog=new T.FogExp2(0x9eb7c9,.00025)
@@ -38,6 +41,7 @@ reflectionSample+=.15*(texture2D(mirrorSampler,refUV+vec2(.0016,0.)).rgb+texture
 reflectionSample=mix(reflectionSample,waterColor,.23);`);
 water.material.uniforms.size.value=contextVariant?6.0:2.3;if(atmosphereTrial)water.material.fragmentShader=water.material.fragmentShader.replace('waterColor,.23','waterColor,.09');
 if(contextVariant){water.material.fragmentShader=water.material.fragmentShader.replace('8907.0','631.0').replace('9803.0','711.0');water.material.uniforms.distortionScale.value=1.15;}
+if(waterStudy)applyDirectionalWater(water);
 const architectureTrial=params.has('architecture')||window.PUDONG_ARCHITECTURAL_VARIANT===true;const heroPhase={value:0};
 const asset=architectureTrial?'pudong-architectural-heroes-meshopt.glb':params.has('meshopt')?'pudong-CP1424-web-meshopt.glb':'pudong-CP1424-web-candidate.glb';
 const g=await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(window.PUDONG_PRIVATE_GLB_URL||'./private-assets/'+asset);const group=g.scene;group.rotation.y=Math.PI;group.position.set(b.frame.anchorEN[0],1.97,b.frame.anchorEN[1]-320);scene.add(group)
@@ -59,17 +63,19 @@ function contextMaterial(m){
   };m.customProgramCacheKey=()=> 'inferred-context-grid-v1';m.needsUpdate=true;
 }
 let citiPanel=null;if(params.has('citiface')||window.PUDONG_CITI_ATLAS_URL){citiPanel=await new T.TextureLoader().loadAsync(window.PUDONG_CITI_ATLAS_URL||'./private-assets/citi-night-panel.jpg');citiPanel.colorSpace=T.SRGBColorSpace;citiPanel.anisotropy=4;}
+let ifcPanels=null;if(params.has("ifcpanels")){ifcPanels=await new T.TextureLoader().loadAsync("./private-assets/ifc-night-panels-trial.jpg");ifcPanels.colorSpace=T.SRGBColorSpace;ifcPanels.anisotropy=4;}
 let observedPanels=null;if(params.has("nightpanels")||window.PUDONG_NIGHT_PANELS_URL){observedPanels=await new T.TextureLoader().loadAsync(window.PUDONG_NIGHT_PANELS_URL||"./private-assets/pudong-night-panels.jpg");observedPanels.colorSpace=T.SRGBColorSpace;observedPanels.anisotropy=4;}
 const plantingTrial=params.has('planting')||window.PUDONG_BANK_PLANTING_URL;let planting=null;if(plantingTrial){const components=await (await fetch(window.PUDONG_BANK_PLANTING_URL||'./private-assets/bank-tree-components.json')).json();planting=addBankPlanting(scene,components);}
-let mats=[],materialPairs=[],heroMeshes=[];group.traverse(o=>{if(o.isMesh){let m=o.material;if(architectureTrial&&m.name==='Shanghai Tower parametric curtain wall'){o.material=architecturalGlazing(m,heroPhase);heroMeshes.push(o);return;}if(planting&&m.name.startsWith('Dusk planting'))o.visible=false;if(contextVariant&&m.name==='Distant unobserved bays')contextMaterial(m);if(m.userData.observedTint){m.color.fromArray(m.userData.observedTint);m.emissive.fromArray(m.userData.observedTint);m.emissiveIntensity=.25}mats.push(m);materialPairs.push([o,m,nightMaterial(m,citiPanel,observedPanels,architectureTrial)])}})
+const localPhoto=params.has("projectedcharts")?await loadLocalPhotoLight("./private-assets/",params.has("multicharts")):null;
+let mats=[],materialPairs=[],heroMeshes=[];group.traverse(o=>{if(o.isMesh){let m=o.material;if(architectureTrial&&m.name==='Shanghai Tower parametric curtain wall'){o.material=attachLocalPhotoLight(architecturalGlazing(m,heroPhase,!!ifcPanels),m.name,localPhoto,heroPhase);if(dayBalance)applyDayColorBalance(o.material,m.name,heroPhase);heroMeshes.push(o);return;}if(planting&&m.name.startsWith('Dusk planting'))o.visible=false;if(contextVariant&&m.name==='Distant unobserved bays')contextMaterial(m);if(m.userData.observedTint){m.color.fromArray(m.userData.observedTint);m.emissive.fromArray(m.userData.observedTint);m.emissiveIntensity=.25}mats.push(m);const night=nightMaterial(m,citiPanel,observedPanels,architectureTrial,ifcPanels);if(dayBalance)applyDayColorBalance(m,m.name,heroPhase);materialPairs.push([o,m,attachLocalPhotoLight(night,m.name,localPhoto,night.userData.neonPhase)])}})
 const riverHeroes=(params.has('riverheroes')||window.PUDONG_RIVER_HEROES===true)?addRiverHeroes(scene):null;
 const rows=b.shoreline.filter(q=>q[0]>-620&&q[0]<650);const lamps=new T.InstancedMesh(new T.SphereGeometry(.22,8,6),new T.MeshBasicMaterial({color:new T.Color().setRGB(2.6,2.0,1.3)}),rows.length*3);let ni=0;const node=new T.Object3D();for(let i=0;i<rows.length-1;i++){const a=rows[i],c=rows[i+1];for(let j=0;j<3;j++){const f=j/3;node.position.set(...toWorld(a[2]+2+(c[2]-a[2])*f,a[0]+(c[0]-a[0])*f,-.5));node.updateMatrix();lamps.setMatrixAt(ni++,node.matrix)}}lamps.count=ni;lamps.visible=false;scene.add(lamps);
 const modes={day:{angle:16,azimuth:260,color:0x9eb7c9,density:.00024,light:3,hemi:3,exp:1.1},dusk:{angle:-3,azimuth:265,color:0x687d9f,density:.00029,light:.45,hemi:1.15,exp:1.08},night:{angle:-12,azimuth:265,color:0x493f3b,density:.00020,light:.12,hemi:.46,exp:1.10}}
 let lastMode=null
-function setMode(mode){if(lastMode===mode)return;lastMode=mode;heroPhase.value=mode==='night'?1:mode==='dusk'?.48:0;riverHeroes?.setMode(mode);planting?.setMode(mode);for(const [o,source,night] of materialPairs){const stylizedDusk=mode==='dusk'&&atmosphereTrial&&!!observedPanels;o.material=(mode==='night'||stylizedDusk)?night:source;night.userData.neonPhase.value=stylizedDusk?(night.userData.nightStyle===1?.36:.52):1;night.color.copy(source.color).multiplyScalar(stylizedDusk?.84:.55);}lamps.visible=mode==='night'||(mode==='dusk'&&atmosphereTrial);const m=modes[mode],az=m.azimuth*Math.PI/180,el=m.angle*Math.PI/180;const d=new T.Vector3(-Math.sin(az)*Math.cos(el),Math.sin(el),Math.cos(az)*Math.cos(el));const u=sky.material.uniforms; if(mode==='day'){u.low.value.setRGB(160/255,180/255,195/255,T.SRGBColorSpace);u.mid.value.setRGB(129/255,152/255,173/255,T.SRGBColorSpace);u.zenith.value.setRGB(92/255,121/255,150/255,T.SRGBColorSpace);u.right.value.setRGB(195/255,207/255,217/255,T.SRGBColorSpace);u.day.value=1;}else if(mode==='night'){u.low.value.setRGB(105/255,94/255,91/255,T.SRGBColorSpace);u.mid.value.setRGB(83/255,71/255,57/255,T.SRGBColorSpace);u.zenith.value.setRGB(48/255,48/255,47/255,T.SRGBColorSpace);u.right.value.copy(u.mid.value);u.day.value=0;}else{u.low.value.setRGB(...(atmosphereTrial?[.34,.40,.47]:[208/255,203/255,213/255]),T.SRGBColorSpace);u.mid.value.setRGB(...(atmosphereTrial?[.38,.43,.48]:[224/255,210/255,217/255]),T.SRGBColorSpace);u.zenith.value.setRGB(...(atmosphereTrial?[.36,.43,.49]:[193/255,205/255,231/255]),T.SRGBColorSpace);u.right.value.copy(u.mid.value);u.day.value=0;}sun.position.copy(d).multiplyScalar(700);sun.intensity=contextVariant?m.light*.76:m.light;hemi.intensity=contextVariant?m.hemi*.78:m.hemi;r.toneMappingExposure=m.exp;scene.fog.color.setHex(mode==='dusk'&&atmosphereTrial?0x40516e:m.color);scene.fog.density=mode==='dusk'&&atmosphereTrial?.00022:m.density;water.material.uniforms.sunDirection.value.copy(d);water.material.uniforms.waterColor.value.setHex(mode==='day'?0x586365:mode==='night'?0x282522:0x465269);water.material.uniforms.sunColor.value.setHex(mode==='day'?0xfff0d7:mode==='night'?0x252326:0x856d69);if(atmosphereTrial){water.material.uniforms.size.value=mode==='night'?7.:5.5;water.material.uniforms.distortionScale.value=mode==='night'?.9:1.04;if(mode==='night')water.material.uniforms.waterColor.value.setHex(0x55514c);if(bloom){bloom.strength=mode==='night'?.27:mode==='dusk'?.14:.04;}}scene.environment=null;scene.environmentIntensity=0}
+function setMode(mode){if(lastMode===mode)return;lastMode=mode;heroPhase.value=mode==='night'?1:mode==='dusk'?.48:0;riverHeroes?.setMode(mode);planting?.setMode(mode);for(const [o,source,night] of materialPairs){const stylizedDusk=mode==='dusk'&&atmosphereTrial&&!!observedPanels;o.material=(mode==='night'||stylizedDusk)?night:source;night.userData.neonPhase.value=stylizedDusk?(night.userData.nightStyle===1?.36:.52):1;night.color.copy(source.color).multiplyScalar(stylizedDusk?.84:.55);}lamps.visible=mode==='night'||(mode==='dusk'&&atmosphereTrial);const m=modes[mode],az=m.azimuth*Math.PI/180,el=m.angle*Math.PI/180;const d=new T.Vector3(-Math.sin(az)*Math.cos(el),Math.sin(el),Math.cos(az)*Math.cos(el));const u=sky.material.uniforms; if(mode==='day'){u.low.value.setRGB(160/255,180/255,195/255,T.SRGBColorSpace);u.mid.value.setRGB(129/255,152/255,173/255,T.SRGBColorSpace);u.zenith.value.setRGB(92/255,121/255,150/255,T.SRGBColorSpace);u.right.value.setRGB(195/255,207/255,217/255,T.SRGBColorSpace);u.day.value=1;}else if(mode==='night'){u.low.value.setRGB(105/255,94/255,91/255,T.SRGBColorSpace);u.mid.value.setRGB(83/255,71/255,57/255,T.SRGBColorSpace);u.zenith.value.setRGB(48/255,48/255,47/255,T.SRGBColorSpace);u.right.value.copy(u.mid.value);u.day.value=0;}else{u.low.value.setRGB(...(atmosphereTrial?[.34,.40,.47]:[208/255,203/255,213/255]),T.SRGBColorSpace);u.mid.value.setRGB(...(atmosphereTrial?[.38,.43,.48]:[224/255,210/255,217/255]),T.SRGBColorSpace);u.zenith.value.setRGB(...(atmosphereTrial?[.36,.43,.49]:[193/255,205/255,231/255]),T.SRGBColorSpace);u.right.value.copy(u.mid.value);u.day.value=0;}sun.position.copy(d).multiplyScalar(700);sun.intensity=contextVariant?m.light*.76:m.light;hemi.intensity=contextVariant?m.hemi*.78:m.hemi;r.toneMappingExposure=m.exp;scene.fog.color.setHex(mode==='dusk'&&atmosphereTrial?0x40516e:m.color);scene.fog.density=mode==='dusk'&&atmosphereTrial?.00022:m.density;water.material.uniforms.sunDirection.value.copy(d);water.material.uniforms.waterColor.value.setHex(mode==='day'?0x586365:mode==='night'?0x282522:0x465269);water.material.uniforms.sunColor.value.setHex(mode==='day'?0xfff0d7:mode==='night'?0x252326:0x856d69);if(atmosphereTrial){water.material.uniforms.size.value=mode==='night'?7.:5.5;water.material.uniforms.distortionScale.value=mode==='night'?.9:1.04;if(mode==='night')water.material.uniforms.waterColor.value.setHex(0x55514c);if(bloom){bloom.strength=mode==='night'?.27:mode==='dusk'?.14:.04;}}if(skyStudy)sky.material.uniforms.skyStudy.value=mode==='night'?1.:0.;if(waterStudy){water.material.uniforms.riverOvercast.value=(dayBalance&&mode==='day')?1.:0.;if(mode==='night'){water.material.uniforms.distortionScale.value=1.05;water.material.uniforms.waterColor.value.setHex(0x4e5053);}else if(dayBalance&&mode==='day'){water.material.uniforms.waterColor.value.setHex(0x7e8682);water.material.uniforms.sunColor.value.setHex(0xd0d5d9);}}scene.environment=null;scene.environmentIntensity=0}
 const stations={reveal:[...b.stations.reveal,1.65,95,9],south:[...b.stations.south_walk,1.65,89,9],ferry:[...b.stations.ferry_midpoint,3.8,43,9],arrival:[...b.stations.dongchang_terminal,3.5,26,12],native:[52.4,208,1.6462579679,79.131,5.664],citi:[470.0,305.6,3.8,85,13]}
-function drawPose(x,z,h,bearing,elevation,mode='day',fov=42){setMode(mode);camera.position.set(...toWorld(x,z,h));camera.fov=fov;camera.updateProjectionMatrix();const az=bearing*Math.PI/180,el=elevation*Math.PI/180;camera.lookAt(camera.position.clone().add(new T.Vector3(-Math.sin(az)*Math.cos(el),Math.sin(el),Math.cos(az)*Math.cos(el))));water.material.uniforms.time.value=4.2;if(composer){r.info.autoReset=false;r.info.reset();composer.render();}else r.render(scene,camera);return {triangles:r.info.render.triangles,calls:r.info.render.calls,camera:camera.position.toArray()}}
-function draw(name='reveal',mode='day',look=null){const [x,z,h,bearing,elevation]=stations[name];return drawPose(x,z,h,...(look||[bearing,elevation]),mode,name==='native'?2*Math.atan(Math.tan(1.2110893726/2)/camera.aspect)*180/Math.PI:42);}
+function drawPose(x,z,h,bearing,elevation,mode='day',fov=42,waterTime=4.2){setMode(mode);camera.position.set(...toWorld(x,z,h));camera.fov=fov;camera.updateProjectionMatrix();const az=bearing*Math.PI/180,el=elevation*Math.PI/180;camera.lookAt(camera.position.clone().add(new T.Vector3(-Math.sin(az)*Math.cos(el),Math.sin(el),Math.cos(az)*Math.cos(el))));water.material.uniforms.time.value=waterTime;if(composer){r.info.autoReset=false;r.info.reset();composer.render();}else r.render(scene,camera);return {triangles:r.info.render.triangles,calls:r.info.render.calls,camera:camera.position.toArray()}}
+function draw(name='reveal',mode='day',look=null,waterTime=4.2){const [x,z,h,bearing,elevation]=stations[name];return drawPose(x,z,h,...(look||[bearing,elevation]),mode,name==='native'?2*Math.atan(Math.tan(1.2110893726/2)/camera.aspect)*180/Math.PI:42,waterTime);}
 function drawPhysicalCamera(config,mode='night'){
   setMode(mode);
   const c=config.cameraSourceENY, R=config.rotationWorldToCamera;
@@ -82,6 +88,43 @@ function drawPhysicalCamera(config,mode='night'){
   if(composer){r.info.autoReset=false;r.info.reset();composer.render();}else r.render(scene,camera);
   return {triangles:r.info.render.triangles,camera:camera.position.toArray(),quaternion:camera.quaternion.toArray(),fov:camera.fov};
 }
-window.pudongReview={draw,drawPose,drawPhysicalCamera,stations,water,composer,heroMeshes,renderer:r,scene,camera,model:group,atPixel(x,y){const ray=new T.Raycaster();ray.setFromCamera(new T.Vector2(x/innerWidth*2-1,1-y/innerHeight*2),camera);const hit=ray.intersectObject(group,true)[0];if(!hit)return null;return {object:hit.object.name,material:hit.object.material.name,uv:hit.uv?.toArray(),position:hit.point.toArray(),face:hit.faceIndex,color:hit.object.material.color.toArray(),map:!!hit.object.material.map,normal:hit.normal?.toArray()}}};draw();
+// Engineering diagnostic only: depth-test exact native geometry by observed material group.
+const photoGroups=[
+ ['Limestone','IFC photographic upper glass trial.002','Blue metal','Dome ribs'],
+ ['BOC upper glazing','BOC steel','BOC silver'],
+ ['BOCOM steel glass','BOCOM silver ribs'],
+ ['Northern bank observed surfaces','Slate roof glass','Tower steel'],
+ ['IFC photographic upper glass trial'],
+ ['Shanghai Tower parametric curtain wall','Shanghai Tower 144-panel architectural glazing'],
+ ['SWFC blue silver glass','SWFC recessed mullions'],
+ ['Jin Mao stainless steel','Crown silver'],
+ ['Aurora curved gold glass','Aurora shadow return'],
+ ['East corner silver glazing','Dark bronze cladding'],
+ ['Mirae curved glass upper trial'],
+ ['River hotel bays']
+];
+function photoCoverage(config,extra=false){
+ drawPhysicalCamera(config,'day');
+ const scratch=new T.Scene();scratch.background=new T.Color(0);
+ const proxy=group.clone(true);scratch.add(proxy);
+ const groups=extra?photoGroups:photoGroups.slice(0,8);const ids=Array.from({length:groups.length+1},(_,i)=>new T.MeshBasicMaterial({color:new T.Color().setRGB(i/255,0,0),side:T.DoubleSide,toneMapped:false}));
+ proxy.traverse(o=>{if(o.isMesh){const k=groups.findIndex(ls=>ls.includes(o.material.name));o.material=ids[k+1];}});
+ const oldTone=r.toneMapping,oldColor=r.outputColorSpace;
+ r.toneMapping=T.NoToneMapping;r.outputColorSpace=T.LinearSRGBColorSpace;r.render(scratch,camera);
+ r.toneMapping=oldTone;r.outputColorSpace=oldColor;
+}
+function photoDepth(config){
+ drawPhysicalCamera(config,'day');
+ const scratch=new T.Scene();scratch.background=new T.Color(0);
+ const proxy=group.clone(true);scratch.add(proxy);
+ const depth=new T.ShaderMaterial({side:T.DoubleSide,toneMapped:false,
+ vertexShader:`varying float vDepth;void main(){vec4 mv=modelViewMatrix*vec4(position,1.);vDepth=-mv.z;gl_Position=projectionMatrix*mv;}`,
+ fragmentShader:`varying float vDepth;void main(){float v=floor(clamp(vDepth,0.,4095.)*16.+.5);gl_FragColor=vec4(floor(v/256.)/255.,mod(v,256.)/255.,1.,1.);}`});
+ proxy.traverse(o=>{if(o.isMesh)o.material=depth;});
+ const oldTone=r.toneMapping,oldColor=r.outputColorSpace;
+ r.toneMapping=T.NoToneMapping;r.outputColorSpace=T.LinearSRGBColorSpace;r.render(scratch,camera);
+ r.toneMapping=oldTone;r.outputColorSpace=oldColor;
+}
+window.pudongReview={photoCoverage,photoDepth,draw,drawPose,drawPhysicalCamera,stations,water,composer,heroMeshes,renderer:r,scene,camera,model:group,atPixel(x,y){const ray=new T.Raycaster();ray.setFromCamera(new T.Vector2(x/innerWidth*2-1,1-y/innerHeight*2),camera);const hit=ray.intersectObject(group,true)[0];if(!hit)return null;return {object:hit.object.name,material:hit.object.material.name,uv:hit.uv?.toArray(),position:hit.point.toArray(),face:hit.faceIndex,color:hit.object.material.color.toArray(),map:!!hit.object.material.map,normal:hit.normal?.toArray()}}};draw();
 const text=document.querySelector('#hint');text.textContent='Private geographic skyline candidate · diagnostic only';
 addEventListener('keydown',e=>{const code={'1':'reveal','2':'south','3':'ferry','4':'arrival'}[e.key];if(code)draw(code,lastMode);if(e.key==='n')draw('reveal',lastMode==='day'?'dusk':lastMode==='dusk'?'night':'day')});
