@@ -1,0 +1,38 @@
+{
+  "hr2-granite-color.ktx2": {
+    "bytes": 65925,
+    "sha256": "e6b14612c976de6fcf725f2788d9e11e0e3da72f32bbca25932d7b9be204d6eb",
+    "size": [
+      512,
+      512
+    ],
+    "mips": 10,
+    "colorModel": 163,
+    "transferFunction": 2,
+    "supercompression": 1
+  },
+  "hr2-granite-normal.ktx2": {
+    "bytes": 64407,
+    "sha256": "635a64a3f6a23c83a3c524c3ffff87a07d0826c5c820680bd7a5e97a04d72056",
+    "size": [
+      512,
+      512
+    ],
+    "mips": 10,
+    "colorModel": 166,
+    "transferFunction": 1,
+    "supercompression": 2
+  },
+  "hr2-granite-roughness.ktx2": {
+    "bytes": 224514,
+    "sha256": "df318b530f2dbd2d0fcda7fd10b29654af62d66008dc8250b27077ddd2b74072",
+    "size": [
+      512,
+      512
+    ],
+    "mips": 10,
+    "colorModel": 166,
+    "transferFunction": 1,
+    "supercompression": 2
+  }
+}

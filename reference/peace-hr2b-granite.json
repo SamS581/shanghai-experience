@@ -1,0 +1,27 @@
+{
+  "source": "https://polyhaven.com/a/granite_tile_04",
+  "license": "CC0 source; seam-free microtexture transform; target facade albedo authored, not survey",
+  "sourceSha256": {
+    "granite_tile_04_color.webp": "07fc46dafb5258dacf5c1d69feb0ebed32ab2190a03ae19c632c139dac0f3f98",
+    "granite_tile_04_normal.webp": "72ad536324e3cbfad722463d56dab696beb033faa73cd9254f6deff896be3395",
+    "granite_tile_04_roughness.webp": "bc4c8817218b04bc8aa001ef02e73adf4e748b86da12ebfbafbcb352e96e6a0d"
+  },
+  "outputSha256": {
+    "hr2-granite-color.png": "5a952f4eabfa743f11bcfec1a1a9216cd8179334f1695b5ec7988a19a1fea827",
+    "hr2-granite-normal.png": "0213c463446a5b7af333d5c32d2f55a9a195a8a65c16175de5dee057fa8d9b07",
+    "hr2-granite-roughness.png": "74818a8a27a992108d9c244e5125b9d768aca4c1b52fec70adb49394c50f0fc2"
+  },
+  "dimension": [
+    512,
+    512
+  ],
+  "targetLinearRGB": [
+    0.407,
+    0.355,
+    0.282
+  ],
+  "physicalRepeatM": [
+    1.6,
+    1.6
+  ]
+}
