@@ -1,0 +1,21 @@
+{
+  "base": "e363cafd4c0211e13e7941f092c96415c9a02daf",
+  "components": "reference/act34-v14-pins.json",
+  "modernFerry": {
+    "commit": "4d26044a337dc9d53359a925605b12dc6dc4e60e",
+    "recoveryCommit": "a10b8b1b7cde39d5d6abe2ad0772d5fecc75a880",
+    "blobs": {
+      "ferry-contemporary-f04.js": "e59fb61367c257767092c7f0bae6c0d63cfae8c4",
+      "ferry-f04-domain.js": "4658456087873b2ec55629b4518f77b2246c8c9e",
+      "ferry-f04-wake.js": "eef2c34c480249dba47acacbb09d5b47c205a278",
+      "ferry-side-berth-f05-domain.js": "2226b1cc844e3e0efceeb7cf4ccec828889d1028",
+      "ferry-side-berth-f05.js": "5c3af33c6bd2564539dc0680d589ba5775dc7b8a"
+    },
+    "privateManifest": "Checkpoint-F05-contemporary-side-berth.json",
+    "scope": "Source-informed contemporary lower side boarding and authored nominal tide; no surveyed accessibility or timetable guarantee"
+  },
+  "sky": {
+    "private-assets/sky-hdri-v1/bluehour-pure-sky.webp": "10691a0fa47f0059322d56dcafc20caf1e47cbbca2935c44dfa836471fa8afac",
+    "private-assets/sky-hdri-v1/overcast-candidate/bluehour-pure-sky.webp": "4bcff0d06b64878de1a21a7f6609a31434550a0610a6ca54755a37eb655721c8"
+  }
+}

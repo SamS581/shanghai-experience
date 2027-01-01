@@ -196,3 +196,13 @@ reserved 2026 photos plus the training source. Actual 18 paired views
 and unchanged dusk pass. Both candidate flags remain separate until
 integrated full scene visual acceptance; source documents explain
 estimated radiance and remaining repetitive ripples.
+
+### Optional joined contemporary side-berth V15
+Independently verified F04/F05 geometry integrated into F03B connector;
+actual source guided traversal enters the lower side opening, refuses
+departure from unsafe transfer zone, walks real staircase to upper deck,
+crosses 82s with free gaze, descends and exits other side. Zero blocked
+movements and network errors. Full-range native floor audit corrected
+to use actual modern route lengths; extracted candidate replay underway.
+Quality still distinctly CG; F06 cabin/surface refinement and source
+southern context/people/east frontage candidates underway independently.

@@ -1,0 +1,514 @@
+// Pinned, independent diagnostic integration of the three workstreams.
+// No route teleport/continuous locomotion claim. Actual same coordinate frame,
+// source-derived east-bank details and west-frontage geometry, moving F01 ferry.
+import * as T from 'three'
+import {RoundedBoxGeometry} from 'three/examples/jsm/geometries/RoundedBoxGeometry.js'
+import {mergeGeometries} from 'three/examples/jsm/utils/BufferGeometryUtils.js'
+import {toWorld,fromWorld,bundFrame} from './bund-frame.js'
+import {createHeritage as createBaselineHeritage,worldEN} from './.slice-components/heritage-geometry.js'
+import {createHeritage as createV6Heritage,worldEN as v6WorldEN} from './.slice-components-v6/heritage-geometry.js'
+import {createHeritage as createV7Heritage} from './.slice-components-v7/heritage-geometry.js'
+import {createHeritage as createV9Heritage} from './.slice-components-v9/heritage-geometry.js'
+import {createHeritage as createV10Heritage} from './.slice-components-v10/heritage-geometry.js'
+import {addHeritageLightV10} from './.slice-components-v10/heritage-light-v10.js'
+import {addHeritageStreet as addV9HeritageStreet} from './.slice-components-v9/heritage-street.js'
+import {addHeritageTrafficV9} from './.slice-components-v9/heritage-traffic-v9.js'
+import {createHeritageGround as createBaselineGround} from './.slice-components/heritage-ground.js'
+import {createHeritageGround as createV6Ground} from './.slice-components-v6/heritage-ground.js'
+import {createStreetProfile,addHeritageStreet} from './.slice-components-v6/heritage-street.js'
+import {addCapturedPlazaFeature} from './.slice-components-v6/heritage-plaza.js'
+import {boundedProfile,createJoinedTerrainPlan,cutWestLandFromWater,levelRoadReflectionGeometry} from './joined-terrain.js'
+import {addWestContext} from './act34-west-context.js'
+import {createRoamController,headingVector,EYE_HEIGHT_M} from './unified-roam.js'
+import {buildCrossing,crossing} from './.slice-components/ferry.js'
+import {buildContemporaryF04} from './.slice-components-f05/ferry-contemporary-f04.js'
+import {createF04Wake} from './.slice-components-f05/ferry-f04-wake.js'
+import {navFloor} from './.slice-components-f05/ferry-f04-domain.js'
+import {buildTerminalF05} from './.slice-components-f05/ferry-side-berth-f05.js'
+import {crossingF05,makeF05Traversal,sampleF05,dockedSide,berthFrame,f05MapAudit} from './.slice-components-f05/ferry-side-berth-f05-domain.js'
+import {removeMappedDongchangProxy} from './.slice-components-f02/ferry-city-conflict.js'
+import {buildTerminalF02} from './.slice-components-f02/ferry-terminal.js'
+import {sampleTerminal,routeLength,makeTerminalTraversal,crossingUnitEN as terminalCrossingUnit} from './.slice-components-f02/terminal-route.js'
+import {connectorSample,CONNECTOR_LENGTH,rootConnectorStart,makeConnectorTraversal,connectorToTerminalJoin} from './.slice-components-f03b/connector-route.js'
+import {buildConnectorF03} from './.slice-components-f03b/connector-world.js'
+import road from './.slice-components/reference/bund-heritage-road.json' with {type:'json'}
+import roadV6 from './.slice-components-v6/reference/bund-heritage-road-v3.json' with {type:'json'}
+import heritageSource from './.slice-components-v6/reference/bund-heritage-source.json' with {type:'json'}
+const query=new URLSearchParams(location.search),useV6=query.get('west')!=='baseline',eastNew=query.get('east')!=='baseline';
+const eastEnhanced=eastNew&&query.get('east')!=='previous';
+const useF03=query.get('connector')==='f03'||query.get('connector')==='f03b';
+const useSouthern=useF03&&query.get('connector')==='f03b';
+const modern=query.get('vessel')==='f04';
+const useF02=query.get('terminals')==='f02'||useF03||modern;
+const tide=0; // F05 nominal test, not a dated tide or real 19:15 service.
+if(useF02&&query.get('terminalFix')!=='off'){if(!eastNew)throw Error('Terminal remediation requires the exact architectural native GLB');window.PUDONG_CITY_REMEDIATOR=(city,sha)=>removeMappedDongchangProxy(city,T,{apply:true,sourceSHA256:sha});}
+const controls=await (await fetch('./private-assets/heritage-v6/v4-sources/street-controls.json')).json();
+const v6Rows=roadV6.rows.filter(r=>r.slice(1).every(Number.isFinite)),baseRows=road.rows.filter(r=>r.slice(1).every(Number.isFinite));
+const profile=boundedProfile(createStreetProfile(controls,true,true),v6Rows),terrainPlan=createJoinedTerrainPlan(profile,v6Rows,baseRows,controls);
+// Existing east skyline module renders actual model; this diagnostic uses the
+// exact same trial flags. No changes to the earlier stand-alone default.
+window.PUDONG_CONTEXT_TRIAL=true;window.PUDONG_RIVER_HEROES=true;window.PUDONG_ATMOSPHERE=true;
+window.PUDONG_ARCHITECTURAL_VARIANT=eastNew;window.PUDONG_IFC_LIGHT_TRIAL=eastNew;window.PUDONG_LOCAL_LIGHT_TRIAL=eastNew;window.PUDONG_MULTICHART_TRIAL=eastNew;window.PUDONG_SKY_STUDY=eastNew;window.PUDONG_WATER_STUDY=eastNew;window.PUDONG_DAY_BALANCE=eastNew;window.PUDONG_BLUEHOUR_STUDY=eastNew&&query.get("bluehour")!=="old";
+window.PUDONG_CONTEXT_ARCHITECTURE=eastEnhanced;window.PUDONG_CFIC_TRIAL=eastEnhanced;
+window.PUDONG_RIVER_CHOP=eastEnhanced;window.PUDONG_BANK_LIFE=eastEnhanced;
+window.PUDONG_CONTEXT_FALLBACK=eastEnhanced&&query.has('contextfallback');window.PUDONG_RIVER_HERO2=eastEnhanced&&query.get('riverhero')!=='old';
+window.PUDONG_PRIVATE_GLB_URL=eastNew?'./private-assets/pudong-architectural-heroes-meshopt.glb':'./private-assets/pudong-CP1424-web-meshopt.glb';
+window.PUDONG_NIGHT_PANELS_URL='./private-assets/pudong-night-panels.jpg';
+window.PUDONG_BANK_PLANTING_URL='./private-assets/bank-tree-components.json';
+await import('./pudong-preview.js');
+const R=window.pudongReview,scene=R.scene;
+const frontage7=useV6&&new URLSearchParams(location.search).get('frontage')!=='v6';
+const textures=frontage7?'./private-assets/heritage-v7/texture':useV6?'./private-assets/heritage-v6/texture':'./private-assets/heritage/texture';
+let resolveMaterials;const materialsReady=new Promise(r=>resolveMaterials=r);let materialError=null;T.DefaultLoadingManager.onError=(url)=>{materialError=url};T.DefaultLoadingManager.onLoad=()=>resolveMaterials();
+// Verify common coordinate conversion is exact rather than silently scaling.
+for(const [e,s] of [[12.550708,-132.59435],[470,305.6],[0,0]])if(worldEN(e,s,1.65).distanceTo(new T.Vector3(...toWorld(e,s,1.65)))>1e-8||v6WorldEN(e,s,1.65).distanceTo(new T.Vector3(...toWorld(e,s,1.65)))>1e-8)throw Error('workstreams disagree on metric frame')
+const context=addWestContext(scene,{terrainPlan:useV6?terrainPlan:null,excludeIds:useF03?['440730276',...(useSouthern?['178410323','178410325']:[])]:[]});
+const frontage9=frontage7&&query.get('frontage')!=='v7';
+const frontage10=frontage9&&query.get('frontage')==='v10';
+const wgroup=frontage10?createV10Heritage(scene,{texturePath:textures,detail:true,block3:true,frontage10:true,groundElevation:s=>profile.grade(s)}):frontage9?createV9Heritage(scene,{texturePath:textures,detail:true,block3:true,frontage9:true,groundElevation:s=>profile.grade(s)}):frontage7?createV7Heritage(scene,{texturePath:textures,detail:true,block3:true,frontage7:true,groundElevation:s=>profile.grade(s)}):useV6?createV6Heritage(scene,{texturePath:textures,detail:true,block3:true,groundElevation:s=>profile.grade(s)}):createBaselineHeritage(scene,{texturePath:textures,detail:true});
+const ground=useV6?createV6Ground(scene,textures,{wet:true,block3:true,street:profile}):createBaselineGround(scene,textures,{wet:true});
+const planting=frontage9?addV9HeritageStreet(scene,textures,controls,profile,{canopy9:query.get('canopy')!=='0'}):useV6?addHeritageStreet(scene,textures,controls,profile):null;
+const traffic=addHeritageTrafficV9(scene,terrainPlan.rows,profile,{enabled:frontage9&&query.get('traffic')!=='0'});
+const plantLights=[];planting?.group.traverse(o=>{if(o.isPointLight)plantLights.push([o,o.intensity*(frontage10?.70:1)]);if(frontage10&&o.isMesh&&o.material?.emissiveIntensity>1)o.material.emissiveIntensity*=.58;});
+let plaza=null;
+if(useV6&&query.get('captureEra')==='1'){
+ const c=await (await fetch('./private-assets/heritage-v6/v6-sources/plaza-controls.json')).json();plaza=addCapturedPlazaFeature(scene,c,profile,{enabled:true});
+}
+const waterClip=useV6?cutWestLandFromWater(R.water,terrainPlan):null;
+// Real simultaneous river and pavement render targets need recursion protection.
+const mirror=scene.getObjectByName('wet-ground-actual-mirrored-view');
+const heritageLight=addHeritageLightV10(R.renderer,scene,wgroup,new T.Vector3(...toWorld(-57,-40,14)),{hidden:[R.water,mirror,traffic.group],ground,planting:planting?.group,enabled:frontage10&&query.get('probe')!=='0'});
+function drawWithProbe(...args){let out=R.drawPose(...args);const mode=args[5];if(heritageLight.needsCapture(mode)){heritageLight.capture(mode);out=R.drawPose(...args);}return out;}
+let levelWetRoad=null;
+if(useV6&&mirror){
+ const recovery=levelRoadReflectionGeometry(ground,mirror),old=mirror.geometry;
+ mirror.geometry=mergeGeometries([old,recovery.geometry],false);if(!mirror.geometry)throw Error('Single wet reflector merge failed');
+ old.dispose();recovery.geometry.dispose();levelWetRoad={triangles:recovery.levelRoadTriangles,totalRoadTriangles:recovery.totalAsphaltTriangles};
+ if(levelWetRoad.triangles<=0||levelWetRoad.triangles>=levelWetRoad.totalRoadTriangles)throw Error('Level wet road eligibility failed');
+}
+
+if(mirror){const riverBefore=R.water.onBeforeRender,wetBefore=mirror.onBeforeRender;R.water.onBeforeRender=function(...a){const visible=mirror.visible;mirror.visible=false;try{return riverBefore.apply(this,a)}finally{mirror.visible=visible}};mirror.onBeforeRender=function(...a){const visible=R.water.visible;R.water.visible=false;try{return wetBefore.apply(this,a)}finally{R.water.visible=visible}};}
+const rows=useV6?v6Rows:baseRows;
+const derived=[];function edgeAt(s){let i=rows.findIndex(r=>r[0]>=s);if(i<1)return rows[i<0?rows.length-1:0][4];const a=rows[i-1],b=rows[i];return a[4]+(b[4]-a[4])*(s-a[0])/(b[0]-a[0]);}
+function walkAt(s,delta=0){let i=rows.findIndex(r=>r[0]>=s);if(i<1)i=1;const a=rows[i-1],b=rows[i],t=(s-a[0])/(b[0]-a[0]);const lower=a[3]+(b[3]-a[3])*t,upper=a[4]+(b[4]-a[4])*t;return [Math.max(lower+.6,Math.min(upper-1.2,(lower+upper)/2+delta)),s];}
+// Rail morphology from the owner's previously verified near-shore structural
+// model. The inherited north rail and the new map deck disagreed by up to 7.8 m,
+// so do not import absolute old rail placement. The new rail is a model on the
+// shared OSM deck edge, not measured current fence or navigation validation.
+const rail=new T.Group();rail.name='mapped-edge provisional river rail';scene.add(rail)
+const steel=new T.MeshStandardMaterial({color:0x9ba9a6,roughness:.32,metalness:.76});
+const iron=new T.MeshStandardMaterial({color:0x354047,roughness:.61,metalness:.42});
+const stone=new T.MeshStandardMaterial({color:0xb8b4ac,roughness:.79});
+const stoneLoader=new T.TextureLoader();for(const [key,ext] of [['map','color'],['normalMap','normal'],['roughnessMap','roughness']]){const tex=stoneLoader.load(textures+'/granite_tile_04_'+ext+'.webp');tex.wrapS=tex.wrapT=T.RepeatWrapping;if(key==='map')tex.colorSpace=T.SRGBColorSpace;stone[key]=tex;}stone.normalScale.set(.27,.27);
+const lamplight=new T.MeshBasicMaterial({color:0xe9d5a5});
+const batches=new Map();const up=new T.Vector3(0,1,0);function P(e,s,y){return new T.Vector3(...toWorld(e,s,y))}
+function add(m,g){if(m===stone){const p=g.attributes.position,n=g.attributes.normal,uv=g.attributes.uv;for(let i=0;i<p.count;i++){if(Math.abs(n.getY(i))>.65)uv.setXY(i,p.getX(i)/1.4,p.getZ(i)/1.4);else uv.setXY(i,(Math.abs(n.getX(i))>Math.abs(n.getZ(i))?p.getZ(i):p.getX(i))/1.4,p.getY(i)/1.4)}}let a=batches.get(m)||[];if(g.index){const h=g.toNonIndexed();g.dispose();g=h;}a.push(g);batches.set(m,a)}
+function pole(a,b,r,m){const d=b.clone().sub(a);const g=new T.CylinderGeometry(r,r,d.length(),8);g.applyQuaternion(new T.Quaternion().setFromUnitVectors(up,d.normalize()));g.translate(...a.clone().add(b).multiplyScalar(.5).toArray());add(m,g)}
+function box(x,y,z,c,m){const g=new RoundedBoxGeometry(x,y,z,1,Math.min(x,y,z)*.12);g.translate(c.x,c.y,c.z);add(m,g)}
+function railPoint(s,y,offset=.20){return P(edgeAt(s)-offset,s,y)}
+for(let i=0;i<rows.length-1;i++){const a=rows[i][0],b=rows[i+1][0];pole(railPoint(a,1.28),railPoint(b,1.28),.061,steel);for(let z=0;z<8;z++)pole(railPoint(a,.34+z*.113),railPoint(b,.34+z*.113),.012,steel)
+ const e=(edgeAt(a)+edgeAt(b))/2;const A=railPoint(a,-1.82,-.06),B=railPoint(b,-1.82,-.06),d=B.clone().sub(A);const gg=new T.BoxGeometry(d.length(),3.62,.38);gg.rotateY(-Math.atan2(d.z,d.x));gg.translate(...A.clone().add(B).multiplyScalar(.5).toArray());add(stone,gg)
+ const C=railPoint(a,.11,.21),D=railPoint(b,.11,.21),d2=D.clone().sub(C);const g=new T.BoxGeometry(d2.length(),.22,.42);g.rotateY(-Math.atan2(d2.z,d2.x));g.translate(...C.clone().add(D).multiplyScalar(.5).toArray());add(stone,g);
+}
+for(let s=rows[0][0];s<rows.at(-1)[0];s+=1.75){pole(railPoint(s,.18,.27),railPoint(s,1.25,.17),.042,iron)}
+const bankLights=[];
+for(let s=rows[0][0]+2;s<rows.at(-1)[0];s+=13){
+ box(.61,1.26,.78,railPoint(s,.63,.24),stone);box(.77,.10,.9,railPoint(s,1.29,.24),stone);
+ // Existing owner prior model uses ~4m poles and faceted .4m lantern envelopes.
+ // Placement here follows provisional map-edge pier spacing, not measured poles.
+ const base=railPoint(s,1.34,.24),top=railPoint(s,3.83,.24);pole(base,top,.048,iron);
+ const body=new T.CylinderGeometry(.19,.16,.50,8);body.translate(...railPoint(s,4.11,.24).toArray());add(lamplight,body);
+ const crown=new T.ConeGeometry(.24,.18,8);crown.translate(...railPoint(s,4.45,.24).toArray());add(iron,crown);
+ const ring=new T.CylinderGeometry(.205,.205,.05,8);ring.translate(...railPoint(s,3.86,.24).toArray());add(iron,ring);
+ if(Math.abs(s+132.6)<50){const l=new T.PointLight(0xffdfb1,80,11,2);l.position.copy(railPoint(s,4.05,.45));scene.add(l);bankLights.push(l)}
+}
+for(const [m,g] of batches){rail.add(new T.Mesh(mergeGeometries(g),m));g.forEach(x=>x.dispose())}
+// Ship deck at provisional 3.5 m above current water plane. Previous F01
+// authored deck height belonged to the folded river; do not carry it over.
+const ferry=modern?buildContemporaryF04():buildCrossing(),deckY=R.water.position.y+3.5;scene.add(ferry.vessel);ferry.vessel.traverse(o=>{if(o.isPointLight)o.intensity*=.42;if(o.isMesh&&o.material.isMeshStandardMaterial&&o.material.emissiveIntensity>1.5)o.material.emissiveIntensity=1.2;});
+const makePier=(child,t)=>{const pose=crossing(t),g=new T.Group();g.add(child);g.position.set(pose.x,deckY,pose.z);g.rotation.y=pose.yaw;scene.add(g);return g};const terminals=modern?buildTerminalF05(scene,{deckY,tide,includeEastBridge:false,includeShore:false}):useF02?buildTerminalF02(scene,{deckY,includeEastBridge:true,includePierEnvelopes:true}):null;
+const modernWake=modern?createF04Wake():null;if(modernWake)scene.add(modernWake.group);
+const west=useF02?terminals.west:makePier(ferry.west,0),east=useF02?terminals.east:makePier(ferry.east,1);
+function ferryAt(t){const pose=modern?crossingF05(t):crossing(t);ferry.vessel.position.set(pose.x,deckY+tide,pose.z);ferry.vessel.rotation.y=pose.yaw;if(modern){ferry.update(t,dockedSide(t));modernWake.update(t,pose,R.water.position.y);}else ferry.update(t);ferry.vessel.updateMatrixWorld(true);terminals?.setProgress(t);return pose}
+function terminalLengthActive(bank){return modern?terminals.routes[bank].at(-1).arc:routeLength(bank);}
+function terminalSampleActive(bank,arc,lateral){if(!modern)return sampleTerminal(bank,arc,lateral,deckY);const p=sampleF05(bank,arc,lateral,deckY,tide,terminals.routes);return {...p,floor:p.y};}
+function modernDeckFloor(level,x,z){const y=navFloor(level,x,z),p=ferry.vessel.localToWorld(new T.Vector3(x,y,z));ray.set(new T.Vector3(p.x,p.y+.135,p.z),down);const hit=ray.intersectObjects([ferry.decks,ferry.steps],true).find(h=>Math.abs(h.point.y-p.y)<.13);return {p,hit,valid:!!hit};}
+const wash=[];for(const s of [-152,-160,-171,-187,-195,-203]){const light=new T.SpotLight(0xffc692,1500,100,Math.PI/5.5,.9,2);light.position.copy(P(-66,s,.7));light.target.position.copy(P(-80,s,20));scene.add(light,light.target);wash.push(light)}
+// Diagnose exactly the actual mapped endpoint-to-reveal crossing and
+// 160m shore-offset part of the authored pocket. The distant ferry terminal
+// is not folded into this path. Every comparison uses the same fixed EN station.
+scene.updateMatrixWorld(true);
+const ray=new T.Raycaster(),down=new T.Vector3(0,-1,0);
+function groundHit(e,s,objects=[ground]){ray.set(new T.Vector3(...toWorld(e,s,8)),down);return ray.intersectObjects(objects,true)[0]||null;}
+const routeStart=terrainPlan.routeStart,routeEnd=terrainPlan.routeEnd;
+const rootConnectorY=useF03?groundHit(...rootConnectorStart)?.point.y:null;
+if(useF03&&(!useV6||!Number.isFinite(rootConnectorY)||Math.abs(rootConnectorY)>.012))throw Error('Missing verified root F03 floor seam');
+const connector=useF03?await buildConnectorF03(scene,{rootY:rootConnectorY,deckY,textureBase:'./private-assets/f03-textures/',includeContext:false,includeTower:true,includeRail:true,includeDeck:true,startAtSouthing:270,includeSouthernHeroes:useSouthern}):null;
+const connectorWalker=connector?makeConnectorTraversal({rootY:rootConnectorY,deckY}):null;
+function connectorFloor(arc,lateral){
+ const p=connectorSample(arc,lateral,{rootY:rootConnectorY,deckY});
+ const objects=p.en[1]<=270.?[ground,...connector.floors]:connector.floors;
+ const h=groundHit(...p.en,objects);return {p,hit:h,valid:!!h&&Math.abs(h.point.y-p.floor)<.08};
+}
+function auditConnectorNative(){
+ if(!connector)return null;let n=0,fail=[],max=0;
+ for(let a=0;a<=CONNECTOR_LENGTH+.3;a+=.50)for(const l of [-1,0,1]){
+  const v=connectorFloor(Math.min(a,CONNECTOR_LENGTH),l);n++;
+  if(!v.valid)fail.push({arc:a,l,EN:v.p.en,actual:v.hit?.point.y??null,design:v.p.floor});
+  else max=Math.max(max,Math.abs(v.hit.point.y-v.p.floor));
+ }
+ const end=connectorFloor(CONNECTOR_LENGTH,0),west=terminalFloor('west',0,0);
+ return {n,failed:fail.length,firstFails:fail.slice(0,8),maxFloorDelta:max,centerSeamM:Math.hypot(end.p.en[0]-west.p.en[0],end.p.en[1]-west.p.en[1]),heightSeamM:Math.abs(end.hit?.point.y-west.hit?.point.y),length:CONNECTOR_LENGTH,firstNewDeckS:270};
+}
+const routePose=(s,bearing,elevation)=>{const [e,z]=terrainPlan.center(s);const h=groundHit(e,z);if(!h)throw Error('Missing model support at '+e+' '+s);return [e,z,h.point.y+1.65,bearing,elevation];}
+const mouth=bundFrame.nanjingPedestrianEndEN,reveal=bundFrame.frame.anchorEN;
+const approach=(e,bearing,elevation)=>{let hit=groundHit(e,mouth[1]);if(!hit)throw Error('No crossing support '+e);return [e,mouth[1],hit.point.y+1.65,bearing,elevation];};
+const landStations={
+ streetApproach:approach(mouth[0]+7,90,4),
+ crossing:approach(-52,90,4),
+ reveal:routePose(routeStart,95,6),
+ heritage:routePose(routeStart,270,16),
+ revealShift:routePose(routeStart+8,95,6),
+ centralWest:routePose(7,270,7),
+ centralWestShift:routePose(12,270,7),
+ centralEast:routePose(7,95,5),
+ end:routePose(routeEnd,95,5)
+};
+// Source footprint collision is a plan-level check, never a current street
+// survey. Exclude duplicated heritage mapped IDs; all actual candidate meshes
+// use the identical underlying rigid map frame.
+const ids=new Set(heritageSource.buildings.map(b=>b.id));
+const footprints=[...heritageSource.buildings,...bundFrame.context.filter(b=>b.bank==='west'&&!ids.has(b.id))];
+function signedDistance(e,s,ring){
+ let inside=false,best=Infinity;
+ for(let i=0;i<ring.length;i++){const a=ring[i],b=ring[(i+1)%ring.length],dx=b[0]-a[0],dz=b[1]-a[1],n=dx*dx+dz*dz;
+ const t=n?Math.max(0,Math.min(1,((e-a[0])*dx+(s-a[1])*dz)/n)):0;best=Math.min(best,Math.hypot(e-a[0]-dx*t,s-a[1]-dz*t));
+ if((a[1]>s)!=(b[1]>s)&&e<(b[0]-a[0])*(s-a[1])/(b[1]-a[1])+a[0])inside=!inside;
+ }return inside?-best:best;
+}
+function mappedMargin(e,s){return Math.min(...footprints.map(x=>signedDistance(e,s,x.ring)));}
+function auditJoinedRoute(){
+  // Actual native ray tests, with 0.6m lateral model footprint margin. Water and
+  // mirror materials are not considered walking support.
+  const path=terrainPlan.path();let support=0,maxFloorOffset=0,minMargin=Infinity,minBuilding=Infinity;
+  for(const p of path){if(!p.valid)throw Error('Common route outside modeled boundary '+p.s);minMargin=Math.min(minMargin,p.marginM);
+   for(let d of [-.6,0,.6]){let hit=groundHit(p.e+d,p.s);if(!hit)throw Error('Native ground hole at '+p.s+' '+d);support++;maxFloorOffset=Math.max(maxFloorOffset,Math.abs(hit.point.y));if(Math.abs(hit.point.y)>.04)throw Error('Walk upper deck floor displaced '+p.s);}
+   minBuilding=Math.min(minBuilding,mappedMargin(p.e,p.s));
+  }
+  let crossingSupport=0,maxStep=0,minCrossMargin=Infinity,previous=null;
+  const n=Math.ceil((reveal[0]-mouth[0])/.5),heightSamples=[];
+  for(let i=0;i<=n;i++){const e=mouth[0]+(reveal[0]-mouth[0])*i/n,s=mouth[1];
+    let hit=groundHit(e,s);if(!hit)throw Error('No source mapped crossing floor '+e);
+    const y=hit.point.y;crossingSupport++;minCrossMargin=Math.min(minCrossMargin,mappedMargin(e,s));if(previous!==null)maxStep=Math.max(maxStep,Math.abs(y-previous));previous=y;heightSamples.push([e,y]);}
+  if(minCrossMargin<.6||minBuilding<.6)throw Error('Mapped footprint clearance failed');
+  if(maxStep>.18+.005)throw Error('Crossing floor step exceeds modeled threshold '+maxStep);
+  let length=0;for(let i=1;i<path.length;i++)length+=Math.hypot(path[i].e-path[i-1].e,path[i].s-path[i-1].s);
+  const a={variant:useV6?'v6':'baseline',modeledWalkSamples:path.length,nativeGroundProbes:support,maxUpperFloorOffsetM:maxFloorOffset,minProposedWalkMarginM:minMargin,minFootprintClearanceM:minBuilding,crossingNativeProbes:crossingSupport,crossingLengthM:reveal[0]-mouth[0],maxCrossingFloorStepM:maxStep,minCrossingFootprintClearanceM:minCrossMargin,shorePathLengthM:length,totalProposedPathLengthM:length+reveal[0]-mouth[0],shoreSeamMapErrorM:terrainPlan.shoreErrorM,crossingHeightRangeM:[Math.min(...heightSamples.map(x=>x[1])),Math.max(...heightSamples.map(x=>x[1]))],rootRailGroups:scene.children.filter(x=>x.name==='mapped-edge provisional river rail').length,waterClip,levelWetRoad,limits:'Mapped and inferred terrain/candidate floor support only; not a current street-access or full locomotion/collision approval.'};
+  if(a.rootRailGroups!==1)throw Error('duplicate root rail');
+  if(useV6){
+   const seam=context.group.getObjectByName('joined context land excluding heritage footprint');if(!seam)throw Error('No context seam mesh');
+   let max=0,probes=0;for(let s of [-246,-132,-45,-18,0,45,75,148,174,194,228,258,270]){
+    const l=groundHit(-249.99,s,[ground]),r=groundHit(-250.01,s,[seam]);if(!l||!r)throw Error('Land seam hole '+s);max=Math.max(max,Math.abs(l.point.y-r.point.y));probes++;
+   }
+   for(let [s,k] of [[terrainPlan.a,-1],[terrainPlan.b,1]]){
+    const e=terrainPlan.east(s)-3,l=groundHit(e,s-k*.002,[ground]),r=groundHit(e,s+k*.002,[seam]);if(!l||!r)throw Error('End seam hole '+s);max=Math.max(max,Math.abs(l.point.y-r.point.y));probes++;
+   }
+   if(max>.02)throw Error('West/seam y disagreement '+max);
+   let roadSupport=0,maxRoadGrade=0;for(let s of [-30,-12,0,12,24,48,72,168,194,216,240,258]){
+    let e=terrainPlan.rows.find(r=>r[0]===s)?.[5];if(e===undefined){const R=terrainPlan.rows,j=R.findIndex(r=>r[0]>=s),a=R[j-1],b=R[j],t=(s-a[0])/(b[0]-a[0]);e=a[5]+t*(b[5]-a[5]);}
+    let hit=groundHit(e,s);if(!hit)throw Error('Road support missing');let grade=profile.grade(s);maxRoadGrade=Math.max(maxRoadGrade,Math.abs(hit.point.y-grade));roadSupport++;
+   }if(maxRoadGrade>.06)throw Error('Lower road grade disagreement '+maxRoadGrade);
+   const landWater=groundHit(14.8,209.6,[R.water]),iver=groundHit(440,200,[R.water]),ferryWater=groundHit(...budMidpoint(),[R.water]);
+   if(landWater||!iver||!ferryWater)throw Error('Water cutout invalid');
+   const modelHit=groundHit(terrainPlan.center(7)[0],7,[R.model]);if(modelHit)throw Error('Unexpected duplicated old model geometry on upper deck');
+   Object.assign(a,{seamNativeProbes:probes,maxSeamHeightMismatchM:max,lowerRoadNativeProbes:roadSupport,maxRoadGradeMismatchM:maxRoadGrade,underPlazaWaterAbsent:true,actualRiverWaterY:iver.point.y,ferryMidWaterY:ferryWater.point.y,frozenEastModelNoHitAtCentral:true,planting:planting?.stats,captureEraEnabled:!!plaza});
+  }
+  return a;
+}
+function budMidpoint(){return bundFrame.stations.ferry_midpoint;}
+let lastSelection={name:'streetApproach',mode:'dusk',progress:.35};
+function select(name,mode='dusk',progress=.35,look=null){
+ lastSelection={name,mode,progress};
+ context.setMode(mode);wgroup.userData.setV9Mode?.(mode);if(connector){connector.mat.lamp.emissiveIntensity=mode==='day'?0:mode==='dusk'?1.10:1.55;for(const m of connector.mat.leafMaps||[])m.emissiveIntensity=mode==='day'?0:mode==='dusk'?.09:.13;}traffic.update(0,mode);for(const [l,p] of plantLights)l.intensity=mode==='day'?0:mode==='dusk'?p*.8:p;lamplight.color.setHex(mode==='day'?0xbebdb2:mode==='dusk'?0xe9d5b5:0xffe3b2);for(const l of bankLights)l.intensity=mode==='day'?0:mode==='dusk'?38:55;for(const l of wash)l.intensity=mode==='day'?0:frontage10?0:frontage9?(mode==='dusk'?720:1300):(mode==='dusk'?1800:2400);
+ if(name.startsWith('terminal')){if(!terminals)throw Error('F02 terminals are opt-in');const bank=name==='terminalWest'?'west':'east',arc=bank==='west'?2:terminalLengthActive('east')-2;const p=terminalSampleActive(bank,arc,0);progress=bank==='west'?0:1;lastSelection.progress=progress;const pose=ferryAt(progress);const native=terminalFloor(bank,arc,0),eyeY=(native.hit?.point.y??p.floor)+EYE_HEIGHT_M;return {...drawWithProbe(p.en[0],p.en[1],eyeY,p.heading,3,mode,51),name,mode,progress,eyeHeight:EYE_HEIGHT_M,worldEN:[...p.en,eyeY],vesselPose:pose,terminal:true,nativeTerminalSupported:native.valid};}
+ const pose=ferryAt(progress);let coords=landStations[name], vesselEye=false;
+ if(name.startsWith('ferry')){
+  // F01 cabin and deck have fixed local support at Y=0. Look from an unobstructed
+  // open end, 2.5 m toward the bow, not through the roof or outside vessel.
+  const local=modern?new T.Vector3(name==='ferryWest'?-4.42:4.42,1.65,3.8):new T.Vector3(1.8,1.65,name==='ferryWest'?9.6:-9.6);if(!modern&&name==='ferryWest')local.x=-1.8;
+  ferry.vessel.updateMatrixWorld(true);const P=ferry.vessel.localToWorld(local);const en=fromWorld(P.x,P.y,P.z);
+  coords=[en[0],en[1],en[2],name==='ferryWest'?270:name==='ferryEast'?80:330,5];vesselEye=true;
+ }
+ if(!coords)throw Error(name);
+ const x=drawWithProbe(...coords.slice(0,3),...(look||coords.slice(3)),mode,51);
+ const floor=vesselEye?deckY:groundHit(coords[0],coords[1])?.point.y;return {...x,name,mode,progress,deckY,eyeHeight:coords[2]-floor,worldEN:coords.slice(0,3),vesselPose:pose,variant:useV6?'v6':'baseline'}
+}
+await materialsReady;if(materialError)throw Error('Missing local material: '+materialError);
+// Provisional continuous first-person controller on the locally verified
+// source-aligned walking strip. No teleport from Bund to the distant pier.
+const routePath=[];
+const crossingN=Math.ceil((reveal[0]-mouth[0])/.5);
+for(let i=0;i<crossingN;i++)routePath.push({e:mouth[0]+(reveal[0]-mouth[0])*i/crossingN,s:mouth[1]});
+routePath.push(...terrainPlan.path().map(p=>({e:p.e,s:p.s})));
+function nativeDeckSupported(x,z){
+ ferry.vessel.updateMatrixWorld(true);
+ const origin=ferry.vessel.localToWorld(new T.Vector3(x,.35,z));
+ ray.set(origin,down);
+ const h=ray.intersectObject(ferry.vessel,true)[0];
+ if(!h)return false;const p=ferry.vessel.worldToLocal(h.point.clone());
+ return Math.abs(p.y)<.045;
+}
+const controller=createRoamController({terrainPlan,mouth,reveal,footprintMargin:mappedMargin,groundHeight:(e,s)=>groundHit(e,s)?.point.y,deckSupported:nativeDeckSupported,routePath});
+const ropePositions=[],ropeIndices=[];
+for(let i=0;i<routePath.length;i++){
+ const a=routePath[Math.max(0,i-1)],b=routePath[Math.min(routePath.length-1,i+1)],p=routePath[i],de=b.e-a.e,ds=b.s-a.s,d=Math.hypot(de,ds)||1;
+ const h=groundHit(p.e,p.s)?.point.y;if(!Number.isFinite(h))throw Error('Missing Breeze Thread support');
+ for(let sign of [-1,1])ropePositions.push(...toWorld(p.e+sign*.085*ds/d,p.s-sign*.085*de/d,h+.025));
+ if(i){const k=i*2;ropeIndices.push(k-2,k-1,k,k-1,k+1,k);}
+}
+const ribbonGeo=new T.BufferGeometry();ribbonGeo.setAttribute('position',new T.Float32BufferAttribute(ropePositions,3));ribbonGeo.setIndex(ropeIndices);
+const ribbon=new T.Mesh(ribbonGeo,new T.MeshBasicMaterial({color:0xe9d2a0,transparent:true,opacity:.32,side:T.DoubleSide,depthWrite:false}));ribbon.name='on-demand Breeze Thread only';ribbon.visible=false;scene.add(ribbon);
+let roaming=false,roamMode='dusk',moveTarget=null,rafId=null,lastT=0,keys=new Set();
+const terminalTraversal=modern?makeF05Traversal({deckY,tide}):makeTerminalTraversal();let connectorActive=false,connectorGuide=false,connectorBearing=90,connectorPitch=4,connectorElapsed=0,connectorDistance=0,connectorBlocked=0;
+let terminalActive=false,terminalBearing=90,terminalPitch=4,terminalElapsed=0,terminalDistance=0,terminalGuide=false,terminalBlocked=0;
+function startLandRoam(station='streetApproach',mode='dusk'){
+ connectorActive=false;terminalActive=false;if(!useV6)throw Error('Roam is supported only in the source-aligned V6 west candidate');
+ const p=landStations[station];if(!p)throw Error('Unknown land station');roamMode=mode;select(station,mode);controller.startLand(p[0],p[1],p[3],p[4]);roaming=true;moveTarget=null;return {...controller.state};
+}
+function startDeckRoam(station='ferryEast',progress=0,mode='night'){
+ if(modern){connectorActive=false;terminalActive=true;roamMode=mode;select(station,mode,progress);let side=station==='ferryWest'?-1:1;
+  terminalTraversal.inspect({stage:'deck',level:'upper',x:side*4.42,z:3.8,progress,riding:false});terminalBearing=station==='ferryWest'?270:80;terminalPitch=5;terminalElapsed=0;terminalDistance=0;terminalBlocked=0;terminalGuide=false;roaming=true;moveTarget=null;return terminalState();}
+ connectorActive=false;terminalActive=false;roamMode=mode;select(station,mode,progress);const x=station==='ferryWest'?-1.8:1.8,z=station==='ferryWest'?9.6:-9.6;
+ controller.startFerry(x,z,progress,station==='ferryWest'?270:80,5);roaming=true;moveTarget=null;return {...controller.state};
+}
+function terminalFloor(bank,arc,lateral){
+ const p=terminalSampleActive(bank,arc,lateral);
+ if(modern){const w=p.world;ray.set(new T.Vector3(w[0],w[1]+.22,w[2]),down);
+  const hits=ray.intersectObjects([...terminals[bank].floors.filter(o=>o.visible),ferry.decks,ferry.steps],true);
+  const hit=hits.find(x=>Math.abs(x.point.y-w[1])<.075);
+  return {p,hit,valid:!!hit};}
+ const floors=(bank==='west'?terminals.westRoute:terminals.eastRoute).floors.filter(o=>o.visible);
+ ray.set(new T.Vector3(...toWorld(p.en[0],p.en[1],p.floor+1.0)),down);let hit=ray.intersectObjects(floors,true)[0];return {p,hit,valid:!!hit&&Math.abs(hit.point.y-p.floor)<.08};
+}
+function startTerminalRoam(bank='west',mode='night'){
+ if(!terminals)throw Error('Use ?terminals=f02 for experimental terminal walk');connectorActive=false;terminalActive=true;roamMode=mode;terminalElapsed=0;terminalDistance=0;terminalBlocked=0;terminalGuide=false;
+ const arc=bank==='west'?2:terminalLengthActive('east')-2,progress=bank==='west'?0:1,p=terminalSampleActive(bank,arc,0);
+ terminalTraversal.inspect(modern?{stage:bank,arc,lateral:0,level:'lower',x:0,z:0,progress,riding:false}:{stage:bank,arc,lateral:0,localX:0,localZ:bank==='west'?12.499:-12.499,progress,riding:false});
+ terminalBearing=p.heading;terminalPitch=3;select(bank==='west'?'terminalWest':'terminalEast',mode,progress);roaming=true;moveTarget=null;return terminalState();
+}
+function terminalState(){return {...terminalTraversal.state,area:'terminal',bearing:terminalBearing,pitch:terminalPitch,elapsed:terminalElapsed,distanceM:terminalDistance,guide:terminalGuide,blockedMoves:terminalBlocked};}
+function lookRoam(dx,dy){if(connectorActive){connectorBearing=(connectorBearing+dx+360)%360;connectorPitch=Math.max(-85,Math.min(85,connectorPitch+dy));return connectorState();}if(!terminalActive)return controller.look(dx,dy);terminalBearing=(terminalBearing+dx+360)%360;terminalPitch=Math.max(-85,Math.min(85,terminalPitch+dy));return terminalState();}
+function drawTerminalRoam(){const st=terminalTraversal.state;const pose=ferryAt(st.progress);ribbon.visible=false;traffic.update(terminalElapsed,roamMode);let en,eye,valid;
+ if(st.stage==='deck'&&modern){const v=modernDeckFloor(st.level,st.x,st.z);const p=v.p;en=fromWorld(p.x,(v.hit?.point.y??p.y)+EYE_HEIGHT_M,p.z);valid=v.valid;eye=EYE_HEIGHT_M;}else if(st.stage==='deck'){ferry.vessel.updateMatrixWorld(true);const p=ferry.vessel.localToWorld(new T.Vector3(st.localX,EYE_HEIGHT_M,st.localZ));en=fromWorld(...p.toArray());valid=Math.abs(st.localZ)>12.45||nativeDeckSupported(st.localX,st.localZ);eye=EYE_HEIGHT_M;}
+ else {const v=terminalFloor(st.stage,st.arc,st.lateral);en=[...v.p.en,(v.hit?.point.y??v.p.floor)+EYE_HEIGHT_M];valid=v.valid;eye=EYE_HEIGHT_M;}
+ return {...drawWithProbe(...en,terminalBearing,terminalPitch,roamMode,51,terminalElapsed),state:terminalState(),actualEyeHeight:eye,worldEN:en,nativeTerminalSupported:valid,vesselPose:pose};
+}
+// Native lower-side contemporary boat/berth traversal. F05 source
+// route/dock/level semantics are kept independent of legacy end-gate model.
+function advanceModernTerminal(seconds,input={},draw=true){
+ for(let left=seconds;left>1e-8;){
+  const dt=Math.min(.05,left);left-=dt;const st=terminalTraversal.state;
+  const fv=headingVector(terminalBearing),rv=headingVector(terminalBearing+90);let de=(input.forward||0)*fv[0]+(input.right||0)*rv[0],ds=(input.forward||0)*fv[1]+(input.right||0)*rv[1];const len=Math.hypot(de,ds);if(len>1){de/=len;ds/=len;}
+  de*=1.28*dt;ds*=1.28*dt;let next,along=0;
+  if(st.stage==='deck'){
+   const yaw=crossingF05(st.progress).yaw;let localX=-Math.cos(yaw)*de+Math.sin(yaw)*ds,localZ=-Math.sin(yaw)*de-Math.cos(yaw)*ds;
+   next=terminalTraversal.deckAdvance(localX,localZ,dt);
+  }else{
+   const p=terminalSampleActive(st.stage,st.arc,st.lateral),axis=headingVector(p.heading),normal=headingVector(p.heading+90);
+   along=terminalGuide&&len<1e-6?1.28*dt:de*axis[0]+ds*axis[1];const lat=de*normal[0]+ds*normal[1];
+   next=terminalTraversal.routeAdvance(along,lat);
+  }
+  ferryAt(next.progress);let ok=next.stage==='deck'?modernDeckFloor(next.level,next.x,next.z).valid:terminalFloor(next.stage,next.arc,next.lateral).valid;
+  if(!ok){terminalTraversal.inspect({...st,progress:st.stage==='deck'?next.progress:st.progress,riding:st.stage==='deck'?next.riding:st.riding});terminalBlocked++;}
+  else if(st.stage==='deck'&&next.stage==='deck')terminalDistance+=Math.hypot(next.x-st.x,next.z-st.z);
+  else if(st.stage===next.stage)terminalDistance+=Math.hypot(next.arc-st.arc,next.lateral-st.lateral);
+  terminalElapsed+=dt;
+  if(ok&&reverseWestJoin(st,next,along))return advanceConnector(left,input,draw);
+ }
+ return draw?drawTerminalRoam():terminalState();
+}
+function advanceTerminalRoam(seconds,input={},draw=true){
+ if(modern)return advanceModernTerminal(seconds,input,draw);
+ for(let left=seconds;left>1e-8;){const dt=Math.min(.05,left);left-=dt;let st=terminalTraversal.state,base;
+  if(st.stage==='deck'){const u=terminalCrossingUnit();base=Math.atan2(u[0],-u[1])*180/Math.PI;}else base=sampleTerminal(st.stage,st.arc,st.lateral,deckY).heading;
+  const fv=headingVector(terminalBearing),rv=headingVector(terminalBearing+90),axis=headingVector(base),side=headingVector(base+90);
+  let de=(input.forward||0)*fv[0]+(input.right||0)*rv[0],ds=(input.forward||0)*fv[1]+(input.right||0)*rv[1];const len=Math.hypot(de,ds);if(len>1){de/=len;ds/=len;}
+  let along=(de*axis[0]+ds*axis[1])*1.35*dt,lat=(de*side[0]+ds*side[1])*1.35*dt;
+  if(terminalGuide&&len<1e-6&&st.stage!=='deck')along=1.35*dt;
+  const next=terminalTraversal.advance(along,lat,dt);let ok=true;
+  if(next.stage!=='deck'){const v=terminalFloor(next.stage,next.arc,next.lateral);ok=v.valid;}
+  // Actual moving deck floor checks for interior; 1 mm source seam
+  // has separately verified F02 bridge support at the endpoints.
+  if(next.stage==='deck'&&Math.abs(next.localZ)<12.45){ferryAt(next.progress);ok=nativeDeckSupported(next.localX,next.localZ);}
+  if(!ok){terminalTraversal.inspect({...st,progress:st.stage==='deck'?next.progress:st.progress,riding:st.stage==='deck'?next.riding:st.riding});terminalBlocked++;}
+  else if(st.stage==='deck'&&next.stage==='deck')terminalDistance+=Math.hypot(next.localX-st.localX,next.localZ-st.localZ);
+  else if(st.stage===next.stage)terminalDistance+=Math.hypot(next.arc-st.arc,next.lateral-st.lateral);
+  terminalElapsed+=dt;
+  if(ok&&reverseWestJoin(st,next,along))return advanceConnector(left,input,draw);
+ }
+ return draw?drawTerminalRoam():terminalState();
+}
+function auditTerminalIntegration(){
+ if(!terminals)return null;let probes=0,failed=0,maxFloorOffset=0,contextOcclusion=0;const nativeOccluders={};
+ for(const bank of ['west','east']){ferryAt(bank==='west'?0:1);const length=terminalLengthActive(bank),arcs=[];for(let a=0;a<length;a+=.25)arcs.push(a);arcs.push(length);for(const arc of arcs){const sample=terminalSampleActive(bank,arc,0);
+  for(const x of [-Math.min(.4,sample.halfWidth*.65),0,Math.min(.4,sample.halfWidth*.65)]){const f=terminalFloor(bank,arc,x);probes++;if(!f.valid)failed++;else maxFloorOffset=Math.max(maxFloorOffset,Math.abs(f.hit.point.y-f.p.floor));const h=groundHit(...f.p.en,[R.model]);if(h&&h.point.y>f.p.floor+.12&&h.point.y<f.p.eyeY+3){contextOcclusion++;nativeOccluders[h.object.material.name]=(nativeOccluders[h.object.material.name]||0)+1;}}
+ }}
+ return {probes,failed,maxFloorOffset,contextOcclusion,nativeOccluders,cityRemediation:R.cityRemediation,westM:terminalLengthActive('west'),eastM:terminalLengthActive('east'),scope:modern?'F05 contemporary lower side berth with F03B connector; nominal tide, authored crossing.':connector?'F03B physically joined native connector; F02 historical upper gate.':'Separate F02 terminal coordinates; connector disabled.'};
+}
+function connectorState(){return {...connectorWalker.state,area:'connector',bearing:connectorBearing,pitch:connectorPitch,guide:connectorGuide,elapsed:connectorElapsed,distanceM:connectorDistance,blockedMoves:connectorBlocked};}
+function startConnectorFromLand(){
+ if(!connector)throw Error('F03 disabled');const st=controller.state;
+ const d=Math.hypot(st.e-rootConnectorStart[0],st.s-rootConnectorStart[1]);
+ if(d>.055||Math.abs(st.y-EYE_HEIGHT_M-rootConnectorY)>.035)return false;
+ connectorActive=true;terminalActive=false;connectorBearing=st.bearing;connectorPitch=st.pitch;connectorGuide=st.guide;connectorElapsed=st.elapsed;connectorDistance=st.distanceM;connectorBlocked=st.blockedMoves;
+ connectorWalker.inspect({arc:0,lateral:0,stage:'connector'});moveTarget=null;return true;
+}
+function drawConnectorRoam(){
+ const st=connectorWalker.state,v=connectorFloor(st.arc,st.lateral);ribbon.visible=false;traffic.update(connectorElapsed,roamMode);
+ return {...drawWithProbe(...v.p.en,(v.hit?.point.y??v.p.floor)+EYE_HEIGHT_M,connectorBearing,connectorPitch,roamMode,51,connectorElapsed),state:connectorState(),nativeConnectorSupported:v.valid,worldEN:[...v.p.en,(v.hit?.point.y??v.p.floor)+EYE_HEIGHT_M],actualEyeHeight:EYE_HEIGHT_M};
+}
+function enterWestFromConnector(){
+ const st=connectorWalker.state;
+ const projection=connectorToTerminalJoin(st.lateral,{rootY:rootConnectorY,deckY});
+ if(!projection.canTransition)return false;
+ const a=connectorFloor(CONNECTOR_LENGTH,st.lateral),b=terminalFloor('west',projection.terminal.arc,projection.terminal.lateral);
+ if(!a.valid||!b.valid||Math.hypot(a.p.en[0]-b.p.en[0],a.p.en[1]-b.p.en[1])>1e-5||Math.abs(a.hit.point.y-b.hit.point.y)>.045)return false;
+ connectorActive=false;terminalActive=true;terminalBearing=connectorBearing;terminalPitch=connectorPitch;terminalGuide=connectorGuide;terminalElapsed=connectorElapsed;terminalDistance=connectorDistance;terminalBlocked=connectorBlocked;
+ terminalTraversal.inspect(modern?{stage:'west',arc:projection.terminal.arc,lateral:projection.terminal.lateral,level:'lower',x:0,z:0,progress:0,riding:false}:{stage:'west',arc:projection.terminal.arc,lateral:projection.terminal.lateral,localX:projection.terminal.lateral,localZ:12.499,progress:0,riding:false});ferryAt(0);return true;
+}
+// Reverse transfer, intersect the actual last connector cross-section, never
+// assume two local lateral values refer to one shared world coordinate.
+function reverseWestJoin(prev,next,along){
+ if(!connector||prev.stage!=='west'||next.stage!=='west'||along>=0||prev.arc>2)return false;
+ const opt={rootY:rootConnectorY,deckY};
+ const A=connectorSample(CONNECTOR_LENGTH,0,opt).en,B=connectorSample(CONNECTOR_LENGTH-1,0,opt).en,N=connectorSample(CONNECTOR_LENGTH,1,opt).en;
+ const tx=A[0]-B[0],ts=A[1]-B[1],norm=Math.hypot(tx,ts),u=[tx/norm,ts/norm],v=[N[0]-A[0],N[1]-A[1]];
+ const p=terminalSampleActive('west',prev.arc,prev.lateral),q=terminalSampleActive('west',next.arc,next.lateral);
+ const signed=r=>(r.en[0]-A[0])*u[0]+(r.en[1]-A[1])*u[1];
+ const t0=signed(p),t1=signed(q);
+ if(t0<-.001||t1>.001)return false;
+ const f=Math.abs(t0-t1)<1e-8?1:Math.max(0,Math.min(1,t0/(t0-t1)));
+ const world=[p.en[0]+(q.en[0]-p.en[0])*f,p.en[1]+(q.en[1]-p.en[1])*f];
+ const lat=((world[0]-A[0])*v[0]+(world[1]-A[1])*v[1])/(v[0]*v[0]+v[1]*v[1]);
+ const proj=connectorToTerminalJoin(lat,opt);
+ if(!proj.canTransition)return false;
+ const cp=connectorFloor(CONNECTOR_LENGTH,lat),tp=terminalFloor('west',proj.terminal.arc,proj.terminal.lateral);
+ if(!cp.valid||!tp.valid||Math.hypot(cp.p.en[0]-world[0],cp.p.en[1]-world[1])>.015||Math.abs(cp.hit.point.y-tp.hit.point.y)>.045)return false;
+ connectorActive=true;terminalActive=false;connectorBearing=terminalBearing;connectorPitch=terminalPitch;connectorGuide=false;connectorElapsed=terminalElapsed;connectorDistance=terminalDistance;connectorBlocked=terminalBlocked;
+ connectorWalker.inspect({arc:CONNECTOR_LENGTH,lateral:cp.p.lateral,stage:'connector'});moveTarget=null;return true;
+}
+function auditConnectorProjection(){
+ if(!connector)return null;return [-.35,0,.35].map(lateral=>{
+ const p=connectorToTerminalJoin(lateral,{rootY:rootConnectorY,deckY});if(!p.canTransition)return {lateral,canTransition:false,reason:p.reason};
+ const a=connectorFloor(CONNECTOR_LENGTH,lateral),b=terminalFloor('west',p.terminal.arc,p.terminal.lateral);
+ return {lateral,canTransition:a.valid&&b.valid&&Math.abs(a.hit.point.y-b.hit.point.y)<.045,projectedArc:p.projectedArc,projectedLateral:p.projectedLateral,horizontalError:p.horizontalError,nativeHeightDelta:Math.abs(a.hit.point.y-b.hit.point.y)};
+ });
+}
+function advanceConnector(seconds,input={},draw=true){
+ for(let left=seconds;left>1e-8;){
+  const dt=Math.min(.05,left);left-=dt;const st=connectorWalker.state,base=connectorSample(st.arc,st.lateral,{rootY:rootConnectorY,deckY}).heading;
+  const f=headingVector(connectorBearing),r=headingVector(connectorBearing+90),a=headingVector(base),side=headingVector(base+90);
+  let de=(input.forward||0)*f[0]+(input.right||0)*r[0],ds=(input.forward||0)*f[1]+(input.right||0)*r[1],l=Math.hypot(de,ds);
+  if(l>1){de/=l;ds/=l;}
+  let along=(de*a[0]+ds*a[1])*1.35*dt,lat=(de*side[0]+ds*side[1])*1.35*dt;
+  if(connectorGuide&&l<1e-6){along=1.35*dt;if(st.arc>CONNECTOR_LENGTH-5)lat=-Math.sign(st.lateral)*Math.min(Math.abs(st.lateral),.35*dt);}
+  const next=connectorWalker.advance(along,lat);const v=connectorFloor(next.arc,next.lateral);
+  if(next.blocked||!v.valid){connectorWalker.inspect(st);connectorBlocked++;}
+  else connectorDistance+=Math.hypot(next.arc-st.arc,next.lateral-st.lateral);
+  connectorElapsed+=dt;
+  if(next.stage==='west-terminal'&&enterWestFromConnector())return advanceTerminalRoam(left,input,draw);
+  if(next.arc<=1e-8&&along<0&&Math.abs(next.lateral)<.035){
+   const b=connectorFloor(0,next.lateral);if(b.valid&&Math.hypot(...[b.p.en[0]-rootConnectorStart[0],b.p.en[1]-rootConnectorStart[1]])<.036){
+    connectorActive=false;controller.startLand(...rootConnectorStart,connectorBearing,connectorPitch);controller.state.elapsed=connectorElapsed;controller.state.distanceM=connectorDistance;controller.state.blockedMoves=connectorBlocked;controller.setGuide(false);return draw?drawRoam():controller.state;
+   }
+  }
+ }
+ return draw?drawConnectorRoam():connectorState();
+}
+function setUnifiedGuide(v){if(connectorActive){connectorGuide=!!v;return connectorState();}if(terminalActive){terminalGuide=!!v;return terminalState();}return controller.setGuide(v);}
+function drawRoam(){if(connectorActive)return drawConnectorRoam();if(terminalActive)return drawTerminalRoam();
+
+ const st=controller.state;traffic.update(st.elapsed,roamMode);ribbon.visible=st.area==='land'&&st.thread;
+ if(st.area==='land')return {...drawWithProbe(st.e,st.s,st.y,st.bearing,st.pitch,roamMode,51,st.elapsed),state:{...st},actualEyeHeight:st.y-groundHit(st.e,st.s).point.y};
+ const pose=ferryAt(st.ferryProgress);ferry.vessel.updateMatrixWorld(true);
+ const world=ferry.vessel.localToWorld(new T.Vector3(st.x,EYE_HEIGHT_M,st.z)),en=fromWorld(world.x,world.y,world.z);
+ return {...drawWithProbe(...en,st.bearing,st.pitch,roamMode,51,st.elapsed),state:{...st},actualEyeHeight:world.y-deckY,worldEN:en,vesselPose:pose,nativeDeckSupported:nativeDeckSupported(st.x,st.z)};
+}
+function advanceRoam(seconds,input={},draw=true){
+ if(connectorActive)return advanceConnector(seconds,input,draw);
+ if(terminalActive)return advanceTerminalRoam(seconds,input,draw);
+ if(!connector||controller.state.area!=='land'){
+   const yaw=ferryAt(controller.state.ferryProgress).yaw;
+   const next=controller.advance(seconds,input,yaw);if(next.area==='ferry')ferryAt(next.ferryProgress);
+   return draw?drawRoam():next;
+ }
+ for(let left=seconds;left>1e-8;){
+  const dt=Math.min(.05,left);left-=dt;const prevGuide=controller.state.guide,bearing=controller.state.bearing;
+  const next=controller.advance(dt,input,0);
+  const a=headingVector(bearing),b=headingVector(bearing+90),u=headingVector(connectorSample(0,0,{rootY:rootConnectorY,deckY}).heading);
+  const de=(input.forward||0)*a[0]+(input.right||0)*b[0],ds=(input.forward||0)*a[1]+(input.right||0)*b[1];
+  const toward=de*u[0]+ds*u[1]>.10;
+  if(Math.hypot(next.e-rootConnectorStart[0],next.s-rootConnectorStart[1])<.055&&(prevGuide||toward)){
+   if(startConnectorFromLand()){connectorGuide=prevGuide;return advanceConnector(left,input,draw);}
+  }
+ }
+ return draw?drawRoam():({...controller.state});
+}
+function chooseTarget(e,s){if(!terminalActive&&!connectorActive&&controller.state.area==='land'&&controller.landDomain(e,s)){moveTarget=[e,s];controller.setGuide(false);return true;}return false;}
+function tick(t){
+ if(!roaming){rafId=null;return;}
+ const dt=lastT?Math.min(.075,(t-lastT)/1000):0;lastT=t;
+ let forward=(keys.has('KeyW')||keys.has('ArrowUp')?1:0)-(keys.has('KeyS')||keys.has('ArrowDown')?1:0);
+ let right=(keys.has('KeyD')||keys.has('ArrowRight')?1:0)-(keys.has('KeyA')||keys.has('ArrowLeft')?1:0);
+ if(forward||right)moveTarget=null;
+ if(moveTarget){const st=controller.state,dx=moveTarget[0]-st.e,ds=moveTarget[1]-st.s,l=Math.hypot(dx,ds);
+   if(l<.10)moveTarget=null;else {const fv=headingVector(st.bearing),rv=headingVector(st.bearing+90);forward=(dx*fv[0]+ds*fv[1])/l;right=(dx*rv[0]+ds*rv[1])/l;}}
+ const old=controller.state.blockedMoves;
+ advanceRoam(dt,{forward,right},true);
+ if(controller.state.blockedMoves>old)moveTarget=null;
+ rafId=requestAnimationFrame(tick);
+}
+function startLoop(){if(!rafId){lastT=0;rafId=requestAnimationFrame(tick);}}
+function endLoop(){roaming=false;moveTarget=null;keys.clear();if(document.pointerLockElement===canvas)document.exitPointerLock?.();if(rafId)cancelAnimationFrame(rafId);rafId=null;ribbon.visible=false;controller.setGuide(false);}
+const canvas=R.renderer.domElement;
+let pointerDown=null,ignoreLockedMoveUntil=0,ignoreFirstLockedMove=false;
+window.addEventListener('keydown',e=>{
+ if(!roaming)return;
+ if(['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code)){keys.add(e.code);e.preventDefault();}
+ if(e.code==='KeyG'&&connectorActive){connectorGuide=!connectorGuide;moveTarget=null;}else if(e.code==='KeyG'&&terminalActive){terminalGuide=!terminalGuide;moveTarget=null;}else if(e.code==='KeyG') {controller.setGuide(!controller.state.guide);moveTarget=null;}
+ if(e.code==='KeyB'&&!terminalActive)controller.setThread(!controller.state.thread);
+ if(e.code==='KeyF'&&terminalActive)terminalTraversal.depart();else if(e.code==='KeyF'&&controller.state.area==='ferry')controller.cruise(!controller.state.ferryMoving);
+ if(e.code==='Escape'){endLoop();document.querySelector('#hint').textContent='Click to explore · G Guide Me · B Breeze Thread';}
+});
+window.addEventListener('keyup',e=>keys.delete(e.code));
+canvas.addEventListener('pointerdown',e=>{pointerDown={x:e.clientX,y:e.clientY,lastX:e.clientX,lastY:e.clientY,touch:e.pointerType==='touch'};if(e.pointerType==='touch')canvas.setPointerCapture?.(e.pointerId);});
+canvas.addEventListener('pointermove',e=>{
+ if(!roaming)return;
+ if(document.pointerLockElement===canvas){if(ignoreFirstLockedMove){ignoreFirstLockedMove=false;return;}if(performance.now()<ignoreLockedMoveUntil||Math.abs(e.movementX)>160||Math.abs(e.movementY)>160)return;lookRoam(e.movementX*.12,-e.movementY*.12);return;}
+ if(pointerDown){lookRoam((e.clientX-pointerDown.lastX)*.12,-(e.clientY-pointerDown.lastY)*.12);pointerDown.lastX=e.clientX;pointerDown.lastY=e.clientY;}
+});
+canvas.addEventListener('pointerup',e=>{
+ const previous=pointerDown;pointerDown=null;
+ if(!roaming){const p=lastSelection;if(p.name.startsWith('terminal'))startTerminalRoam(p.name==='terminalWest'?'west':'east',p.mode);else if(p.name.startsWith('ferry'))startDeckRoam(p.name,p.progress,p.mode);else startLandRoam(p.name,p.mode);startLoop();if(e.pointerType!=='touch'){const lock=canvas.requestPointerLock?.();if(lock?.catch)lock.catch(()=>{});}document.querySelector('#hint').textContent='';return;}
+ if(terminalActive||document.pointerLockElement===canvas||!previous||Math.hypot(e.clientX-previous.x,e.clientY-previous.y)>6)return;
+ // Click-to-walk fallback uses actual native ground intersection and same domain.
+ const rect=canvas.getBoundingClientRect();const ndc=new T.Vector2((e.clientX-rect.left)/rect.width*2-1,1-(e.clientY-rect.top)/rect.height*2);
+ ray.setFromCamera(ndc,R.camera);const hit=ray.intersectObject(ground,true)[0];
+ if(hit){const en=fromWorld(hit.point.x,hit.point.y,hit.point.z);chooseTarget(en[0],en[1]);}
+});
+document.addEventListener('pointerlockchange',()=>{if(document.pointerLockElement===canvas){ignoreLockedMoveUntil=performance.now()+150;ignoreFirstLockedMove=true;}else keys.clear();});
+window.addEventListener('blur',()=>keys.clear());
+canvas.style.touchAction='none';
+function auditConnectorOverlap(){
+ const root=groundHit(...rootConnectorStart);if(!root)throw Error('Missing connector start floor');const rootY=root.point.y;const rec=[];
+ for(let a=0;a<=CONNECTOR_LENGTH+.3;a+=.50){
+  const arc=Math.min(CONNECTOR_LENGTH,a);let cell={arc,values:[]};
+  for(let lateral of [-1,0,1]){const p=connectorSample(arc,lateral,{rootY,deckY}),h=groundHit(...p.en);cell.values.push({lateral,en:p.en,expected:p.floor,actual:h?.point.y??null,delta:h?h.point.y-p.floor:null,material:h?.object.material.name??null});}
+  cell.valid=cell.values.every(x=>x.delta!==null&&Math.abs(x.delta)<.045);
+  rec.push(cell);
+ }
+ return {rootY,rootStart:rootConnectorStart,length:CONNECTOR_LENGTH,routeEnd:terrainPlan.routeEnd,pathEnd:routePath.at(-1),firstGap:rec.find(x=>!x.valid),lastSupport:rec.findLast(x=>x.valid),rec};
+}
+window.act34Review={modern,modernMapAudit:()=>modern?f05MapAudit():null,modernBerth:bank=>modern?berthFrame(bank):null,modernDeckFloor:(level,x,z)=>{if(!modern)return null;const p=modernDeckFloor(level,x,z);return {valid:p.valid,y:p.hit?.point.y};},auditHeritageLight:()=>heritageLight.audit(),auditConnectorProjection,auditConnectorNative,auditConnectorOverlap,auditTerminalIntegration,auditTraffic:()=>traffic.audit(),trafficProbe:seconds=>{traffic.update(seconds,lastSelection.mode);const coords=landStations[lastSelection.name];return coords?drawWithProbe(...coords.slice(0,3),...coords.slice(3),lastSelection.mode,51,seconds):null;},select,landStations,deckY,auditJoinedRoute,variant:useV6?'v6':'baseline',eastVariant:eastEnhanced?'context-architecture-river-life':eastNew?'source-light':'baseline',roam:{startTerminalRoam,terminalState,terminalDepart:()=>terminalTraversal.depart(),startLandRoam,startDeckRoam,drawRoam,advanceRoam,look:lookRoam,setGuide:setUnifiedGuide,setThread:controller.setThread,cruise:controller.cruise,state:()=>connectorActive?connectorState():terminalActive?terminalState():({...controller.state}),chooseTarget,endLoop,nativeDeckSupported,routePath}};select('streetApproach','dusk');
+document.querySelector('#hint').textContent='Click to explore · G Guide Me · B Breeze Thread';
+addEventListener('keydown',e=>{const names={'1':'reveal','2':'heritage','3':'streetApproach','4':'ferryWest','5':'ferryEast','6':'centralWest','7':'centralEast','8':'end',...(terminals?{'9':'terminalWest','0':'terminalEast'}:{})};if(names[e.key]&&!roaming)select(names[e.key]);});
