@@ -953,9 +953,10 @@ function v9InternationalSide(f,h){
  box(f,W,f.L/2,21.74,-.24,f.L,2.68,.56);box(f,m.v9ModernTrim,f.L/2,23.13,.05,f.L+.04,.18,.72);
 }
 
-export function createHeritage(scene,{texturePath=null,baseline=false,detail=false,block3=false,frontage7=false,frontage9=false,frontage10=false,bankRelief=false,bankStonePath=null,groundElevation=null}={}){
+export function createHeritage(scene,{texturePath=null,baseline=false,detail=false,block3=false,frontage7=false,frontage9=false,frontage10=false,bankRelief=false,bankStonePath=null,customsStudy=null,groundElevation=null}={}){
  frontage9=frontage9||frontage10;frontage7=frontage7||frontage9;detail=detail||block3||frontage7;current={m:materials(texturePath,detail,block3,frontage7,frontage9,frontage10),batch:new Map(),detail,block3,frontage7,frontage9,frontage10};const {m}=current;
  if(frontage10)for(const [k,v] of Object.entries(m))if(v?.isMaterial)v.userData.heritageMaterial=k;
+ const west13=customsStudy?.({m,stonePath:bankStonePath,worldEN,material,append,box,band,subface,flute,column,face,solid,flagCloth,customsPavilion});
  for(const b of source.buildings){
   current.elevation=groundElevation?groundElevation(b.ring.reduce((z,p)=>z+p[1],0)/b.ring.length):0;
   const ring=b.ring.map(([e,s])=>worldEN(e,s)),center=ring.reduce((a,b)=>a.add(b),V(0,0,0)).multiplyScalar(1/ring.length);
@@ -976,9 +977,9 @@ export function createHeritage(scene,{texturePath=null,baseline=false,detail=fal
     if(frontage9&&publicService){if(f===east)v9International(f,h);else v9InternationalSide(f,h);}
     else if(frontage7&&publicService){if(f===east)v7International(f,h);else v7Side(f,h,m.v7Taiwan,'international');}
     else if(nia||taiwan||bund18){if(f===east){if(nia)v7AIA(f,h);else if(taiwan)v7Taiwan(f,h);else v7Bund18(f,h);}else v7Side(f,h,nia?m.v7Nia:taiwan?m.v7Taiwan:m.v7Bund18,nia?'nia':taiwan?'taiwan':'bund18');}
-    else if(block3&&customs){if(f===east)customsFrontV3(f);else customsSideV3(f,h);}
+    else if(block3&&customs){if(f===east&&west13)west13.customs(f);else if(f===east)customsFrontV3(f);else customsSideV3(f,h);}
     else if(block3&&hsbc){if(f===east&&bankRelief)bank12(f,{stonePath:bankStonePath,axis:worldEN(-55.243534518387385,184.2447498278006).applyMatrix4(f.basis.clone().invert()).x,m,box,band,subface,flute,archRow,column,append,ornateCornice,hsbcDome,material});else if(f===east)hsbcFrontV3(f);else hsbcWing(f,h);}
-    else if(block3&&communications){if(f===east)communicationsV3(f,h);else commSideV3(f,h);}
+    else if(block3&&communications){if(f===east&&west13)west13.communications(f);else if(f===east)communicationsV3(f,h);else commSideV3(f,h);}
     else if(block3&&russo&&f===east)russoV3(f,h);
     else if(block3&&publicService&&f===east)publicServiceV3(f,h);
     else if(detail&&peace){if(f===east)peaceFrontV2(f);else peaceWingV2(f,h);}
@@ -995,6 +996,7 @@ export function createHeritage(scene,{texturePath=null,baseline=false,detail=fal
  const group=new T.Group();group.name='heritage-geometry';
  for(const [m,list] of current.batch){const merged=mergeGeometries(list,false);if(!merged)throw Error('geometry merge failed');const o=new T.Mesh(merged,m);o.castShadow=true;o.receiveShadow=true;group.add(o);for(const g of list)g.dispose();}
  if(frontage9)group.userData.setV9Mode=mode=>{m.v9Sky.value=mode==='day'?0:mode==='dusk'?.35:.18;const n=mode==='day'?0:mode==='dusk'?1:1.08;for(const [mat,v] of [[m.v9LobbyGlass,.55],[m.v9SoftWarm,.22],[m.v9LobbyBack,.61],[m.v9LobbyPractical,1.1]])mat.emissiveIntensity=v*n;};
+ if(west13)group.userData.setCustomsMode=west13.setMode;
  scene.add(group);current=null;return group;
 }
 
