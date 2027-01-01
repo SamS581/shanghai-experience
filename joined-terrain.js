@@ -106,3 +106,17 @@ export function cutWestLandFromWater(water,plan){
  // uniforms are intentionally unchanged.
  return {holeSamples:hole.length,nearRange:[plan.a,plan.b],triangles:g.index.count/3};
 }
+
+// V6 standalone deliberately dropped ALL road mirroring to avoid a floating
+// sheet over the lowered road. In the joined reveal/crosswalk, many road
+// segments still lie on Y=0; retain the exact existing one Reflector and add
+// only triangles whose 3 vertices actually lie at its nominal asphalt grade.
+export function levelRoadReflectionGeometry(ground,mirror){
+ const asphalt=ground.children.find(o=>o.isMesh&&o.material?.userData?.repeat===5.0&&o.geometry?.attributes.uv);
+ if(!asphalt||!mirror)throw Error('Missing asphalt/Reflector for level road recovery');
+ const a=asphalt.geometry.attributes.position,n=asphalt.geometry.attributes.normal,uv=asphalt.geometry.attributes.uv,P=[],N=[],U=[];
+ for(let i=0;i<a.count;i+=3){if([i,i+1,i+2].some(k=>Math.abs(a.getY(k)+.009)>.001))continue;
+  for(let k=i;k<i+3;k++){P.push(a.getX(k),0,a.getZ(k));N.push(n.getX(k),n.getY(k),n.getZ(k));U.push(uv.getX(k),uv.getY(k));}}
+ const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setAttribute('normal',new T.Float32BufferAttribute(N,3));g.setAttribute('uv',new T.Float32BufferAttribute(U,2));g.rotateX(Math.PI/2);
+ return {geometry:g,levelRoadTriangles:P.length/9,totalAsphaltTriangles:a.count/3};
+}

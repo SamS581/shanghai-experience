@@ -11,7 +11,7 @@ import {createHeritageGround as createBaselineGround} from './.slice-components/
 import {createHeritageGround as createV6Ground} from './.slice-components-v6/heritage-ground.js'
 import {createStreetProfile,addHeritageStreet} from './.slice-components-v6/heritage-street.js'
 import {addCapturedPlazaFeature} from './.slice-components-v6/heritage-plaza.js'
-import {boundedProfile,createJoinedTerrainPlan,cutWestLandFromWater} from './joined-terrain.js'
+import {boundedProfile,createJoinedTerrainPlan,cutWestLandFromWater,levelRoadReflectionGeometry} from './joined-terrain.js'
 import {addWestContext} from './act34-west-context.js'
 import {buildCrossing,crossing} from './.slice-components/ferry.js'
 import road from './.slice-components/reference/bund-heritage-road.json' with {type:'json'}
@@ -45,6 +45,14 @@ if(useV6&&query.get('captureEra')==='1'){
 const waterClip=useV6?cutWestLandFromWater(R.water,terrainPlan):null;
 // Real simultaneous river and pavement render targets need recursion protection.
 const mirror=scene.getObjectByName('wet-ground-actual-mirrored-view');
+let levelWetRoad=null;
+if(useV6&&mirror){
+ const recovery=levelRoadReflectionGeometry(ground,mirror),old=mirror.geometry;
+ mirror.geometry=mergeGeometries([old,recovery.geometry],false);if(!mirror.geometry)throw Error('Single wet reflector merge failed');
+ old.dispose();recovery.geometry.dispose();levelWetRoad={triangles:recovery.levelRoadTriangles,totalRoadTriangles:recovery.totalAsphaltTriangles};
+ if(levelWetRoad.triangles<=0||levelWetRoad.triangles>=levelWetRoad.totalRoadTriangles)throw Error('Level wet road eligibility failed');
+}
+
 if(mirror){const riverBefore=R.water.onBeforeRender,wetBefore=mirror.onBeforeRender;R.water.onBeforeRender=function(...a){const visible=mirror.visible;mirror.visible=false;try{return riverBefore.apply(this,a)}finally{mirror.visible=visible}};mirror.onBeforeRender=function(...a){const visible=R.water.visible;R.water.visible=false;try{return wetBefore.apply(this,a)}finally{R.water.visible=visible}};}
 const rows=useV6?v6Rows:baseRows;
 const derived=[];function edgeAt(s){let i=rows.findIndex(r=>r[0]>=s);if(i<1)return rows[i<0?rows.length-1:0][4];const a=rows[i-1],b=rows[i];return a[4]+(b[4]-a[4])*(s-a[0])/(b[0]-a[0]);}
@@ -137,7 +145,7 @@ function auditJoinedRoute(){
   if(minCrossMargin<.6||minBuilding<.6)throw Error('Mapped footprint clearance failed');
   if(maxStep>.18+.005)throw Error('Crossing floor step exceeds modeled threshold '+maxStep);
   let length=0;for(let i=1;i<path.length;i++)length+=Math.hypot(path[i].e-path[i-1].e,path[i].s-path[i-1].s);
-  const a={variant:useV6?'v6':'baseline',modeledWalkSamples:path.length,nativeGroundProbes:support,maxUpperFloorOffsetM:maxFloorOffset,minProposedWalkMarginM:minMargin,minFootprintClearanceM:minBuilding,crossingNativeProbes:crossingSupport,crossingLengthM:reveal[0]-mouth[0],maxCrossingFloorStepM:maxStep,minCrossingFootprintClearanceM:minCrossMargin,shorePathLengthM:length,totalProposedPathLengthM:length+reveal[0]-mouth[0],shoreSeamMapErrorM:terrainPlan.shoreErrorM,crossingHeightRangeM:[Math.min(...heightSamples.map(x=>x[1])),Math.max(...heightSamples.map(x=>x[1]))],rootRailGroups:scene.children.filter(x=>x.name==='mapped-edge provisional river rail').length,waterClip,limits:'Mapped and inferred terrain/candidate floor support only; not a current street-access or full locomotion/collision approval.'};
+  const a={variant:useV6?'v6':'baseline',modeledWalkSamples:path.length,nativeGroundProbes:support,maxUpperFloorOffsetM:maxFloorOffset,minProposedWalkMarginM:minMargin,minFootprintClearanceM:minBuilding,crossingNativeProbes:crossingSupport,crossingLengthM:reveal[0]-mouth[0],maxCrossingFloorStepM:maxStep,minCrossingFootprintClearanceM:minCrossMargin,shorePathLengthM:length,totalProposedPathLengthM:length+reveal[0]-mouth[0],shoreSeamMapErrorM:terrainPlan.shoreErrorM,crossingHeightRangeM:[Math.min(...heightSamples.map(x=>x[1])),Math.max(...heightSamples.map(x=>x[1]))],rootRailGroups:scene.children.filter(x=>x.name==='mapped-edge provisional river rail').length,waterClip,levelWetRoad,limits:'Mapped and inferred terrain/candidate floor support only; not a current street-access or full locomotion/collision approval.'};
   if(a.rootRailGroups!==1)throw Error('duplicate root rail');
   if(useV6){
    const seam=context.group.getObjectByName('joined context land excluding heritage footprint');if(!seam)throw Error('No context seam mesh');

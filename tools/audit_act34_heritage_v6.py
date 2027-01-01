@@ -9,11 +9,11 @@ try:
  with sync_playwright() as pw:
   b=pw.chromium.launch(executable_path=a.chrome,args=['--no-sandbox','--enable-unsafe-swiftshader','--disable-dev-shm-usage','--use-angle=swiftshader'])
   for variant in a.variants:
-   errors=[];failed=[];p=b.new_page(viewport={'width':a.size[0],'height':a.size[1]});p.on('pageerror',lambda e: errors.append(str(e)));p.on('console',lambda m:errors.append(m.text) if m.type=='error' else None);p.on('requestfailed',lambda r:failed.append(r.url));p.goto(f'http://127.0.0.1:{server.server_port}/act34-heritage-v6.html?west={variant}')
+   errors=[];failed=[];external=[];p=b.new_page(viewport={'width':a.size[0],'height':a.size[1]});p.on('pageerror',lambda e: errors.append(str(e)));p.on('console',lambda m:errors.append(m.text) if m.type=='error' else None);p.on('requestfailed',lambda r:failed.append(r.url));p.on('request',lambda r:external.append(r.url) if not r.url.startswith(f'http://127.0.0.1:{server.server_port}/') and not r.url.startswith(('data:','blob:')) else None);p.goto(f'http://127.0.0.1:{server.server_port}/act34-heritage-v6.html?west={variant}')
    try:
     p.wait_for_function('!!window.act34Review',timeout=150000);p.wait_for_load_state('networkidle',timeout=60000)
     audit=p.evaluate('act34Review.auditJoinedRoute()');print('NATIVE AUDIT',variant,json.dumps(audit),flush=True)
-    results[variant]={'audit':audit,'views':{},'errors':errors,'failedRequests':failed}
+    results[variant]={'audit':audit,'views':{},'errors':errors,'failedRequests':failed,'externalRequests':external}
     (a.out/f'{variant}-audit.json').write_text(json.dumps(results[variant],indent=2))
     if a.views:
      for n,m,t in cases:
@@ -21,7 +21,7 @@ try:
       assert abs(stat['eyeHeight']-1.65)<1e-8,stat
       results[variant]['views'][k]=stat;print(variant,k,stat,flush=True)
       (a.out/f'{variant}-audit.json').write_text(json.dumps(results[variant],indent=2))
-    assert not errors and not failed,(errors,failed)
+    assert not errors and not failed and not external,(errors,failed,external)
    except:
     print('FAIL',variant,errors,failed,flush=True);raise
    finally:p.close()

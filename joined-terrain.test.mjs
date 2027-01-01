@@ -21,3 +21,8 @@ test('native water hole excludes only land while river/crossing watermark stays'
  function hit(e,s){ray.set(p(e,s),new T.Vector3(0,-1,0));return ray.intersectObject(water)[0];}
  assert.ok(!hit(14.8,209.6));assert.ok(hit(440,200));assert.ok(hit(...bundFrame.stations.ferry_midpoint));
 });
+import {levelRoadReflectionGeometry} from './joined-terrain.js';
+test('only level physically compatible road triangles enter the single reflector',()=>{
+ const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute([0,-.009,0,1,-.009,0,0,-.009,1,1,-1.5,0,2,-1.5,0,1,-1.5,1],3));g.setAttribute('normal',new T.Float32BufferAttribute(Array(6).fill([0,1,0]).flat(),3));g.setAttribute('uv',new T.Float32BufferAttribute(Array(6).fill([0,0]).flat(),2));const m=new T.MeshStandardMaterial();m.userData.repeat=5;const group=new T.Group();group.add(new T.Mesh(g,m));const mirror=new T.Mesh(new T.PlaneGeometry(1,1),m);
+ const r=levelRoadReflectionGeometry(group,mirror);assert.equal(r.levelRoadTriangles,1);assert.equal(r.totalAsphaltTriangles,2);assert.equal(r.geometry.attributes.position.count,3);
+});
