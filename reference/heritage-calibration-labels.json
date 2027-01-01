@@ -1,0 +1,199 @@
+{
+  "coordinateSystem": "East, elev, South in common root metre frame; 800x1200 EXIF-oriented thumbnails",
+  "note": "Manually annotated approximate physical building-footprint corner lines. Ground corners are partially occluded; assumed camera height 1.65 m. Eaves are marked only to validate inferred height, not used to fit camera except through vertical-line direction.",
+  "photos": [
+    {
+      "name": "peace",
+      "buildingId": "177998986",
+      "focalMm": 18,
+      "focalThumbPx": 951.0,
+      "initialEN": [
+        -25,
+        -131
+      ],
+      "cornerLabels": [
+        {
+          "ringIndex": 5,
+          "ground": [
+            350,
+            1094
+          ],
+          "verticalTop": [
+            342,
+            400
+          ],
+          "kind": "southern chamfer",
+          "uncertaintyPx": 12
+        },
+        {
+          "ringIndex": 6,
+          "ground": [
+            485,
+            1094
+          ],
+          "verticalTop": [
+            469,
+            399
+          ],
+          "kind": "east south corner",
+          "uncertaintyPx": 8
+        },
+        {
+          "ringIndex": 7,
+          "ground": [
+            773,
+            1089
+          ],
+          "verticalTop": [
+            686,
+            462
+          ],
+          "kind": "east north corner",
+          "uncertaintyPx": 10
+        }
+      ]
+    },
+    {
+      "name": "bank",
+      "buildingId": "177995050",
+      "focalMm": 18,
+      "focalThumbPx": 951.0,
+      "initialEN": [
+        -25,
+        -196
+      ],
+      "cornerLabels": [
+        {
+          "ringIndex": 2,
+          "ground": [
+            55,
+            1135
+          ],
+          "verticalTop": [
+            204,
+            348
+          ],
+          "kind": "east south shoulder",
+          "uncertaintyPx": 12
+        },
+        {
+          "ringIndex": 3,
+          "ground": [
+            710,
+            1170
+          ],
+          "verticalTop": [
+            638,
+            218
+          ],
+          "kind": "east north shoulder",
+          "uncertaintyPx": 12
+        }
+      ]
+    },
+    {
+      "name": "palace",
+      "buildingId": "177998982",
+      "focalMm": 27,
+      "focalThumbPx": 1427.0,
+      "initialEN": [
+        -30,
+        -110
+      ],
+      "cornerLabels": [
+        {
+          "ringIndex": 16,
+          "ground": [
+            126,
+            1142
+          ],
+          "verticalTop": [
+            151,
+            415
+          ],
+          "kind": "east south corner",
+          "uncertaintyPx": 12
+        },
+        {
+          "ringIndex": 17,
+          "ground": [
+            482,
+            1147
+          ],
+          "verticalTop": [
+            458,
+            359
+          ],
+          "kind": "east north corner at start of curved bay",
+          "uncertaintyPx": 12
+        }
+      ]
+    },
+    {
+      "name": "bankpeace",
+      "buildingId": "177998986",
+      "focalMm": 18,
+      "focalThumbPx": 951.0,
+      "initialEN": [
+        -30,
+        -149
+      ],
+      "cornerLabels": [
+        {
+          "ringIndex": 6,
+          "ground": [
+            125,
+            1146
+          ],
+          "verticalTop": [
+            183,
+            404
+          ],
+          "kind": "Peace east south corner",
+          "uncertaintyPx": 12
+        },
+        {
+          "ringIndex": 7,
+          "ground": [
+            395,
+            1143
+          ],
+          "verticalTop": [
+            391,
+            476
+          ],
+          "kind": "Peace east north corner",
+          "uncertaintyPx": 10
+        },
+        {
+          "buildingId": "177995050",
+          "ringIndex": 2,
+          "ground": [
+            601,
+            1149
+          ],
+          "verticalTop": [
+            550,
+            518
+          ],
+          "kind": "Bank east south shoulder",
+          "uncertaintyPx": 12
+        },
+        {
+          "buildingId": "177995050",
+          "ringIndex": 1,
+          "ground": [
+            421,
+            1146
+          ],
+          "verticalTop": [
+            421,
+            603
+          ],
+          "kind": "Bank west south side approximate",
+          "uncertaintyPx": 18
+        }
+      ]
+    }
+  ]
+}

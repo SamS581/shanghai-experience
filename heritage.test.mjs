@@ -30,3 +30,13 @@ test('source-feature v2 maintains metric footprint frame, spectral surface UVs a
  for(const child of chartMesh)assert.equal(child.geometry.attributes.uv1.count,child.geometry.attributes.position.count);
  for(const child of g.children)assert.ok(child.geometry.attributes.position.array.every(Number.isFinite));
 });
+test('v3 Customs and HSBC source structure preserves measured anchor pole scale and finite physical meshes',()=>{
+ const g=createHeritage(new T.Scene(),{block3:true});
+ const tris=g.children.reduce((sum,o)=>sum+o.geometry.attributes.position.count/3,0);
+ assert.ok(tris>850000&&tris<1100000);assert.ok(g.children.length>=30&&g.children.length<=38);
+ const bounds=new T.Box3().setFromObject(g);
+ assert.ok(Math.abs(bounds.max.y-79.1483)<.03); // prior measured Customs flagpole
+ assert.ok(g.children.every(o=>o.geometry.attributes.position.array.every(Number.isFinite)));
+ const charts=g.children.filter(o=>o.material.userData.metric);assert.ok(charts.length>=8);
+ for(const child of charts)assert.equal(child.geometry.attributes.uv1.count,child.geometry.attributes.position.count);
+});

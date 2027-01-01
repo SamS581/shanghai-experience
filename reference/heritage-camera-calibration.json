@@ -1,0 +1,215 @@
+{
+  "schema": 1,
+  "photoFrame": [
+    800,
+    1200
+  ],
+  "classification": "bounded manual source pose diagnostics, not survey",
+  "photos": [
+    {
+      "name": "peace",
+      "status": "rejected coarse pose",
+      "eyeEN": [
+        -58.254796246433116,
+        -124.49436679909329
+      ],
+      "heightM": 1.6023358282587004,
+      "focalThumbPx": 962.0375504642067,
+      "focalMultiplier": 1.0116062570601543,
+      "yawRad": 3.960997513015291,
+      "pitchRad": 0.4238670994387236,
+      "rollRad": 0.0011811704806360128,
+      "viewDirectionENS": [
+        -0.62224474075045,
+        0.41128840107295117,
+        -0.6660730693784734
+      ],
+      "upENS": [
+        0.27990526181380204,
+        0.9115046308072163,
+        0.30135087925198983
+      ],
+      "markedGroundResidualsPx": [
+        21.626,
+        3.661,
+        12.703
+      ],
+      "verticalLineResidualPx": [
+        7.412,
+        4.062,
+        0.186
+      ],
+      "heightDiagnostics": [
+        {
+          "ringIndex": 5,
+          "inferredMarkedEaveHeightM": 22.921,
+          "topPointResidualPx": 6.475
+        },
+        {
+          "ringIndex": 6,
+          "inferredMarkedEaveHeightM": 23.785,
+          "topPointResidualPx": 4.019
+        },
+        {
+          "ringIndex": 7,
+          "inferredMarkedEaveHeightM": 30.326,
+          "topPointResidualPx": 0.154
+        }
+      ],
+      "observedLabels": 3,
+      "calibrationIsSurveyed": false
+    },
+    {
+      "name": "bank",
+      "status": "conditional fit",
+      "eyeEN": [
+        -29.851650001669498,
+        -181.69123443611235
+      ],
+      "heightM": 1.6598431691592495,
+      "focalThumbPx": 959.2052251565415,
+      "focalMultiplier": 1.0086279970100331,
+      "yawRad": 3.483914436705624,
+      "pitchRad": 0.4853427260476672,
+      "rollRad": 0.062384298463485054,
+      "viewDirectionENS": [
+        -0.8331936382839584,
+        0.4665115332108319,
+        -0.2969096672464862
+      ],
+      "upENS": [
+        0.41766141756150926,
+        0.8827944952699173,
+        0.2150181838860206
+      ],
+      "markedGroundResidualsPx": [
+        3.138,
+        3.447
+      ],
+      "verticalLineResidualPx": [
+        0.683,
+        0.705
+      ],
+      "heightDiagnostics": [
+        {
+          "ringIndex": 2,
+          "inferredMarkedEaveHeightM": 39.621,
+          "topPointResidualPx": 2.334
+        },
+        {
+          "ringIndex": 3,
+          "inferredMarkedEaveHeightM": 60.036,
+          "topPointResidualPx": 4.409
+        }
+      ],
+      "observedLabels": 2,
+      "calibrationIsSurveyed": false
+    },
+    {
+      "name": "palace",
+      "status": "conditional fit",
+      "eyeEN": [
+        -49.81692344809243,
+        -135.36944663502518
+      ],
+      "heightM": 1.6570753860427911,
+      "focalThumbPx": 1432.589929428887,
+      "focalMultiplier": 1.0039172595857653,
+      "yawRad": 2.501395522936046,
+      "pitchRad": 0.3194718251778599,
+      "rollRad": -0.019221577380855254,
+      "viewDirectionENS": [
+        -0.7613990774025975,
+        0.31406515451421146,
+        0.5671283132153057
+      ],
+      "upENS": [
+        0.24034545108206024,
+        0.9492260499920389,
+        -0.20298761085512615
+      ],
+      "markedGroundResidualsPx": [
+        3.538,
+        2.989
+      ],
+      "verticalLineResidualPx": [
+        0.7,
+        0.62
+      ],
+      "heightDiagnostics": [
+        {
+          "ringIndex": 16,
+          "inferredMarkedEaveHeightM": 22.43,
+          "topPointResidualPx": 0.465
+        },
+        {
+          "ringIndex": 17,
+          "inferredMarkedEaveHeightM": 20.604,
+          "topPointResidualPx": 0.192
+        }
+      ],
+      "observedLabels": 2,
+      "calibrationIsSurveyed": false
+    },
+    {
+      "name": "bankpeace",
+      "status": "rejected coarse pose",
+      "eyeEN": [
+        -27.335718207988016,
+        -121.14050053351383
+      ],
+      "heightM": 1.6297500860563718,
+      "focalThumbPx": 966.4687428335815,
+      "focalMultiplier": 1.0162657653349962,
+      "yawRad": 3.901605053804556,
+      "pitchRad": 0.4894371514333548,
+      "rollRad": -0.004812395944927299,
+      "viewDirectionENS": [
+        -0.6397309907987236,
+        0.4701291938658189,
+        -0.608048353740686
+      ],
+      "upENS": [
+        0.3440740005281977,
+        0.8825873898542723,
+        0.32039441541753544
+      ],
+      "markedGroundResidualsPx": [
+        19.207,
+        1.602,
+        8.787,
+        10.418
+      ],
+      "verticalLineResidualPx": [
+        1.838,
+        1.406,
+        1.489,
+        0.143
+      ],
+      "heightDiagnostics": [
+        {
+          "ringIndex": 6,
+          "inferredMarkedEaveHeightM": 46.88,
+          "topPointResidualPx": 14.133
+        },
+        {
+          "ringIndex": 7,
+          "inferredMarkedEaveHeightM": 50.481,
+          "topPointResidualPx": 2.744
+        },
+        {
+          "ringIndex": 2,
+          "inferredMarkedEaveHeightM": 51.609,
+          "topPointResidualPx": 3.914
+        },
+        {
+          "ringIndex": 1,
+          "inferredMarkedEaveHeightM": 51.101,
+          "topPointResidualPx": 3.453
+        }
+      ],
+      "observedLabels": 4,
+      "calibrationIsSurveyed": false
+    }
+  ]
+}

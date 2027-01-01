@@ -3,8 +3,9 @@ import { Reflector } from 'three/addons/objects/Reflector.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import {worldEN} from './heritage-geometry.js';
 import road from './reference/bund-heritage-road.json' with {type:'json'};
+import road3 from './reference/bund-heritage-road-v3.json' with {type:'json'};
 // Diagnostic surface only: OSM centerlines/edge paths, not a measured elevation mesh.
-export function createHeritageGround(scene,path,{wet=true}={}){
+export function createHeritageGround(scene,path,{wet=true,block3=false}={}){
  const loader=new T.TextureLoader();
  function pbr(color,id,rough,repeat,metal=0){
   const m=new T.MeshStandardMaterial({color,roughness:rough,metalness:metal});m.userData.repeat=repeat;
@@ -17,7 +18,7 @@ export function createHeritageGround(scene,path,{wet=true}={}){
  const pavement=pbr(0xc9cdd0,'pavement_03',.58,2.4,.06),promenade=pbr(0xc7c8c8,'granite_tile_04',.57,2.75,.06),curb=pbr(0x9d9790,'granite_tile_04',.81,1.35), asphalt=pbr(0x85888c,'clean_asphalt',.72,5.0,.07);
  const land=new T.MeshStandardMaterial({color:0x565c55,roughness:.92}),green=new T.MeshStandardMaterial({color:0x344c38,roughness:.95});
  const line=new T.MeshStandardMaterial({color:0xc2c3bd,roughness:.8}),yellow=new T.MeshStandardMaterial({color:0xc9a759,roughness:.81});
- const rows=road.rows.filter(r=>r.slice(1).every(Number.isFinite));
+ const rows=(block3?road3:road).rows.filter(r=>r.slice(1).every(Number.isFinite));
  const batches=new Map();
  function add(m,g){let x=batches.get(m)||[];x.push(g);batches.set(m,x);}
  function strip(m,left,right,y){
@@ -92,12 +93,12 @@ export function createHeritageGround(scene,path,{wet=true}={}){
  const bollards=[];
  // A permanent curbside bollard typology visible in the 2025 Peace/Bank/Palace
  // reference photos. Positions are bounded approximate frontage placements.
- for(let s=-211;s<=-95;s+=3.1){if(Math.abs(s-crossS)<5.5)continue;const e=Math.min(interp(s,5),interp(s,6))-4.9;bollards.push(worldEN(e,s));}
+ for(let s=-211;s<=(block3?244:-95);s+=3.1){if(Math.abs(s-crossS)<5.5||block3&&s>-94&&s<43)continue;const e=Math.min(interp(s,5),interp(s,6))-4.9;bollards.push(worldEN(e,s));}
  const bodies=new T.InstancedMesh(new T.CylinderGeometry(.085,.096,.88,12),metal,bollards.length),tops=new T.InstancedMesh(new T.CylinderGeometry(.093,.093,.13,12),cap,bollards.length);
  for(let i=0;i<bollards.length;i++){const p=bollards[i];bodies.setMatrixAt(i,new T.Matrix4().makeTranslation(p.x,.44,p.z));tops.setMatrixAt(i,new T.Matrix4().makeTranslation(p.x,.84,p.z));}
  bodies.castShadow=tops.castShadow=true;posts.add(bodies,tops);
  // Curved street-light arms, approximated from photo morphology; no invented signage.
- for(let s of [-209,-169,-130,-96]){const e=Math.min(interp(s,5),interp(s,6))-5.65,p=worldEN(e,s);
+ for(let s of (block3?[-209,-169,-130,-96,62,104,144,184,224]:[-209,-169,-130,-96])){const e=Math.min(interp(s,5),interp(s,6))-5.65,p=worldEN(e,s);
    const pole=new T.Mesh(new T.CylinderGeometry(.07,.14,7.4,12),metal);pole.position.copy(p).add(new T.Vector3(0,3.7,0));pole.castShadow=true;posts.add(pole);
    const curve=new T.CatmullRomCurve3([p.clone().add(new T.Vector3(0,6.65,0)),p.clone().add(new T.Vector3(-.25,7.1,0)),p.clone().add(new T.Vector3(-1.0,7.40,0)),p.clone().add(new T.Vector3(-1.7,7.42,0))]);
    const arm=new T.Mesh(new T.TubeGeometry(curve,16,.061,8,false),metal);posts.add(arm);
