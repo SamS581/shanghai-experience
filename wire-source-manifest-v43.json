@@ -1,0 +1,338 @@
+[
+  {
+    "path": "private-assets/f03-textures/clean_asphalt_color.webp",
+    "sha256": "de28f4e4cb1e48996748e0bf51f9f0139ad1be21c83cf79b139adaa60871562e",
+    "bytes": 288660,
+    "width": 1024,
+    "height": 1024
+  },
+  {
+    "path": "private-assets/heritage-v7/texture/clean_asphalt_color.webp",
+    "sha256": "de28f4e4cb1e48996748e0bf51f9f0139ad1be21c83cf79b139adaa60871562e",
+    "bytes": 288660,
+    "width": 1024,
+    "height": 1024
+  },
+  {
+    "path": "private-assets/f03-textures/clean_asphalt_normal.webp",
+    "sha256": "a3ec86bdd59ea0f00d54c307d5de8d7a4fb482d97a5677ab8f6f3f725117f0d2",
+    "bytes": 286028,
+    "width": 1024,
+    "height": 1024
+  },
+  {
+    "path": "private-assets/heritage-v7/texture/clean_asphalt_normal.webp",
+    "sha256": "a3ec86bdd59ea0f00d54c307d5de8d7a4fb482d97a5677ab8f6f3f725117f0d2",
+    "bytes": 286028,
+    "width": 1024,
+    "height": 1024
+  },
+  {
+    "path": "private-assets/f03-textures/clean_asphalt_roughness.webp",
+    "sha256": "565d3762c3cf63b7e69c61cd6577627296dbe1160704c7dab7d18881686ea77c",
+    "bytes": 295928,
+    "width": 1024,
+    "height": 1024
+  },
+  {
+    "path": "private-assets/heritage-v7/texture/clean_asphalt_roughness.webp",
+    "sha256": "565d3762c3cf63b7e69c61cd6577627296dbe1160704c7dab7d18881686ea77c",
+    "bytes": 295928,
+    "width": 1024,
+    "height": 1024
+  },
+  {
+    "path": "private-assets/f03-textures/granite_tile_04_neutral.webp",
+    "sha256": "b908466a5628c1a915e0c57318d2201a097025088bd89e289b34ded53ea92810",
+    "bytes": 48676,
+    "width": 512,
+    "height": 512
+  },
+  {
+    "path": "private-assets/heritage-v7/texture/granite_tile_04_neutral.webp",
+    "sha256": "b908466a5628c1a915e0c57318d2201a097025088bd89e289b34ded53ea92810",
+    "bytes": 48676,
+    "width": 512,
+    "height": 512
+  },
+  {
+    "path": "private-assets/f03-textures/granite_tile_04_normal.webp",
+    "sha256": "72ad536324e3cbfad722463d56dab696beb033faa73cd9254f6deff896be3395",
+    "bytes": 7712,
+    "width": 512,
+    "height": 512
+  },
+  {
+    "path": "private-assets/heritage-v7/texture/granite_tile_04_normal.webp",
+    "sha256": "72ad536324e3cbfad722463d56dab696beb033faa73cd9254f6deff896be3395",
+    "bytes": 7712,
+    "width": 512,
+    "height": 512
+  },
+  {
+    "path": "private-assets/f03-textures/granite_tile_04_roughness.webp",
+    "sha256": "bc4c8817218b04bc8aa001ef02e73adf4e748b86da12ebfbafbcb352e96e6a0d",
+    "bytes": 57958,
+    "width": 512,
+    "height": 512
+  },
+  {
+    "path": "private-assets/heritage-v7/texture/granite_tile_04_roughness.webp",
+    "sha256": "bc4c8817218b04bc8aa001ef02e73adf4e748b86da12ebfbafbcb352e96e6a0d",
+    "bytes": 57958,
+    "width": 512,
+    "height": 512
+  },
+  {
+    "path": "private-assets/f03-textures/sandstone_blocks_04_neutral.webp",
+    "sha256": "fd8a86fd41221163f7ce54ad38db2b2ff4b0a27cc14cb65d5936f68dbc34cb2a",
+    "bytes": 32886,
+    "width": 512,
+    "height": 512
+  },
+  {
+    "path": "private-assets/heritage-v7/texture/sandstone_blocks_04_neutral.webp",
+    "sha256": "fd8a86fd41221163f7ce54ad38db2b2ff4b0a27cc14cb65d5936f68dbc34cb2a",
+    "bytes": 32886,
+    "width": 512,
+    "height": 512
+  },
+  {
+    "path": "private-assets/f03-textures/sandstone_blocks_04_normal.webp",
+    "sha256": "3fceb861eeda963dbc4ecd2a4bd6d363f3193ac0581e53854ceca9cae92d4a4c",
+    "bytes": 29488,
+    "width": 512,
+    "height": 512
+  },
+  {
+    "path": "private-assets/heritage-v7/texture/sandstone_blocks_04_normal.webp",
+    "sha256": "3fceb861eeda963dbc4ecd2a4bd6d363f3193ac0581e53854ceca9cae92d4a4c",
+    "bytes": 29488,
+    "width": 512,
+    "height": 512
+  },
+  {
+    "path": "private-assets/f03-textures/sandstone_blocks_04_roughness.webp",
+    "sha256": "bf99f23bcd5b9fbf448eef05e0e32f59591a0d7c76380099b5d0988236541cb8",
+    "bytes": 44632,
+    "width": 512,
+    "height": 512
+  },
+  {
+    "path": "private-assets/heritage-v7/texture/sandstone_blocks_04_roughness.webp",
+    "sha256": "bf99f23bcd5b9fbf448eef05e0e32f59591a0d7c76380099b5d0988236541cb8",
+    "bytes": 44632,
+    "width": 512,
+    "height": 512
+  },
+  {
+    "path": "private-assets/f03-textures/street-bark-Diffuse.webp",
+    "sha256": "76f848351e0d478fcf485e40b01b0eb0b50f0f1bb8e14dab579543a30bd8ee91",
+    "bytes": 397812,
+    "width": 1024,
+    "height": 1024
+  },
+  {
+    "path": "private-assets/heritage-v7/texture/street-bark-Diffuse.webp",
+    "sha256": "76f848351e0d478fcf485e40b01b0eb0b50f0f1bb8e14dab579543a30bd8ee91",
+    "bytes": 397812,
+    "width": 1024,
+    "height": 1024
+  },
+  {
+    "path": "private-assets/f03-textures/street-bark-Rough.webp",
+    "sha256": "4f39da662525eb521a488bc313977312164494f6344b500f861d981768c04d39",
+    "bytes": 71038,
+    "width": 1024,
+    "height": 1024
+  },
+  {
+    "path": "private-assets/heritage-v7/texture/street-bark-Rough.webp",
+    "sha256": "4f39da662525eb521a488bc313977312164494f6344b500f861d981768c04d39",
+    "bytes": 71038,
+    "width": 1024,
+    "height": 1024
+  },
+  {
+    "path": "private-assets/f03-textures/street-bark-nor_gl.webp",
+    "sha256": "8b33a5bdedab7f9cf4ddaba7ef78fcab7366137797b6045328815c7b97afa652",
+    "bytes": 546372,
+    "width": 1024,
+    "height": 1024
+  },
+  {
+    "path": "private-assets/heritage-v7/texture/street-bark-nor_gl.webp",
+    "sha256": "8b33a5bdedab7f9cf4ddaba7ef78fcab7366137797b6045328815c7b97afa652",
+    "bytes": 546372,
+    "width": 1024,
+    "height": 1024
+  },
+  {
+    "path": "private-assets/f03-textures/street-twig-0.webp",
+    "sha256": "e4611b5000e926d6315baa23328db8c020fa8c07023e3cf0ebe1b9d2cc52aeef",
+    "bytes": 36246,
+    "width": 512,
+    "height": 512
+  },
+  {
+    "path": "private-assets/heritage-v7/texture/street-twig-0.webp",
+    "sha256": "e4611b5000e926d6315baa23328db8c020fa8c07023e3cf0ebe1b9d2cc52aeef",
+    "bytes": 36246,
+    "width": 512,
+    "height": 512
+  },
+  {
+    "path": "private-assets/f03-textures/street-twig-1.webp",
+    "sha256": "0dd905da970374f1892e85864ff0e9de4c51cd7741758d122bef90341613f486",
+    "bytes": 35836,
+    "width": 512,
+    "height": 512
+  },
+  {
+    "path": "private-assets/heritage-v7/texture/street-twig-1.webp",
+    "sha256": "0dd905da970374f1892e85864ff0e9de4c51cd7741758d122bef90341613f486",
+    "bytes": 35836,
+    "width": 512,
+    "height": 512
+  },
+  {
+    "path": "private-assets/f03-textures/street-twig-2.webp",
+    "sha256": "9acec0f026187cea236603375b2d03de29c7a88d8b05b9732eaae59390f29ebc",
+    "bytes": 37488,
+    "width": 512,
+    "height": 512
+  },
+  {
+    "path": "private-assets/heritage-v7/texture/street-twig-2.webp",
+    "sha256": "9acec0f026187cea236603375b2d03de29c7a88d8b05b9732eaae59390f29ebc",
+    "bytes": 37488,
+    "width": 512,
+    "height": 512
+  },
+  {
+    "path": "private-assets/heritage-v7/texture/street-seat-Diffuse.webp",
+    "sha256": "c4d836a83fa85c0b83a7276c64dcaa12dce186c4fc67884d253d236fd78f8821",
+    "bytes": 60870,
+    "width": 347,
+    "height": 346
+  },
+  {
+    "path": "private-assets/heritage-v7/texture/street-seat-nor_gl.webp",
+    "sha256": "8b04b615d975410ec816c416d644370dba989eaf77fec6554b2d6bb727a73f63",
+    "bytes": 33178,
+    "width": 347,
+    "height": 346
+  },
+  {
+    "path": "private-assets/heritage-v7/texture/street-seat-Rough.webp",
+    "sha256": "c0fe0744bbc1656940c0b47d36c9f33482ab3109b09f6c1093f0cf1ec6dbf8d5",
+    "bytes": 56436,
+    "width": 347,
+    "height": 346
+  },
+  {
+    "path": "private-assets/heritage-v7/texture/pavement_03_color.webp",
+    "sha256": "b15b279dbb36b0836d3a220b0a18634315de2baa83b5b89079cd77d5c4ab4318",
+    "bytes": 511930,
+    "width": 1024,
+    "height": 1024
+  },
+  {
+    "path": "private-assets/heritage-v7/texture/pavement_03_normal.webp",
+    "sha256": "8ecc6ea8a17ace0ef0e6f742dc1b394b363c0b16c7a80d16adac76db7247844f",
+    "bytes": 562730,
+    "width": 1024,
+    "height": 1024
+  },
+  {
+    "path": "private-assets/heritage-v7/texture/pavement_03_roughness.webp",
+    "sha256": "6d7224e29e2bd4c81081933880cfcda2d7c26157bed008c2c26ff94925152ea0",
+    "bytes": 169454,
+    "width": 1024,
+    "height": 1024
+  },
+  {
+    "path": "private-assets/heritage-v7/texture/asphalt_01_color.webp",
+    "sha256": "c0726d8fbd87907b545f6a3ed039b721bbc43aeaa7a86d630c6c36dd60a56358",
+    "bytes": 27332,
+    "width": 512,
+    "height": 512
+  },
+  {
+    "path": "private-assets/heritage-v7/texture/asphalt_01_normal.webp",
+    "sha256": "8d91bcf19aae100584791c9982db07b7bd8a3fcc5eef977354d9afd12f09c0f3",
+    "bytes": 84962,
+    "width": 512,
+    "height": 512
+  },
+  {
+    "path": "private-assets/heritage-v7/texture/asphalt_01_roughness.webp",
+    "sha256": "66c694de7722b49d29c5e74dd3c9909683af58f517200171211c2a665802c261",
+    "bytes": 680,
+    "width": 512,
+    "height": 512
+  },
+  {
+    "path": "private-assets/heritage-v7/texture/red_brick_color.webp",
+    "sha256": "57b463fe1bf7c706e372773a7b7bf3e1fb2195c7760611dd413f8fe813ed91c0",
+    "bytes": 262144,
+    "width": 1024,
+    "height": 1024
+  },
+  {
+    "path": "private-assets/heritage-v7/texture/red_brick_normal.webp",
+    "sha256": "14bc89388fb7ea7a04b02930c3c7b35275c494db1691d6e89758b2070d8b7082",
+    "bytes": 430114,
+    "width": 1024,
+    "height": 1024
+  },
+  {
+    "path": "private-assets/heritage-v7/texture/red_brick_roughness.webp",
+    "sha256": "9962d04366edbfe64559d3498490a48bc5b3cbd98fd82ceabb957529d50cb8a7",
+    "bytes": 18184,
+    "width": 1024,
+    "height": 1024
+  },
+  {
+    "path": "private-assets/heritage-v7/texture/granite_tile_04_color.webp",
+    "sha256": "07fc46dafb5258dacf5c1d69feb0ebed32ab2190a03ae19c632c139dac0f3f98",
+    "bytes": 54314,
+    "width": 512,
+    "height": 512
+  },
+  {
+    "path": "private-assets/heritage-v7/texture/sandstone_blocks_04_color.webp",
+    "sha256": "bfd83a7188ec539810f9acdb83b6c5001e8e37b1b2fa16f3ef5dd4ed6cae2c74",
+    "bytes": 36598,
+    "width": 512,
+    "height": 512
+  },
+  {
+    "path": "private-assets/heritage-v7/texture/hsbc-stone-v3-normal.webp",
+    "sha256": "148f93d8d9f2f0e973d2af5cb60f6eb7c23143a8128ab152e9ca69c617e8fbf8",
+    "bytes": 9076,
+    "width": 768,
+    "height": 768
+  },
+  {
+    "path": "private-assets/heritage-v7/texture/hsbc-stone-v3-roughness.webp",
+    "sha256": "c7bcb8f0faef11aaecd20e321de567479a031f8a5bdaa037ddca00ac0e0302d3",
+    "bytes": 6908,
+    "width": 768,
+    "height": 768
+  },
+  {
+    "path": "private-assets/heritage-v7/texture/customs-stone-v3-normal.webp",
+    "sha256": "148f93d8d9f2f0e973d2af5cb60f6eb7c23143a8128ab152e9ca69c617e8fbf8",
+    "bytes": 9076,
+    "width": 768,
+    "height": 768
+  },
+  {
+    "path": "private-assets/heritage-v7/texture/customs-stone-v3-roughness.webp",
+    "sha256": "c7bcb8f0faef11aaecd20e321de567479a031f8a5bdaa037ddca00ac0e0302d3",
+    "bytes": 6908,
+    "width": 768,
+    "height": 768
+  }
+]

@@ -1,0 +1,287 @@
+{
+  "scope": "all",
+  "nativeOnly": false,
+  "fault": "none",
+  "baselineReportSHA256": "7b7121e4664f521a20b9b2ef7c46b202b9af75d6b08462d2c84046744f2970df",
+  "baselineDeclaredBytes": 37530148,
+  "firstLoadDeclaredBytes": 28941118,
+  "firstLoadSavingBytes": 8589030,
+  "httpTransferDeclaredBytes": 35880596,
+  "wireTexture": {
+    "requested": true,
+    "error": null,
+    "pool": {
+      "declaredAliases": 48,
+      "uniqueHashes": 31,
+      "requested": 97,
+      "fetches": 27,
+      "bytesVerified": 4392098,
+      "decoded": 27,
+      "failed": 0,
+      "unknown": 46,
+      "sourceShared": 97,
+      "sourceUploadPreserved": 0,
+      "completed": 97,
+      "loadErrors": 0,
+      "inFlight": 0,
+      "live": 97,
+      "release": false,
+      "distinctSourceObjects": 27,
+      "sourceAndGPUKeys": 50,
+      "potentialUniqueGPUKeys": 50,
+      "estimatedPerTextureBytes": 260505486,
+      "estimatedCurrentSourceGPUBytes": 145108969,
+      "limits": "Referenced immutable image footprint by Source/sampler key; not resident GPU allocation."
+    }
+  },
+  "wireObserved": {
+    "actualCanonical200Requests": 27,
+    "uniqueSHA256": 27,
+    "actualManifestBytes": 4392098,
+    "duplicateResponses": []
+  },
+  "skylineBefore": {
+    "requested": true,
+    "boot": {
+      "kind": "proxy",
+      "sha256": "274f9b220fcca94f222e5ca17c3fc0a82b37a6f334d5edc8ae535f831ee52ee9",
+      "proxyError": null
+    },
+    "stage": {
+      "kind": "proxy",
+      "status": "proxy",
+      "source": null,
+      "attempts": 0,
+      "error": null,
+      "upgradeAudit": null,
+      "ready": false
+    }
+  },
+  "skylineAfter": {
+    "requested": true,
+    "boot": {
+      "kind": "proxy",
+      "sha256": "274f9b220fcca94f222e5ca17c3fc0a82b37a6f334d5edc8ae535f831ee52ee9",
+      "proxyError": null
+    },
+    "stage": {
+      "kind": "proxy",
+      "status": "ready",
+      "source": "separate-atlas",
+      "attempts": 1,
+      "error": null,
+      "upgradeAudit": {
+        "status": "retired",
+        "bindings": 39,
+        "proxyTextureObjects": 1,
+        "newGPUKeysEstimated": 1,
+        "estimatedIncrementalRGBABytes": 130507776,
+        "assetSha256": "a3c29347970faf48d121c514bfab4d743d3d829bb1169a1a5a29db8d1e2651d2",
+        "dimensions": [
+          5712,
+          4284
+        ]
+      },
+      "ready": true
+    }
+  },
+  "preparationGate": true,
+  "deckAfter": {
+    "valid": true,
+    "y": -0.13000000000000014
+  },
+  "cityRequests": [
+    {
+      "path": "/staged-skyline-assets/skyline-atlas-lod-2048.glb",
+      "status": 200,
+      "contentLength": 3565992
+    }
+  ],
+  "frames": [
+    {
+      "stage": "initial",
+      "view": {
+        "triangles": 6775585,
+        "calls": 893,
+        "camera": [
+          130.61234430444492,
+          1.5380000039935093,
+          -324.55379429515926
+        ],
+        "name": "nanjingMid",
+        "mode": "dusk",
+        "progress": 0.35,
+        "deckY": -0.1299999999999999,
+        "eyeHeight": 1.65,
+        "worldEN": [
+          -118.06163622111475,
+          -128.04055570477962,
+          1.5380000039935093
+        ],
+        "vesselPose": {
+          "en": [
+            524.5362625168416,
+            637.2721082614287
+          ],
+          "x": -511.9855544335114,
+          "z": -1089.8664582613676,
+          "yaw": 1.2037036633664697
+        },
+        "variant": "v6"
+      },
+      "softwareWallSeconds": 285.1438632830004,
+      "baselineSameGeometryCounter": {
+        "triangles": true,
+        "calls": true
+      },
+      "baselineImage": {
+        "pixels": 262400,
+        "maeRGBChannel8Bit": 0.0312792174796748,
+        "pixelsMaxChannelGreater8": 32,
+        "maxChannel": 23,
+        "exact": false
+      }
+    },
+    {
+      "stage": "full",
+      "view": {
+        "triangles": 6775585,
+        "calls": 893,
+        "camera": [
+          130.61234430444492,
+          1.5380000039935093,
+          -324.55379429515926
+        ],
+        "name": "nanjingMid",
+        "mode": "dusk",
+        "progress": 0.35,
+        "deckY": -0.1299999999999999,
+        "eyeHeight": 1.65,
+        "worldEN": [
+          -118.06163622111475,
+          -128.04055570477962,
+          1.5380000039935093
+        ],
+        "vesselPose": {
+          "en": [
+            524.5362625168416,
+            637.2721082614287
+          ],
+          "x": -511.9855544335114,
+          "z": -1089.8664582613676,
+          "yaw": 1.2037036633664697
+        },
+        "variant": "v6"
+      },
+      "softwareWallSeconds": 16.56449513700045,
+      "baselineSameGeometryCounter": {
+        "triangles": true,
+        "calls": true
+      },
+      "baselineImage": {
+        "pixels": 262400,
+        "maeRGBChannel8Bit": 0.0,
+        "pixelsMaxChannelGreater8": 0,
+        "maxChannel": 0,
+        "exact": true
+      },
+      "initialImage": {
+        "pixels": 262400,
+        "maeRGBChannel8Bit": 0.0312792174796748,
+        "pixelsMaxChannelGreater8": 32,
+        "maxChannel": 23,
+        "exact": false
+      }
+    }
+  ],
+  "errors": [],
+  "failed": [],
+  "external": [],
+  "firstLoadSavingPercent": 22.885681132938778,
+  "postFullSavingBytes": 1649552,
+  "connector": {
+    "n": 3672,
+    "failed": 0,
+    "maxFloorDelta": 0.014999999664724761
+  },
+  "terminal": {
+    "probes": 1641,
+    "failed": 0,
+    "maxFloorOffset": 0.0034893698559836928,
+    "cityRemediation": {
+      "ok": true,
+      "applied": true,
+      "materialMeshes": 1,
+      "total": 17153,
+      "removedFaces": [
+        14656,
+        14657,
+        14658,
+        14659,
+        14660,
+        14661,
+        14662,
+        14663,
+        14664,
+        14665,
+        14666,
+        14667,
+        14668,
+        14669,
+        14670,
+        14671,
+        14672,
+        14673,
+        14674,
+        14675,
+        14676,
+        14677
+      ],
+      "ambiguous": 0,
+      "expected": true,
+      "exactSource": true,
+      "exactOriginal": false,
+      "exactAtlasProxy": true,
+      "unchangedAttributes": true,
+      "unchangedKeptIndices": true,
+      "unchangedOutsideMeshes": true,
+      "tol": 0.22,
+      "limits": [
+        -1.6,
+        25.35
+      ]
+    }
+  },
+  "nanjing": {
+    "n": 162,
+    "fail": [],
+    "maxStep": 0.017999999225139618
+  },
+  "cornerPC1ChangedVertices": 50,
+  "geometryBeforeAfter": {
+    "meshObjects": [
+      789,
+      789
+    ],
+    "uniqueGeometries": [
+      789,
+      789
+    ],
+    "logicalTriangles": [
+      5401056,
+      5401056
+    ],
+    "geometryBufferBytes": [
+      388086920,
+      388086920
+    ]
+  },
+  "matchedJPEGSHA256": {
+    "V42": "096c336b069f6561591dc18de823426536a39d3cbf4a1ae9e67840fadb31685c",
+    "V43initial": "704546432be32f8588abcf0b7e1ef1220b48231af188eff82bddf760707fd8bd",
+    "V43full": "096c336b069f6561591dc18de823426536a39d3cbf4a1ae9e67840fadb31685c"
+  },
+  "actualPrivateReportSHA256": "55032ad0daf9b1138208bc87fff9c24af12a0904df3aa697803d529dc8d56ba9",
+  "actualPrivateReportBytes": 79471,
+  "limits": "Actual single whole-scene fixed dusk 1.65m view; full JPEG byte-identical to V42. No translated/day/ferry visual claim, no hardware FPS or photorealism claim; full city remains synthetic. First-load declared local HTTP, not compressed production wire."
+}
