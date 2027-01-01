@@ -5,10 +5,10 @@ initial automatic draw but all evidence below comes from actual scene rendering.
 from pathlib import Path
 import argparse,threading,http.server,json,base64
 from playwright.sync_api import sync_playwright
-ap=argparse.ArgumentParser();ap.add_argument('--out',type=Path,required=True);ap.add_argument('--candidate-only',action='store_true');ap.add_argument('--boot-only',action='store_true');ap.add_argument('--no-probe',action='store_true');ap.add_argument('--version',type=int,choices=[17,18],default=17);ap.add_argument('--views',default='west-dusk,east-dusk,ferry-night,west-terminal-reverse,people-motion2');ap.add_argument('--viewport',type=int,default=640);a=ap.parse_args();a.out.mkdir(parents=True,exist_ok=True)
+ap=argparse.ArgumentParser();ap.add_argument('--out',type=Path,required=True);ap.add_argument('--candidate-only',action='store_true');ap.add_argument('--boot-only',action='store_true');ap.add_argument('--no-probe',action='store_true');ap.add_argument('--version',type=int,choices=[17,18,19],default=17);ap.add_argument('--views',default='west-dusk,east-dusk,ferry-night,west-terminal-reverse,people-motion2');ap.add_argument('--viewport',type=int,default=640);a=ap.parse_args();a.out.mkdir(parents=True,exist_ok=True)
 srv=http.server.ThreadingHTTPServer(('127.0.0.1',0),http.server.SimpleHTTPRequestHandler);threading.Thread(target=srv.serve_forever,daemon=True).start();out={}
 base='connector=f03b&terminals=f02&frontage=v10&blueglass=1&stalecontext=1&vessel=f04&waterfront=v3&puresky=overcast&waterv4=1&bootonly=1'+('&probe=0' if a.no_probe else '')
-extra='&people=1&southerncontext=f03c&venttower=v4&ferryappearance=f06'+('&wetstone=1' if a.version==18 else '');chosen=set(a.views.split(','))
+extra='&people=1&southerncontext=f03c&venttower=v4&ferryappearance=f06'+('&wetstone=1' if a.version>=18 else '')+('&mall=v5&adjacent=v6&ferrypassengers=f07' if a.version==19 else '');chosen=set(a.views.split(','))
 try:
  with sync_playwright() as pw:
   b=pw.chromium.launch(executable_path='/tmp/chromium',args=['--no-sandbox','--enable-unsafe-swiftshader','--disable-dev-shm-usage','--use-angle=swiftshader','--num-raster-threads=2'])
@@ -22,7 +22,9 @@ try:
     res['native']=p.evaluate('act34Review.auditConnectorNative()');res['terminal']=p.evaluate('act34Review.auditTerminalIntegration()');assert res['native']['failed']==0 and res['terminal']['failed']==0
     if candidate:
      res['people']=p.evaluate('act34Review.auditPeople()');res['context']=p.evaluate('act34Review.southContextAudit()');res['clearance']=p.evaluate('act34Review.auditSouthernClearance()');res['vent']=p.evaluate('pudongReview.ventTowerMetrics');res['ferryAppearance']=p.evaluate('act34Review.ferryAppearance');assert res['people']['enabled'] and res['people']['actors']==22 and res['clearance']['failed']==0 and res['vent'] and res['ferryAppearance'];print(name,'NATIVE PEOPLE CONTEXT VENT',res['people']['actors'],res['clearance'],flush=True)
-     if a.version==18:res['wetstone']=p.evaluate('act34Review.wetStoneAudit()');assert res['wetstone']['enabled']
+     if a.version>=18:res['wetstone']=p.evaluate('act34Review.wetStoneAudit()');assert res['wetstone']['enabled']
+     if a.version==19:
+      res['mall']=p.evaluate('pudongReview.mallMetrics');res['adjacent']=p.evaluate('pudongReview.adjacentMetrics');res['ferryPassengers']=p.evaluate('act34Review.ferryPassengerAudit()');assert res['mall'] and res['adjacent'] and res['ferryPassengers']['enabled'] and res['ferryPassengers']['standingActors']==12
     if not a.boot_only:
      def save(tag):
       (a.out/f'{name}-{tag}.png').write_bytes(base64.b64decode(p.evaluate("document.querySelector('canvas').toDataURL('image/png').split(',')[1]")));print(name,tag,flush=True)

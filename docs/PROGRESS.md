@@ -269,3 +269,11 @@ All prior integrated native gates plus F06 41 original geometry arrays and
 wet-stone 61 line audit passed; zero browser/network errors. Visible south
 context is substantially more complete but heavily CG. Source/asset archive
 is retained as an unselected candidate, not promotion to default or main.
+
+V19 adds independent adjacent V6 and animated F07 ferry standing passengers
+as opt-in flags only. V6 fitted geography and translated render pass, but
+visible daytime media glass still has a worse source-region error; do not
+promote. F07 two actual lite city-off matched views and native geometry,
+clearance, motion pass. Their full root combination is an engineering
+candidate pending actual tests. V19 retains V18 no-probe verified partial
+review and V15 full continuous journey as independent fallback.

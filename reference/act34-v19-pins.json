@@ -12,5 +12,21 @@
       "bytes": 14190,
       "sha256": "7f529ac8c575c9f310e722a157249ccb1a397b135fa19b24813def17f84a5414"
     }
+  },
+  "podium": {
+    "commit": "a4eea9d727838df2d95ec9119417e8c273a16a12",
+    "tree": "4fe657d27c5e9d35aea0360a5eec7b90583669ec",
+    "directory": ".slice-components-waterfront-v6",
+    "blobs": {
+      "pudong-adjacent-podium-v6.js": "d333494dde87f2f2eb82a439565cfb81e258b8bf"
+    }
+  },
+  "passengers": {
+    "commit": "60797f5439c043ffe83be26acbebc429c0667857",
+    "tree": "5617f825379fe4495f87ab2aa2192968a7031e1b",
+    "directory": ".slice-components-f07",
+    "blobs": {
+      "ferry-passengers-f07.js": "7f3523681c9edffe7e1e643a8092fb49c4dead9f"
+    }
   }
 }

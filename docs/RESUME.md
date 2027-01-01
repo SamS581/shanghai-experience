@@ -113,3 +113,6 @@ fetch the source pins in `reference/act34-v18-pins.json`, run
 For optional V19 mall also restore exact V5 private sign mask, fetch source
 pin `reference/act34-v19-pins.json`, run `tools/restore_act34_v19_components.py`.
 See V19 doc. Do not select solely on compiled source or native boot proof.
+V19 additional opt-in podium and 12 standing ferry actors are exact pinned
+source in the same V19 restore script; the existing V11 assets and MIT
+license/notices must remain in every actor-enabled delivery.
