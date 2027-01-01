@@ -84,8 +84,8 @@ function glass(name,phase,media=0){
    // no copied advertisement image or random windows on masonry.
    vec2 led=vec2(mu.x/2.55,mw.y/.92);vec2 ij=floor(led);vec2 lf=fract(led);
    float stripe=.44+.56*sin(ij.x*.31+ij.y*.18)*sin(ij.x*.31+ij.y*.18);
-   float active=step(1.-sbMedia*stripe,gh(ij));
-   float dash=bv(lf.x,.16)*bv(lf.y,.35)*active;
+   float dashOn=step(1.-sbMedia*stripe,gh(ij));
+   float dash=bv(lf.x,.16)*bv(lf.y,.35)*dashOn;
    vec3 leds=mix(vec3(.44,.34,.12),vec3(.42,.55,.42),step(.75,gh(ij+9.)))*dash;
    diffuseColor.rgb=mix(c*.60,vec3(.012,.017,.024),mullion*.75);
    `).replace('#include <emissivemap_fragment>',`#include <emissivemap_fragment>

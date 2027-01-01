@@ -1,0 +1,155 @@
+{
+  "candidate": {
+    "views": {
+      "mall-west-dusk": {
+        "triangles": 1905186,
+        "calls": 239,
+        "camera": [
+          -317.44929191666984,
+          1.65,
+          -387.5943499999389
+        ]
+      },
+      "mall-south-night": {
+        "triangles": 1959258,
+        "calls": 231,
+        "camera": [
+          -387.44929191666984,
+          1.65,
+          -542.5943499999389
+        ]
+      },
+      "conditional-20260417-day": {
+        "triangles": 2067536,
+        "camera": [
+          12.455528914039204,
+          1.1980082645813284,
+          -253.79172499968766
+        ],
+        "quaternion": [
+          0.04733275489534788,
+          0.6483888650359892,
+          -0.024330894602398387,
+          0.7594468365719919
+        ],
+        "fov": 36.402980931642965
+      },
+      "conditional-20260417-night2": {
+        "triangles": 2087674,
+        "camera": [
+          -303.47963363350897,
+          3.211602877856344,
+          -418.3522749039841
+        ],
+        "quaternion": [
+          0.12670252022425146,
+          0.7468418794896124,
+          -0.12656263976508442,
+          0.640433897154843
+        ],
+        "fov": 51.476141938815495
+      }
+    },
+    "scope": {
+      "id": "40779113",
+      "scope": {
+        "id": "40779113",
+        "wallRemoved": 48,
+        "roofRemoved": 22,
+        "sharedRoofOriginal": 17127,
+        "sharedRoofRetained": 17105,
+        "partial": 0,
+        "unchangedAttributes": true,
+        "oldHeight": 33.61948562959162
+      },
+      "roofHeights": {
+        "north": 55.045956509345224,
+        "curved": 58.79722559988188,
+        "south": 50.17530416972736
+      },
+      "aboveGroundFloors": 10,
+      "curveMapDeviationM": 0.1261541664409116,
+      "triangles": 15588,
+      "drawCalls": 12,
+      "conditionalFit": true,
+      "otherContextUnchanged": true
+    },
+    "errors": [],
+    "failed": [],
+    "external": []
+  },
+  "baseline": {
+    "views": {
+      "mall-west-dusk": {
+        "triangles": 1874150,
+        "calls": 217,
+        "camera": [
+          -317.44929191666984,
+          1.65,
+          -387.5943499999389
+        ]
+      },
+      "mall-south-night": {
+        "triangles": 1928222,
+        "calls": 209,
+        "camera": [
+          -387.44929191666984,
+          1.65,
+          -542.5943499999389
+        ]
+      },
+      "conditional-20260417-day": {
+        "triangles": 2036500,
+        "camera": [
+          12.455528914039204,
+          1.1980082645813284,
+          -253.79172499968766
+        ],
+        "quaternion": [
+          0.04733275489534788,
+          0.6483888650359892,
+          -0.024330894602398387,
+          0.7594468365719919
+        ],
+        "fov": 36.402980931642965
+      },
+      "conditional-20260417-night2": {
+        "triangles": 2056638,
+        "camera": [
+          -303.47963363350897,
+          3.211602877856344,
+          -418.3522749039841
+        ],
+        "quaternion": [
+          0.12670252022425146,
+          0.7468418794896124,
+          -0.12656263976508442,
+          0.640433897154843
+        ],
+        "fov": 51.476141938815495
+      }
+    },
+    "scope": null,
+    "errors": [],
+    "failed": [],
+    "external": []
+  },
+  "changes": {
+    "mall-west-dusk": {
+      "changedPixelRatio8": 0.00146,
+      "MAE": 0.00024541830065359475
+    },
+    "mall-south-night": {
+      "changedPixelRatio8": 0.0289225,
+      "MAE": 0.004826343137254901
+    },
+    "conditional-20260417-day": {
+      "changedPixelRatio8": 0.0023512974051896206,
+      "MAE": 0.00036877747772429
+    },
+    "conditional-20260417-night2": {
+      "changedPixelRatio8": 0.0021695594125500667,
+      "MAE": 0.0004937389285932441
+    }
+  }
+}

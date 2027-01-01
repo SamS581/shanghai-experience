@@ -44,3 +44,19 @@ node pudong-superbrand-mall-v5.test.mjs
 ```
 
 With the prior exact V3/V4 charts restored, `stalecontext=1&waterfrontquality=1&waterfrontvent=1&waterfrontmall=1` selects V5 in the existing diagnostic. `addSuperBrandMallV5(scene,native,{signURL})` returns the usual `{group,metrics,setMode(mode)}`.
+
+## Actual browser acceptance and critique
+
+The first diagnostic identified a GLSL ES reserved word in the glass shader; images from that failed shader were rejected; a mechanical rename fixed it. The corrected candidate and V4 matched baseline completed **eight actual WebGL framebuffer captures** (two translated 1.65m user views, two conditional source poses per variant), no browser/console errors, failed or external requests. Native candidate scope passed the existing stale + context + V3/V4 switch sequence; exact 48 mall walls +22 roof triangles removed, all unrelated native geometry retained. The corrected mall has 15,588 triangles/12 calls as above.
+
+The source-conditioned rounded buff/terracotta volume and south dark media-glass ribbon now visibly appear in the translated southern night view, with warm lit horizontal dashes and river reflections. **The west/dusk view and conditional source crops show only narrow upper pieces** because the nearby old 44m anonymous foreground proxies still block most of the real building, despite the new mall's geographically supported height. The full-frame changed-pixel ratio is 2.89% at the southern translated night view but only 0.146% at the west translated dusk view. These are differences, not improvements in accuracy. This is a validated physically grounded foundation and real improvement at the favourable southern view, not a substantial whole-scene photorealism leap by itself. Retain the optional candidate while addressing only verified adjacent obstruction.
+
+The independent current 2026 photos show a much lower white glass-framed podium directly south of the MAP vent tower, and the same conditional day projected 44m OSM proxy 165166871 would occlude the visible mall behind. V6 must fit this particular structure carefully; preserve uncertified 165166858 and all other proxies rather than arbitrarily deleting them.
+
+All actual V5 views, source crop comparison, roof-fit overlay and exact browser report are archived as `Pudong-superbrand-v5-proofs.zip`, 4,599,672 bytes, SHA-256 `81058412ba86658a6e2ee2719d2fbda8908b9157f2d1722d8fb65a53f58a09c1`; private Drive verified. Re-run with:
+
+```bash
+python tools/compare_pudong_superbrand_v5.py --out review/pudong-superbrand-v5 \
+  --day-pose review/recovered-poses/geotagged-day-audit.json \
+  --night-pose review/recovered-poses/source-pose-study-v3-report.json
+```
