@@ -64,3 +64,10 @@ compiled runtime `Shanghai-Act34-Roam-V13.zip`. Reproduce
 `python tools/pack_act34_roam_v13.py Shanghai-Act34-Roam-V13.zip`
 after restoring pinned files and building. The new scenery remains
 CG; keep V12's light/material candidate separately available.
+
+Independent exact extracted ZIP replay matched all five actual native
+framebuffers and complete traversal report byte-for-byte; the 3,672
+support checks, 612.83m continuous movement and arrival at west arc
+1.215m repeated with no errors. See
+`Checkpoint-Act34-Roam-V13-Verified.json`, which records the existing
+source proof report hash rather than duplicating that same artifact.

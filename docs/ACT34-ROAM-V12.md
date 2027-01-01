@@ -39,3 +39,10 @@ verified generated sign files in private manifest. Rebuild:
 Run `python tools/audit_act34_roam_v12.py --out private-review/v12-integrated`.
 Generate private runtime with `python tools/pack_act34_roam_v12.py Shanghai-Act34-Roam-V12.zip`.
 Proofs and versioned private package listed in Checkpoint-Act34-Roam-V12.json.
+
+Private exact extracted V12 runtime independently replayed west-dusk
+frame byte-identically, actual click and W-key walking progressed
+0.405m at 1.65m eye height, zero blocked movements, browser or network
+errors. See Checkpoint-Act34-Roam-V12-Verified.json and actual input
+report. The package is verified for this scoped experiment, not final
+release.

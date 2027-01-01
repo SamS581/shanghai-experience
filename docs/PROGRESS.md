@@ -167,3 +167,11 @@ external requests; 95° gaze unchanged. The new route is technically
 connected but color, people, detailed architecture and real ferry
 boarding still need work. Exact package and proofs in private manifest
 `Checkpoint-Act34-Roam-V13.json`.
+
+V12 and V13 private packages independently extracted/replayed.
+V12 west dusk frame byte-identical with actual 0.405m click/keyboard
+movement; V13 all five frames and complete native traversal report
+exact byte-identical. Private verified recovery manifests saved.
+Next join V12 materials with V13/F03B geometry, check the forward
+and reverse terminal seam and authentic contemporary F04 lower-side
+berth separately. No final photorealism claim.
