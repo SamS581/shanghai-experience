@@ -53,7 +53,7 @@ function stone(name,color,night,emit){
  };
  m.customProgramCacheKey=()=> 'superbrand-stone-v5';return m
 }
-function glass(name,phase,media=0){
+function glass(name,phase,media=0,darkMedia=false){
  const m=new T.MeshStandardMaterial({name,color:0x37536b,roughness:.21,metalness:.27,side:T.DoubleSide,emissive:0xffffff,emissiveIntensity:1});
  m.onBeforeCompile=sh=>{
   sh.uniforms.sbPhase=phase;sh.uniforms.sbMedia={value:media};
@@ -74,7 +74,7 @@ function glass(name,phase,media=0){
    vec3 sky=sbPhase<.5?mix(daySky,twilight,smoothstep(0.,.48,sbPhase)):mix(twilight,nightSky,smoothstep(.48,1.,sbPhase));
    vec2 grid=vec2(mu.x/3.2,mw.y/5.35);float tenancy=gh(floor(vec2(mu.x/12.8,mw.y/5.35)));float cell=gh(floor(grid));
    vec3 c=sky*(.56+.54*fres)*(.88+.17*cell);
-   if(sbMedia>.1)c*=.70;
+   if(sbMedia>.1)c*=${darkMedia?'mix(.34,.70,smoothstep(.15,.88,sbPhase))':'.70'};
    float row=bv(mu.y,.08),mullion=1.-bv(fract(grid.x),.039);
    float lamps=smoothstep(.42,.78,tenancy)*smoothstep(.20,.36,cell);
    float ceil=smoothstep(.76,.87,mu.y)*(1.-smoothstep(.91,.97,mu.y));
@@ -94,10 +94,10 @@ function glass(name,phase,media=0){
     totalEmissiveRadiance=(c*.68+inside*occ)*(1.-mullion*.82);
    `);
  };
- m.customProgramCacheKey=()=> 'superbrand-glass-v5-'+media;return m
+ m.customProgramCacheKey=()=> 'superbrand-glass-v5-'+media+'-'+darkMedia;return m
 }
 function material(name,color,roughness,night=0,emit=0){const m=new T.MeshStandardMaterial({name,color,roughness,metalness:.03,side:T.DoubleSide});m.userData.night=night;m.userData.emit=emit;return m}
-export async function addSuperBrandMallV5(scene,native,{signURL='./private-assets/pudong-superbrand-sign-v5.png'}={}){
+export async function addSuperBrandMallV5(scene,native,{signURL='./private-assets/pudong-superbrand-sign-v5.png',darkMedia=false}={}){
  const atlas=await new T.TextureLoader().loadAsync(signURL);atlas.colorSpace=T.SRGBColorSpace;atlas.anisotropy=4;
  const scope=suppressSuperBrandNative(native),g=new T.Group();g.name='Source conditioned Super Brand Mall V5';scene.add(g);
  const phase={value:0},gs=new Map(),modeMats=[];
@@ -105,9 +105,10 @@ export async function addSuperBrandMallV5(scene,native,{signURL='./private-asset
  const trim=material('Mall projecting cornice bronze',0xa79b81,.60,0xecc17a,.26),dark=material('Mall deep structural backing',0x262b30,.85,0x443329,.02),roof=material('Mall roof matte warm grey',0x6a6b60,.91);
  const mullion=material('Mall slim brushed curtain mullions',0x535f64,.46,0xb19c79,.08);
  const column=stone('Mall rounded lower colonnade piers',0x82766b,0xc3a17e,.11);
- const glassM=glass('Mall warm retail floor ribbon glass',phase,0),northM=glass('Mall dark blue north media curtain',phase,.25),southM=glass('Mall source-informed patterned south media glass',phase,.82);
+ const glassM=glass('Mall warm retail floor ribbon glass',phase,0),northM=glass('Mall dark blue north media curtain',phase,.25,darkMedia),southM=glass('Mall source-informed patterned south media glass',phase,.82,darkMedia);
+ const mediaFrame=material('Mall low-reflectance dark blue media transoms',0x2d3b48,.52,0x535f68,.035);
  const sign=new T.MeshStandardMaterial({name:'Factual bilingual Super Brand Mall sign',map:atlas,alphaTest:.5,transparent:false,side:T.DoubleSide,color:0xc2bba9,roughness:.62,emissiveMap:atlas,emissive:0xffffff,emissiveIntensity:0});sign.userData.night=0xfff4d2;sign.userData.emit=1.08;
- modeMats.push(buff,terra,baseStone,trim,dark,roof,mullion,column,sign);
+ modeMats.push(buff,terra,baseStone,trim,dark,roof,mullion,column,sign,mediaFrame);
  function add(geo,m){if(!gs.has(m))gs.set(m,[]);gs.get(m).push(geo);}
  function quad(A,B,C,D,m,uv=[[0,0],[1,0],[1,1],[0,1]]){const geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute([...A.toArray(),...B.toArray(),...C.toArray(),...D.toArray()],3));geo.setAttribute('uv',new T.Float32BufferAttribute(uv.flat(),2));geo.setIndex([0,1,2,0,2,3]);geo.computeVertexNormals();add(geo,m);}
  function prism(path,height){const points=path.map(q=>P(...q)),sh=new T.Shape(points.map(v=>new T.Vector2(v.x,-v.z)));const geo=new T.ExtrudeGeometry(sh,{depth:height-GROUND,bevelEnabled:false,curveSegments:2});geo.rotateX(-Math.PI/2);geo.translate(0,GROUND,0);add(geo,dark);
@@ -143,17 +144,17 @@ export async function addSuperBrandMallV5(scene,native,{signURL='./private-asset
     // Recessed continuous retail glass. Physical sill/head and horizontal
     // stone band are real surfaces; no per-window texture on solid stone.
     const bottom=lo+.12*dy,top=hi-(fullMedia?.08:.36)*dy;
-    const gm=fullMedia?media:glassM;
-    strip(f,i,lo,bottom,.33,stoneMat);strip(f,i,bottom,top,.09,gm);
-    strip(f,i,top,hi,.33,fullMedia?mullion:stoneMat);
-    lip(f,i,bottom,.18,.48,trim);
-    lip(f,i,hi,.24,.48,fullMedia?mullion:trim);
+    const darkWing=darkMedia&&!!media&&floor>=3;const gm=darkWing?media:fullMedia?media:glassM;
+    strip(f,i,lo,bottom,.33,darkWing?mediaFrame:stoneMat);strip(f,i,bottom,top,.09,gm);
+    strip(f,i,top,hi,.33,darkWing?mediaFrame:fullMedia?mullion:stoneMat);
+    lip(f,i,bottom,.18,.48,darkWing?mediaFrame:trim);
+    lip(f,i,hi,.24,.48,darkWing?mediaFrame:fullMedia?mullion:trim);
     // Real vertical glazing divisions, count tied to metres not a random
     // atlas pattern. Curved fragments connect at continuous boundaries.
     const bins=Math.max(1,Math.round(L/(fullMedia?3.7:3.1)));
-    for(let j=1;j<bins;j++){let t=j/bins,w=Math.min(.09/L,.10);strip(f,i,bottom,top,.15,mullion,t-w,t+w);}
+    for(let j=1;j<bins;j++){let t=j/bins,w=Math.min(.09/L,.10);strip(f,i,bottom,top,.15,darkWing?mediaFrame:mullion,t-w,t+w);}
    }
-   strip(f,i,height-crown,height,.27,buff);lip(f,i,height-.05,.42,.50,trim);lip(f,i,height-crown,.35,.47,trim);
+   const darkCrown=darkMedia&&!!media;strip(f,i,height-crown,height,.27,darkCrown?mediaFrame:buff);lip(f,i,height-.05,.42,.50,darkCrown?mediaFrame:trim);lip(f,i,height-crown,.35,.47,darkCrown?mediaFrame:trim);
    // Lower granite base and deeper street-facing column piers; no repeated
    // arbitrary cylinders at each window, only the longer curved arcade.
 
@@ -173,6 +174,6 @@ export async function addSuperBrandMallV5(scene,native,{signURL='./private-asset
   }
  }
  for(const [m,geos] of gs){const mixed=geos.some(x=>x.index===null)&&geos.some(x=>x.index!==null),src=mixed?geos.map(x=>x.index?x.toNonIndexed():x):geos,geo=mergeGeometries(src);if(!geo)throw Error('Mall incompatible geometry '+m.name);geo.computeBoundingSphere();g.add(new T.Mesh(geo,m));geos.forEach(q=>q.dispose());if(mixed)src.filter(q=>!geos.includes(q)).forEach(q=>q.dispose());}
- const metrics={id:ID,scope,roofHeights:H,aboveGroundFloors:10,curveMapDeviationM:curved.deviation,triangles:g.children.reduce((s,o)=>s+(o.geometry.index?.count||o.geometry.attributes.position.count)/3,0),drawCalls:g.children.length,conditionalFit:true,otherContextUnchanged:true};
+ const metrics={id:ID,scope,roofHeights:H,aboveGroundFloors:10,curveMapDeviationM:curved.deviation,triangles:g.children.reduce((s,o)=>s+(o.geometry.index?.count||o.geometry.attributes.position.count)/3,0),drawCalls:g.children.length,conditionalFit:true,otherContextUnchanged:true,darkMediaTrial:darkMedia};
  return {group:g,metrics,setMode(mode){const k=mode==='night'?1:mode==='dusk'?.48:0;phase.value=k;for(const m of modeMats){m.emissive.setHex(m.userData.night);m.emissiveIntensity=m.userData.emit*k;}}}
 }
