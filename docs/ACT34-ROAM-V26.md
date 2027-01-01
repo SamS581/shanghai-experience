@@ -28,3 +28,21 @@ Restore V25 first, git fetch the pinned commit, run
 then `python tools/pack_act34_roam_v26.py /tmp/Act34RoamV26.zip`.
 Private sourcemedia not needed. Keep V15 last complete connected
 navigation fallback and preserve main unchanged.
+
+## Root actual scoped integrated wake verification
+
+Four actual root V26 560×364 no-city/no-probe frames were captured in
+two matched pairs, the first from side deck and the second from native
+upper aft deck x=.35m,z=12.37m at 41 authored seconds. The stern pair
+shares exact eye ENY (720.8356045,713.1285484,1.52), actual 1.65m over
+native supported deck. Root Water V4 plus infinite sky renders without
+browser, failed or external requests. F09 active at 41s, original F04
+wake and all six old F08 strips hidden, 2463 actor-frame exact native
+audit zero invalid. The actual aft comparison (53.38% pixels >8)
+shows the previously detached pale V becoming a connected cloudy
+wake directly astern. It is an authentic integration of the shader and
+trajectory, but water is still too coarse and foam too cloudlike for
+photorealism. Full city and actor integration remains unverified. Keep
+the wake an optional candidate. Private exact proof archive
+Act34-V26-wake-actual-proof.zip; reproduce with
+tools/verify_act34_v26_wake.py --out private-review/v26-wake/actual-stern.

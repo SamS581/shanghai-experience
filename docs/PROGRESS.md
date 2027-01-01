@@ -395,3 +395,9 @@ from 17b75b1, reuses three existing Bank12 stone textures and excludes
 only two overlapping context parts when enabled. Root V27 compile
 passes; actual root proof pending. Main and V15 complete-walk fallback
 unchanged. Codex is now improving near Nanjing-facing hotel architecture.
+
+V26 actual root scoped river-only side and native stern matched frames
+passed, native 1.65m, 41 authored seconds, exact 2463 wake domain frames
+with zero invalid, no browser/failed/external requests. Earlier glowing
+detached V is replaced by a connected, cloudy actual water wake; ambient
+river remains coarse and not near-lifelike. Scope excludes both city banks.
