@@ -74,6 +74,7 @@ function materials(path,detail=false,block3=false) {
    }
   }
  }
+ if(block3){set.hsbcRecess=set.hsbcStone.clone();set.hsbcRecess.userData={...set.hsbcStone.userData};set.hsbcRecess.color.multiplyScalar(.52);}
  return set;
 }
 let current;
@@ -609,7 +610,7 @@ function hsbcDome(f){
  solid(ring,.23,wall,38.22,.99);
  // The measured canopy ring and dome cap height are distinct from the drawn body.
  const domeCenter=worldEN(-54.84386468494707,184.42984416954567);
- const prof=[V(8.95,0,0),V(8.68,.78,0),V(7.78,2.28,0),V(6.52,3.83,0),V(4.75,5.20,0),V(3.13,6.33,0),V(2.46,6.7027863,0)].map(p=>new T.Vector2(p.x,p.y));
+ const maxA=Math.acos(2.46/8.95);const prof=Array.from({length:25},(_,i)=>{const a=i/24*maxA;return new T.Vector2(8.95*Math.cos(a),6.7027863*Math.sin(a)/Math.sin(maxA));});
  const g=new T.LatheGeometry(prof,80);g.translate(domeCenter.x,38.35,domeCenter.z);append(wall,g,new T.Matrix4());
  const ringGeo=new T.CylinderGeometry(3.2529,3.2529,.39,64);ringGeo.translate(domeCenter.x,46.72,domeCenter.z);append(wall,ringGeo,new T.Matrix4());
  for(let i=0;i<8;i++){const a=i*Math.PI/4;const g=new T.CylinderGeometry(.13,.16,1.38,12);g.translate(domeCenter.x+Math.cos(a)*2.65,46.0,domeCenter.z+Math.sin(a)*2.65);append(wall,g,new T.Matrix4());}
@@ -626,7 +627,11 @@ function hsbcFrontV3(f){
  archRow(mid,[w*.18,w*.50,w*.82],.15,Math.min(3.0,w*.26),6.40,8.35,wall);
  steppedCornice(mid,8.36,wall);
  const rface={...mid,basis:mid.basis.clone().multiply(new T.Matrix4().makeTranslation(0,0,-2.4))};
- openings(rface,8.36,[[9.55,3.45],[14.12,2.74],[18.35,2.72]],[[w*.18,w*.135],[w*.50,w*.135],[w*.82,w*.135]],{top:23.1,wall,dusk:true,depth:.48});
+ openings(rface,8.36,[[9.55,3.45],[14.12,2.74],[18.35,2.72]],[[w*.18,w*.135],[w*.50,w*.135],[w*.82,w*.135]],{top:23.1,wall:m.hsbcRecess,dusk:true,depth:.48});
+ // Darker baked diffuse attenuation on the observed sheltered wall plus true
+ // 2.4-metre side returns; preserve the pale physical fluted shafts and bright lintel.
+ for(let x of [.29,w-.29])box(mid,wall,x,15.75,-1.2,.60,14.75,2.40);
+ box(mid,m.hsbcRecess,w/2,22.64,-1.33,w-.62,.14,2.36);
  for(let i=0;i<4;i++){const x=w*(.04+i*.3067);flute(mid,wall,x,8.55,.20,.72,13.98,'corinthian');box(mid,wall,x,8.47,.20,1.72,.20,1.72);}
  box(mid,wall,w/2,22.94,-.77,w+.8,.78,3.75);ornateCornice(mid,23.2,wall);
  openings(mid,23.35,[[24.35,2.25]],[[w*.18,w*.135],[w*.50,w*.135],[w*.82,w*.135]],{top:h,wall,dusk:false,depth:.48,noTrim:true});
