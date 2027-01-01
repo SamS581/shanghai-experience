@@ -261,3 +261,11 @@ V11 pedestrians and mapped F03C context; full native audit passed with
 all flags before actual look review. V19 optional V5 actual Super Brand Mall
 source is staged separately. Old foreground proxies still occlude substantial
 mall from west; adjacent podium trial is under separate evidence review.
+
+V18 actual matched west dusk and reversed terminal view passed under explicitly
+isolated no-local-probe rendering. The real 2.2s manual reverse transition
+walked 2.60m at 1.65m eye height, no blocked moves, and native terrain support.
+All prior integrated native gates plus F06 41 original geometry arrays and
+wet-stone 61 line audit passed; zero browser/network errors. Visible south
+context is substantially more complete but heavily CG. Source/asset archive
+is retained as an unselected candidate, not promotion to default or main.
