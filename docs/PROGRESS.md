@@ -333,3 +333,12 @@ V22 narrow sky-IBL actual 4-frame review passes, eliminates broad washout
 but only subtle local reflection shift, not a convincing quality leap.
 Preserve optional; default unchanged. V22 source-pinned hotel/cargo candidate
 compiles; root combined native and cargo-height actual view now under test.
+
+V22 source/174-file compiled candidate archived owner-private with exact
+verification manifest `Checkpoint-Act34-V22-unselected.json`. Actual root
+review interface boot and native hotel/river-traffic checks passed; the
+current software render is still drawing the first cargo-height full-city
+frame. Keep the candidate unselected pending a settled image/report.
+Act2 exterior route research complete: actual mapped public Nine-Turn Bridge
+and Yuyuan Old Street route, 255.08m, with ticketed garden closed at 17:15.
+No Act1/Act2 production replacements before Act3/4 quality gate.
