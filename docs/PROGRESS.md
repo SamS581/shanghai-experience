@@ -570,3 +570,5 @@ main unchanged.
 
 ### Full owner-roadmap review and production gate
 Reviewed the complete engineering analysis, including the six structural ceilings, phased implementation, governance and decision alternatives. See ROADMAP-IMPLEMENTATION-AUDIT.md. The V39 full-scene report fails the original 1M triangle/250 draw/12 MiB cold delivery targets. New fail-closed gate tested against the actual report and four automated unit cases. Next work prioritizes staged skyline, region/collision-aware streaming and source-preserving LOD rather than expanding the geometry load. V42 bounded PC1 correction is separate from release selection.
+
+V42 actual full-scene proof completed (three eye-height renders and all native route/terminal/PC1 gates, zero errors). Full-scene cost increased to 6.90M peak triangles while peak calls remained 980. Cold 37.53MB declared; reference texture inventory remains ~692MiB. The visual scene is not photorealistic. Native render-pass and cluster submission profiler added with two deterministic counter/restore tests; actual profiling pending. Prioritize source-preserving transfer and culling milestones; do not accept candidate for release.
