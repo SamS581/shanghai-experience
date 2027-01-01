@@ -1,6 +1,11 @@
 node_modules/
+node_modules
 dist/
 review/
 
 assets/cache/
 assets/maps.js
+
+private-reference/
+private-review*/
+private-assets/
