@@ -23,7 +23,7 @@ export function suppressRiverWingNative(native){
  hide.forEach(o=>o.visible=false);plans.forEach(({o,c})=>o.geometry=c);
  return {id:ID,uniqueWallTriangles:4,uniqueRoofTriangles:20,sharedTrianglesRemoved:removed,sharedOriginal:orig,sharedRetained:retained,partial,untouchedAttributes:attributes};
 }
-function stone(name,color,dark,gold,scale=1){
+function stone(name,color,dark,gold,scale=1,coherent=false){
  const m=new T.MeshStandardMaterial({name,color,roughness:.80,metalness:.015,side:T.DoubleSide,emissive:0xffffff,emissiveIntensity:1});
  const phase={value:0};m.userData.phase=phase;
  m.onBeforeCompile=sh=>{sh.uniforms.rwPhase=phase;sh.uniforms.rwDark={value:dark};sh.uniforms.rwGold={value:gold};sh.uniforms.rwScale={value:scale};sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 rwP,rwN;').replace('#include <project_vertex>','#include <project_vertex>\nrwP=(modelMatrix*vec4(transformed,1.)).xyz;rwN=normalize(mat3(modelMatrix)*normal);');
@@ -33,31 +33,32 @@ function stone(name,color,dark,gold,scale=1){
  vec2 t=uv/vec2(1.48,.78)*rwScale;t.x+=.5*mod(floor(t.y),2.);vec2 f=fract(t);
  float d=min(min(f.x,1.-f.x),min(f.y,1.-f.y));float seam=1.-smoothstep(.007,.009+min(.09,fwidth(t.x)),d);
  diffuseColor.rgb*=mix(.91,1.08,rwHash(floor(t)))*(1.-.13*seam);
+ ${coherent?`float overcast=1.-smoothstep(.0,.32,rwPhase);float side=smoothstep(.53,.85,n.x);vec3 recol=mix(vec3(.85,.98,1.05)*.96,vec3(.72,.94,1.12)*.55,side);recol=mix(recol,vec3(.78,.92,.99)*.75,smoothstep(.30,.75,n.y));diffuseColor.rgb*=mix(vec3(1.),recol,overcast);`:''}
  `).replace('#include <emissivemap_fragment>',`#include <emissivemap_fragment>
  // Dark passive masonry, only the real upper architectural uplighting and
  // base wash are represented; no fake neon squares over the opaque stone.
  float upper=smoothstep(80.,101.,rwP.y);float base=exp(-max(0.,rwP.y)/10.);
  float bands=.70+.30*cos((rwP.x+rwP.z)*.30)*cos((rwP.x+rwP.z)*.30);
  vec3 amber=vec3(.69,.33,.083)*rwGold*(.18+.82*upper)*bands;
- vec3 earth=vec3(.032,.016,.009)*rwDark;
+ vec3 earth=${coherent?'vec3(.025,.018,.019)':'vec3(.032,.016,.009)'}*rwDark;
  totalEmissiveRadiance=(earth+amber+vec3(.21,.091,.022)*base*rwGold)*smoothstep(.12,1.,rwPhase);
  `);
- };m.customProgramCacheKey=()=> 'rw-stone-v8-'+name;return m;
+ };m.customProgramCacheKey=()=> 'rw-stone-v8-'+name+'-'+coherent;return m;
 }
-function glass(name,phase,upper=false,lit=false){const m=new T.MeshStandardMaterial({name,color:0x435260,roughness:.21,metalness:.28,side:T.DoubleSide,emissive:0xffffff,emissiveIntensity:1});m.onBeforeCompile=sh=>{
+function glass(name,phase,upper=false,lit=false,coherent=false){const m=new T.MeshStandardMaterial({name,color:0x435260,roughness:.21,metalness:.28,side:T.DoubleSide,emissive:0xffffff,emissiveIntensity:1});m.onBeforeCompile=sh=>{
  sh.uniforms.rwPhase=phase;sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 rwP,rwN;varying vec2 rwUV;').replace('#include <project_vertex>','#include <project_vertex>\nrwP=(modelMatrix*vec4(transformed,1.)).xyz;rwN=normalize(mat3(modelMatrix)*normal);rwUV=uv;');
  sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 rwP,rwN;varying vec2 rwUV;uniform float rwPhase;').replace('#include <color_fragment>',`#include <color_fragment>
  vec3 n=normalize(rwN),v=normalize(cameraPosition-rwP),ref=reflect(-v,n);float fres=.20+.80*pow(1.-clamp(abs(dot(n,v)),0.,1.),3.0);
  vec3 day=mix(vec3(.026,.05,.077),vec3(.115,.153,.187),clamp(.65+ref.y*.8,0.,1.));vec3 dark=day*.10;
- diffuseColor.rgb=mix(day,dark,smoothstep(.04,.9,rwPhase))*(.50+.70*fres);
+ diffuseColor.rgb=mix(day,dark,smoothstep(.04,.9,rwPhase))*(.50+.70*fres)*${coherent?'vec3(1.0,.90,.76)':'vec3(1.)'};
  `).replace('#include <emissivemap_fragment>',`#include <emissivemap_fragment>
  float f=clamp(rwUV.y,0.,1.),u=clamp(rwUV.x,0.,1.);float side=smoothstep(.02,.13,min(u,1.-u));
  float warmShade=.48+.43*smoothstep(.08,.75,f);float curtain=.70+.30*cos(u*18.)*cos(u*18.);
- vec3 inside=${lit?'vec3(.85,.44,.10)*warmShade*side*curtain':'vec3(.015,.021,.028)'};
+ vec3 inside=${lit?(coherent?'vec3(2.05,.99,.25)*(.80+.18*warmShade)*side*(.92+.08*curtain)':'vec3(.85,.44,.10)*warmShade*side*curtain'):'vec3(.015,.021,.028)'};
  float k=smoothstep(.19,.90,rwPhase);totalEmissiveRadiance=diffuseColor.rgb*(1.-k)*.22+inside*k*${upper?'.78':'1.0'};
  `);
- };m.customProgramCacheKey=()=> 'rw-glass-v8-'+name;return m;}
-export async function addRiverWingV8(scene,native,{signURL='./private-assets/pudong-riverwing-sign-v8.png'}={}){
+ };m.customProgramCacheKey=()=> 'rw-glass-v8-'+name+'-'+coherent;return m;}
+export async function addRiverWingV8(scene,native,{signURL='./private-assets/pudong-riverwing-sign-v8.png',coherent=false}={}){
  const scope=suppressRiverWingNative(native),root=new T.Group();root.name='Pudong Shangri-La original River Wing source-conditioned reconstruction';scene.add(root);
  const phase={value:0},gs=new Map(),modeMats=[],signMats=[];let windows=0,upperWindows=0;
  function put(g,m){if(!gs.has(m))gs.set(m,[]);gs.get(m).push(g)}
@@ -65,12 +66,12 @@ export async function addRiverWingV8(scene,native,{signURL='./private-assets/pud
  function ring(p,h,scale=1){return p.map(a=>C.clone().lerp(a,scale).setY(h))}
  function cap(p,h,m){const q=ring(p,h),g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(q.flatMap(v=>v.toArray()),3));g.setAttribute('uv',new T.Float32BufferAttribute([0,0,1,0,1,1,0,1],2));g.setIndex([0,1,2,0,2,3]);g.computeVertexNormals();put(g,m)}
  function connect(a,b,m){for(let j=0;j<a.length;j++){let i=(j+1)%a.length;surf(a[j],a[i],b[i],b[j],m)}}
- const sm=(name,color,dark,gold,scale=1)=>{const m=stone(name,color,dark,gold,scale);modeMats.push(m);return m};
+ const sm=(name,color,dark,gold,scale=1)=>{const m=stone(name,color,dark,gold,scale,coherent);modeMats.push(m);return m};
  const wall=sm('River Wing warm brown masonry',0x88695b,1,.045),piers=sm('River Wing broad stone corner pilasters',0x916d58,1,.24),trim=sm('River Wing thin stone cornices',0x92725e,1,.35),upperTrim=sm('River Wing roof cornice warm grazing lights',0xa18564,1,.67),reveal=sm('River Wing dark masonry window reveal',0x59483f,.5,.005),roof=sm('River Wing sloping warm roof',0x806454,1,.84,0.65);
  const roofCap=sm('River Wing dark roof crest',0x554b44,.4,.06),frame=sm('River Wing recessed metal sash',0x393e3b,.3,.04),signBack=sm('River Wing dark sign backplate',0x3c3028,.34,.08);
- const dark=glass('River Wing unlit dark guest glazing',phase),lit=glass('River Wing warm guest windows',phase,false,true),topGlass=glass('River Wing recessed tall crown glazing',phase,true,false),topLit=glass('River Wing illuminated upper glazing',phase,true,true);
+ const dark=glass('River Wing unlit dark guest glazing',phase,false,false,coherent),lit=glass('River Wing warm guest windows',phase,false,true,coherent),topGlass=glass('River Wing recessed tall crown glazing',phase,true,false,coherent),topLit=glass('River Wing illuminated upper glazing',phase,true,true,coherent);
  const tex=await new T.TextureLoader().loadAsync(signURL);tex.colorSpace=T.SRGBColorSpace;tex.anisotropy=4;
- function sign(name){const mat=new T.MeshBasicMaterial({name,color:0x493c2b,map:tex,alphaTest:.5,side:T.DoubleSide,transparent:false});signMats.push(mat);return mat}
+ function sign(name){const mat=new T.MeshBasicMaterial({name,color:0x493c2b,map:tex,alphaTest:coherent?.035:.5,side:T.DoubleSide,transparent:coherent,depthWrite:!coherent,polygonOffset:coherent,polygonOffsetFactor:-2,polygonOffsetUnits:-4});signMats.push(mat);return mat}
  const signH=sign('River Wing factual English lettering'),signV=sign('River Wing vertical Chinese lettering');
  const hash=(i,j,s)=>{let x=Math.sin(i*28.82+j*47.13+s*91.81)*41321.93;return x-Math.floor(x)};
  // Exact previous plan rather than a new translation. Faces 0 and 1 are
@@ -83,12 +84,20 @@ export async function addRiverWingV8(scene,native,{signURL='./private-assets/pud
    const from=(k===0? .18:.10)*L,to=(k===0?.78:.90)*L,N=k===0?6:k===1?6:Math.round((to-from)/5),dw=(to-from)/N;
    const bottom=2.2,top=86.4,rows=22,dy=(top-bottom)/rows;
    face(0,L,B,bottom,0,wall);face(0,from,bottom,top,.26,piers);face(to,L,bottom,top,.26,piers);
-   for(let j=0;j<rows;j++){const lo=bottom+j*dy,hi=lo+dy,winLo=lo+dy*.32,winHi=lo+dy*.79;
+   for(let j=0;j<rows;j++){const lo=bottom+j*dy,hi=lo+dy,winLo=lo+dy*(coherent?.26:.32),winHi=lo+dy*.79;
       face(from,to,lo,winLo,0,wall);face(from,to,winHi,hi,0,wall);
-      for(let i=0;i<N;i++){const x=from+i*dw+dw*.50,ww=Math.min(1.65,dw*.37),l=x-ww/2,r=x+ww/2;
+      for(let i=0;i<N;i++){const x=from+i*dw+dw*.50,ww=Math.min(coherent?2.0:1.65,dw*(coherent?.42:.37)),l=x-ww/2,r=x+ww/2;
         face(from+i*dw,l,winLo,winHi,0,wall);face(r,from+(i+1)*dw,winLo,winHi,0,wall);
-        revealRect(l,r,winLo,winHi,0,-.36,reveal);face(l,r,winLo,winHi,-.357,frame);
-        face(l+.065,r-.065,winLo+.07,winHi-.065,-.349,hash(i,j,k)<.30?lit:dark);windows++;
+        revealRect(l,r,winLo,winHi,0,-.36,reveal);
+        if(coherent){
+         // The frame is four disjoint bands. No full hidden coplanar frame
+         // surface underneath the glass; depth at river distance is stable.
+         const q=.065,d=-.36;
+         face(l,l+q,winLo,winHi,d,frame);face(r-q,r,winLo,winHi,d,frame);
+         face(l+q,r-q,winLo,winLo+q,d,frame);face(l+q,r-q,winHi-q,winHi,d,frame);
+         face(l+q,r-q,winLo+q,winHi-q,d,hash(i,j,k)<.38?lit:dark);
+        }else {face(l,r,winLo,winHi,-.357,frame);face(l+.065,r-.065,winLo+.07,winHi-.065,-.349,hash(i,j,k)<.30?lit:dark);}
+        windows++;
         // Low stone sill and very fine horizontal sash; preserve true recess.
         face(l-.08,r+.08,winLo-.12,winLo-.025,.08,trim);
       }
@@ -98,23 +107,30 @@ export async function addRiverWingV8(scene,native,{signURL='./private-assets/pud
    const lower=top+1.45,high=H-2.7;
    face(0,from,lower,high,.31,piers);face(to,L,lower,high,.31,piers);
    for(let i=0;i<N;i++){const ll=from+i*dw,rr=ll+dw,side=.14*dw,l=ll+side,r=rr-side;face(ll,l,lower,high,.27,upperTrim);face(r,rr,lower,high,.27,upperTrim);
-    revealRect(l,r,lower,high,.26,-.44,reveal);face(l,r,lower,high,-.43,topGlass);
-    for(let j=0;j<3;j++){const bot=lower+(high-lower)*j/3+.18,tt=lower+(high-lower)*(j+1)/3-.22;face(l+.08,r-.08,bot,tt,-.418,hash(i,j,k+7)<.48?topLit:topGlass);face(l,r,tt,tt+.22,-.19,frame);upperWindows++;}
+    revealRect(l,r,lower,high,.26,-.44,reveal);
+    if(coherent){face(l,l+.09,lower,high,-.44,frame);face(r-.09,r,lower,high,-.44,frame);}
+    else face(l,r,lower,high,-.43,topGlass);
+    for(let j=0;j<3;j++){
+      const a=lower+(high-lower)*j/3,b=lower+(high-lower)*(j+1)/3,bot=a+.18,tt=b-.22;
+      if(coherent){face(l+.09,r-.09,a,bot,-.44,frame);face(l+.09,r-.09,tt,b,-.44,frame);face(l+.09,r-.09,bot,tt,-.44,hash(i,j,k+7)<.48?topLit:topGlass);}
+      else{face(l+.08,r-.08,bot,tt,-.418,hash(i,j,k+7)<.48?topLit:topGlass);face(l,r,tt,tt+.22,-.19,frame);}
+      upperWindows++;
+    }
    }
    face(0,L,H-2.7,H-1.6,.38,trim);face(0,L,H-1.6,H-.72,.52,upperTrim);face(0,L,H-.72,H,.64,upperTrim);
    // Actual broad dark band beside the window field and upright Chinese letters.
-   if(k===0){const x=to+.27*(L-to),w=Math.min(3.0,(L-to)*.56),y0=70.,y1=85.0;face(x-w/2,x+w/2,y0,y1,.274,signV,[.75,0,1,0,1,1,.75,1]);}
+   if(k===0){const x=to+.27*(L-to),w=Math.min(3.0,(L-to)*.56),y0=70.,y1=85.0;face(x-w/2,x+w/2,y0,y1,coherent?.48:.274,signV,[.75,0,1,0,1,1,.75,1]);}
    // Sloped roof sign, physically aligned to the roof facet with a solid dark plaque.
    if(k===0||k===1){const a=P[k],b=P[(k+1)%4],ra=C.clone().lerp(a,S).setY(TOP),rb=C.clone().lerp(b,S).setY(TOP),baseA=a.clone().setY(H),baseB=b.clone().setY(H);
      const rr=(x,t,d)=>baseA.clone().lerp(baseB,x).lerp(ra.clone().lerp(rb,x),t).addScaledVector(n,d);
      const x0=.28,x1=.75,t0=.09,t1=.45;surf(rr(x0-.018,t0-.028,.09),rr(x1+.018,t0-.028,.09),rr(x1+.018,t1+.028,.09),rr(x0-.018,t1+.028,.09),signBack);
-     surf(rr(x0,t0,.13),rr(x1,t0,.13),rr(x1,t1,.13),rr(x0,t1,.13),signH,[0,.50,.75,.50,.75,.75,0,.75]);
+     surf(rr(x0,t0,coherent?.35:.13),rr(x1,t0,coherent?.35:.13),rr(x1,t1,coherent?.35:.13),rr(x0,t1,coherent?.35:.13),signH,[0,.50,.75,.50,.75,.75,0,.75]);
    }
  }
  connect(ring(P,H),ring(P,TOP,S),roof);cap(ring(P,TOP,S),TOP,roofCap);
  // The old roof/capped walls were incomplete, but the new envelope remains
  // bounded by that exact footprint. Low mapped podium coping untouched.
  for(const [m,g] of gs){const geo=mergeGeometries(g);if(!geo)throw Error('River Wing merge failure '+m.name);geo.computeBoundingSphere();root.add(new T.Mesh(geo,m));g.forEach(q=>q.dispose())}
- const metrics={id:ID,scope,nativePlanRetained:true,worldHeight:H,crestHeight:TOP,sourceFitMedianPx:fit.medianPx,guestWindowCount:windows,upperWindowCount:upperWindows,triangles:root.children.reduce((s,o)=>s+o.geometry.index.count/3,0),drawCalls:root.children.length,hiddenSidesInferred:true};
+ const metrics={id:ID,scope,nativePlanRetained:true,worldHeight:H,crestHeight:TOP,sourceFitMedianPx:fit.medianPx,guestWindowCount:windows,upperWindowCount:upperWindows,triangles:root.children.reduce((s,o)=>s+o.geometry.index.count/3,0),drawCalls:root.children.length,hiddenSidesInferred:true,coherentGlazing:coherent};
  return {group:root,metrics,setMode(mode){const k=mode==='night'?1:mode==='dusk'?.48:0;phase.value=k;modeMats.forEach(m=>m.userData.phase.value=k);for(const m of signMats){m.color.setRGB(...(mode==='day'?[.36,.31,.25]:mode==='dusk'?[.97,.49,.11]:[3.0,1.50,.28]))}}}
 }
