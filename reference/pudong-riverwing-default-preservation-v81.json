@@ -1,0 +1,45 @@
+{
+  "originalV8": {
+    "triangles": 11432,
+    "positionNormalUVIndexMaterialHash": "7acb11cc415c136cb707167512584d280b82800a7351c36bfa46623197c21b64",
+    "scope": {
+      "id": "281580982",
+      "uniqueWallTriangles": 4,
+      "uniqueRoofTriangles": 20,
+      "sharedTrianglesRemoved": 12,
+      "sharedOriginal": 17101,
+      "sharedRetained": 17089,
+      "partial": 0,
+      "untouchedAttributes": true
+    }
+  },
+  "updatedModuleDefault": {
+    "triangles": 11432,
+    "positionNormalUVIndexMaterialHash": "7acb11cc415c136cb707167512584d280b82800a7351c36bfa46623197c21b64",
+    "scope": {
+      "id": "281580982",
+      "uniqueWallTriangles": 4,
+      "uniqueRoofTriangles": 20,
+      "sharedTrianglesRemoved": 12,
+      "sharedOriginal": 17101,
+      "sharedRetained": 17089,
+      "partial": 0,
+      "untouchedAttributes": true
+    }
+  },
+  "coherentV81": {
+    "triangles": 15072,
+    "positionNormalUVIndexMaterialHash": "fd10d527d55c4f80674044b3980d5cdc7aee08ca864fed63cb1d4ad3ae31ca88",
+    "scope": {
+      "id": "281580982",
+      "uniqueWallTriangles": 4,
+      "uniqueRoofTriangles": 20,
+      "sharedTrianglesRemoved": 12,
+      "sharedOriginal": 17101,
+      "sharedRetained": 17089,
+      "partial": 0,
+      "untouchedAttributes": true
+    }
+  },
+  "defaultExact": true
+}
