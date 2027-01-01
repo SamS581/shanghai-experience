@@ -1,0 +1,22 @@
+# Pudong Shangri-La River Wing, V8
+
+## Evidence & bounds
+- Hotel official directory, page 1, identifies shorter original River Wing and taller separate Grand Tower: https://www.shangri-la.com/-/media/Shangri-La/shanghai_pudongshangrila/MSR/Service-Directory.pdf . Official River Wing description confirms 575 rooms including 30 suites, original wing renovated 2009: https://www.shangri-la.com/en/shanghai/pudongshangrila/rooms-suites/rooms/river-wing/about-the-river-wing/ . Independent municipal record dates the newer separate KPF tower 2005: https://english.pudong.gov.cn/2017-07/18/c_84626.htm . The hotel identity is not inferred solely from the ambiguous OSM height tag.
+- DvTor8303 2026-04-17 CC0 overcast Bund panorama and independent 20260417 night image (2), exact SHA and source links in prior source register. Actual River Wing visibly has warm tan-brown stone, regular small separated dark guest-room windows, broad blank corner pilasters, a taller recessed crown with closely spaced vertical bays, a sloping roof with warm lettering on dark plaques, and vertical Chinese name. Night lights are warm gold on crown and a modestly occupied guest window grid. These are actual observations, not guessed generic curtain wall. The preserved building footprint is OSM 281580982 and the four existing physical wall corners (fourth hidden corner inferred as parallelogram). Other hotel wing 281583582 untouched. No source pixels used in the material textures.
+- Previous native sampled height: wall top 94.13696 m world, crest 102.17443 m. The existing diagnostic full day source is conditionally calibrated (not a survey). Height-only and crest inset fit across six manually marked visible roof/cap corners gives 103.78120 m wall cap, 114.44368 m crest and 0.570993 plan scale. Median source residual 3.046 px, max 8.281 px at 1500x668. No lateral fit or camera shift; source horizontal residual explicitly retained. Night source corroborates architectural form, not independently surveyed height. The OSM fallback level-derived height 166.5 m is not treated as an actual measured height.
+
+## Geometry and materials
+Exact `River hotel bays` four and `Dark bronze cladding` twenty triangles verified within their unique old native footprint and height scope. In the shared 17,101-triangle `Distant unobserved bays` mesh after V3/V5/V6, remove only 12 triangles contained in the old hotel scope: 17,089 remain; zero ambiguous partial triangles and all remaining original vertex attribute arrays byte-exact. Leave adjoining podium 964446762 and `Pale podium coping` intact, even where they meet/overlap the lower hotel plan. Native audit and fail-closed unit tests pass; no unrelated geometry changed. Real new masonry façade holes with independent jambs, heads, inset dark glass and stone piers; upper taller glazed walls; sloped capped roof; cornices and restrained factual name glyphs as a generated alpha mask. Actual windows remain fixed physical geometry, with inferred occupied-room pattern and analytic stone material response. Two observed faces contain source-informed fenestration; unseen faces inferred, no interior claim. 11,432 triangles/15 draw calls; 572 small guest window recesses and 78 tall-crown panes across four faces. The hotel cap and roof still approximate the real structure.
+
+`addRiverWingV8(scene,native,{signURL?})` returns `{group,metrics,setMode(mode)}`. Query `riverwing=1` is deliberately optional and pending actual visual validation. `waterfrontdarkmedia=1` retains previous mall V7. New factual sign mask generated with Noto Serif CJK; no copied advertisement/logo or source photographic pixels.
+
+```bash
+python tools/recover_waterfront_conditional_poses.py --out review/recovered-poses
+python tools/fit_riverwing_roof_v8.py --pose review/recovered-poses/geotagged-day-audit.json --out reference/pudong-riverwing-roof-fit-v8.json
+python tools/build_riverwing_sign_v8.py --out private-assets/pudong-riverwing-sign-v8.png
+node --test pudong-riverwing-hotel-v8.test.mjs
+./node_modules/.bin/esbuild pudong-preview.js --bundle --format=esm --outfile=dist/pudong-preview.js
+python tools/compare_pudong_riverwing_v8.py --out review/pudong-riverwing-v8 --day-pose review/recovered-poses/geotagged-day-audit.json --night-pose review/recovered-poses/source-pose-study-v3-report.json
+```
+
+Source and proof assets remain owner-private and checksummed; no private references or binaries committed. This material/geometry revision is not a claim of overall photorealism.
