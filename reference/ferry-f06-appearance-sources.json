@@ -1,0 +1,61 @@
+{
+  "milestone": "F06 independent physical passenger material candidate",
+  "scope": "Appearance-only contemporary Shanghai Ferry 11 (F04 vessel coordinates, F05 berth routes retained). Documentary reference is not an as-built survey. No third-party images embedded; privately consult linked reports only.",
+  "sources": [
+    {
+      "title": "Shanghai municipal government: 零排放 低噪音 360度看江景 首艘新能源轮渡船在沪启航",
+      "date": "2024-07-18",
+      "url": "https://www.shanghai.gov.cn/nw4411/20240718/13501d14b6064922bc1f0b88b204f694.html?siteId=1",
+      "supports": ["first lower deck historical exhibition", "soft seating with charging", "unobstructed walkable upper ring"]
+    },
+    {
+      "title": "Shanghai Yangpu district media centre, published on The Paper: 360度零距离看江景",
+      "date": "2024-07-20",
+      "url": "https://m.thepaper.cn/newsDetail_forward_28137955",
+      "supports": ["actual launch images of double-level cabin and upper ring", "ceiling air conditioning and display screen", "orange seats", "lower maritime-history displays"],
+      "referencePhotos": [
+        {
+          "url": "https://imagepphcloud.thepaper.cn/pph/image/314/627/851.jpg",
+          "visualObservations": ["lower deck satin off-white longitudinal panel ceiling", "round recessed ceiling lights and cassette ventilation", "light gray floor", "red metal exhibit frames and pale inset", "high mounted white display panels"],
+          "rights": "Reference only; not copied into a distributed artifact."
+        },
+        {
+          "url": "https://imagepphcloud.thepaper.cn/pph/image/314/627/859.jpg",
+          "visualObservations": ["broad red walking floor stripes flanking pale landing near stair", "grey-green seat at landing", "white painted rail", "pale glossy floor and ceiling panels"],
+          "rights": "Reference only; not copied into a distributed artifact."
+        },
+        {
+          "url": "https://imagepphcloud.thepaper.cn/pph/image/314/627/860.jpg",
+          "visualObservations": ["rounded large skylight", "white framing, center broad spars", "small round downlights"],
+          "rights": "Reference only; not copied into a distributed artifact."
+        },
+        {
+          "url": "https://imagepphcloud.thepaper.cn/pph/image/314/627/861.jpg",
+          "visualObservations": ["orange marine-style padded seat with continuous cover", "white lacquer seat hull and inset panel", "warm narrow arm/sill edge", "muted light green-gray floor", "clear glazing with subdued gasket", "ceiling cassette ventilation and round downlights"],
+          "rights": "Reference only; not copied into a distributed artifact."
+        }
+      ]
+    },
+    {
+      "title": "中国交通新闻网: 我国首艘新能源电池动力轮渡上海启航",
+      "date": "2024-07-31",
+      "url": "https://www.zgjtb.com/2024-07/31/content_424836.html",
+      "supports": ["lower cabin changed from old gray theme", "lower history exhibits", "upper seating and charging", "glass roof, broad windows"]
+    },
+    {
+      "title": "劳动观察: 2元钱领略申城最美的风景",
+      "date": "2026-06",
+      "url": "https://www.51ldb.com/shsldb/lbxw/content/9df5eaac-4c6a-49b1-849d-71dad4537283.html",
+      "supports": ["Ferry 11 on Dongjin commuter line, USB charging, panoramic roof", "published weekday 12:00–18:30 service; brief's 19:15 is authored not actual timetable"]
+    }
+  ],
+  "authoredNotMeasured": [
+    "Material albedo/roughness and micrograin reflect source material class, not measured BRDF",
+    "Upper seating geometry and lower benches inherited F04; exact seat orientation, exhibit placement and number remain inferred",
+    "Gray-green upper floor and broad red lower stair stripe appearance observed; placement extent and precise hue inferred",
+    "Subdued lower ceiling lining and circular fixtures are interpreted from photographed form, not measured installation",
+    "Diffuse contact occlusion and slight indirect ceiling bias are bounded approximations, not measured illumination or full GI",
+    "Original editable museum infographic created from broad ferry historical subject, not a reconstruction of actual ticket images or copyrighted displays",
+    "No new human images or textures generated from source photographs; no copied raw images in Git/runtime"
+  ]
+}
