@@ -1,0 +1,21 @@
+{
+  "name": "shanghai-dusk-to-neon",
+  "version": "1.0.0",
+  "description": "",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "test": "node --test route.test.mjs",
+    "build": "esbuild main.js --bundle --minify --outfile=dist/tour.js"
+  },
+  "keywords": [],
+  "author": "",
+  "type": "module",
+  "dependencies": {
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}
