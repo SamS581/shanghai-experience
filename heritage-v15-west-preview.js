@@ -26,7 +26,7 @@ const v14=addHeroCanopyV14(planting,controls,profile,terrain),v15=addHeroCanopyV
 const lightRecords=[];planting.group.traverse(o=>{if(o.isPointLight)lightRecords.push([o,o.intensity*.70]);if(o.isMesh&&o.material?.emissiveIntensity>1)o.material.emissiveIntensity*=.58;});
 const mirror=scene.getObjectByName('wet-ground-actual-mirrored-view');const light=addHeritageLightV10(r,scene,buildings,new T.Vector3(...toWorld(-57,-40,14)),{hidden:[mirror,traffic.group],ground,planting:planting.group,enabled:true});const wetStone=addHeritageWetStoneV12(ground,mirror,{enabled:true});const recovery=levelRoadReflectionGeometry(ground,mirror),old=mirror.geometry;mirror.geometry=mergeGeometries([old,recovery.geometry],false);old.dispose();recovery.geometry.dispose();
 function mode(m){context.setMode(m);buildings.userData.setV9Mode?.(m);traffic.update(0,m);for(const [l,p] of lightRecords)l.intensity=m==='day'?0:m==='dusk'?p*.8:p;v14.setMode(m);v15.setMode(m);wetStone.setMode(m);}
-function choose(v){if(v==='v15'){v14.setEnabled(false);v15.setEnabled(true);}else{v15.setEnabled(false);v14.setEnabled(v==='v14');}}
+function choose(v){if(v==='v15'||v==='v15b'){v14.setEnabled(false);v15.setPalette(v==='v15b'?'moderate':'source-full');v15.setEnabled(true);}else{v15.setEnabled(false);v14.setEnabled(v==='v14');}}
 const ray=new T.Raycaster(),down=new T.Vector3(0,-1,0);function floor(e,s){ray.set(new T.Vector3(...toWorld(e,s,8)),down);return ray.intersectObjects([ground],true)[0]?.point.y;}
 function pose(s){const [e,z]=terrain.center(s),y=floor(e,z);if(!Number.isFinite(y))throw Error('Missing floor at '+s);return [e,z,y+1.65];}
 const stations={centralWest:pose(7),centralWestShift:pose(12)};

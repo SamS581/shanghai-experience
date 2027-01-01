@@ -2,7 +2,7 @@
 from pathlib import Path
 import argparse,threading,http.server,json,base64
 from playwright.sync_api import sync_playwright
-ap=argparse.ArgumentParser();ap.add_argument('--out',type=Path,required=True);ap.add_argument('--browser',default='/tmp/chromium');ap.add_argument('--width',type=int,default=800);ap.add_argument('--height',type=int,default=520);a=ap.parse_args();a.out=a.out.resolve();a.out.mkdir(parents=True,exist_ok=True)
+ap=argparse.ArgumentParser();ap.add_argument('--out',type=Path,required=True);ap.add_argument('--browser',default='/tmp/chromium');ap.add_argument('--width',type=int,default=800);ap.add_argument('--height',type=int,default=520);ap.add_argument('--variants',default='v14,v15');a=ap.parse_args();a.out=a.out.resolve();a.out.mkdir(parents=True,exist_ok=True)
 class Quiet(http.server.SimpleHTTPRequestHandler):
  def log_message(self,*a):pass
 srv=http.server.ThreadingHTTPServer(('127.0.0.1',0),Quiet);threading.Thread(target=srv.serve_forever,daemon=True).start();result={};errors=[];failed=[];external=[];last=[]
@@ -16,10 +16,10 @@ try:
   for name in ['centralWest','centralWestShift']:
    assert p.evaluate('(n)=>Object.hasOwn(heritageV15.stations,n)',name)
    result['views'][name]={}
-   for variant in ['v14','v15']:
+   for variant in a.variants.split(','):
     d=p.evaluate('([n,v])=>({data:heritageV15.render(n,v),png:heritageV15.renderer.domElement.toDataURL("image/png")})',[name,variant]);assert abs(d['data']['eyeHeight']-1.65)<1e-8,d
     png=d.pop('png');(a.out/f'{variant}-{name}.png').write_bytes(base64.b64decode(png.split(',')[1]));result['views'][name][variant]=d['data'];print(name,variant,d['data']['triangles'],d['data']['cameraENY'],flush=True)
-   assert result['views'][name]['v14']['cameraXYZ']==result['views'][name]['v15']['cameraXYZ']
+   assert len({tuple(v['cameraXYZ']) for v in result['views'][name].values()})==1
   result['post']=p.evaluate('({ground:heritageV15.audit(),light:heritageV15.lightAudit()})');assert result['pre']==result['post'],'Ground or probe changed';b.close();assert not errors and not failed and not external,(errors,failed,external)
 finally:
  srv.shutdown();result.update(errors=errors,failed=failed,external=external,lastResponses=last[-15:]);(a.out/'report.json').write_text(json.dumps(result,indent=2))
