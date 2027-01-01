@@ -352,3 +352,9 @@ and live river context visible. Actual 3.70M triangles/770 draw calls; dark
 vessel and CG architecture still far from lifelike. This one scoped no-probe
 view is not final full journey qualification or selected default. Exact
 proof archived separately from unselected compiled candidate.
+
+V23 exact Codex No.12 masonry relief/evening light is now wired into the
+V22 runtime as an optional independent entry. The three private CC0-derived
+2K materials match the worker's verified source manifest. All 177 compiled
+runtime members checksum-verified; paired actual V22/V23 dusk review underway.
+Main and prior verified runtime preserved; no final visual gate claimed.

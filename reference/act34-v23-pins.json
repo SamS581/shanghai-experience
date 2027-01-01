@@ -1,0 +1,27 @@
+{
+  "bank": {
+    "commit": "4d89bb9fa66bd17a57c04a6c315dd0e2495ba0f2",
+    "tree": "0b0b711511216064f08733712916da333ef9eb5e",
+    "directory": ".slice-bank12",
+    "blobs": {
+      "heritage-geometry.js": "dd3ec05f4be7d33e23efbb8bad5659b595ddd4e3",
+      "bank12.js": "1323a94f933a15d14e43533eff2efb35f2719bbc",
+      "bank12-wash.js": "308994df183f27b06f8283bcce58aa9be813dd01"
+    },
+    "upstreamGeometrySHA256": "e856dc71bc435c029b0bc05caca7178f8c4c86c8262b54eaa58166ed905acded"
+  },
+  "assets": {
+    "bank12-stone/stone.webp": {
+      "bytes": 1703748,
+      "sha256": "2dd896d106b4108cd1be043df1713f70c08b7738974d8ff0886cb91572233154"
+    },
+    "bank12-stone/normal.webp": {
+      "bytes": 761932,
+      "sha256": "9979b02b4c2d0149d1a98c4f4c9d73ce139689abf5b42aace56e181f9fd8b172"
+    },
+    "bank12-stone/rough.webp": {
+      "bytes": 1358408,
+      "sha256": "b2fcf905ec343378f697589f56109dd6d6eb636a28ce6ba3885bc98233cdd7aa"
+    }
+  }
+}

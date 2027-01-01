@@ -125,3 +125,7 @@ from private manifest, verify `reference/act34-v21-pins.json` files and use
 V22 optional verified River Wing/F08 imported pinned sources require
 `tools/restore_act34_v22_components.py` and exact V8.1 sign texture from its
 private artifact manifest. See `docs/ACT34-ROAM-V22.md` for feature flags.
+V23 optional former HSBC relief and masonry lighting extend V22. Restore
+three bank12-stone textures from the checksum-verified private
+Bund12-lit-V19-overlay.zip, fetch exact commit in reference/act34-v23-pins.json,
+and run tools/restore_act34_v23_components.py. See docs/ACT34-ROAM-V23.md.
