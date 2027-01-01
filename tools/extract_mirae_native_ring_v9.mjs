@@ -1,0 +1,16 @@
+// Reproduce exact 41 base/top vertices from the immutable verified native GLB.
+// No rendering and no mutation. Run from repository root.
+import * as T from 'three';import fs from 'node:fs/promises';import crypto from 'node:crypto';
+import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js';import {MeshoptDecoder} from 'three/examples/jsm/libs/meshopt_decoder.module.js';
+import {bundFrame,fromWorld} from '../bund-frame.js';
+const asset=process.argv[2]||'private-assets/pudong-architectural-heroes-meshopt.glb',out=process.argv[3]||'reference/pudong-mirae-native-ring-v9.json';
+globalThis.self=globalThis;globalThis.createImageBitmap=async()=>({width:1,height:1,close(){}});globalThis.ProgressEvent=class ProgressEvent extends Event{constructor(t,p){super(t);Object.assign(this,p)}};
+const bytes=await fs.readFile(asset),sha=crypto.createHash('sha256').update(bytes).digest('hex');if(sha!=='71679a273d76b28579a76ca2bfc6210081ef79c0393b024e551892ec0791a4ef')throw Error('Unexpected original native GLB hash');
+const g=(await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).parseAsync(bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength),'')).scene;const b=bundFrame;g.rotation.y=Math.PI;g.position.set(b.frame.anchorEN[0],1.97,b.frame.anchorEN[1]-320);g.updateMatrixWorld(true);
+const h=b.context.find(x=>x.id==='448242492').ring,lo=-1.3671777817673387,hi=178.53046313745017,v=new T.Vector3(),selected=[];
+function inside(e,s,R,tol=1.1){let hit=false;for(let i=0,j=R.length-1;i<R.length;j=i++){const [a,b]=R[i],[c,d]=R[j],dx=c-a,dy=d-b,l=dx*dx+dy*dy;const t=l?Math.max(0,Math.min(1,((e-a)*dx+(s-b)*dy)/l)):0;if(Math.hypot(e-a-t*dx,s-b-t*dy)<=tol)return true;if((b>s)!=(d>s)&&e<(c-a)*(s-b)/(d-b)+a)hit=!hit;}return hit;}
+g.traverse(o=>{if(!o.isMesh||!['Distant unobserved bays','Mirae curved glass upper trial'].includes(o.material.name))return;let a=o.geometry.attributes.position,I=o.geometry.index,pts=[];for(let j=0;j<a.count;j++){v.fromBufferAttribute(a,j).applyMatrix4(o.matrixWorld);pts.push(fromWorld(...v.toArray()));}for(let k=0;k<I.count;k+=3){let M=[I.getX(k),I.getX(k+1),I.getX(k+2)].map(i=>pts[i]);let F=M.map(([e,s,y])=>inside(e,s,h,1.1));if(F.every(Boolean))selected.push({name:o.material.name,index:k/3,vertices:M});else if(F.some(Boolean))throw Error('Partial native triangle '+o.material.name+' '+k/3);}});
+if(selected.filter(q=>q.name==='Mirae curved glass upper trial').length!==36||selected.filter(q=>q.name==='Distant unobserved bays').length!==85)throw Error('Unexpected source triangle counts');
+const unique=[...new Map(selected.flatMap(q=>q.vertices).map(p=>[p.map(x=>x.toFixed(5)).join(','),p])).values()];const low=unique.filter(p=>Math.abs(p[2]-lo)<.01),high=unique.filter(p=>Math.abs(p[2]-hi)<.01);const ring=h.map((p,i)=>{const q=low.map(r=>[Math.hypot(p[0]-r[0],p[1]-r[1]),r]).sort((a,b)=>a[0]-b[0])[0];return {osmIndex:i,map:p,native:q[1].slice(0,2),distance:q[0]};});
+if(low.length!==41||high.length!==41||new Set(ring.map(q=>q.native.join(','))).size!==41||Math.max(...ring.map(q=>q.distance))>.578)throw Error('Native plan mismatch');
+await fs.writeFile(out,JSON.stringify({low:low.length,high:high.length,unique:unique.length,selected:selected.length,ring},null,2));console.log('PASS 121 exact native triangles, 41 distinct original mapped ring points, '+out);
