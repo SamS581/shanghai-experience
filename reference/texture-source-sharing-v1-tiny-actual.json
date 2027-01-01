@@ -1,0 +1,110 @@
+{
+  "verified": 2,
+  "baseline": {
+    "enabled": false,
+    "before": 0,
+    "orig": {
+      "textures": 3,
+      "calls": 3,
+      "triangles": 6
+    },
+    "survivorBefore": {
+      "textures": 3,
+      "calls": 2,
+      "triangles": 4
+    },
+    "survivorAfter": {
+      "textures": 2,
+      "calls": 2,
+      "triangles": 4
+    },
+    "freshFrame": {
+      "textures": 3,
+      "calls": 3,
+      "triangles": 6
+    },
+    "countAfterDispose": 2,
+    "after": 0,
+    "gpuReuse": false,
+    "distinctSampler": true,
+    "independent": true,
+    "freshShares": false,
+    "sourceShared": false,
+    "samplerKeys": [
+      "1000,1000,0,1006,1008,4,,1023,1009,true,true,false,true,4,srgb",
+      "1000,1000,0,1006,1008,4,,1023,1009,true,true,false,true,4,srgb",
+      "1000,1000,0,1003,1008,4,,1023,1009,true,true,false,true,4,srgb"
+    ],
+    "audit": {
+      "enabled": false,
+      "eligibleTextureObjects": 3,
+      "distinctSourceObjects": 3,
+      "sourceAndGPUKeys": 3,
+      "potentialUniqueGPUKeys": 2,
+      "estimatedPerTextureBytes": 4194306,
+      "estimatedCurrentSourceGPUBytes": 4194306,
+      "estimatedSharedSourceGPUBytes": 2796204,
+      "estimatedPotentialReductionBytes": 1398102,
+      "limits": "Reference footprint estimate, not allocated VRAM. Distinct sampler/format/color keys remain separate."
+    }
+  },
+  "shared": {
+    "enabled": true,
+    "before": 0,
+    "orig": {
+      "textures": 2,
+      "calls": 3,
+      "triangles": 6
+    },
+    "survivorBefore": {
+      "textures": 2,
+      "calls": 2,
+      "triangles": 4
+    },
+    "survivorAfter": {
+      "textures": 2,
+      "calls": 2,
+      "triangles": 4
+    },
+    "freshFrame": {
+      "textures": 2,
+      "calls": 3,
+      "triangles": 6
+    },
+    "countAfterDispose": 2,
+    "after": 0,
+    "gpuReuse": true,
+    "distinctSampler": true,
+    "independent": true,
+    "freshShares": true,
+    "sourceShared": true,
+    "samplerKeys": [
+      "1000,1000,0,1006,1008,4,,1023,1009,true,true,false,true,4,srgb",
+      "1000,1000,0,1006,1008,4,,1023,1009,true,true,false,true,4,srgb",
+      "1000,1000,0,1003,1008,4,,1023,1009,true,true,false,true,4,srgb"
+    ],
+    "audit": {
+      "enabled": true,
+      "eligibleTextureObjects": 3,
+      "distinctSourceObjects": 1,
+      "sourceAndGPUKeys": 2,
+      "potentialUniqueGPUKeys": 2,
+      "estimatedPerTextureBytes": 4194306,
+      "estimatedCurrentSourceGPUBytes": 2796204,
+      "estimatedSharedSourceGPUBytes": 2796204,
+      "estimatedPotentialReductionBytes": 0,
+      "limits": "Reference footprint estimate, not allocated VRAM. Distinct sampler/format/color keys remain separate."
+    }
+  },
+  "comparison": {
+    "orig": true,
+    "survivorBefore": true,
+    "survivorAfter": true,
+    "freshFrame": true,
+    "sharedSurvivorUnchanged": true,
+    "sharedReloadUnchanged": true
+  },
+  "errors": [],
+  "failedRequests": [],
+  "externalRequests": []
+}
