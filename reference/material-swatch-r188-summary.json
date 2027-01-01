@@ -1,0 +1,215 @@
+{
+  "revision": 188,
+  "actualCases": 40,
+  "maxLinearFogError": 0.00011557845670262523,
+  "maxDirectACESCodeError": 0.48330343803908704,
+  "maxComposerACESCodeError": 0.48330343803908704,
+  "sourceRGB": [
+    80,
+    94,
+    101
+  ],
+  "sourceClearACES": [
+    80,
+    94,
+    101
+  ],
+  "sourceClearAgX": [
+    95,
+    106,
+    111
+  ],
+  "source985mFog": {
+    "directACES": [
+      84,
+      99,
+      106
+    ],
+    "composerACES": [
+      90,
+      106,
+      115
+    ],
+    "composerBloomACES": [
+      90,
+      106,
+      115
+    ],
+    "composerAgX": [
+      103,
+      115,
+      121
+    ]
+  },
+  "v93At985mWithFog": {
+    "directACES": [
+      74,
+      86,
+      91
+    ],
+    "composerACES": [
+      81,
+      95,
+      102
+    ],
+    "composerBloomACES": [
+      81,
+      95,
+      102
+    ],
+    "composerAgX": [
+      96,
+      107,
+      112
+    ]
+  },
+  "v93At985mWithControlledBrightNeighbor": {
+    "directACES": [
+      74,
+      86,
+      91
+    ],
+    "composerACES": [
+      81,
+      95,
+      102
+    ],
+    "composerBloomACES": [
+      204,
+      212,
+      216
+    ],
+    "composerAgX": [
+      96,
+      107,
+      112
+    ]
+  },
+  "sourceAt985mWithControlledBrightNeighbor": {
+    "directACES": [
+      84,
+      99,
+      106
+    ],
+    "composerACES": [
+      90,
+      106,
+      115
+    ],
+    "composerBloomACES": [
+      206,
+      213,
+      217
+    ],
+    "composerAgX": [
+      103,
+      115,
+      121
+    ]
+  },
+  "brightNeighborLinearRGB": [
+    1.5,
+    1.8,
+    2
+  ],
+  "actualAuthoredBrightSkySRGB": [
+    195,
+    207,
+    217
+  ],
+  "actualAuthoredBrightSkyLinear": [
+    0.5457244613701866,
+    0.6239603916750761,
+    0.6938717612919899
+  ],
+  "actualAuthoredBrightSkyLuminance": 0.6123750337785977,
+  "previewBloomThreshold": 0.52,
+  "sourceDisjointComparison": "Source target [80,94,101] original native measured day median; [72,86,100] comparison DvTor day excluded from V9.3 calibration, included here only as mathematical anchor test.",
+  "iblRoomDiagnostic": {
+    "standard_r0.18_m1_a0_lights": [
+      57,
+      64,
+      76
+    ],
+    "standard_r0.18_m1_a60_lights": [
+      59,
+      68,
+      81
+    ],
+    "standard_r0.8_m1_a0_lights": [
+      92,
+      87,
+      86
+    ],
+    "standard_r0.8_m1_a60_lights": [
+      78,
+      77,
+      79
+    ],
+    "standard_r0.18_m1_a0_IBL_room": [
+      98,
+      103,
+      111
+    ],
+    "standard_r0.18_m1_a60_IBL_room": [
+      150,
+      153,
+      158
+    ],
+    "standard_r0.8_m1_a0_IBL_room": [
+      148,
+      146,
+      145
+    ],
+    "standard_r0.8_m1_a60_IBL_room": [
+      165,
+      164,
+      165
+    ]
+  },
+  "brightNeon": {
+    "directACES": [
+      255,
+      172,
+      203
+    ],
+    "composerACES": [
+      255,
+      172,
+      203
+    ],
+    "composerBloomACES": [
+      255,
+      183,
+      210
+    ],
+    "composerAgX": [
+      255,
+      175,
+      186
+    ]
+  },
+  "brightCyan": {
+    "directACES": [
+      213,
+      241,
+      247
+    ],
+    "composerACES": [
+      215,
+      243,
+      250
+    ],
+    "composerBloomACES": [
+      221,
+      245,
+      251
+    ],
+    "composerAgX": [
+      187,
+      229,
+      244
+    ]
+  },
+  "judgement": "ACES/FogExp2 implementation mathematically validated in isolated current pipeline. Non-selective preview bloom can wash dark isolated panes against a controlled bright neighbor; existing actual brightest authored daytime sky can exceed bloom threshold. Full city impact still needs separate matched render. AgX is available but changes source-calibrated colors and requires independent material/exposure calibration. RoomEnvironment is synthetic IBL diagnostic, not Shanghai HDR. No selected facade or city renderer changed."
+}

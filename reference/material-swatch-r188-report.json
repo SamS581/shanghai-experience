@@ -1,0 +1,2646 @@
+{
+  "revision": "188",
+  "pinnedPackage": "0.188.0",
+  "context": {
+    "webgl2": true,
+    "renderer": "WebKit WebGL",
+    "vendor": "WebKit",
+    "glVersion": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "halfFloatTarget": 1016,
+    "composerBufferType": 1016,
+    "composerBufferColorSpace": "",
+    "outputColorSpace": "srgb",
+    "agxSupported": true,
+    "toneMappingExposure": 1.1,
+    "previewBloom": {
+      "strength": 0.04,
+      "radius": 0.68,
+      "threshold": 0.52
+    },
+    "environment": "RoomEnvironment diagnostic only, not real Shanghai HDR"
+  },
+  "sourceEvidence": {
+    "dayRGB": [
+      80,
+      94,
+      101
+    ],
+    "withheldComparisonRGB": [
+      72,
+      86,
+      100
+    ],
+    "sourceAnchor": [
+      0.0800851203706973,
+      0.1026004118960125,
+      0.11516548942979393
+    ],
+    "sourceDayTexturePayloadSHA256": "a3c29347970faf48d121c514bfab4d743d3d829bb1169a1a5a29db8d1e2651d2",
+    "conditionalDayNotFitByV93": true,
+    "edgeIndex": 35,
+    "worldCenter": [
+      -870.4042453295804,
+      90,
+      -711.0662729712212
+    ],
+    "normal": [
+      0.9438583563660164,
+      0,
+      0.33035042472810916
+    ],
+    "referencePaths": {
+      "day": {
+        "position": [
+          0,
+          1.65,
+          -320
+        ],
+        "direction": [
+          -0.9035883100931476,
+          0.08848769334274577,
+          -0.41916356472132726
+        ],
+        "density": 0.00024,
+        "fogLinear": [
+          0.34191442489801843,
+          0.4735314961384573,
+          0.5840784178830671
+        ],
+        "label": "mapped Bund reveal station; not source camera"
+      },
+      "night": {
+        "position": [
+          -715.8887890480179,
+          3.8,
+          -1165.3778812498106
+        ],
+        "direction": [
+          -0.3933089782789993,
+          0.18198830953802303,
+          0.9012149037807922
+        ],
+        "density": 0.0002,
+        "fogLinear": [
+          0.06662593863608139,
+          0.04970656597728775,
+          0.04373502925049377
+        ],
+        "label": "mapped ferry midpoint; unregistered night source geography proxy"
+      }
+    },
+    "referenceFogFraction": 0.05151387716829825
+  },
+  "cases": [
+    {
+      "case": "neutral18_basic_50_clear",
+      "kind": "basic",
+      "version": null,
+      "roughness": null,
+      "metalness": null,
+      "ibl": false,
+      "distanceM": 49.99999999999977,
+      "viewCos": 1.0000000000000002,
+      "inputRadiance": [
+        0.18,
+        0.18,
+        0.18
+      ],
+      "sourceDisplayTarget": null,
+      "clearRaw": [
+        0.1800537109375,
+        0.1800537109375,
+        0.1800537109375
+      ],
+      "linearFogged": [
+        0.1800537109375,
+        0.1800537109375,
+        0.1800537109375
+      ],
+      "expectedLinearFogged": [
+        0.1800537109375,
+        0.1800537109375,
+        0.1800537109375
+      ],
+      "expectedDirectACES": [
+        134.31993873871886,
+        134.3199387387189,
+        134.31932063300465
+      ],
+      "expectedComposerACES": [
+        134.31993873871886,
+        134.3199387387189,
+        134.31932063300465
+      ],
+      "fogFactor": 0,
+      "outputs": {
+        "directACES": [
+          134,
+          134,
+          134
+        ],
+        "composerACES": [
+          134,
+          134,
+          134
+        ],
+        "composerBloomACES": [
+          134,
+          134,
+          134
+        ],
+        "composerAgX": [
+          132,
+          132,
+          132
+        ]
+      }
+    },
+    {
+      "case": "neutral18_basic_985_fog",
+      "kind": "basic",
+      "version": null,
+      "roughness": null,
+      "metalness": null,
+      "ibl": false,
+      "distanceM": 985.0000000000002,
+      "viewCos": 1.0000000000000002,
+      "inputRadiance": [
+        0.18,
+        0.18,
+        0.18
+      ],
+      "sourceDisplayTarget": null,
+      "clearRaw": [
+        0.1800537109375,
+        0.1800537109375,
+        0.1800537109375
+      ],
+      "linearFogged": [
+        0.1888427734375,
+        0.1959228515625,
+        0.201904296875
+      ],
+      "expectedLinearFogged": [
+        0.18885117790204892,
+        0.19600483988633302,
+        0.20201329535575596
+      ],
+      "expectedDirectACES": [
+        135.60706628989155,
+        136.96585483811006,
+        137.9435963502564
+      ],
+      "expectedComposerACES": [
+        138.11418418196138,
+        140.54231108695078,
+        142.53568714668495
+      ],
+      "fogFactor": 0.054352083030443255,
+      "outputs": {
+        "directACES": [
+          136,
+          137,
+          138
+        ],
+        "composerACES": [
+          138,
+          141,
+          143
+        ],
+        "composerBloomACES": [
+          138,
+          141,
+          143
+        ],
+        "composerAgX": [
+          134,
+          136,
+          137
+        ]
+      }
+    },
+    {
+      "case": "native_source_anchor_basic_50_clear",
+      "kind": "basic",
+      "version": null,
+      "roughness": null,
+      "metalness": null,
+      "ibl": false,
+      "distanceM": 49.99999999999977,
+      "viewCos": 1.0000000000000002,
+      "inputRadiance": [
+        0.0800851203706973,
+        0.1026004118960125,
+        0.11516548942979393
+      ],
+      "sourceDisplayTarget": [
+        80,
+        94,
+        101
+      ],
+      "clearRaw": [
+        0.080078125,
+        0.10260009765625,
+        0.11517333984375
+      ],
+      "linearFogged": [
+        0.080078125,
+        0.10260009765625,
+        0.11517333984375
+      ],
+      "expectedLinearFogged": [
+        0.080078125,
+        0.10260009765625,
+        0.11517333984375
+      ],
+      "expectedDirectACES": [
+        79.9951693744111,
+        93.99972881077123,
+        101.0041403028892
+      ],
+      "expectedComposerACES": [
+        79.9951693744111,
+        93.99972881077123,
+        101.0041403028892
+      ],
+      "fogFactor": 0,
+      "outputs": {
+        "directACES": [
+          80,
+          94,
+          101
+        ],
+        "composerACES": [
+          80,
+          94,
+          101
+        ],
+        "composerBloomACES": [
+          80,
+          94,
+          101
+        ],
+        "composerAgX": [
+          95,
+          106,
+          111
+        ]
+      }
+    },
+    {
+      "case": "native_source_anchor_emissive_985_fog",
+      "kind": "emissive",
+      "version": null,
+      "roughness": null,
+      "metalness": null,
+      "ibl": false,
+      "distanceM": 985.0000000000002,
+      "viewCos": 1.0000000000000002,
+      "inputRadiance": [
+        0.0800851203706973,
+        0.1026004118960125,
+        0.11516548942979393
+      ],
+      "sourceDisplayTarget": [
+        80,
+        94,
+        101
+      ],
+      "clearRaw": [
+        0.080078125,
+        0.10260009765625,
+        0.11517333984375
+      ],
+      "linearFogged": [
+        0.09429931640625,
+        0.12274169921875,
+        0.140625
+      ],
+      "expectedLinearFogged": [
+        0.09430947331244113,
+        0.12276099182515336,
+        0.14065930757873943
+      ],
+      "expectedDirectACES": [
+        84.23496130068233,
+        98.83713230797112,
+        106.43916546761758
+      ],
+      "expectedComposerACES": [
+        90.35395953083243,
+        106.17934913121067,
+        114.89911951311794
+      ],
+      "fogFactor": 0.054352083030443255,
+      "outputs": {
+        "directACES": [
+          84,
+          99,
+          106
+        ],
+        "composerACES": [
+          90,
+          106,
+          115
+        ],
+        "composerBloomACES": [
+          90,
+          106,
+          115
+        ],
+        "composerAgX": [
+          103,
+          115,
+          121
+        ]
+      }
+    },
+    {
+      "case": "withheld_target_anchor_basic_985_clear",
+      "kind": "basic",
+      "version": null,
+      "roughness": null,
+      "metalness": null,
+      "ibl": false,
+      "distanceM": 985.0000000000002,
+      "viewCos": 1.0000000000000002,
+      "inputRadiance": [
+        0.0697345434619031,
+        0.09053053137316343,
+        0.11465791150878145
+      ],
+      "sourceDisplayTarget": [
+        72,
+        86,
+        100
+      ],
+      "clearRaw": [
+        0.06976318359375,
+        0.09051513671875,
+        0.11468505859375
+      ],
+      "linearFogged": [
+        0.06976318359375,
+        0.09051513671875,
+        0.11468505859375
+      ],
+      "expectedLinearFogged": [
+        0.06976318359375,
+        0.09051513671875,
+        0.11468505859375
+      ],
+      "expectedDirectACES": [
+        72.02079183424738,
+        85.99029226937006,
+        100.01449655514153
+      ],
+      "expectedComposerACES": [
+        72.02079183424738,
+        85.99029226937006,
+        100.01449655514153
+      ],
+      "fogFactor": 0,
+      "outputs": {
+        "directACES": [
+          72,
+          86,
+          100
+        ],
+        "composerACES": [
+          72,
+          86,
+          100
+        ],
+        "composerBloomACES": [
+          72,
+          86,
+          100
+        ],
+        "composerAgX": [
+          89,
+          101,
+          111
+        ]
+      }
+    },
+    {
+      "case": "native_source_anchor_emissive_985_clear",
+      "kind": "emissive",
+      "version": null,
+      "roughness": null,
+      "metalness": null,
+      "ibl": false,
+      "distanceM": 985.0000000000002,
+      "viewCos": 1.0000000000000002,
+      "inputRadiance": [
+        0.0800851203706973,
+        0.1026004118960125,
+        0.11516548942979393
+      ],
+      "sourceDisplayTarget": [
+        80,
+        94,
+        101
+      ],
+      "clearRaw": [
+        0.080078125,
+        0.10260009765625,
+        0.11517333984375
+      ],
+      "linearFogged": [
+        0.080078125,
+        0.10260009765625,
+        0.11517333984375
+      ],
+      "expectedLinearFogged": [
+        0.080078125,
+        0.10260009765625,
+        0.11517333984375
+      ],
+      "expectedDirectACES": [
+        79.9951693744111,
+        93.99972881077123,
+        101.0041403028892
+      ],
+      "expectedComposerACES": [
+        79.9951693744111,
+        93.99972881077123,
+        101.0041403028892
+      ],
+      "fogFactor": 0,
+      "outputs": {
+        "directACES": [
+          80,
+          94,
+          101
+        ],
+        "composerACES": [
+          80,
+          94,
+          101
+        ],
+        "composerBloomACES": [
+          80,
+          94,
+          101
+        ],
+        "composerAgX": [
+          95,
+          106,
+          111
+        ]
+      }
+    },
+    {
+      "case": "dehazed_native_anchor_emissive_985_fog",
+      "kind": "emissive",
+      "version": null,
+      "roughness": null,
+      "metalness": null,
+      "ibl": false,
+      "distanceM": 985.0000000000002,
+      "viewCos": 1.0000000000000002,
+      "inputRadiance": [
+        0.06586473031141686,
+        0.08245452061557729,
+        0.08969803933484398
+      ],
+      "sourceDisplayTarget": [
+        80,
+        94,
+        101
+      ],
+      "clearRaw": [
+        0.06585693359375,
+        0.08245849609375,
+        0.0897216796875
+      ],
+      "linearFogged": [
+        0.08087158203125,
+        0.10369873046875,
+        0.1165771484375
+      ],
+      "expectedLinearFogged": [
+        0.08086123328229547,
+        0.10371412826314447,
+        0.11659099816856455
+      ],
+      "expectedDirectACES": [
+        73.51987132165007,
+        85.81692143260848,
+        91.1951067632007
+      ],
+      "expectedComposerACES": [
+        80.5963482488343,
+        94.7030644835223,
+        101.8241600541799
+      ],
+      "fogFactor": 0.054352083030443255,
+      "outputs": {
+        "directACES": [
+          74,
+          86,
+          91
+        ],
+        "composerACES": [
+          81,
+          95,
+          102
+        ],
+        "composerBloomACES": [
+          81,
+          95,
+          102
+        ],
+        "composerAgX": [
+          96,
+          107,
+          112
+        ]
+      }
+    },
+    {
+      "case": "same_native_anchor_50_fog",
+      "kind": "emissive",
+      "version": null,
+      "roughness": null,
+      "metalness": null,
+      "ibl": false,
+      "distanceM": 49.99999999999977,
+      "viewCos": 1.0000000000000002,
+      "inputRadiance": [
+        0.0800851203706973,
+        0.1026004118960125,
+        0.11516548942979393
+      ],
+      "sourceDisplayTarget": [
+        80,
+        94,
+        101
+      ],
+      "clearRaw": [
+        0.080078125,
+        0.10260009765625,
+        0.11517333984375
+      ],
+      "linearFogged": [
+        0.08013916015625,
+        0.1026611328125,
+        0.115234375
+      ],
+      "expectedLinearFogged": [
+        0.08011582671259684,
+        0.10265350793199929,
+        0.11524085731361314
+      ],
+      "expectedDirectACES": [
+        80.00640143852516,
+        94.012544068494,
+        101.01853878096861
+      ],
+      "expectedComposerACES": [
+        80.04032171339757,
+        94.03911859258325,
+        101.04092885202273
+      ],
+      "fogFactor": 0.00014398963249762087,
+      "outputs": {
+        "directACES": [
+          80,
+          94,
+          101
+        ],
+        "composerACES": [
+          80,
+          94,
+          101
+        ],
+        "composerBloomACES": [
+          80,
+          94,
+          101
+        ],
+        "composerAgX": [
+          95,
+          106,
+          111
+        ]
+      }
+    },
+    {
+      "case": "bright_neon_emissive_50_clear",
+      "kind": "emissive",
+      "version": null,
+      "roughness": null,
+      "metalness": null,
+      "ibl": false,
+      "distanceM": 49.99999999999977,
+      "viewCos": 1.0000000000000002,
+      "inputRadiance": [
+        4,
+        0.04,
+        0.45
+      ],
+      "sourceDisplayTarget": null,
+      "clearRaw": [
+        4,
+        0.040008544921875,
+        0.449951171875
+      ],
+      "linearFogged": [
+        4,
+        0.040008544921875,
+        0.449951171875
+      ],
+      "expectedLinearFogged": [
+        4,
+        0.040008544921875,
+        0.449951171875
+      ],
+      "expectedDirectACES": [
+        254.99999999999997,
+        172.2428419444779,
+        202.75429201126167
+      ],
+      "expectedComposerACES": [
+        254.99999999999997,
+        172.2428419444779,
+        202.75429201126167
+      ],
+      "fogFactor": 0,
+      "outputs": {
+        "directACES": [
+          255,
+          172,
+          203
+        ],
+        "composerACES": [
+          255,
+          172,
+          203
+        ],
+        "composerBloomACES": [
+          255,
+          183,
+          210
+        ],
+        "composerAgX": [
+          255,
+          175,
+          186
+        ]
+      }
+    },
+    {
+      "case": "bright_cyan_emissive_985_fog",
+      "kind": "emissive",
+      "version": null,
+      "roughness": null,
+      "metalness": null,
+      "ibl": false,
+      "distanceM": 985.0000000000002,
+      "viewCos": 1.0000000000000002,
+      "inputRadiance": [
+        0.04,
+        2,
+        4
+      ],
+      "sourceDisplayTarget": null,
+      "clearRaw": [
+        0.040008544921875,
+        2,
+        4
+      ],
+      "linearFogged": [
+        0.056396484375,
+        1.9169921875,
+        3.814453125
+      ],
+      "expectedLinearFogged": [
+        0.056417758377717384,
+        1.917033257134761,
+        3.8143375465432974
+      ],
+      "expectedDirectACES": [
+        213.04719844023657,
+        240.63438908337625,
+        247.43791020659515
+      ],
+      "expectedComposerACES": [
+        214.97454138648678,
+        243.3392758969825,
+        249.7660113447324
+      ],
+      "fogFactor": 0.054352083030443255,
+      "outputs": {
+        "directACES": [
+          213,
+          241,
+          247
+        ],
+        "composerACES": [
+          215,
+          243,
+          250
+        ],
+        "composerBloomACES": [
+          221,
+          245,
+          251
+        ],
+        "composerAgX": [
+          187,
+          229,
+          244
+        ]
+      }
+    },
+    {
+      "case": "standard_r0.18_m0_a0_lights",
+      "kind": "standard",
+      "version": null,
+      "roughness": 0.18,
+      "metalness": 0,
+      "ibl": false,
+      "distanceM": 49.99999999999977,
+      "viewCos": 1.0000000000000002,
+      "inputRadiance": null,
+      "sourceDisplayTarget": null,
+      "clearRaw": [
+        0.1622314453125,
+        0.1519775390625,
+        0.15380859375
+      ],
+      "linearFogged": [
+        0.1622314453125,
+        0.1519775390625,
+        0.15380859375
+      ],
+      "expectedLinearFogged": [
+        0.1622314453125,
+        0.1519775390625,
+        0.15380859375
+      ],
+      "expectedDirectACES": [
+        126.22458901042533,
+        121.93021653646014,
+        122.71127698446094
+      ],
+      "expectedComposerACES": [
+        126.22458901042533,
+        121.93021653646014,
+        122.71127698446094
+      ],
+      "fogFactor": 0,
+      "outputs": {
+        "directACES": [
+          126,
+          122,
+          123
+        ],
+        "composerACES": [
+          126,
+          122,
+          123
+        ],
+        "composerBloomACES": [
+          126,
+          122,
+          123
+        ],
+        "composerAgX": [
+          127,
+          124,
+          125
+        ]
+      }
+    },
+    {
+      "case": "standard_r0.18_m0_a60_lights",
+      "kind": "standard",
+      "version": null,
+      "roughness": 0.18,
+      "metalness": 0,
+      "ibl": false,
+      "distanceM": 49.99999999999986,
+      "viewCos": 0.5000000000000001,
+      "inputRadiance": null,
+      "sourceDisplayTarget": null,
+      "clearRaw": [
+        0.16796875,
+        0.159423828125,
+        0.163818359375
+      ],
+      "linearFogged": [
+        0.16796875,
+        0.159423828125,
+        0.163818359375
+      ],
+      "expectedLinearFogged": [
+        0.16796875,
+        0.159423828125,
+        0.163818359375
+      ],
+      "expectedDirectACES": [
+        128.8738839531017,
+        125.42629582263746,
+        127.21463979656079
+      ],
+      "expectedComposerACES": [
+        128.8738839531017,
+        125.42629582263746,
+        127.21463979656079
+      ],
+      "fogFactor": 0,
+      "outputs": {
+        "directACES": [
+          129,
+          125,
+          127
+        ],
+        "composerACES": [
+          129,
+          125,
+          127
+        ],
+        "composerBloomACES": [
+          129,
+          125,
+          127
+        ],
+        "composerAgX": [
+          129,
+          127,
+          128
+        ]
+      }
+    },
+    {
+      "case": "standard_r0.18_m1_a0_lights",
+      "kind": "standard",
+      "version": null,
+      "roughness": 0.18,
+      "metalness": 1,
+      "ibl": false,
+      "distanceM": 49.99999999999977,
+      "viewCos": 1.0000000000000002,
+      "inputRadiance": null,
+      "sourceDisplayTarget": null,
+      "clearRaw": [
+        0.052703857421875,
+        0.061767578125,
+        0.07763671875
+      ],
+      "linearFogged": [
+        0.052703857421875,
+        0.061767578125,
+        0.07763671875
+      ],
+      "expectedLinearFogged": [
+        0.052703857421875,
+        0.061767578125,
+        0.07763671875
+      ],
+      "expectedDirectACES": [
+        57.081374925943784,
+        64.22794209914579,
+        75.51938889013726
+      ],
+      "expectedComposerACES": [
+        57.081374925943784,
+        64.22794209914579,
+        75.51938889013726
+      ],
+      "fogFactor": 0,
+      "outputs": {
+        "directACES": [
+          57,
+          64,
+          76
+        ],
+        "composerACES": [
+          57,
+          64,
+          76
+        ],
+        "composerBloomACES": [
+          57,
+          64,
+          76
+        ],
+        "composerAgX": [
+          77,
+          84,
+          93
+        ]
+      }
+    },
+    {
+      "case": "standard_r0.18_m1_a60_lights",
+      "kind": "standard",
+      "version": null,
+      "roughness": 0.18,
+      "metalness": 1,
+      "ibl": false,
+      "distanceM": 49.99999999999986,
+      "viewCos": 0.5000000000000001,
+      "inputRadiance": null,
+      "sourceDisplayTarget": null,
+      "clearRaw": [
+        0.05487060546875,
+        0.06646728515625,
+        0.085693359375
+      ],
+      "linearFogged": [
+        0.05487060546875,
+        0.06646728515625,
+        0.085693359375
+      ],
+      "expectedLinearFogged": [
+        0.05487060546875,
+        0.06646728515625,
+        0.085693359375
+      ],
+      "expectedDirectACES": [
+        59.12693022807159,
+        68.07164398197597,
+        81.20694138385676
+      ],
+      "expectedComposerACES": [
+        59.12693022807159,
+        68.07164398197597,
+        81.20694138385676
+      ],
+      "fogFactor": 0,
+      "outputs": {
+        "directACES": [
+          59,
+          68,
+          81
+        ],
+        "composerACES": [
+          59,
+          68,
+          81
+        ],
+        "composerBloomACES": [
+          59,
+          68,
+          81
+        ],
+        "composerAgX": [
+          78,
+          87,
+          98
+        ]
+      }
+    },
+    {
+      "case": "standard_r0.8_m0_a0_lights",
+      "kind": "standard",
+      "version": null,
+      "roughness": 0.8,
+      "metalness": 0,
+      "ibl": false,
+      "distanceM": 49.99999999999977,
+      "viewCos": 1.0000000000000002,
+      "inputRadiance": null,
+      "sourceDisplayTarget": null,
+      "clearRaw": [
+        0.1715087890625,
+        0.1578369140625,
+        0.1561279296875
+      ],
+      "linearFogged": [
+        0.1715087890625,
+        0.1578369140625,
+        0.1561279296875
+      ],
+      "expectedLinearFogged": [
+        0.1715087890625,
+        0.1578369140625,
+        0.1561279296875
+      ],
+      "expectedDirectACES": [
+        130.22501890910854,
+        124.72623527180022,
+        124.01189764374405
+      ],
+      "expectedComposerACES": [
+        130.22501890910854,
+        124.72623527180022,
+        124.01189764374405
+      ],
+      "fogFactor": 0,
+      "outputs": {
+        "directACES": [
+          130,
+          125,
+          124
+        ],
+        "composerACES": [
+          130,
+          125,
+          124
+        ],
+        "composerBloomACES": [
+          130,
+          125,
+          124
+        ],
+        "composerAgX": [
+          130,
+          126,
+          125
+        ]
+      }
+    },
+    {
+      "case": "standard_r0.8_m0_a60_lights",
+      "kind": "standard",
+      "version": null,
+      "roughness": 0.8,
+      "metalness": 0,
+      "ibl": false,
+      "distanceM": 49.99999999999986,
+      "viewCos": 0.5000000000000001,
+      "inputRadiance": null,
+      "sourceDisplayTarget": null,
+      "clearRaw": [
+        0.1688232421875,
+        0.156494140625,
+        0.1563720703125
+      ],
+      "linearFogged": [
+        0.1688232421875,
+        0.156494140625,
+        0.1563720703125
+      ],
+      "expectedLinearFogged": [
+        0.1688232421875,
+        0.156494140625,
+        0.1563720703125
+      ],
+      "expectedDirectACES": [
+        129.1012015155145,
+        124.09016536973174,
+        124.03747451894894
+      ],
+      "expectedComposerACES": [
+        129.1012015155145,
+        124.09016536973174,
+        124.03747451894894
+      ],
+      "fogFactor": 0,
+      "outputs": {
+        "directACES": [
+          129,
+          124,
+          124
+        ],
+        "composerACES": [
+          129,
+          124,
+          124
+        ],
+        "composerBloomACES": [
+          129,
+          124,
+          124
+        ],
+        "composerAgX": [
+          129,
+          126,
+          126
+        ]
+      }
+    },
+    {
+      "case": "standard_r0.8_m1_a0_lights",
+      "kind": "standard",
+      "version": null,
+      "roughness": 0.8,
+      "metalness": 1,
+      "ibl": false,
+      "distanceM": 49.99999999999977,
+      "viewCos": 1.0000000000000002,
+      "inputRadiance": null,
+      "sourceDisplayTarget": null,
+      "clearRaw": [
+        0.09954833984375,
+        0.091064453125,
+        0.08953857421875
+      ],
+      "linearFogged": [
+        0.09954833984375,
+        0.091064453125,
+        0.08953857421875
+      ],
+      "expectedLinearFogged": [
+        0.09954833984375,
+        0.091064453125,
+        0.08953857421875
+      ],
+      "expectedDirectACES": [
+        91.81069199518753,
+        86.72199524641742,
+        85.77932236615948
+      ],
+      "expectedComposerACES": [
+        91.81069199518753,
+        86.72199524641742,
+        85.77932236615948
+      ],
+      "fogFactor": 0,
+      "outputs": {
+        "directACES": [
+          92,
+          87,
+          86
+        ],
+        "composerACES": [
+          92,
+          87,
+          86
+        ],
+        "composerBloomACES": [
+          92,
+          87,
+          86
+        ],
+        "composerAgX": [
+          104,
+          100,
+          100
+        ]
+      }
+    },
+    {
+      "case": "standard_r0.8_m1_a60_lights",
+      "kind": "standard",
+      "version": null,
+      "roughness": 0.8,
+      "metalness": 1,
+      "ibl": false,
+      "distanceM": 49.99999999999986,
+      "viewCos": 0.5000000000000001,
+      "inputRadiance": null,
+      "sourceDisplayTarget": null,
+      "clearRaw": [
+        0.07940673828125,
+        0.0770263671875,
+        0.0811767578125
+      ],
+      "linearFogged": [
+        0.07940673828125,
+        0.0770263671875,
+        0.0811767578125
+      ],
+      "expectedLinearFogged": [
+        0.07940673828125,
+        0.0770263671875,
+        0.0811767578125
+      ],
+      "expectedDirectACES": [
+        78.10841937342008,
+        76.51669656196091,
+        79.28074309636753
+      ],
+      "expectedComposerACES": [
+        78.10841937342008,
+        76.51669656196091,
+        79.28074309636753
+      ],
+      "fogFactor": 0,
+      "outputs": {
+        "directACES": [
+          78,
+          77,
+          79
+        ],
+        "composerACES": [
+          78,
+          77,
+          79
+        ],
+        "composerBloomACES": [
+          78,
+          77,
+          79
+        ],
+        "composerAgX": [
+          94,
+          93,
+          95
+        ]
+      }
+    },
+    {
+      "case": "standard_r0.18_m1_a0_IBL_room",
+      "kind": "standard",
+      "version": null,
+      "roughness": 0.18,
+      "metalness": 1,
+      "ibl": true,
+      "distanceM": 49.99999999999977,
+      "viewCos": 1.0000000000000002,
+      "inputRadiance": null,
+      "sourceDisplayTarget": null,
+      "clearRaw": [
+        0.10736083984375,
+        0.11639404296875,
+        0.13232421875
+      ],
+      "linearFogged": [
+        0.10736083984375,
+        0.11639404296875,
+        0.13232421875
+      ],
+      "expectedLinearFogged": [
+        0.10736083984375,
+        0.11639404296875,
+        0.13232421875
+      ],
+      "expectedDirectACES": [
+        97.8350328427162,
+        102.74464819966715,
+        110.81986446484117
+      ],
+      "expectedComposerACES": [
+        97.8350328427162,
+        102.74464819966715,
+        110.81986446484117
+      ],
+      "fogFactor": 0,
+      "outputs": {
+        "directACES": [
+          98,
+          103,
+          111
+        ],
+        "composerACES": [
+          98,
+          103,
+          111
+        ],
+        "composerBloomACES": [
+          98,
+          103,
+          111
+        ],
+        "composerAgX": [
+          108,
+          112,
+          118
+        ]
+      }
+    },
+    {
+      "case": "standard_r0.18_m1_a60_IBL_room",
+      "kind": "standard",
+      "version": null,
+      "roughness": 0.18,
+      "metalness": 1,
+      "ibl": true,
+      "distanceM": 49.99999999999986,
+      "viewCos": 0.5000000000000001,
+      "inputRadiance": null,
+      "sourceDisplayTarget": null,
+      "clearRaw": [
+        0.2205810546875,
+        0.232177734375,
+        0.25146484375
+      ],
+      "linearFogged": [
+        0.2205810546875,
+        0.232177734375,
+        0.25146484375
+      ],
+      "expectedLinearFogged": [
+        0.2205810546875,
+        0.232177734375,
+        0.25146484375
+      ],
+      "expectedDirectACES": [
+        149.73702825822375,
+        153.04800355224134,
+        158.2327799399436
+      ],
+      "expectedComposerACES": [
+        149.73702825822375,
+        153.04800355224134,
+        158.2327799399436
+      ],
+      "fogFactor": 0,
+      "outputs": {
+        "directACES": [
+          150,
+          153,
+          158
+        ],
+        "composerACES": [
+          150,
+          153,
+          158
+        ],
+        "composerBloomACES": [
+          150,
+          153,
+          158
+        ],
+        "composerAgX": [
+          142,
+          144,
+          148
+        ]
+      }
+    },
+    {
+      "case": "standard_r0.8_m1_a0_IBL_room",
+      "kind": "standard",
+      "version": null,
+      "roughness": 0.8,
+      "metalness": 1,
+      "ibl": true,
+      "distanceM": 49.99999999999977,
+      "viewCos": 1.0000000000000002,
+      "inputRadiance": null,
+      "sourceDisplayTarget": null,
+      "clearRaw": [
+        0.21826171875,
+        0.2098388671875,
+        0.208251953125
+      ],
+      "linearFogged": [
+        0.21826171875,
+        0.2098388671875,
+        0.208251953125
+      ],
+      "expectedLinearFogged": [
+        0.21826171875,
+        0.2098388671875,
+        0.208251953125
+      ],
+      "expectedDirectACES": [
+        148.32725527202336,
+        145.72912264162213,
+        145.22810778631467
+      ],
+      "expectedComposerACES": [
+        148.32725527202336,
+        145.72912264162213,
+        145.22810778631467
+      ],
+      "fogFactor": 0,
+      "outputs": {
+        "directACES": [
+          148,
+          146,
+          145
+        ],
+        "composerACES": [
+          148,
+          146,
+          145
+        ],
+        "composerBloomACES": [
+          148,
+          146,
+          145
+        ],
+        "composerAgX": [
+          141,
+          139,
+          139
+        ]
+      }
+    },
+    {
+      "case": "standard_r0.8_m1_a60_IBL_room",
+      "kind": "standard",
+      "version": null,
+      "roughness": 0.8,
+      "metalness": 1,
+      "ibl": true,
+      "distanceM": 49.99999999999986,
+      "viewCos": 0.5000000000000001,
+      "inputRadiance": null,
+      "sourceDisplayTarget": null,
+      "clearRaw": [
+        0.27294921875,
+        0.2705078125,
+        0.274658203125
+      ],
+      "linearFogged": [
+        0.27294921875,
+        0.2705078125,
+        0.274658203125
+      ],
+      "expectedLinearFogged": [
+        0.27294921875,
+        0.2705078125,
+        0.274658203125
+      ],
+      "expectedDirectACES": [
+        164.62478899370927,
+        164.0607763334781,
+        165.01476654219533
+      ],
+      "expectedComposerACES": [
+        164.62478899370927,
+        164.0607763334781,
+        165.01476654219533
+      ],
+      "fogFactor": 0,
+      "outputs": {
+        "directACES": [
+          165,
+          164,
+          165
+        ],
+        "composerACES": [
+          165,
+          164,
+          165
+        ],
+        "composerBloomACES": [
+          165,
+          164,
+          165
+        ],
+        "composerAgX": [
+          152,
+          151,
+          152
+        ]
+      }
+    },
+    {
+      "case": "mirae_v91_50_clear",
+      "kind": "mirae-glass",
+      "version": 91,
+      "roughness": null,
+      "metalness": null,
+      "ibl": false,
+      "distanceM": 50,
+      "viewCos": 0.9920959686673873,
+      "inputRadiance": null,
+      "sourceDisplayTarget": [
+        80,
+        94,
+        101
+      ],
+      "clearRaw": [
+        0.033538818359375,
+        0.0472412109375,
+        0.061981201171875
+      ],
+      "linearFogged": [
+        0.033538818359375,
+        0.0472412109375,
+        0.061981201171875
+      ],
+      "expectedLinearFogged": [
+        0.033538818359375,
+        0.0472412109375,
+        0.061981201171875
+      ],
+      "expectedDirectACES": [
+        38.674564133218205,
+        51.26683922654107,
+        62.9345537347813
+      ],
+      "expectedComposerACES": [
+        38.674564133218205,
+        51.26683922654107,
+        62.9345537347813
+      ],
+      "fogFactor": 0,
+      "outputs": {
+        "directACES": [
+          39,
+          51,
+          63
+        ],
+        "composerACES": [
+          39,
+          51,
+          63
+        ],
+        "composerBloomACES": [
+          39,
+          51,
+          63
+        ],
+        "composerAgX": [
+          59,
+          73,
+          83
+        ]
+      }
+    },
+    {
+      "case": "mirae_v91_50_fog",
+      "kind": "mirae-glass",
+      "version": 91,
+      "roughness": null,
+      "metalness": null,
+      "ibl": false,
+      "distanceM": 50,
+      "viewCos": 0.9920959686673873,
+      "inputRadiance": null,
+      "sourceDisplayTarget": [
+        80,
+        94,
+        101
+      ],
+      "clearRaw": [
+        0.033538818359375,
+        0.0472412109375,
+        0.061981201171875
+      ],
+      "linearFogged": [
+        0.0335693359375,
+        0.04730224609375,
+        0.062042236328125
+      ],
+      "expectedLinearFogged": [
+        0.03358322124963173,
+        0.0473025923190034,
+        0.062056377758237274
+      ],
+      "expectedDirectACES": [
+        38.69174593609551,
+        51.285807577330644,
+        62.95443383864
+      ],
+      "expectedComposerACES": [
+        38.70759433833107,
+        51.323020088468034,
+        62.98571298014167
+      ],
+      "fogFactor": 0.00014398963249762087,
+      "outputs": {
+        "directACES": [
+          39,
+          51,
+          63
+        ],
+        "composerACES": [
+          39,
+          51,
+          63
+        ],
+        "composerBloomACES": [
+          39,
+          51,
+          63
+        ],
+        "composerAgX": [
+          59,
+          73,
+          83
+        ]
+      }
+    },
+    {
+      "case": "mirae_v91_985_clear",
+      "kind": "mirae-glass",
+      "version": 91,
+      "roughness": null,
+      "metalness": null,
+      "ibl": false,
+      "distanceM": 985.0000000000003,
+      "viewCos": 0.9920959686673873,
+      "inputRadiance": null,
+      "sourceDisplayTarget": [
+        80,
+        94,
+        101
+      ],
+      "clearRaw": [
+        0.033477783203125,
+        0.047210693359375,
+        0.061920166015625
+      ],
+      "linearFogged": [
+        0.033477783203125,
+        0.047210693359375,
+        0.061920166015625
+      ],
+      "expectedLinearFogged": [
+        0.033477783203125,
+        0.047210693359375,
+        0.061920166015625
+      ],
+      "expectedDirectACES": [
+        38.61074720589924,
+        51.23733332580824,
+        62.88493907480852
+      ],
+      "expectedComposerACES": [
+        38.61074720589924,
+        51.23733332580824,
+        62.88493907480852
+      ],
+      "fogFactor": 0,
+      "outputs": {
+        "directACES": [
+          39,
+          51,
+          63
+        ],
+        "composerACES": [
+          39,
+          51,
+          63
+        ],
+        "composerBloomACES": [
+          39,
+          51,
+          63
+        ],
+        "composerAgX": [
+          59,
+          73,
+          83
+        ]
+      }
+    },
+    {
+      "case": "mirae_v91_985_fog",
+      "kind": "mirae-glass",
+      "version": 91,
+      "roughness": null,
+      "metalness": null,
+      "ibl": false,
+      "distanceM": 985.0000000000003,
+      "viewCos": 0.9920959686673873,
+      "inputRadiance": null,
+      "sourceDisplayTarget": [
+        80,
+        94,
+        101
+      ],
+      "clearRaw": [
+        0.033477783203125,
+        0.047210693359375,
+        0.061920166015625
+      ],
+      "linearFogged": [
+        0.050262451171875,
+        0.07037353515625,
+        0.09027099609375
+      ],
+      "expectedLinearFogged": [
+        0.05024195716215692,
+        0.0703821170296289,
+        0.09030055467615532
+      ],
+      "expectedDirectACES": [
+        45.099868682040345,
+        58.398962092987475,
+        70.39182222973972
+      ],
+      "expectedComposerACES": [
+        55.322447678315854,
+        71.02879282960052,
+        84.29091338475173
+      ],
+      "fogFactor": 0.054352083030443255,
+      "outputs": {
+        "directACES": [
+          45,
+          58,
+          70
+        ],
+        "composerACES": [
+          55,
+          71,
+          84
+        ],
+        "composerBloomACES": [
+          55,
+          71,
+          84
+        ],
+        "composerAgX": [
+          75,
+          90,
+          100
+        ]
+      }
+    },
+    {
+      "case": "mirae_v92_50_clear",
+      "kind": "mirae-glass",
+      "version": 92,
+      "roughness": null,
+      "metalness": null,
+      "ibl": false,
+      "distanceM": 50,
+      "viewCos": 0.9920959686673873,
+      "inputRadiance": null,
+      "sourceDisplayTarget": [
+        80,
+        94,
+        101
+      ],
+      "clearRaw": [
+        0.07452392578125,
+        0.095947265625,
+        0.1087646484375
+      ],
+      "linearFogged": [
+        0.07452392578125,
+        0.095947265625,
+        0.1087646484375
+      ],
+      "expectedLinearFogged": [
+        0.07452392578125,
+        0.095947265625,
+        0.1087646484375
+      ],
+      "expectedDirectACES": [
+        75.75599010909275,
+        89.63602235873935,
+        97.06545899839001
+      ],
+      "expectedComposerACES": [
+        75.75599010909275,
+        89.63602235873935,
+        97.06545899839001
+      ],
+      "fogFactor": 0,
+      "outputs": {
+        "directACES": [
+          76,
+          90,
+          97
+        ],
+        "composerACES": [
+          76,
+          90,
+          97
+        ],
+        "composerBloomACES": [
+          76,
+          90,
+          97
+        ],
+        "composerAgX": [
+          92,
+          103,
+          109
+        ]
+      }
+    },
+    {
+      "case": "mirae_v92_50_fog",
+      "kind": "mirae-glass",
+      "version": 92,
+      "roughness": null,
+      "metalness": null,
+      "ibl": false,
+      "distanceM": 50,
+      "viewCos": 0.9920959686673873,
+      "inputRadiance": null,
+      "sourceDisplayTarget": [
+        80,
+        94,
+        101
+      ],
+      "clearRaw": [
+        0.07452392578125,
+        0.095947265625,
+        0.1087646484375
+      ],
+      "linearFogged": [
+        0.07452392578125,
+        0.09600830078125,
+        0.10882568359375
+      ],
+      "expectedLinearFogged": [
+        0.07456242724095118,
+        0.09600163383958853,
+        0.10883308869248352
+      ],
+      "expectedDirectACES": [
+        75.76783257107131,
+        89.64946594495048,
+        97.08042460574299
+      ],
+      "expectedComposerACES": [
+        75.75887757261815,
+        89.67601864438782,
+        97.10280958386295
+      ],
+      "fogFactor": 0.00014398963249762087,
+      "outputs": {
+        "directACES": [
+          76,
+          90,
+          97
+        ],
+        "composerACES": [
+          76,
+          90,
+          97
+        ],
+        "composerBloomACES": [
+          76,
+          90,
+          97
+        ],
+        "composerAgX": [
+          92,
+          103,
+          109
+        ]
+      }
+    },
+    {
+      "case": "mirae_v92_985_clear",
+      "kind": "mirae-glass",
+      "version": 92,
+      "roughness": null,
+      "metalness": null,
+      "ibl": false,
+      "distanceM": 985.0000000000003,
+      "viewCos": 0.9920959686673873,
+      "inputRadiance": null,
+      "sourceDisplayTarget": [
+        80,
+        94,
+        101
+      ],
+      "clearRaw": [
+        0.07452392578125,
+        0.095947265625,
+        0.1087646484375
+      ],
+      "linearFogged": [
+        0.07452392578125,
+        0.095947265625,
+        0.1087646484375
+      ],
+      "expectedLinearFogged": [
+        0.07452392578125,
+        0.095947265625,
+        0.1087646484375
+      ],
+      "expectedDirectACES": [
+        75.75599010909275,
+        89.63602235873935,
+        97.06545899839001
+      ],
+      "expectedComposerACES": [
+        75.75599010909275,
+        89.63602235873935,
+        97.06545899839001
+      ],
+      "fogFactor": 0,
+      "outputs": {
+        "directACES": [
+          76,
+          90,
+          97
+        ],
+        "composerACES": [
+          76,
+          90,
+          97
+        ],
+        "composerBloomACES": [
+          76,
+          90,
+          97
+        ],
+        "composerAgX": [
+          92,
+          103,
+          109
+        ]
+      }
+    },
+    {
+      "case": "mirae_v92_985_fog",
+      "kind": "mirae-glass",
+      "version": 92,
+      "roughness": null,
+      "metalness": null,
+      "ibl": false,
+      "distanceM": 985.0000000000003,
+      "viewCos": 0.9920959686673873,
+      "inputRadiance": null,
+      "sourceDisplayTarget": [
+        80,
+        94,
+        101
+      ],
+      "clearRaw": [
+        0.07452392578125,
+        0.095947265625,
+        0.1087646484375
+      ],
+      "linearFogged": [
+        0.08905029296875,
+        0.116455078125,
+        0.1346435546875
+      ],
+      "expectedLinearFogged": [
+        0.08905715639079625,
+        0.11646975507285345,
+        0.13459894189991842
+      ],
+      "expectedDirectACES": [
+        80.22619025877349,
+        94.71060239134056,
+        102.71455969641099
+      ],
+      "expectedComposerACES": [
+        86.70031995697092,
+        102.53030651877289,
+        111.72347160703404
+      ],
+      "fogFactor": 0.054352083030443255,
+      "outputs": {
+        "directACES": [
+          80,
+          95,
+          103
+        ],
+        "composerACES": [
+          87,
+          103,
+          112
+        ],
+        "composerBloomACES": [
+          87,
+          103,
+          112
+        ],
+        "composerAgX": [
+          100,
+          112,
+          119
+        ]
+      }
+    },
+    {
+      "case": "mirae_v93_50_clear",
+      "kind": "mirae-glass",
+      "version": 93,
+      "roughness": null,
+      "metalness": null,
+      "ibl": false,
+      "distanceM": 50,
+      "viewCos": 0.9920959686673873,
+      "inputRadiance": null,
+      "sourceDisplayTarget": [
+        80,
+        94,
+        101
+      ],
+      "clearRaw": [
+        0.06585693359375,
+        0.08245849609375,
+        0.0897216796875
+      ],
+      "linearFogged": [
+        0.06585693359375,
+        0.08245849609375,
+        0.0897216796875
+      ],
+      "expectedLinearFogged": [
+        0.06585693359375,
+        0.08245849609375,
+        0.0897216796875
+      ],
+      "expectedDirectACES": [
+        68.66421861911302,
+        80.23116797357564,
+        84.88391370389418
+      ],
+      "expectedComposerACES": [
+        68.66421861911302,
+        80.23116797357564,
+        84.88391370389418
+      ],
+      "fogFactor": 0,
+      "outputs": {
+        "directACES": [
+          69,
+          80,
+          85
+        ],
+        "composerACES": [
+          69,
+          80,
+          85
+        ],
+        "composerBloomACES": [
+          69,
+          80,
+          85
+        ],
+        "composerAgX": [
+          87,
+          96,
+          100
+        ]
+      }
+    },
+    {
+      "case": "mirae_v93_50_fog",
+      "kind": "mirae-glass",
+      "version": 93,
+      "roughness": null,
+      "metalness": null,
+      "ibl": false,
+      "distanceM": 50,
+      "viewCos": 0.9920959686673873,
+      "inputRadiance": null,
+      "sourceDisplayTarget": [
+        80,
+        94,
+        101
+      ],
+      "clearRaw": [
+        0.06585693359375,
+        0.08245849609375,
+        0.0897216796875
+      ],
+      "linearFogged": [
+        0.06591796875,
+        0.08251953125,
+        0.08978271484375
+      ],
+      "expectedLinearFogged": [
+        0.06589668301047111,
+        0.08251480655130618,
+        0.08979286193255549
+      ],
+      "expectedDirectACES": [
+        68.67708222266218,
+        80.24596576131337,
+        84.90063332747737
+      ],
+      "expectedComposerACES": [
+        68.7138694097084,
+        80.2758191980308,
+        84.92674315779625
+      ],
+      "fogFactor": 0.00014398963249762087,
+      "outputs": {
+        "directACES": [
+          69,
+          80,
+          85
+        ],
+        "composerACES": [
+          69,
+          80,
+          85
+        ],
+        "composerBloomACES": [
+          69,
+          80,
+          85
+        ],
+        "composerAgX": [
+          87,
+          96,
+          100
+        ]
+      }
+    },
+    {
+      "case": "mirae_v93_985_clear",
+      "kind": "mirae-glass",
+      "version": 93,
+      "roughness": null,
+      "metalness": null,
+      "ibl": false,
+      "distanceM": 985.0000000000003,
+      "viewCos": 0.9920959686673873,
+      "inputRadiance": null,
+      "sourceDisplayTarget": [
+        80,
+        94,
+        101
+      ],
+      "clearRaw": [
+        0.06585693359375,
+        0.08245849609375,
+        0.0897216796875
+      ],
+      "linearFogged": [
+        0.06585693359375,
+        0.08245849609375,
+        0.0897216796875
+      ],
+      "expectedLinearFogged": [
+        0.06585693359375,
+        0.08245849609375,
+        0.0897216796875
+      ],
+      "expectedDirectACES": [
+        68.66421861911302,
+        80.23116797357564,
+        84.88391370389418
+      ],
+      "expectedComposerACES": [
+        68.66421861911302,
+        80.23116797357564,
+        84.88391370389418
+      ],
+      "fogFactor": 0,
+      "outputs": {
+        "directACES": [
+          69,
+          80,
+          85
+        ],
+        "composerACES": [
+          69,
+          80,
+          85
+        ],
+        "composerBloomACES": [
+          69,
+          80,
+          85
+        ],
+        "composerAgX": [
+          87,
+          96,
+          100
+        ]
+      }
+    },
+    {
+      "case": "mirae_v93_985_fog",
+      "kind": "mirae-glass",
+      "version": 93,
+      "roughness": null,
+      "metalness": null,
+      "ibl": false,
+      "distanceM": 985.0000000000003,
+      "viewCos": 0.9920959686673873,
+      "inputRadiance": null,
+      "sourceDisplayTarget": [
+        80,
+        94,
+        101
+      ],
+      "clearRaw": [
+        0.06585693359375,
+        0.08245849609375,
+        0.0897216796875
+      ],
+      "linearFogged": [
+        0.08087158203125,
+        0.10369873046875,
+        0.1165771484375
+      ],
+      "expectedLinearFogged": [
+        0.08086123328229547,
+        0.10371412826314447,
+        0.11659099816856455
+      ],
+      "expectedDirectACES": [
+        73.51987132165007,
+        85.81692143260848,
+        91.1951067632007
+      ],
+      "expectedComposerACES": [
+        80.5963482488343,
+        94.7030644835223,
+        101.8241600541799
+      ],
+      "fogFactor": 0.054352083030443255,
+      "outputs": {
+        "directACES": [
+          74,
+          86,
+          91
+        ],
+        "composerACES": [
+          81,
+          95,
+          102
+        ],
+        "composerBloomACES": [
+          81,
+          95,
+          102
+        ],
+        "composerAgX": [
+          96,
+          107,
+          112
+        ]
+      }
+    },
+    {
+      "case": "mirae_v92_985_angle0",
+      "kind": "mirae-glass",
+      "version": 92,
+      "roughness": null,
+      "metalness": null,
+      "ibl": false,
+      "distanceM": 985.0000000000002,
+      "viewCos": 1.0000000000000002,
+      "inputRadiance": null,
+      "sourceDisplayTarget": [
+        80,
+        94,
+        101
+      ],
+      "clearRaw": [
+        0.0736083984375,
+        0.0948486328125,
+        0.1072998046875
+      ],
+      "linearFogged": [
+        0.08819580078125,
+        0.11541748046875,
+        0.1331787109375
+      ],
+      "expectedLinearFogged": [
+        0.0881913898652504,
+        0.11543083524219842,
+        0.13321371545904506
+      ],
+      "expectedDirectACES": [
+        79.55019234554656,
+        94.01085609200638,
+        101.86745490592983
+      ],
+      "expectedComposerACES": [
+        86.0914840219479,
+        101.91291299381608,
+        110.9553600787954
+      ],
+      "fogFactor": 0.054352083030443255,
+      "outputs": {
+        "directACES": [
+          80,
+          94,
+          102
+        ],
+        "composerACES": [
+          86,
+          102,
+          111
+        ],
+        "composerBloomACES": [
+          86,
+          102,
+          111
+        ],
+        "composerAgX": [
+          100,
+          112,
+          118
+        ]
+      }
+    },
+    {
+      "case": "mirae_v92_985_angle60",
+      "kind": "mirae-glass",
+      "version": 92,
+      "roughness": null,
+      "metalness": null,
+      "ibl": false,
+      "distanceM": 985,
+      "viewCos": 0.5000000000000001,
+      "inputRadiance": null,
+      "sourceDisplayTarget": [
+        80,
+        94,
+        101
+      ],
+      "clearRaw": [
+        0.07476806640625,
+        0.0963134765625,
+        0.10931396484375
+      ],
+      "linearFogged": [
+        0.08929443359375,
+        0.1168212890625,
+        0.1351318359375
+      ],
+      "expectedLinearFogged": [
+        0.08928802746427514,
+        0.11681606168307175,
+        0.1351184018152459
+      ],
+      "expectedDirectACES": [
+        80.40923189876514,
+        94.94210112286278,
+        103.02685937138405
+      ],
+      "expectedComposerACES": [
+        86.87711251572814,
+        102.74634035410412,
+        111.9784488367331
+      ],
+      "fogFactor": 0.054352083030443143,
+      "outputs": {
+        "directACES": [
+          80,
+          95,
+          103
+        ],
+        "composerACES": [
+          87,
+          103,
+          112
+        ],
+        "composerBloomACES": [
+          87,
+          103,
+          112
+        ],
+        "composerAgX": [
+          101,
+          112,
+          119
+        ]
+      }
+    },
+    {
+      "case": "mirae_v93_985_angle0",
+      "kind": "mirae-glass",
+      "version": 93,
+      "roughness": null,
+      "metalness": null,
+      "ibl": false,
+      "distanceM": 985.0000000000002,
+      "viewCos": 1.0000000000000002,
+      "inputRadiance": null,
+      "sourceDisplayTarget": [
+        80,
+        94,
+        101
+      ],
+      "clearRaw": [
+        0.0640869140625,
+        0.08026123046875,
+        0.08734130859375
+      ],
+      "linearFogged": [
+        0.0792236328125,
+        0.10162353515625,
+        0.11431884765625
+      ],
+      "expectedLinearFogged": [
+        0.07918741799957348,
+        0.10163628860183441,
+        0.11434000520214532
+      ],
+      "expectedDirectACES": [
+        72.12995227264354,
+        84.29246861952325,
+        89.62255997127504
+      ],
+      "expectedComposerACES": [
+        79.35554178788018,
+        93.37004779292317,
+        100.48190210000053
+      ],
+      "fogFactor": 0.054352083030443255,
+      "outputs": {
+        "directACES": [
+          72,
+          84,
+          90
+        ],
+        "composerACES": [
+          79,
+          93,
+          100
+        ],
+        "composerBloomACES": [
+          79,
+          93,
+          100
+        ],
+        "composerAgX": [
+          95,
+          106,
+          111
+        ]
+      }
+    },
+    {
+      "case": "mirae_v93_985_angle60",
+      "kind": "mirae-glass",
+      "version": 93,
+      "roughness": null,
+      "metalness": null,
+      "ibl": false,
+      "distanceM": 985,
+      "viewCos": 0.5000000000000001,
+      "inputRadiance": null,
+      "sourceDisplayTarget": [
+        80,
+        94,
+        101
+      ],
+      "clearRaw": [
+        0.064697265625,
+        0.08099365234375,
+        0.08807373046875
+      ],
+      "linearFogged": [
+        0.07977294921875,
+        0.102294921875,
+        0.11505126953125
+      ],
+      "expectedLinearFogged": [
+        0.07976459568327068,
+        0.10232890182227106,
+        0.11503261842258197
+      ],
+      "expectedDirectACES": [
+        72.60987633192502,
+        84.80305683459265,
+        90.11291020128199
+      ],
+      "expectedComposerACES": [
+        79.76963255928507,
+        93.80343305544179,
+        100.91932744282366
+      ],
+      "fogFactor": 0.054352083030443143,
+      "outputs": {
+        "directACES": [
+          73,
+          85,
+          90
+        ],
+        "composerACES": [
+          80,
+          94,
+          101
+        ],
+        "composerBloomACES": [
+          80,
+          94,
+          101
+        ],
+        "composerAgX": [
+          95,
+          106,
+          111
+        ]
+      }
+    },
+    {
+      "case": "mirae_v93_985_bright_sky_neighbor",
+      "kind": "mirae-glass",
+      "version": 93,
+      "roughness": null,
+      "metalness": null,
+      "ibl": false,
+      "distanceM": 985.0000000000003,
+      "viewCos": 0.9920959686673873,
+      "inputRadiance": null,
+      "sourceDisplayTarget": [
+        80,
+        94,
+        101
+      ],
+      "clearRaw": [
+        0.06585693359375,
+        0.08245849609375,
+        0.0897216796875
+      ],
+      "linearFogged": [
+        0.08087158203125,
+        0.10369873046875,
+        0.1165771484375
+      ],
+      "expectedLinearFogged": [
+        0.08086123328229547,
+        0.10371412826314447,
+        0.11659099816856455
+      ],
+      "expectedDirectACES": [
+        73.51987132165007,
+        85.81692143260848,
+        91.1951067632007
+      ],
+      "expectedComposerACES": [
+        80.5963482488343,
+        94.7030644835223,
+        101.8241600541799
+      ],
+      "fogFactor": 0.054352083030443255,
+      "outputs": {
+        "directACES": [
+          74,
+          86,
+          91
+        ],
+        "composerACES": [
+          81,
+          95,
+          102
+        ],
+        "composerBloomACES": [
+          204,
+          212,
+          216
+        ],
+        "composerAgX": [
+          96,
+          107,
+          112
+        ]
+      }
+    },
+    {
+      "case": "native_source_anchor_985_bright_sky_neighbor",
+      "kind": "emissive",
+      "version": null,
+      "roughness": null,
+      "metalness": null,
+      "ibl": false,
+      "distanceM": 985.0000000000002,
+      "viewCos": 1.0000000000000002,
+      "inputRadiance": [
+        0.0800851203706973,
+        0.1026004118960125,
+        0.11516548942979393
+      ],
+      "sourceDisplayTarget": [
+        80,
+        94,
+        101
+      ],
+      "clearRaw": [
+        0.080078125,
+        0.10260009765625,
+        0.11517333984375
+      ],
+      "linearFogged": [
+        0.09429931640625,
+        0.12274169921875,
+        0.140625
+      ],
+      "expectedLinearFogged": [
+        0.09430947331244113,
+        0.12276099182515336,
+        0.14065930757873943
+      ],
+      "expectedDirectACES": [
+        84.23496130068233,
+        98.83713230797112,
+        106.43916546761758
+      ],
+      "expectedComposerACES": [
+        90.35395953083243,
+        106.17934913121067,
+        114.89911951311794
+      ],
+      "fogFactor": 0.054352083030443255,
+      "outputs": {
+        "directACES": [
+          84,
+          99,
+          106
+        ],
+        "composerACES": [
+          90,
+          106,
+          115
+        ],
+        "composerBloomACES": [
+          206,
+          213,
+          217
+        ],
+        "composerAgX": [
+          103,
+          115,
+          121
+        ]
+      }
+    }
+  ],
+  "browser": {
+    "errors": [],
+    "failed": [],
+    "external": [],
+    "warnings": [
+      "[.WebGL-0x1264003b4200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+      "[.WebGL-0x1264003b4200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+      "[.WebGL-0x1264003b4200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+      "[.WebGL-0x1264003b4200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
+    ]
+  }
+}
