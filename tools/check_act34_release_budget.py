@@ -20,10 +20,17 @@ def evaluate(report):
     for key in ('errors','failed','external'):
         if key not in report or report[key]: issues.append({'gate':key,'status':'nonempty or missing'})
     require('cold HTTP declared bytes',report.get('httpTransferDeclaredBytes'),CAPS['coldDeclaredBytes'])
-    tex=(report.get('textureShare') or {}).get('pool') or {}
-    require('referenced source/sampler estimate',tex.get('estimatedCurrentSourceGPUBytes'),CAPS['estimatedTextureBytes'])
+    # Entire scene inventory is an upper-bound reference estimate including
+    # hidden assets, not a precise GPU allocation. A texture-sharing subsystem
+    # estimate covers only the participating pool and cannot substitute for it.
+    inventory=report.get('resourceBudget') or {}
+    require('full referenced texture inventory (conservative)',inventory.get('estimatedReferencedTextureBytes'),CAPS['estimatedTextureBytes'])
+    required={('nanjingStart','dusk'),('nanjingMid','dusk'),('nanjingMid','day')}
+    observed={(f.get('view',{}).get('name'),f.get('view',{}).get('mode')) for f in frames}
+    if not required.issubset(observed):
+        issues.append({'gate':'required baseline actual frames','status':'missing','frames':sorted(required-observed)})
     return {'qualifiedForRelease':False,'eligibleForHardwareAndVisualReview':not issues,'issues':issues,
-        'limitations':['Declared uncompressed HTTP response lengths are a local cold-load estimate.','Referenced texture estimate is not total allocated VRAM.','No hardware timing, visual approval, complete route or four-mood proof is inferred.']}
+        'limitations':['Declared uncompressed HTTP response lengths are a local cold-load estimate.','Whole-scene referenced texture inventory includes hidden assets and duplicates; this is a conservative flag, not allocated VRAM.','No hardware timing, visual approval, complete route or four-mood proof is inferred.']}
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__); parser.add_argument('report',type=Path); parser.add_argument('--json',type=Path)
     args=parser.parse_args(); result=evaluate(json.loads(args.report.read_text()))

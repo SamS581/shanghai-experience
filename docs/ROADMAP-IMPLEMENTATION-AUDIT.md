@@ -34,3 +34,12 @@ V39 actual three full-camera frames had 6,642,534–6,764,581 triangles and 856�
 4. Once above structural gates pass, use representative Act 3+4 full-scene visual critique to select precise architecture, wet ground, natural sky, shaded contact, realistic water and moving life improvements. Then extend the proven approach to Acts 1,2,5. Do not mark any phase complete because a narrower prototype passes.
 
 Preserve the user's broader full five-act journey, visual realism and smooth controls. This is an implementation correction to the ongoing work, not a change of project scope.
+
+Additional conservative texture gate: V39 entire scene referenced inventory
+is 726,881,565 bytes (~693 MiB), over 2.31× the 300 MiB target. It includes
+duplicate, hidden and unuploaded references, so it is not resident VRAM.
+The 138.8 MB texture-sharing subset is not the entire scene. For promotion,
+measure actual live working set and allocations on a real device; the
+current full-inventory budget gate deliberately fails conservatively until
+streaming removes irrelevant references. A partial three-camera run is also
+rejected if any required baseline view is missing.
