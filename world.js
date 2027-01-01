@@ -152,7 +152,7 @@ const waves=tex(256,256,(g,w,h)=>{
 waves.colorSpace=T.NoColorSpace
 const water=[]
 function surface(w,d,s,y,color){
- const m=new Water(new T.PlaneGeometry(w,d),{textureWidth:512,textureHeight:256,waterNormals:waves,waterColor:color,sunDirection:new T.Vector3(.5,.8,.3),distortionScale:1.55,fog:true})
+ const m=new Water(new T.PlaneGeometry(w,d),{textureWidth:512,textureHeight:256,waterNormals:waves,waterColor:color,sunDirection:new T.Vector3(.5,.8,.3),distortionScale:.23,fog:true})
  m.rotation.x=-Math.PI/2;m.position.set(0,y,-s);scene.add(m);water.push(m)
 }
 surface(130,65,140,-.5,0x28594d)
@@ -239,11 +239,19 @@ for(let k of [-3.23,3.23]){
 }
 parent=scene
 box(0x343541,0,-3,1440,2400,5,670)
+const offices=tex(512,128,g=>{
+ g.fillStyle='#192e49';g.fillRect(0,0,512,128)
+ for(let x=0;x<512;x+=8)for(let y=0;y<128;y+=16){
+ g.fillStyle=rand()<.38?['#ecbb72','#ffd298','#b4c8ed','#6e819f'][Math.floor(rand()*4)]:'#10243b'
+ g.fillRect(x+1,y+1,6,11)
+ }
+})
+const curtain=mat(0x445576,{map:offices,emissiveMap:offices,emissive:0xffe6c8,emissiveIntensity:1.4})
 function tower(x,s,h,r,twist){
  const count=Math.ceil(h/7)
  for(let i=0;i<count;i++){
  const t=i/count,w=r*(1-t*.37),a=t*twist
- box(glass,x,h*t,s,w,7.3,w,a)
+ box(curtain,x,h*t,s,w,7.3,w,a)
  box(i%5===0?lamp:0x708798,x,h*t+3.3,s,w+.5,.42,w+.5,a)
  }
 }
@@ -251,7 +259,7 @@ for(let i=0;i<110;i++){
  let side=i%2?1:-1
  tower(side*(85+rand()*740),1160+rand()*580,35+rand()*184,22+rand()*28,0)
 }
-tower(96,1284,632,84,2.09);tower(-115,1380,492,70,.15)
+tower(122,1305,381,74,.68);tower(-115,1380,492,70,.15)
 pole(0x999495,-92,230,1150,5,468,5)
 for(let h of [85,260,345])oval(0xb64561,-92,h,1150,h===345?22:47,h===345?22:47,h===345?22:47)
 for(let i=505;i<646;i++){
@@ -266,8 +274,32 @@ for(let i=505;i<646;i++){
 parent=lift;box(0x434044,0,-.2,1248.5,5,.4,7);box(0x282938,0,3.3,1248.5,5,.18,7)
 for(let x of [-2.4,2.4])for(let s of [1245,1252])pole(lamp,x,1.6,s,.09,3.3,.09)
 parent=scene
-box(0x353544,0,272,1262,24,547,20)
-box(0x4c4950,0,545.74,1262,24,.52,21)
+// A single tower shell surrounds the lift and leaves a west-facing viewing bay.
+for(let i=0;i<78;i++){
+ const y=3.5+i*7
+ box(curtain,0,y,1284,52,7,44)
+ for(let side of [-1,1])box(curtain,side*16,y,1258,20,7,10)
+}
+for(let i=0;i<10;i++)box(curtain,0,553+i*8,1285,46-i,8,36-i,i*.04)
+box(0x505562,0,545.74,1267,24,.52,11)
+const floor=mat(0x91caca,{transparent:true,opacity:.18,depthWrite:false})
+box(floor,0,545.92,1256.5,24,.15,10.5)
+for(let x=-12;x<=12;x+=3){
+ box(iron,x,545.9,1256.5,.065,.14,10.5)
+ pole(0x737680,x,548.2,1251.7,.1,4.4,.1)
+}
+for(let z=1252;z<1262;z+=3)box(iron,0,545.9,z,24,.16,.08)
+box(0x293443,0,550.6,1262,25,.5,22)
+for(let i=0;i<250;i++){
+ let x=rand()*1800-900,s=rand()*290-20,h=15+rand()*62
+ if(Math.abs(x)<60)continue
+ box(curtain,x,h*.5,s,23,h,26)
+ box(lamp,x,h+.2,s,19,.35,.4)
+}
+for(let j=0;j<20;j++){
+ const z=320+j*7.5
+ for(let k=0;k<8;k++)box(lamp,6,.1,z+k*.7,.16,.1,.32)
+}
 for(let side of [-1,1]){
  box(lamp,side*11,547,1262,.07,.07,21)
  box(lamp,0,547,1262+side*10,22,.07,.07)
@@ -281,7 +313,7 @@ function update(s,t){
  for(const m of scene.children){
  let z=m.userData.zone
  if(z===undefined)continue
- m.visible=s<265?Math.abs(z*60-s)<170:s<505?z>=3:z>=4
+ m.visible=s<265?Math.abs(z*60-s)<170:s<505?z>=3:true
  }
 }
 return {deck,lift,eaves,water,moving,update}

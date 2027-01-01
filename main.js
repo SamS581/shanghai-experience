@@ -68,7 +68,7 @@ $('photo').onclick=()=>{
 }
 const ray=new T.Raycaster(),markers=[]
 for(let i=0;i<4;i++){
- let m=new T.Mesh(new T.SphereGeometry(.24),new T.MeshBasicMaterial({color:0xffcb69}));m.position.set(-7+i*4.6,547.2, -1253);scene.add(m);markers.push(m)
+ let m=new T.Mesh(new T.SphereGeometry(.24),new T.MeshBasicMaterial({color:0xffcb69}));m.position.set(-4.5+i*3,547.05,-1252.7);scene.add(m);markers.push(m)
 }
 canvas.onpointerdown=e=>{drag=[e.clientX,e.clientY,0];canvas.setPointerCapture(e.pointerId)}
 canvas.onpointermove=e=>{
@@ -158,6 +158,7 @@ function draw(now){
  }
  const d=Math.hypot(p.s-s,p.x-x),i=act(p.s)
  if(d>.0001)lastInput=t
+ if(p.s<657&&s>=657)$('strip').hidden=true
  document.body.classList.toggle('moving',d>.0001)
  if(previous!==i){
  previous=i;$('label').textContent=stops[i]+'　·　'+times[i];$('jump').value=i
@@ -165,7 +166,7 @@ function draw(now){
  }
  $('info').hidden=!(p.s>182&&p.s<237)
  if(p.s<320||p.s>=480)$('peel').hidden=true
- if(p.s>=660&&s<660){
+ if(p.s>=657&&s<657){
  setGuide(false);unlocked=true;try{localStorage.complete='yes'}catch{}
  strip();notify('Look back across the river. Select a light for your postcard.')
  }
