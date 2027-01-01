@@ -1,0 +1,28 @@
+{
+  "scope": "native exact V10 heritage geometry + F03C southern; mock static decoded dimensions; excludes full scene and F03B connector",
+  "referencedTextures": 69,
+  "before": {
+    "enabled": false,
+    "eligibleTextureObjects": 44,
+    "distinctSourceObjects": 44,
+    "sourceAndGPUKeys": 44,
+    "potentialUniqueGPUKeys": 22,
+    "estimatedPerTextureBytes": 108464730,
+    "estimatedCurrentSourceGPUBytes": 108464730,
+    "estimatedSharedSourceGPUBytes": 66991438,
+    "estimatedPotentialReductionBytes": 41473292,
+    "limits": "Reference footprint estimate, not allocated VRAM. Distinct sampler/format/color keys remain separate."
+  },
+  "after": {
+    "enabled": true,
+    "eligibleTextureObjects": 44,
+    "distinctSourceObjects": 20,
+    "sourceAndGPUKeys": 22,
+    "potentialUniqueGPUKeys": 22,
+    "estimatedPerTextureBytes": 108464730,
+    "estimatedCurrentSourceGPUBytes": 66991438,
+    "estimatedSharedSourceGPUBytes": 66991438,
+    "estimatedPotentialReductionBytes": 0,
+    "limits": "Reference footprint estimate, not allocated VRAM. Distinct sampler/format/color keys remain separate."
+  }
+}
