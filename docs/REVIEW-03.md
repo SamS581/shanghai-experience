@@ -17,11 +17,11 @@ The roughly 2.6 MB JavaScript bundle is below the 12 MiB initial target. Confirm
 
 ## Changes after renderer loss
 
-The street contains 19 ground-floor bays with 8 detailed interiors, layered glazing, canvas shades, bilingual signboards and tables outside. Names are invented. For visual context see the [Shanghai tourism street guide](https://www.meet-in-shanghai.net/tc/guide/your-wukang-road-checkin) and [corner sources](WUKANG.md). No street photos are distributed.
+The street contains 19 ground-floor bays with 8 detailed interiors, layered glazing, canvas shades, bilingual signboards and tables outside. Names are invented. For visual context see the [corner sources](WUKANG.md). No street photos are distributed.
 
 Independent JavaScript tests exercised mesh inputs, shallow-angle clearance and display depth. A renderer stub exercised material and geometry callbacks. No screenshots of the new shops have been verified. In particular inspect reversed lettering, light leaks, alpha sorting, contacts, transitions between detailed and distant interiors and the right cycle lane. Confirm bilingual glyphs with and without local CJK fonts.
 
-The narration now tests line of sight against a 3D direction and proximity, with a fixation period, pause grace period and separate speech completion callbacks. This is directional matching, with no geometry occlusion raycast. Ferry cues wait until the boat has moved 120 m. V8 simulations with both initial and landmark-facing headings yielded caption times of 17.10, 18.35, 17.90, 18.35 and 17.15 seconds at a 50 ms timestep. Live speech timing and pauses need a real voice and browser check.
+The narration now tests the gaze direction and proximity, with a fixation period, pause grace period and separate speech completion callbacks. This is directional matching, with no geometry occlusion raycast. Ferry cues wait until the boat has moved 120 m. V8 simulations with both initial and landmark-facing headings yielded caption times of 17.10, 18.35, 17.90, 18.35 and 17.15 seconds at a 50 ms timestep. Live speech timing and pauses need a real voice and browser check.
 
 ## Resume sequence
 
