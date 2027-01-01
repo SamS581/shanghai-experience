@@ -26,3 +26,19 @@ Independent branch derived from F01 `fca3e9b339d5412ee35a31cfca286d52fb1267d3`. 
 - Native browser geometric audit: 1,455 sample rays along all traversable floor strips at 0.25 m intervals and three lateral offsets; zero missing hits. Maximum design-vs-mesh floor discrepancy 0.01536 m, successive center sample floor difference ≤0.01360 m; nominal 1.65 m native eye height. Native mapped endpoints meet existing F01 centerline deck to 0.001 m at both ends. Both articulated bridge meshes hidden underway. This is native floor support, not collision-volume certification or real-world building accessibility.
 - Full city baseline captured three actual software-WebGL views; candidate capture must be evaluated using its own matching mode and not mislabeled as photoreal. Optional lite mode uses simple water and no shadow maps, solely for cloud proof rather than final visual review.
 - Compiled private review archive `03_compiled_builds_and_bundles/Shanghai-F02-terminal-candidate.zip`, 8,338,551 bytes, SHA-256 `97e78167cc4eae675d56a9c7b91c38fc4500e2ec69aa50cb6f4a09e193b27fcf` (Drive readback verified owner-only). The archive bundles the existing Pudong source asset; no raw reference photographs included.
+
+### Actual matched browser review — disposition
+The 640×410 **lite** candidate produced four isolated eye-height render views (west approach, west gangway, east facade, east facade shifted ~2.07 m), plus four matching baseline/candidate pairs using the existing shared Pudong city GLB. This mode disables shadow maps and reflective water to limit software rasterizer workload; **not final lighting quality**. The browser traversed west approach → deck, remained aboard at 41 s, disembarked after 82 s and advanced 21 m onto the east bank at native 1.65 m eye height, retaining .3 m lateral displacement. All numerical support gates passed and isolated run had zero page/network errors. Integrated run recorded local GLTF `blob:http://127.0.0.1` image object URLs (not external network fetches) under its old over-inclusive audit predicate, subsequently corrected; zero page errors and failed requests. Actual internet requests zero. Full city default reflective/shadow framebuffer readback was not completed in the shared environment.
+
+**Reject selecting the full integrated scene yet**: in both Dongchang near facade views, the existing CP1424 merged city proxy occludes much of the newly authored frontage. The isolated candidate shows the intended mirrored facade, gates, blue bilingual sign, and kiosk. The west hall and covered gangway are visible in integrated-city context. Mid-distance skyline and ferry are visibly synthetic, hull bridge and pier envelope require clearance audit, materials are too uniformly clean, and authentic regional life and dusk illumination remain lacking. The 738 m geographic gap to the root promenade is unreconstructed; neither movement nor map proof claims that link. Preserve these proofs and remove the exact overlapping city proxy or use a separate terminal review until it is safely reconciled.
+
+Private proofs: `04_visual_proofs_and_renders/Shanghai-F02-terminal-proofs.zip` (includes both original JSON reports, logs and 12 rendered frames), `F02-terminal-isolated-grid.jpg` and `F02-terminal-integrated-comparison.jpg`. See F02 private manifest for exact verified hashes.
+
+| Private artifact | Bytes | SHA-256 |
+| --- | ---: | --- |
+| Shanghai-F02-terminal-proofs.zip | 4,332,811 | ba7f4ada4dbc1251808e8a8867ab4a6ba73d94ce766fa7bdc95abfe2860134e8 |
+| F02-terminal-isolated-grid.jpg | 292,659 | a34035e34a34dff95f0aa4d3c754a2cc3f892e874ffa12066df225b6eff61e9d |
+| F02-terminal-integrated-comparison.jpg | 398,962 | de2fb9c5c35e4f0bd956687a8f28be07334108ec98b905a280c1e3951ceb0a32 |
+| Checkpoint-F02-terminal.json | 2,780 | 644c8abdd7fecde16f92eb598aeb790bb7d28da1a2ebfbd62138ed0f2e674814 |
+
+Proof image and archive metadata readback matched local SHA and size with owner-private visibility.

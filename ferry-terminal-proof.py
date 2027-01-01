@@ -12,7 +12,7 @@ with sync_playwright() as pt:
  browser=pt.chromium.launch(executable_path=os.environ.get('CHROME','/tmp/chromium'),headless=True,args=['--no-sandbox','--disable-dev-shm-usage','--enable-unsafe-swiftshader','--use-angle=swiftshader','--disable-gpu-sandbox'])
  for mode in ([0] if a.single else [1,0]):
   page=browser.new_page(viewport={'width':640 if a.small else 900,'height':410 if a.small else 570});page.set_default_timeout(120000)
-  page.on('pageerror',lambda e:(proof['errors'].append(str(e)),print('PAGE ERROR',e,flush=True)));page.on('console',lambda msg:print('CONSOLE',msg.type,msg.text,flush=True) if msg.type in ['error','warning'] else None);page.on('requestfailed',lambda r:proof['failures'].append(r.url));page.on('request',lambda r:proof['external'].append(r.url) if not r.url.startswith(base) else None)
+  page.on('pageerror',lambda e:(proof['errors'].append(str(e)),print('PAGE ERROR',e,flush=True)));page.on('console',lambda msg:print('CONSOLE',msg.type,msg.text,flush=True) if msg.type in ['error','warning'] else None);page.on('requestfailed',lambda r:proof['failures'].append(r.url));page.on('request',lambda r:proof['external'].append(r.url) if not (r.url.startswith(base) or r.url.startswith('blob:'+base+'/')) else None)
   page.goto(base+f'/ferry-terminal-review.html?capture=1&baseline={mode}&city={0 if a.no_city else 1}&lite={1 if a.lite else 0}');page.wait_for_function('window.f02Review != null',timeout=120000);print('READY',mode,flush=True)
   if mode==0:
    proof['audit']=page.evaluate('f02Review.audit()');print('NATIVE AUDIT',proof['audit'],flush=True)
