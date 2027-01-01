@@ -200,3 +200,8 @@ pins reference/palace-v37-grain-pins.json, source data docs/PALACE-V37.md.
 Build ESM act34-roam-v37.js; node --test palace-v37.test.mjs; use
 tools/verify_act34_v37_joined.py for actual. Full scene or explicit scope.
 No source landmark image is embedded.
+V38: exact V37 assets unchanged, optional HR3 upper source widget and
+source evidence; build ESM act34-roam-v38.js and pack with V38 tool.
+Run node --test peace-palace-v38.test.mjs. `upper=hr3` opt-in atop
+hotel=hr2b&palace=v37, full actual tools/verify_act34_v38_joined.py.
+V37 root pending material tracking repair applied to both. No selection.

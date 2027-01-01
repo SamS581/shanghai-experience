@@ -134,12 +134,14 @@ if(useHR2B){
  }catch(e){for(const t of Object.values(cleanTextures))t.dispose();hr2bError=String(e);console.warn('HR2B fallback HN1 retained',e);}
 }
 
-const manager=T.DefaultLoadingManager;let materialError=null,loadingCount=0,idleResolvers=[];
+const manager=T.DefaultLoadingManager;let materialError=null,idleResolvers=[],unmatchedEnds=0;
+const ownPending=new Map();
 const originalStart=manager.itemStart.bind(manager),originalEnd=manager.itemEnd.bind(manager);
 manager.onError=url=>{materialError=url};
-manager.itemStart=url=>{loadingCount++;return originalStart(url)};
-manager.itemEnd=url=>{const out=originalEnd(url);loadingCount--;if(loadingCount===0){const a=idleResolvers;idleResolvers=[];for(const f of a)f();}return out};
-const materialsReady=()=>loadingCount===0?Promise.resolve():new Promise(r=>idleResolvers.push(r));
+manager.itemStart=url=>{ownPending.set(url,(ownPending.get(url)||0)+1);return originalStart(url);};
+manager.itemEnd=url=>{const count=ownPending.get(url)||0;if(count===1)ownPending.delete(url);else if(count>1)ownPending.set(url,count-1);else unmatchedEnds++;const out=originalEnd(url);if(ownPending.size===0){const a=idleResolvers;idleResolvers=[];for(const f of a)f();}return out;};
+window.act34PendingMaterials=()=>({pending:[...ownPending],unmatchedEnds,materialError});
+const materialsReady=()=>ownPending.size===0?Promise.resolve():new Promise((resolve,reject)=>{const t=setTimeout(()=>reject(Error('Native material readiness timeout '+JSON.stringify(window.act34PendingMaterials()))),60000);idleResolvers.push(()=>{clearTimeout(t);resolve();});});
 const context=addWestContext(scene,{terrainPlan:useV6?terrainPlan:null,excludeIds:[...(frontage7&&query.get('frontage')==='v10'&&query.get('customs13')==='1'?['178407330','178407333']:[]),...(useF03?['440730276',...(useSouthern?['178410323','178410325']:[]),...(useSouthernContext?SOUTHERN_CONTEXT_EXCLUDE_IDS:[])]:[])]});
 const wgroup=frontage10?(useHN1?createHN1Heritage:createV10Heritage)(scene,{texturePath:textures,bankRelief:query.get('bank12')==='1',bankStonePath:'./bank12-stone',customsStudy:query.get('customs13')==='1'?customs13:null,nanjingHotelStudy:useHN1?(hr2b?.factory??createNanjingHotelApproach):null,detail:true,block3:true,frontage10:true,groundElevation:s=>profile.grade(s)}):frontage9?createV9Heritage(scene,{texturePath:textures,detail:true,block3:true,frontage9:true,groundElevation:s=>profile.grade(s)}):frontage7?createV7Heritage(scene,{texturePath:textures,detail:true,block3:true,frontage7:true,groundElevation:s=>profile.grade(s)}):useV6?createV6Heritage(scene,{texturePath:textures,detail:true,block3:true,groundElevation:s=>profile.grade(s)}):createBaselineHeritage(scene,{texturePath:textures,detail:true});
 const ground=useV6?createV6Ground(scene,textures,{wet:true,block3:true,street:profile}):createBaselineGround(scene,textures,{wet:true});

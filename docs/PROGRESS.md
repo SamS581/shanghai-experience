@@ -528,3 +528,10 @@ recessed -0.50250m; source-sized tile analog and raised roof Chinese.
 Independently calibrated daylight material and warm band brightness,
 using existing source HDR PMREM only on dated glazing; root actual proof
 pending; source analogs do not claim camera-derived albedo or photometry.
+V38 combined V37 Palace + HR3 Peace upper opt-in prepared. Native
+composition exact outside Peace upper (1,122,814 triangles), all 504
+actual aperture rays recessed, lower 22 and modes unchanged. HR3 source
+independent verified eight actual views. V37 first root actual interrupted
+by pending material readiness timeout without browser/HTTP errors; native
+loading manager now tracks own URL counts and retains diagnostic.
+Combined root visual proof is still pending.

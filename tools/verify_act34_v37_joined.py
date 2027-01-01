@@ -28,7 +28,11 @@ try:
   p.on('pageerror',lambda x:(out['errors'].append(str(x)),print('ERROR',x,flush=True)));p.on('console',lambda x:(out['errors'].append(x.text),print('ERR',x.text[:1000],flush=True)) if x.type=='error' else None);p.on('requestfailed',lambda r:out['failed'].append(r.url));p.on('response',lambda r:out['failed'].append(r.url) if r.status>=400 else None);p.on('request',lambda r:out['external'].append(r.url) if not r.url.startswith((f'http://127.0.0.1:{s.server_port}/','data:','blob:')) else None)
   try:
    p.goto(f'http://127.0.0.1:{s.server_port}/act34-roam-v37.html?{q}',wait_until='domcontentloaded')
-   p.wait_for_function('!!window.act34Review',timeout=180000);p.wait_for_load_state('networkidle')
+   try:p.wait_for_function('!!window.act34Review',timeout=180000)
+   except Exception:
+    out['bootTrace']=p.evaluate('window.act34BootTrace??[]')
+    out['pendingMaterials']=p.evaluate('window.act34PendingMaterials?.()??null');save();print(out['bootTrace'],out['pendingMaterials'],flush=True);raise
+   p.wait_for_load_state('networkidle')
    for k,x in [('connector','auditConnectorNative'),('terminal','auditTerminalIntegration'),('nanjing','nanjingAudit'),('rail','rail28Audit'),('hotel','nanjingHotelAudit'),('canopy','heroV15bAudit'),('water','f10Audit'),('joined','auditJoinedRoute'),('batch','contextBatchAudit')]:out[k]=p.evaluate(f'act34Review.{x}()')
    out['bloom']=p.evaluate('pudongReview.selectiveBloom31Audit()');out['codecs']=p.evaluate('pudongReview.staticCodecs31');out['canopyVersion']=p.evaluate('act34Review.canopyVersion');assert out['canopyVersion']=='V16';out['resourceBudget']=p.evaluate('pudongReview.resourceBudgetAudit()')
    assert all(out[k] is not None for k in ('hotel','canopy','water','bloom')) and out['codecs']
