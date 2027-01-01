@@ -49,3 +49,28 @@ assets are owner-private. Inspect actual entire scene in full native
 browser where feasible; `tools/verify_act34_v31_joined.py --scope all`
 or explicit `--scope west/east` (label incomplete visual scope).
 Pending actual root V31 native proof, do not claim complete integration.
+
+## Budget instrumentation
+V31 adds a read-only scene resource audit exposed as
+`pudongReview.resourceBudgetAudit()`: deduplicated referenced geometry and
+instance buffer bytes, texture inventory sorted by estimated uploaded
+bytes, actual renderer allocation counts and submitted triangle/call
+telemetry. It deliberately labels texture residency estimates (including
+hidden references, approximate format and mip sizes), excludes
+inaccessible offscreen targets, and does not assert GPU hardware FPS.
+Use this actual inventory to target KTX2 conversion and two-pocket
+streaming rather than deleting visible detail. Native unit fixture
+verifies texture and geometry deduplication and instance counts.
+
+## Root actual preflight and scoped west frame
+All native source integrations booted with no errors, failed or external
+requests; 3,672 connector +1,641 terminal +162 Nanjing native support
+checks pass, HN1 2 mapped faces/3 Peace arches +1 Palace entrance, V15b
+55,504 near leaves across distinct groups, exact F10 slope textures
+validated, single native rail, singleton static loader and selective
+bloom live. Actual 1.65m `nanjingStart` dusk root west scope: 927,496
+submitted triangles /122 draws; actual image has more accurate separate
+hotel frontage and canopy, still strongly synthetic. East bank and
+river excluded in this proof, full visual gate pending. Resource
+inventory instrumentation has no appearance change and passes its unit
+fixture; the full native inventory/actual complete render are next.

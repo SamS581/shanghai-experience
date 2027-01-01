@@ -454,3 +454,9 @@ V15b moderate physical canopy, and dusk-only F10 V2 spectrum, verified
 independently. Reuses Phase0 singleton KTX2/Draco/Meshopt loader + self-
 hosted codecs; selective bloom preferred for this review, other V30
 features optional. Full root actual/native visual gate not yet passed.
+V31 native full preflight and one actual west-scope translated
+NanjingStart view now pass (927496 submitted triangles/122 calls,
+1.65m, no errors). Source-conditioned hotel changes visible, but clearly
+not photorealistic. Added resource inventory/deduplication unit fixture to
+identify largest texture and geometry allocations before static stream and
+compression work. No full rendering claim.

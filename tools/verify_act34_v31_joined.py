@@ -20,7 +20,7 @@ try:
    p.goto(f'http://127.0.0.1:{s.server_port}/act34-roam-v31.html?{q}',wait_until='domcontentloaded')
    p.wait_for_function('!!window.act34Review',timeout=180000);p.wait_for_load_state('networkidle')
    for k,x in [('connector','auditConnectorNative'),('terminal','auditTerminalIntegration'),('nanjing','nanjingAudit'),('rail','rail28Audit'),('hotel','nanjingHotelAudit'),('canopy','heroV15bAudit'),('water','f10Audit'),('joined','auditJoinedRoute')]:out[k]=p.evaluate(f'act34Review.{x}()')
-   out['bloom']=p.evaluate('pudongReview.selectiveBloom31Audit()');out['codecs']=p.evaluate('pudongReview.staticCodecs31')
+   out['bloom']=p.evaluate('pudongReview.selectiveBloom31Audit()');out['codecs']=p.evaluate('pudongReview.staticCodecs31');out['resourceBudget']=p.evaluate('pudongReview.resourceBudgetAudit()')
    assert all(out[k] is not None for k in ('hotel','canopy','water','bloom')) and out['codecs']
    assert not out['connector']['failed'] and not out['terminal']['failed'] and not out['nanjing']['fail'] and out['rail']['enabled']
    assert not out['errors'] and not out['failed'] and not out['external'];save();print('FULL NATIVE BOOT',flush=True)
@@ -35,7 +35,7 @@ try:
      stations=[('centralEast','dusk'),('ferryEast','dusk')]
     else:stations=[('nanjingStart','dusk'),('centralWest','dusk'),('centralEast','dusk'),('ferryEast','dusk')]
     for station,mode in stations[:1 if a.one else len(stations)]:
-     t=time.monotonic();v=p.evaluate("([station,mode])=>{const view=act34Review.select(station,mode);return {view,bloom:pudongReview.selectiveBloom31Audit(),hotel:act34Review.nanjingHotelAudit(),canopy:act34Review.heroV15bAudit(),water:act34Review.f10Audit()};}",[station,mode]);v['softwareWallSeconds']=time.monotonic()-t;out['frames'].append(v);save()
+     t=time.monotonic();v=p.evaluate("([station,mode])=>{const view=act34Review.select(station,mode);return {view,bloom:pudongReview.selectiveBloom31Audit(),hotel:act34Review.nanjingHotelAudit(),canopy:act34Review.heroV15bAudit(),water:act34Review.f10Audit()};}",[station,mode]);v['softwareWallSeconds']=time.monotonic()-t;v['resourceBudget']=p.evaluate('pudongReview.resourceBudgetAudit()');out['frames'].append(v);save()
      assert abs(v['view']['eyeHeight']-1.65)<.002;assert v['bloom']['enabled']==(mode!='day') and v['water']['enabled']==(mode=='dusk')
      (a.out/f'{station}-{mode}.jpg').write_bytes(base64.b64decode(p.evaluate("document.querySelector('canvas').toDataURL('image/jpeg',.96).split(',')[1]")))
      print(station,mode,v['view']['triangles'],v['view']['calls'],flush=True);assert not out['errors'] and not out['failed'] and not out['external']
