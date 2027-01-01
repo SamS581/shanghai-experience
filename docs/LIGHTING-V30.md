@@ -111,3 +111,34 @@ in separate source ZIP. Scoped actual proof script
 `tools/verify_act34_v30_lighting.py`. The 30 inherited root unit tests pass.
 All actual visual gates still pending on this candidate. This is a
 renderer/material pipeline step, not a new final scene.
+
+## Actual V30 native review
+
+Eleven actual scoped west browser frames completed: one matched daylight
+pair, three dusk approach/three night promenade/three 0.95m contact
+frames (baseline, selective bloom alone, all features). 1.65m actual eye
+for normal walking views, 0.95m explicitly a contact inspection. Native
+3672 connector, 1641 terminal and 162 Nanjing unchanged; zero errors,
+failed or external requests. 127 physically authored material targets,
+179 shadow targets; all active material maps restored on disabling.
+Day 1,248,433 submitted triangles / 103 draws to 3,196,858 / 199 with
+two cascaded shadow passes, above budget; no hardware FPS claim.
+Dusk/night/contact AO adds only six submitted fullscreen triangles/calls
+in this scope. Daytime large ground hotspot/halo is suppressed, metal and
+paving somewhat more dimensional; dusk contact is subtle; night warm
+environment reflection on stone improves lighting variation but still
+CG. The west-only scope excludes both river mirror and east skyline;
+not a complete quality gate. Full lighting remains optional. Measured
+frame differences are not a source accuracy metric.
+
+Independent actual native east-only (same V3 waterfront/GLB, real water)
+three matched day/dusk/night pairs all pass. Selective bloom versus prior
+changes 13.26%, .98%, 30.46% of screen pixels >8 RGB respectively.
+Day high-radiance haze is reduced and glass edges read clearer; nighttime
+bright bank remains emissive but broad glare and river smear lessen.
+This is a visible correction, not solved landmark geometry/texture
+or photorealism. Keep the verified selective bloom profile as preferred
+next joined review candidate (half-float linear, day disabled,
+dusk/night threshold 1.12, sky depth masked), with previous legacy
+available and full AO/PMREM/cascades separately controlled. Actual main
+hardware budgets still open.

@@ -6,7 +6,7 @@ from pathlib import Path
 import argparse,base64,http.server,json,threading,time,os
 from playwright.sync_api import sync_playwright
 ap=argparse.ArgumentParser()
-ap.add_argument('--out',type=Path,required=True);ap.add_argument('--short',action='store_true');a=ap.parse_args();a.out.mkdir(parents=True,exist_ok=True)
+ap.add_argument('--out',type=Path,required=True);ap.add_argument('--short',action='store_true');ap.add_argument('--later',action='store_true');a=ap.parse_args();a.out.mkdir(parents=True,exist_ok=True)
 class Quiet(http.server.SimpleHTTPRequestHandler):
  def log_message(self,*args):pass
 server=http.server.ThreadingHTTPServer(('127.0.0.1',0),Quiet);threading.Thread(target=server.serve_forever,daemon=True).start()
@@ -30,13 +30,16 @@ try:
    report['scope']=page.evaluate("""()=>{const R=pudongReview;const names=['heritage-geometry','heritage-ground-prototype','mapped-edge provisional river rail','source-bounded near-field physical plants','source-informed central axis lighting row','infinite world-direction sky background'];return R.scene.children.map(o=>{const keep=o.isLight||names.includes(o.name)||(o.isMesh&&o.material?.uniforms?.pureSkyTexture);if(!keep)o.visible=false;return {name:o.name,type:o.type,keep:!!keep};});}""")
    report['initialRig']=page.evaluate('pudongReview.physicalLighting30.audit()');assert report['initialRig']['materials']>3
    print('BOOT native geometry and physical light rig passed',report['initialRig'],flush=True);save()
-   configs=[('centralWest','day'),('nanjingMid','dusk'),('centralWestShift','night')]
+   configs=[('centralWest','day',1.65),('nanjingMid','dusk',1.65),('centralWestShift','night',1.65),('contact','dusk',.95)]
+   page.evaluate('act34Review.landStations.contact=[13.5,5,.95,65,-23]')
    if a.short:configs=configs[:1]
+   if a.later:configs=configs[1:]
    settings=[('baseline',{'ibl':False,'ao':False,'sun':False,'bloom':False}),('full',{'ibl':True,'ao':True,'sun':True,'bloom':True})]
-   for station,mode in configs:
-    for key,opt in settings:
+   for station,mode,height in configs:
+    variants=settings if a.short else [settings[0],('bloom-only',{'ibl':False,'ao':False,'sun':False,'bloom':True}),settings[1]]
+    for key,opt in variants:
      t=time.monotonic();result=page.evaluate('([name,mode,o])=>{pudongReview.physicalLighting30.setOptions(o);const v=act34Review.select(name,mode);return {view:v,rig:pudongReview.physicalLighting30.audit()};}',[station,mode,opt])
-     assert abs(result['view']['eyeHeight']-1.65)<.002,(station,result)
+     assert abs(result['view']['eyeHeight']-height)<.002,(station,result)
      result.update({'name':f'{station}-{mode}-{key}','softwareWallSeconds':time.monotonic()-t})
      report['frames'].append(result);save()
      (a.out/(result['name']+'.jpg')).write_bytes(base64.b64decode(page.evaluate("document.querySelector('canvas').toDataURL('image/jpeg',.96).split(',')[1]")))

@@ -126,7 +126,7 @@ const stations={reveal:[...b.stations.reveal,1.65,95,9],south:[...b.stations.sou
 function drawPose(x,z,h,bearing,elevation,mode='day',fov=42,waterTime=4.2){setMode(mode);physicalLighting30?.setMode(mode);camera.position.set(...toWorld(x,z,h));camera.fov=fov;camera.updateProjectionMatrix();const az=bearing*Math.PI/180,el=elevation*Math.PI/180;camera.lookAt(camera.position.clone().add(new T.Vector3(-Math.sin(az)*Math.cos(el),Math.sin(el),Math.cos(az)*Math.cos(el))));water.material.uniforms.time.value=waterTime;bankLife?.setTime(waterTime);if(composer){r.info.autoReset=false;r.info.reset();composer.render();}else r.render(scene,camera);return {triangles:r.info.render.triangles,calls:r.info.render.calls,camera:camera.position.toArray()}}
 function draw(name='reveal',mode='day',look=null,waterTime=4.2){const [x,z,h,bearing,elevation]=stations[name];return drawPose(x,z,h,...(look||[bearing,elevation]),mode,name==='native'?2*Math.atan(Math.tan(1.2110893726/2)/camera.aspect)*180/Math.PI:42,waterTime);}
 function drawPhysicalCamera(config,mode='night'){
-  setMode(mode);
+  setMode(mode);physicalLighting30?.setMode(mode);
   const c=config.cameraSourceENY, R=config.rotationWorldToCamera;
   camera.position.set(...toWorld(c[0],c[2],c[1]+1.97));
   const conv=a=>new T.Vector3(-a[0],a[1],-a[2]);const basis=new T.Matrix4().makeBasis(conv(R[0]),conv(R[1]).negate(),conv(R[2]).negate());

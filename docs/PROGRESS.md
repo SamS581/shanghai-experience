@@ -441,3 +441,11 @@ selective HDR bloom. 40 actual independent material calibration cases
 identified nonselective bloom contamination, while source-anchor fog
 was accurate in isolation. Avoid another arbitrary facade gain pass.
 Actual root scope pending. No full-city performance/photoreal claim.
+V30 actual 11 scoped west frames and six east-only matched bloom frames
+passed, source and final proof archived. Selective bloom improves actual
+east day/nocturnal highlight separation (not source metric); full physical
+lighting adds night reflected warmth and subtle contact depth, but daylight
+cascade multiplies submitted geometry and exceeds performance ceiling.
+Retain full rig optional and prefer selective bloom in the next joint
+candidate. Phase0 compressed codec + main HTTP/lite controls verified
+separately. Physical source/authoring pipeline now the central priority.
