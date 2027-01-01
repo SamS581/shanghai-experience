@@ -1,0 +1,83 @@
+{
+  "milestone": "F05",
+  "identity": "Dongjin lower-side boarding adapter for contemporary Shanghai Ferry 11 (F04)",
+  "retrievedDate": "2027-01-01",
+  "sources": [
+    {
+      "title": "People's Daily Shanghai: Jinling East Road Ferry facility renewal",
+      "url": "https://sh.people.com.cn/n2/2026/1015/c138654-41722532.html",
+      "date": "2026-10-15",
+      "evidence": "Maintenance replaced the west terminal pier and steel access bridge on October 14. Exact new dimensions and berth configuration not supplied."
+    },
+    {
+      "title": "Shanghai Observer/Jiefang Daily: 2026 Jinling terminal bridge replacement",
+      "url": "https://www.jfdaily.com/staticsg/res/html/web/newsDetail.html?id=1194084",
+      "date": "2026-10-14",
+      "evidence": "Pier and steel access bridge were replaced; retained terminal identity, not proof of dimensions."
+    },
+    {
+      "title": "Shanghai Ferry official operator suspension notice relayed by Shanghai Xuhui",
+      "url": "https://www.shobserver.cn/sgh/detail?id=4084708",
+      "date": "2026-10-29",
+      "evidence": "Dongchang pier and steel access bridge scheduled for replacement 2026-11-12, suspending Dongjin and Dongfu. Current post-replacement berth details are not measured."
+    },
+    {
+      "title": "Labour Observer: worker and passenger safety at Jinling East Road pier",
+      "url": "https://www.51ldb.com/shsldb/2025xlrx/content/83ae56b6-9d29-4403-bf51-6ec36176a353.htm",
+      "date": "2025-07-28",
+      "evidence": "Observed actual height discrepancy between ferry edge and dock; attendant helps passengers and controls gate. Same report observed actual Shanghai Ferry 11 upper ring. Supports explicit level-adjusted lower side transfer and interlock, not exact hinge geometry."
+    },
+    {
+      "title": "Shanghai Observer photo report: contemporary Ferry 11 side boarding",
+      "url": "https://www.shobserver.cn/sgh/detail?id=1379926",
+      "date": "2024-07-17",
+      "imageURL": "https://sghimages.shobserver.com/img/catch/2024/07/17/2040563a-be18-4879-b3f0-74ce652f70ea.jpg",
+      "evidence": "Photo of Ferry 11 with lower midship side opening onto boarding platform, red deck band, guard post and bilingual attention to height/gap notice. Yacht at launch location, not claimed Dongjin current berth dimensions.",
+      "rights": "Reference only; original recreated geometry, no image copied into runtime."
+    },
+    {
+      "title": "Dongchang Road Pier visual reference",
+      "url": "https://sg.trip.com/travel-guide/attraction/shanghai/shanghai-ferry-94502/",
+      "imageURL": "https://ak-d.tripcdn.com/images/0103x12000ii4q6lu8158.jpg?proc=source%2Ftrip",
+      "evidence": "Visitor image, date not verified: broad covered corrugated metal gangway, curved blue canopy, pale steel braces, boarding platform gate. Only reference for appearance class; 2026 replacement unknown."
+    },
+    {
+      "title": "Jinling East Road visual reference",
+      "url": "https://you.ctrip.com/sight/shanghai2/132467.html",
+      "imageURL": "https://dimg04.c-ctrip.com/images/100l15000000y888b90DD_W_640_10000.jpg?proc=autoorient",
+      "evidence": "Historical visitor view of curved blue gangway canopy, diagonal steel bracing, plate decking, colored evening lights and bilingual signage. Current bridge lighting colors are unverified."
+    },
+    {
+      "title": "Shanghai Minhang government published hydrology characteristics table",
+      "url": "https://www.shmh.gov.cn/shmh/shmh/upload/202111/1115_142919102_200.pdf#page=17",
+      "evidence": "Huangpu Park gauge long-term mean high 3.14 m and low 1.29 m, mean 2.22 m in Wusong datum. Mean range 1.85 m, used only for simulation envelope ±0.925 m relative to authored nominal water level, never actual tide conversion or prediction."
+    },
+    {
+      "title": "TU Delft Huangpu flood barrier hydrology study (Shanghai Water Authority data)",
+      "url": "https://repository.tudelft.nl/file/File_a4b74af6-22e0-446e-a3a0-59e6f681218c#page=29",
+      "evidence": "Independent reported Huangpu Park mean tidal range 1.83 m, irregular semidiurnal tidal influence. Confirms approximate amplitude, not exact conditions at chosen 19:15 scene."
+    },
+    {
+      "title": "OpenStreetMap contributors ODbL 1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "data": "reference/ferry-terminals.json and reference/bund-frame.json, already pinned in F02/F04",
+      "evidence": "West pier way 160033700 v4, walk path way 914661627, stop node 530696825 v9; east pier 165246084, adjacent pier ways and walk path 964420101, stop node 530695728 v13. No measured berth level or post-replacement configuration."
+    }
+  ],
+  "sourceSupportedFeatures": ["lower central side boarding on contemporary vessel", "floating pontoon and steel bridge", "operated boarding gate and height difference", "blue curved canopy and steel truss appearance class in historical images", "local mapped pier footprints and fixed shore path", "tidal relative grade variation"],
+  "interpretation": {
+    "westStopToContactM": 10,
+    "eastStopToContactM": 0,
+    "westSide": 1,
+    "eastSide": -1,
+    "nominalHullGapM": 0.55,
+    "physicalDeckEdgeGapM": 0.63,
+    "pontoonDeltaM": 0.12,
+    "tideEnvelopeM": [-0.925, 0.925],
+    "simulationOnly": true,
+    "note": "The west nominal rounded hull at the OSM stop would intersect an adjacent pier protrusion. Move its actual inferred contact +10m along mapped seaward pier edge, do not move the stop or scale the route. East marker can be used as berth contact. Berth tangent taken from map edge; actual heading/side, replacement configuration, grades, gap dimensions, crew procedure, tide, safety gates and wake are authored visualization, not nautical engineering or certified passenger access."
+  },
+  "photoRights": "All cited photos consulted only as visual reference. No image bytes stored in Git or compiled runtime.",
+  "historicalTimes": "The F04 source register documents published 2026 summer service closing by 18:30. Preserve 19:15 as authored twilight narrative only.",
+  "photorealisticAcceptance": false
+}
