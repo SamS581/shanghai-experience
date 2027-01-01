@@ -17,6 +17,7 @@ import {applyObservedSky,applyDirectionalWater} from './pudong-atmospheric-study
 import {applyDayColorBalance} from './pudong-day-color-balance.js'
 import {setBlueHourSky,attachBlueHourLights,attachBlueHourShanghaiTower} from './pudong-bluehour-study.js'
 import {attachBlueGlassTower,attachBlueGlassCity} from './pudong-blueglass-v2.js'
+import {suppressStaleContext} from './pudong-stale-context.js'
 import {attachContextFallback} from './pudong-context-fallback.js';
 import {attachBankWash,createBankLife} from './pudong-bank-life.js';
 import {applyRiverChop} from './pudong-river-chop.js';
@@ -65,6 +66,7 @@ if(window.PUDONG_CITY_REMEDIATOR){
 }else g=await gltfLoader.loadAsync(assetURL);
 const group=g.scene;group.rotation.y=Math.PI;group.position.set(b.frame.anchorEN[0],1.97,b.frame.anchorEN[1]-320);scene.add(group);
 if(window.PUDONG_CITY_REMEDIATOR)cityRemediation=window.PUDONG_CITY_REMEDIATOR(group,citySHA);
+const staleContext=params.get('stalecontext')==='1'?suppressStaleContext(group):null;
 
 // Inferred distant context only: make previously flat backup faces legible, with
 // restrained floor/bay structure based on metre-space rather than stretched photos.
@@ -148,6 +150,6 @@ function photoDepth(config){
  r.toneMapping=T.NoToneMapping;r.outputColorSpace=T.LinearSRGBColorSpace;r.render(scratch,camera);
  r.toneMapping=oldTone;r.outputColorSpace=oldColor;
 }
-window.pudongReview={cityRemediation,bankLife,contextArchitecture,photoCoverage,photoDepth,draw,drawPose,drawPhysicalCamera,stations,water,composer,heroMeshes,renderer:r,scene,camera,model:group,atPixel(x,y){const ray=new T.Raycaster();ray.setFromCamera(new T.Vector2(x/innerWidth*2-1,1-y/innerHeight*2),camera);const hit=ray.intersectObject(group,true)[0];if(!hit)return null;return {object:hit.object.name,material:hit.object.material.name,uv:hit.uv?.toArray(),position:hit.point.toArray(),face:hit.faceIndex,color:hit.object.material.color.toArray(),map:!!hit.object.material.map,normal:hit.normal?.toArray()}}};draw();
+window.pudongReview={cityRemediation,staleContext,bankLife,contextArchitecture,photoCoverage,photoDepth,draw,drawPose,drawPhysicalCamera,stations,water,composer,heroMeshes,renderer:r,scene,camera,model:group,atPixel(x,y){const ray=new T.Raycaster();ray.setFromCamera(new T.Vector2(x/innerWidth*2-1,1-y/innerHeight*2),camera);const hit=ray.intersectObject(group,true)[0];if(!hit)return null;return {object:hit.object.name,material:hit.object.material.name,uv:hit.uv?.toArray(),position:hit.point.toArray(),face:hit.faceIndex,color:hit.object.material.color.toArray(),map:!!hit.object.material.map,normal:hit.normal?.toArray()}}};draw();
 const text=document.querySelector('#hint');text.textContent='Private geographic skyline candidate · diagnostic only';
 addEventListener('keydown',e=>{const code={'1':'reveal','2':'south','3':'ferry','4':'arrival'}[e.key];if(code)draw(code,lastMode);if(e.key==='n')draw('reveal',lastMode==='day'?'dusk':lastMode==='dusk'?'night':'day')});

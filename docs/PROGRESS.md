@@ -134,3 +134,11 @@ clearer floors and zone structure, not a projected photo. Three actual
 960×600 comparisons pass; day and night controls remain bit-exact.
 This remains an opt-in study. Reference and proof packages are recorded
 in `Checkpoint-Blueglass-V2.json`; see PUDONG-BLUEGLASS-V2.md.
+
+### Optional stale-context cleanup
+Current two 2026 photographs contradict the unnamed 2016 74 m proxy
+at the near Pudong bank. In a scoped diagnostic, hide 24 wall triangles
+and remove exactly 10 orphan roof triangles (zero ambiguous faces).
+Actual two eye-height views reveal the previously blocked geometry;
+native model and map remain intact. Conditional camera review honors
+rough source pose uncertainty. See PUDONG-STALE-CONTEXT.md.
