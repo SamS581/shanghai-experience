@@ -32,6 +32,19 @@ write(dir+'/levels.json',JSON.stringify(levels,null,2));
 const stem='act34-roam-v48';
 await build({entryPoints:[stem+'.js'],format:'esm',bundle:true,minify:true,outfile:'staged-dist/'+stem+'.js'});
 entries.push(identity(stem+'.html'),identity('staged-dist/'+stem+'.js'));
+if(process.argv.includes('--walkers')){
+ const index='heritage-v11-assets/avatar-manifest.json',actors=JSON.parse(read(index));
+ assert.equal(actors.originCommit,'0943055db6ec570bcef9f2c8b41c9e5467c808f9');
+ for(const {name,bytes,sha256} of actors.models){
+  const path='heritage-v11-assets/'+name;
+  assert.deepEqual(identity(path),{path,bytes,sha256});
+  entries.push(identity(path));
+ }
+ entries.push(identity(index),identity('heritage-v11-assets/ROCKETBOX-LICENSE.md'),identity('heritage-v11-assets/THIRD_PARTY_NOTICES.md'));
+ const page='act34-roam-v50.html',out='staged-dist/act34-roam-v50.js';
+ await build({entryPoints:['act34-roam-v50.js'],format:'esm',bundle:true,minify:true,outfile:out});
+ entries.push(identity(page),identity(out));
+}
 const manifest=buildStaticDeliveryManifest({root:'.',encodedRoot:dir+'/encoded',entries});
 write(dir+'/manifest.json',JSON.stringify(manifest,null,2));
 console.log('Full and preview bytes',...['exact','low'].map(k=>levels.reduce((n,x)=>n+x[k].bytes,0)));
