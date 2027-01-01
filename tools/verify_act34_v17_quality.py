@@ -8,7 +8,7 @@ from playwright.sync_api import sync_playwright
 ap=argparse.ArgumentParser();ap.add_argument('--out',type=Path,required=True);ap.add_argument('--candidate-only',action='store_true');ap.add_argument('--boot-only',action='store_true');ap.add_argument('--viewport',type=int,default=640);a=ap.parse_args();a.out.mkdir(parents=True,exist_ok=True)
 srv=http.server.ThreadingHTTPServer(('127.0.0.1',0),http.server.SimpleHTTPRequestHandler);threading.Thread(target=srv.serve_forever,daemon=True).start();out={}
 base='connector=f03b&terminals=f02&frontage=v10&blueglass=1&stalecontext=1&vessel=f04&waterfront=v3&puresky=overcast&waterv4=1&bootonly=1'
-extra='&people=1&southerncontext=f03c&venttower=v4'
+extra='&people=1&southerncontext=f03c&venttower=v4&ferryappearance=f06'
 try:
  with sync_playwright() as pw:
   b=pw.chromium.launch(executable_path='/tmp/chromium',args=['--no-sandbox','--enable-unsafe-swiftshader','--disable-dev-shm-usage','--use-angle=swiftshader','--num-raster-threads=2'])
@@ -21,7 +21,7 @@ try:
     res['boot']=p.evaluate('window.act34BootTrace');print(name,'BOOT',res['boot'],flush=True)
     res['native']=p.evaluate('act34Review.auditConnectorNative()');res['terminal']=p.evaluate('act34Review.auditTerminalIntegration()');assert res['native']['failed']==0 and res['terminal']['failed']==0
     if candidate:
-     res['people']=p.evaluate('act34Review.auditPeople()');res['context']=p.evaluate('act34Review.southContextAudit()');res['clearance']=p.evaluate('act34Review.auditSouthernClearance()');res['vent']=p.evaluate('pudongReview.ventTowerMetrics');assert res['people']['enabled'] and res['people']['actors']==22 and res['clearance']['failed']==0 and res['vent'];print(name,'NATIVE PEOPLE CONTEXT VENT',res['people']['actors'],res['clearance'],flush=True)
+     res['people']=p.evaluate('act34Review.auditPeople()');res['context']=p.evaluate('act34Review.southContextAudit()');res['clearance']=p.evaluate('act34Review.auditSouthernClearance()');res['vent']=p.evaluate('pudongReview.ventTowerMetrics');res['ferryAppearance']=p.evaluate('act34Review.ferryAppearance');assert res['people']['enabled'] and res['people']['actors']==22 and res['clearance']['failed']==0 and res['vent'] and res['ferryAppearance'];print(name,'NATIVE PEOPLE CONTEXT VENT',res['people']['actors'],res['clearance'],flush=True)
     if not a.boot_only:
      def save(tag):
       (a.out/f'{name}-{tag}.png').write_bytes(base64.b64decode(p.evaluate("document.querySelector('canvas').toDataURL('image/png').split(',')[1]")));print(name,tag,flush=True)

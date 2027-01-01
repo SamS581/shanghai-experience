@@ -60,5 +60,13 @@
       "bytes": 44648,
       "sha256": "68840ad1b5ec2be59492849a3162da08991347bff481983bfcb20764a4e7e0ef"
     }
+  },
+  "ferryAppearance": {
+    "commit": "f60e41feee45d1c7b6a6be65b8a1f94a61f58b22",
+    "tree": "b5adb97c44f1dee52c1e4fa0ae46402496d326c3",
+    "directory": ".slice-components-f06",
+    "blobs": {
+      "ferry-appearance-f06.js": "abe3b9f082d9d352eb18cc1bad59aaa1408e6401"
+    }
   }
 }

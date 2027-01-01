@@ -232,3 +232,9 @@ connector and 1,641 terminal probes zero misses, 22 people with 648 native
 floor samples, 120 additional integrated southern-context low-body probes
 zero obstruction. Actual vent and southern-context metrics present. No page,
 failed or external requests. First-frame/eye-height visual proof pending.
+
+F06 verified standalone eleven paired complete-city renders (all native
+2,130 floor and 903 body probes passed), with glare removed and physical
+cabin panels, practical lighting, coatings and seating. This exact optional
+source is staged in V17, preserving actual native material-name metadata.
+Root integrated verification with this fourth flag remains pending.

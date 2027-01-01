@@ -32,3 +32,11 @@ Root verification must evaluate native connector/terminal floor support, all
 people native positions and actual rendered views with each option; compare
 fixed-eye baseline/variant before choosing integrated appearance. No actual
 root proof is implied by successful bundle creation alone.
+
+The optional F06 passenger appearance (same original F04 geometry, verified
+11 paired full-city renders and native standalone floor/body probes) is
+source-pinned under `ferryappearance=f06` for a modern vessel. Root preserves
+original material-name metadata used by legacy native geometry audits,
+without changing the visible physical material parameters. This additional
+very recent option still requires its own integrated root native and visual
+proof before delivery. No new raw photo or texture is needed.

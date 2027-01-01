@@ -27,3 +27,8 @@ heritage-v10-assets/
 .slice-components-f05/
 
 .slice-components-waterfront-v3/
+
+# Pinned runtime-only components / licensed binary actors.
+.slice-components-*/
+heritage-v11-assets/
+__pycache__/
