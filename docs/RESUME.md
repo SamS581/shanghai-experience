@@ -64,3 +64,7 @@ Do not promote to main on the basis of navigation alone.
 The independent camera-level audit can be reproduced following
 docs/PUDONG-LEVEL-POSE-AUDIT.md with the private source/geometry manifests.
 The archive is a rejected calibration diagnostic, not new runtime input.
+
+For the V8 western frontage candidate, see docs/ACT34-ROAM-V8.md and
+reference/act34-heritage-v7-pins.json. Restore the private V7 frontage
+materials and exact Git object; do not overwrite earlier V6 assets.

@@ -92,3 +92,6 @@ A new reserved whole-photo night/day landmark pose study incorporates real horiz
 
 ### China Financial Information Center surface study
 The formerly generic box receives an optional reference-conditioned dark jewel/triangulated light pattern on unchanged native geometry. The dimmed V2 candidate is recognizable under both conditional source-camera poses but does not pass a photorealistic or exact silhouette expectation. Remains opt-in via ?cfic=1. See [study](PUDONG-CFIC-STUDY.md); private proof and manifest accompany code.
+
+### V8 western frontage candidate
+The exact final heritage V7 branch is imported as the default in a separate V8 roam diagnostic (not main). This replaces four generic western frontage volumes with a more source-accurate post-renovation building and varied historic elevations. The old V6 geometry remains an explicit comparison. Agent branch passed 22 automated tests, three pair renders and joined native route. Root 17 tests pass; final independent root comparison and extracted-package input audit underway, so no photorealistic acceptance. See [V8 notes](ACT34-ROAM-V8.md).

@@ -1,0 +1,35 @@
+# Act 3–4 combined V8 geometry candidate
+
+Exact source-supported heritage branch e9db1c239d23b17550b3dfd4c883dd40124b3994
+provided new building-scale geometry for central Bund No.15–1, 16, 17,
+18. The primary architect's post-renovation evidence shows No.15–1
+Bund International Building as a stone grid with deep bronze glazed
+entrance, not the generic full curtain wall. The other three now have
+distinct source-conditioned stone rhythms, rusticated base, modeled
+columns and roof pavilions. See the upstream exact branch docs and
+private V7 manifest. No reference photo bytes from the architect are
+embedded; the three material swatches have CC0 provenance.
+
+The integrated V8 candidate imports the exact V7 geometry and source
+coordinate file from pinned commit/tree, adds only the three licensed
+material textures to a separate private folder, and keeps V6 prior
+geometry available via ?frontage=v6. The optional broad facade wash
+is intentionally NOT applied, because the evidence indicates it still
+flattens the facade. This candidate keeps the fixed V7 pointer-lock
+correction; CFIC trial remains opt-in via ?cfic=1. Main unchanged.
+
+Visual gates: upstream V7 final 22 tests and exact joined terrain audit
+passed, with three actual baseline/candidate matched eye views. Clear
+architectural identity gain; generic adjacent towers, barren plaza,
+lack of convincing depth and surface detail remain. The root integrated
+candidate is separately undergoing matched renders and input audit rather
+than inheriting a full visual or collision claim.
+
+## Restore
+First restore V7 combined dependencies (docs/ACT34-UNIFIED-V7.md). Fetch
+exact heritage commit and check its tree, then
+python tools/restore_act34_heritage_v7.py --materials /path/to/act3-heritage-v7-materials.zip.
+Run npx esbuild act34-roam-v8.js --bundle --format=esm --minify --outfile=dist/act34-roam-v8.js.
+Use tools/audit_act34_roam_v8.py and tools/audit_act34_input.py --html act34-roam-v8.html;
+package via tools/pack_act34_roam_v8.py. Keep all private inputs and
+compiled package off Git. Not a complete or photorealistic experience.
