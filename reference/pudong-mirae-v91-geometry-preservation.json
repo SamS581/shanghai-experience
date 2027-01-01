@@ -1,0 +1,58 @@
+{
+  "originalV9": {
+    "triangles": 47741,
+    "positionNormalUVIndexMaterialHash": "10fd0d2b2237fc4b3d8bfd9b105b3ef1746bbb448c3e1d2a925fa28c2f40a98c",
+    "trianglePositionMultisetHash": "99a26ba294362e6bccdfa323748a81584f43ae670cefbb8efc74e3e2695a7684",
+    "scope": {
+      "id": "448242492",
+      "uniqueTriangles": 36,
+      "sharedTrianglesRemoved": 85,
+      "sharedOriginal": 17089,
+      "sharedRetained": 17004,
+      "partial": 0,
+      "untouchedAttributes": true,
+      "exactPlanVertices": 41,
+      "exactNativeVertexMaxErrorM": 0,
+      "worldHeight": 178.53046313745017,
+      "ground": -1.3671777817673387
+    }
+  },
+  "updatedModuleDefault": {
+    "triangles": 47741,
+    "positionNormalUVIndexMaterialHash": "10fd0d2b2237fc4b3d8bfd9b105b3ef1746bbb448c3e1d2a925fa28c2f40a98c",
+    "trianglePositionMultisetHash": "99a26ba294362e6bccdfa323748a81584f43ae670cefbb8efc74e3e2695a7684",
+    "scope": {
+      "id": "448242492",
+      "uniqueTriangles": 36,
+      "sharedTrianglesRemoved": 85,
+      "sharedOriginal": 17089,
+      "sharedRetained": 17004,
+      "partial": 0,
+      "untouchedAttributes": true,
+      "exactPlanVertices": 41,
+      "exactNativeVertexMaxErrorM": 0,
+      "worldHeight": 178.53046313745017,
+      "ground": -1.3671777817673387
+    }
+  },
+  "coherentV91": {
+    "triangles": 47741,
+    "positionNormalUVIndexMaterialHash": "d51c4edce87a1b1d78a7f56659ec27c845f1018a2d472a527dd4d624213d50ad",
+    "trianglePositionMultisetHash": "99a26ba294362e6bccdfa323748a81584f43ae670cefbb8efc74e3e2695a7684",
+    "scope": {
+      "id": "448242492",
+      "uniqueTriangles": 36,
+      "sharedTrianglesRemoved": 85,
+      "sharedOriginal": 17089,
+      "sharedRetained": 17004,
+      "partial": 0,
+      "untouchedAttributes": true,
+      "exactPlanVertices": 41,
+      "exactNativeVertexMaxErrorM": 0,
+      "worldHeight": 178.53046313745017,
+      "ground": -1.3671777817673387
+    }
+  },
+  "defaultExact": true,
+  "coherentTrianglePositionsExact": true
+}

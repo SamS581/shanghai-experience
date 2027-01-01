@@ -12,3 +12,9 @@ const shared=[...walls.slice(36),...roof, [toWorld(1100,900,H),toWorld(1101,901,
 }
 const x=fixture(),old=x.children[1].geometry,other=x.children[2].geometry,s=suppressMiraeNative(x);assert.equal(s.uniqueTriangles,36);assert.equal(s.sharedTrianglesRemoved,85);assert.equal(s.sharedRetained,1);assert.equal(s.partial,0);assert.equal(s.exactPlanVertices,41);assert(s.exactNativeVertexMaxErrorM<.002);assert(!x.children[0].visible);assert(x.children[2].visible&&x.children[2].geometry===other);assert.equal(x.children[1].geometry.index.getX(0),85*3);for(const [n,b] of Object.entries(old.attributes))assert.deepEqual(x.children[1].geometry.attributes[n].array,b.array);
 const y=fixture(true);assert.throws(()=>suppressMiraeNative(y));assert(y.children.every(o=>o.visible));assert.equal(y.children[1].geometry.index.count,86*3);console.log('PASS Mirae 41 exact footprint points, 121 exact native triangles, unrelated shared attributes, fail-closed corruption guard');
+// CPU proof of exact periodic pulse area for unresolved LED strips; the
+// actual shader still must pass real-distance visual verification.
+const integral=x=>Math.floor(x)*.24+Math.min(.24,Math.max(0,(x-Math.floor(x))-.38));
+for(const w of [1,2,3])for(let i=0;i<101;i++){const x=i/101;const cov=(integral(x+w/2)-integral(x-w/2))/w;assert(Math.abs(cov-.24)<1e-12);}
+for(const w of [.02,.12,.43,.85,1.3])for(let i=0;i<100;i++){const x=i/100;const cov=(integral(x+w/2)-integral(x-w/2))/w;assert(cov>=-1e-12&&cov<=1+1e-12);}
+console.log('PASS analytic LED exact mean coverage when a pixel spans one or more complete periods');
