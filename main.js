@@ -1,3 +1,4 @@
+import {narrator} from './narration.js'
 import {surfacesReady} from './materials.js'
 import * as T from 'three'
 import {world} from './world.js'
@@ -51,7 +52,7 @@ $('thread').onclick=()=>{$('thread').classList.toggle('on',breeze=!breeze)}
 $('info').onclick=()=>{$('card').hidden=false;setGuide(false)}
 $('close').onclick=()=>$('card').hidden=true
 $('cc').onclick=()=>{$('cc').classList.toggle('on',cc=!cc)}
-$('sound').onclick=()=>{audio=!audio;$('sound').classList.toggle('on',audio);if(ctx)ctx[audio?'resume':'suspend']();if(!audio)window.speechSynthesis?.cancel()}
+$('sound').onclick=()=>{audio=!audio;$('sound').classList.toggle('on',audio);if(ctx)ctx[audio?'resume':'suspend']();if(!audio)stopSpeech()}
 $('era').onclick=()=>{if(p.s>=320&&p.s<480)$('peel').hidden=!$('peel').hidden;else notify('Era study available along the Bund railing.')}
 let flash='',until=0
 function notify(msg){flash=msg;until=t+4}
@@ -110,14 +111,27 @@ function thread(){
  }
  a.needsUpdate=true
 }
-const lines=[
-'Look up at the curved corner. When László Hudec designed these apartments in 1924, he tucked the shop windows back behind an arcade. Follow that line of arches and you can see how the building makes room for the pavement.',
-'Follow the rail to the next bend. Each time the bridge changes direction, a different edge of the pond comes into view. Watch the roof across the water. As the daylight fades, the lights trace out the curve of its eaves.',
-'Look along the row of buildings for the clock above the waterfront. From down here, you can pick out individual columns and windows. Keep that scale in mind when we reach the river and see the whole street from the other bank.',
-'Pick a point on the far shore and watch it against the railing. The buildings seem to slide past one another as we cross. Turn around for a moment and you can see the Bund beginning to flatten into a single long facade.',
-'Look up from the walkway and trace the edges of the towers. The closer you get to their bases, the harder it is to compare their heights. In a moment we will be looking back down from the hundred and eighteenth floor.'
-]
-let ctx,filter,source,step=0,spoken=new Set(),talk=-1,remain=0,paused=false
+const nextCue=narrator()
+let ctx,filter,source,step=0,voice=null,voiceDone=false
+function stopSpeech(){
+ voice=null;voiceDone=false
+ window.speechSynthesis?.cancel()
+ if(window.speechSynthesis?.paused)window.speechSynthesis.resume()
+}
+function playCue(cue){
+ const speech=window.speechSynthesis
+ if(cue.action==='cancel'){stopSpeech();return}
+ if(!speech||!window.SpeechSynthesisUtterance||!audio)return
+ if(cue.action==='pause'&&voice){speech.pause();return}
+ if(cue.action==='resume'&&voice){speech.resume();return}
+ if(cue.action!=='speak'&&cue.action!=='resume')return
+ stopSpeech()
+ const line=new SpeechSynthesisUtterance(cue.caption)
+ line.lang='en-US';voice=line
+ line.onend=()=>{if(voice===line){voiceDone=true;voice=null}}
+ line.onerror=()=>{if(voice===line){voiceDone=false;voice=null}}
+ speech.speak(line)
+}
 function initAudio(){
  if(!window.AudioContext)return
  ctx=new AudioContext();filter=ctx.createBiquadFilter();filter.connect(ctx.destination)
@@ -137,16 +151,10 @@ function sound(dt,d,i){
  source.setPosition(5*Math.cos(yaw)-8*Math.sin(yaw),0,-8*Math.cos(yaw)-5*Math.sin(yaw))
  step+=d;if(step>.72){tone(p.s<100?95:p.s<171?148:p.s<480?85:p.s<505?255:340,.13,.048);step=0}
  }
- const target=[12,121,338,487,540][i],focus=Math.cos(yaw-[.3,0,-.8,0,0][i])>.32
- if(!spoken.has(i)&&Math.abs(p.s-target)<17&&focus){
- spoken.add(i);talk=i;remain=20
- if(audio&&window.speechSynthesis){speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(lines[i]);u.lang='en-US';speechSynthesis.speak(u)}
- }
- if(talk===i&&remain>0){
- if(paused===focus){paused=!focus;window.speechSynthesis?.[paused?'pause':'resume']()}
- if(focus)remain-=dt
- }else if(paused){window.speechSynthesis?.cancel();window.speechSynthesis?.resume();paused=false}
- $('caption').textContent=t<until?flash:cc&&talk===i&&focus&&remain>0?lines[i]:''
+ const cue=nextCue(dt,{act:i,s:p.s,x:cam.position.x,y:cam.position.y,worldS:-cam.position.z,
+   yaw,pitch,speaking:!!voice,voiceDone})
+ playCue(cue)
+ $('caption').textContent=t<until?flash:cc?cue.caption:''
 }
 $('start').onclick=()=>{started=true;$('intro').hidden=true;lastInput=t;initAudio();$('cc').classList.add('on');$('sound').classList.add('on')}
 let last=performance.now(),previous=-1
