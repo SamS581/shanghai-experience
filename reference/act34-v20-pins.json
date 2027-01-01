@@ -1,0 +1,12 @@
+{
+  "darkMedia": {
+    "commit": "dc5e8a16b4395fe628383f3e9074863152d87be2",
+    "tree": "05b45dfc93838c3e205dfd686b619023f3227f89",
+    "directory": ".slice-components-waterfront-v7",
+    "blobs": {
+      "pudong-superbrand-mall-v5.js": "f9d670fd71d2f8e1c80f43160bd8a91aed391cd7"
+    },
+    "sourceSHA256": "e99233f749cbf7dccf724c81085e9bf50b028d784b09146520c2e289ee1785c5"
+  },
+  "assets": {}
+}

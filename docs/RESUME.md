@@ -116,3 +116,6 @@ See V19 doc. Do not select solely on compiled source or native boot proof.
 V19 additional opt-in podium and 12 standing ferry actors are exact pinned
 source in the same V19 restore script; the existing V11 assets and MIT
 license/notices must remain in every actor-enabled delivery.
+V20 optional exact static chunk review and V7 dark-media source require V19
+assets, pinned V7 code and `tools/restore_act34_v20_components.py`; see
+`docs/ACT34-ROAM-V20.md`. No change to underlying native runtime assets.

@@ -289,3 +289,9 @@ source day region and geometry remained exact, but night still needs proof;
 V7 source is not included in this compiled V19 archive and should be a
 separate optional next candidate after verification. Exact recovery manifest
 `Checkpoint-Act34-V19-native-unselected.json`.
+
+V20 optional performance candidate: exact, reversible static geographic
+batch partition (96 m true-bounds cells, no LOD/decimation) to reduce wasted
+full-scene draw work while preserving quality. Four CPU unit tests pass;
+root native/framebuffer A/B is running, so not selected. Exact V7 dark-media
+material imported as a separate opt-in (day proof only; night/dusk pending).
