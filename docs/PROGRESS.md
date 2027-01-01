@@ -555,3 +555,9 @@ modern East Nanjing lamp row with actual published 14m spacing, inferred
 first phase, source photo-proportioned clear casings and direct downward
 projectors. Native ground/path byte identical; 3 CPU tests passed. V40
 actual root proof pending.
+V41 Palace retail-source candidate: actual N11/N12 brick/metal storefront
+proportions, six pierced physical top grille cells per 10 windows, real
+smoked transom and independently typeset source Omega names on known bays,
+brass case architecture and original generic watch display. No copied
+campaign/art or invented brands. Native exact 1,177,527 outside triangles
+and ten actual recess rays pass; visual proof pending.

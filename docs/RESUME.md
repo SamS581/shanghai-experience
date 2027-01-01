@@ -214,3 +214,8 @@ nanjing-approach-v40.js/nanjing-lightrow-v40.js and primary source evidence
 reference/nanjing-lightrow-v40.json. `lightrow=v40` optional; 3 native
 CPU tests pass; bundle ESM V40 entry and use verify_act34_v40_joined.py.
 No source photos or new heavy assets required.
+V41: V40 209 runtime assets unchanged. Source-only
+palace-retail-v41.js, reference/palace-retail-v41-glyphs.json generated
+via OFL tools/palace-retail-v41-glyphs.py. Enable `retail=v41` atop
+hotel=hr2b&palace=v39&upper=hr3; `lightrow=v40` optional. 
+Run node --test palace-retail-v41.test.mjs and actual V41 verification.
