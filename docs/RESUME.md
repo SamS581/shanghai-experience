@@ -183,3 +183,9 @@ texture-source-sharing.js and reference/texture-source-sharing-v1-verified.json
 in source. Build ESM act34-roam-v34.js. `textureshare=v1` enables opt-in
 pre-upload Source sharing; absent flag preserves original. Full root review
 pending; independent proof archived privately.
+V35: same compiled source assets as V34 (no new texture asset), new optional
+paving=review35/v35 and nanjingreflect=review/v35. Build ESM as V34 with
+V35 filename. `node --test nanjing-paving-v35.test.mjs` then
+`python tools/verify_act34_v35_paving.py --scope west --out private-review/v35`.
+True shared reflector must pass native scope and full-scene review, no
+extra reflection target; previous V1 baseline remains by omitting query.

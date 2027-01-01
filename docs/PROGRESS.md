@@ -491,3 +491,9 @@ V34 optional duplicate-texture Source sharing integrated before west/F03
 loads; all 44 URI pins verified locally. Independent actual agent test
 same RGB at three poses, 65→35 eligible GPU allocation keys, estimated
 65.24MB savings within scope. Full-root proof pending; no global claim.
+V33 six actual matched west-only frames passed native geometry and network
+gates, but V33 paving too light day and too-dense dark joints. Retain V1
+and exact V33 comparison privately; do not select V33. V35 prepared a
+warmer, larger-format granite and single target native wet-plane switch
+based on the actual flat plane Y=-0.111999996m. Two deterministic geometry/
+tiling tests passed. Actual V35 review pending. No main change.

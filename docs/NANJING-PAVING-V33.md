@@ -46,3 +46,17 @@ architecture, camera, lighting and prior reflection unchanged. True wet
 planar reflection on the lower approach is not yet implemented, since the
 upper deck reflector is a different plane. Do not call this photorealism
 or a surveyed paving map. Actual fixed pose comparison pending.
+
+## Actual matched native review
+Three matched V1/V33 pairs at 1.65 m eye height and identical geometry:
+NanjingStart dusk, NanjingMid dusk downward and day downward. Native
+3,672 connector /1,641 terminal /162 Nanjing route probes pass, no
+browser, failed request or external network errors. Submitted triangles
+and calls identical within each pair (927,496/122; 903,018/89;
+903,005/76). All screenshots are WEST-SCOPED (not whole scene).
+The exact paver plane is flat Y=-0.111999996 m in native terrain.
+The revised modular stone eliminates double seams and blocky wet patches,
+but too-light day color and overly dense high-contrast distant joints
+look generic. No selection. V35 targets warmer measured-reference
+appearance, larger tiles, area-filtered faint seams and true same-plane
+wet reflection. Not promoted to main.
