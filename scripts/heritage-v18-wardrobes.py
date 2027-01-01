@@ -7,10 +7,10 @@ from pathlib import Path
 import argparse,struct,json,hashlib,copy,io
 import numpy as np
 from PIL import Image
-p=argparse.ArgumentParser();p.add_argument('--source',type=Path,required=True);p.add_argument('--out',type=Path,required=True);a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True)
-RECIPES={'priya_casual':('priya_casual','original'),'carlos_casual':('carlos_casual','original'),'olivia_smart':('olivia_smart','original'),'andre_casual':('andre_casual','original'),'hannah_casual_shirt':('hannah_casual','shirt'),'ryan_smart_formal':('ryan_smart','formal')}; NAMES=list(RECIPES);digest=lambda b:hashlib.sha256(b).hexdigest();srcCommit='2fd9ec82fbe1613d40ae38aadcca3f410725f740';originCommit='0943055db6ec570bcef9f2c8b41c9e5467c808f9'
+p=argparse.ArgumentParser();p.add_argument('--source',type=Path,required=True);p.add_argument('--out',type=Path,required=True);p.add_argument('--one',default=None);a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True)
+RECIPES={'priya_casual':('priya_casual','original'),'carlos_casual':('carlos_casual','original'),'olivia_smart':('olivia_smart','original'),'andre_casual':('andre_casual','original'),'hannah_casual_shirt':('hannah_casual','shirt'),'ryan_smart_formal':('ryan_smart','formal'),'ryan_smart_tee':('ryan_smart','tee')}; NAMES=[a.one] if a.one else [x for x in RECIPES if x!='ryan_smart_tee'];digest=lambda b:hashlib.sha256(b).hexdigest();srcCommit='2fd9ec82fbe1613d40ae38aadcca3f410725f740';originCommit='0943055db6ec570bcef9f2c8b41c9e5467c808f9'
 def trim(name):
- source_name,wardrobe=RECIPES[name];src=a.source/(source_name+'.glb');b=src.read_bytes();assert b[:4]==b'glTF';length=struct.unpack_from('<I',b,12)[0];j=json.loads(b[20:20+length]);raw=bytearray(b[28+length:]);assert len(j['buffers'])==1 and j.get('extensionsUsed')==['EXT_texture_webp'];oldMeshes=j['meshes'];keepNames={'Body','Hair'}|{'original':{'Outfit_original','Skin_original'},'formal':{'Outfit_formal','Skin_formal'},'shirt':{'Top_shirt','Skin_shirt','Trousers','Shoes'}}[wardrobe]
+ source_name,wardrobe=RECIPES[name];src=a.source/(source_name+'.glb');b=src.read_bytes();assert b[:4]==b'glTF';length=struct.unpack_from('<I',b,12)[0];j=json.loads(b[20:20+length]);raw=bytearray(b[28+length:]);assert len(j['buffers'])==1 and j.get('extensionsUsed')==['EXT_texture_webp'];oldMeshes=j['meshes'];keepNames={'Body','Hair'}|{'original':{'Outfit_original','Skin_original'},'formal':{'Outfit_formal','Skin_formal'},'shirt':{'Top_shirt','Skin_shirt','Trousers','Shoes'},'tee':{'Top_tee','Skin_tee','Trousers','Shoes'}}[wardrobe]
  usedMeshes=[]
  for n in j['nodes']:
   if 'mesh' in n:
@@ -45,7 +45,7 @@ def trim(name):
  def remap(arr,used):return ({x:i for i,x in enumerate(sorted(used))},[arr[x] for x in sorted(used)])
  am,j['accessors']=remap(j['accessors'],accessUsed);mm,j['materials']=remap(j['materials'],matUsed)
  for material in j['materials']:
-  if wardrobe=='shirt' and material.get('name')=='Trousers':
+  if wardrobe in ('shirt','tee') and material.get('name')=='Trousers':
    def lin(v):
     c=v/255;return c/12.92 if c<=.04045 else ((c+.055)/1.055)**2.4
    material['pbrMetallicRoughness']['baseColorFactor']=[lin(v) for v in (58,59,64)]+[1.]

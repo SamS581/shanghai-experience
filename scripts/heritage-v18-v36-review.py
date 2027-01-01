@@ -6,12 +6,12 @@ not a measured local environment. WebP or KTX2 candidate explicitly labeled.
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 import argparse,threading,http.server,json,base64,time,os,math
-ap=argparse.ArgumentParser();ap.add_argument('--out',type=Path,required=True);ap.add_argument('--variant',choices=['v17','v18'],required=True);ap.add_argument('--codec',choices=['webp','trial','ktx2'],default='webp');ap.add_argument('--ibl',choices=['off','relative'],default='off');ap.add_argument('--native-only',action='store_true');ap.add_argument('--one',action='store_true');a=ap.parse_args();a.out.mkdir(parents=True,exist_ok=True)
+ap=argparse.ArgumentParser();ap.add_argument('--out',type=Path,required=True);ap.add_argument('--variant',choices=['v17','v18'],required=True);ap.add_argument('--codec',choices=['webp','trial','ktx2'],default='webp');ap.add_argument('--ibl',choices=['off','relative'],default='off');ap.add_argument('--wardrobe',choices=['original','tee'],default='original');ap.add_argument('--native-only',action='store_true');ap.add_argument('--one',action='store_true');a=ap.parse_args();a.out.mkdir(parents=True,exist_ok=True)
 class Quiet(http.server.SimpleHTTPRequestHandler):
  def log_message(self,*args):pass
 s=http.server.ThreadingHTTPServer(('127.0.0.1',0),Quiet);threading.Thread(target=s.serve_forever,daemon=True).start()
-q='frontage=v10&blueglass=1&stalecontext=1&connector=f03b&terminals=f02&vessel=f04&waterfront=v3&puresky=overcast&waterv4=1&probe=0&southerncontext=f03c&venttower=v4&ferryappearance=f06&wetstone=1&mall=v5&adjacent=v6&darkmedia=v7&riverwing=v81&rivertraffic=f08&nanjing=v1&wake=f09v2&bank12=1&wash12=1&customs13=1&infiniteSky=1&bootonly=1&rail=v28&hotel=hr2b&canopy=v16&water=f10v2&contextbatch=v1&paving=v35&nanjingreflect=v35&textureshare=v1'+f'&approachPeople={a.variant}&crowdcodec={a.codec}&crowdibl={a.ibl}'
-out={'scope':'actual V36 HR2B west-only equal poses, not whole-city proof','variant':a.variant,'codec':a.codec,'ibl':a.ibl,'frames':[],'errors':[],'failed':[],'external':[],'nativeOnly':a.native_only}
+q='frontage=v10&blueglass=1&stalecontext=1&connector=f03b&terminals=f02&vessel=f04&waterfront=v3&puresky=overcast&waterv4=1&probe=0&southerncontext=f03c&venttower=v4&ferryappearance=f06&wetstone=1&mall=v5&adjacent=v6&darkmedia=v7&riverwing=v81&rivertraffic=f08&nanjing=v1&wake=f09v2&bank12=1&wash12=1&customs13=1&infiniteSky=1&bootonly=1&rail=v28&hotel=hr2b&canopy=v16&water=f10v2&contextbatch=v1&paving=v35&nanjingreflect=v35&textureshare=v1'+f'&approachPeople={a.variant}&crowdcodec={a.codec}&crowdibl={a.ibl}&crowdwardrobe={a.wardrobe}'
+out={'scope':'actual V36 HR2B west-only equal poses, not whole-city proof','variant':a.variant,'codec':a.codec,'ibl':a.ibl,'wardrobe':a.wardrobe,'frames':[],'errors':[],'failed':[],'external':[],'nativeOnly':a.native_only}
 def save():(a.out/'report.json').write_text(json.dumps(out,indent=2))
 try:
  with sync_playwright() as pw:
