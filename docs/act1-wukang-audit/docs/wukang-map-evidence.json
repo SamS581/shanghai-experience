@@ -1,0 +1,578 @@
+{
+  "license": "© OpenStreetMap contributors ODbL 1.0; https://www.openstreetmap.org/copyright",
+  "sources": [
+    "https://api.openstreetmap.org/api/0.6/way/293434151/full.json",
+    "https://api.openstreetmap.org/api/0.6/map?bbox=121.4318,31.2049,121.4351,31.2076"
+  ],
+  "origin_lat_lon": [
+    31.2059766,
+    121.4334657
+  ],
+  "projection": "local approximate E/N using 111320*cos(origin_lat) and 111132 m/deg; no survey",
+  "building": {
+    "osm_way": 293434151,
+    "version": 6,
+    "ring_en_m": [
+      [
+        -4.989168202065705,
+        4.545298800210901
+      ],
+      [
+        2.6469251145833326,
+        20.537193599948978
+      ],
+      [
+        3.9132597923855323,
+        19.092477600043154
+      ],
+      [
+        11.70169412190852,
+        24.83800200006648
+      ],
+      [
+        6.8553456212726,
+        28.149735600075346
+      ],
+      [
+        13.510743661625948,
+        41.85231119990799
+      ],
+      [
+        23.727112899218568,
+        33.96193920008825
+      ],
+      [
+        32.83900978738628,
+        40.70765159995527
+      ],
+      [
+        28.944792621948256,
+        45.31962960015575
+      ],
+      [
+        27.259520156713105,
+        42.83027279988676
+      ],
+      [
+        18.36661347641215,
+        48.553570800045165
+      ],
+      [
+        27.916490778960327,
+        65.85682320010473
+      ],
+      [
+        34.10534446383542,
+        59.733450000008844
+      ],
+      [
+        32.92470160797354,
+        56.65509359996351
+      ],
+      [
+        42.407929716881966,
+        43.59708360016174
+      ],
+      [
+        43.997989048732634,
+        44.741743200114456
+      ],
+      [
+        49.748862319227264,
+        36.86248440002977
+      ],
+      [
+        0.0,
+        0.0
+      ],
+      [
+        -2.637403801786108,
+        0.11113200011423885
+      ],
+      [
+        -4.589273040227202,
+        1.8336780001082502
+      ],
+      [
+        -4.989168202065705,
+        4.545298800210901
+      ]
+    ],
+    "mapped_plan_area_m2": 1202.0370573811542,
+    "perimeter_m": 223.8083434261283,
+    "frontage_chords_m": {
+      "wukang_stepped_edge": 41.64204501649158,
+      "huaihai": 61.91762316336011
+    },
+    "mapped_acute_angle_deg": 27.086582378139955,
+    "prow_circle_fit": {
+      "radius_m": 3.9067909354542225,
+      "center_en_m": [
+        -1.1697306419579603,
+        3.7287243319722956
+      ],
+      "residual_m": [
+        0.0011055471278869078,
+        -0.00281363229297682,
+        0.0027449466515210297,
+        -0.0010391335931565493
+      ]
+    }
+  },
+  "roads": [
+    {
+      "way": 47451483,
+      "tags": {
+        "cycleway:both": "no",
+        "highway": "residential",
+        "lanes": "2",
+        "name": "武康路",
+        "name:en": "Wukang Road",
+        "old_name": "Route Ferguson",
+        "oneway": "yes",
+        "oneway:bicycle": "no",
+        "surface": "asphalt"
+      },
+      "en_m": [
+        [
+          217.0954659787622,
+          465.9431364000918
+        ],
+        [
+          192.4162217429927,
+          388.68417000018974
+        ],
+        [
+          177.80100573058877,
+          344.35361520014266
+        ],
+        [
+          145.90460596695624,
+          288.832068000002
+        ],
+        [
+          123.54856219172157,
+          250.40262240021713
+        ],
+        [
+          109.85691357612387,
+          226.85375160021238
+        ],
+        [
+          32.7437966540018,
+          93.48423839999849
+        ],
+        [
+          4.265548386178733,
+          38.396106000184915
+        ],
+        [
+          -10.978074307374609,
+          7.8236928002249755
+        ],
+        [
+          -18.814115203589836,
+          -16.403083199805423
+        ]
+      ]
+    },
+    {
+      "way": 11761212,
+      "tags": {
+        "cycleway": "opposite_lane",
+        "highway": "residential",
+        "lanes": "2",
+        "name": "兴国路",
+        "name:en": "Xingguo Road",
+        "oneway": "yes",
+        "surface": "asphalt"
+      },
+      "en_m": [
+        [
+          -18.814115203589836,
+          -16.403083199805423
+        ],
+        [
+          -19.0331054114566,
+          -15.70295159991484
+        ],
+        [
+          -42.26511001545218,
+          60.16686479994111
+        ],
+        [
+          -52.80520390844632,
+          94.5733320000915
+        ],
+        [
+          -63.745192961925916,
+          130.29115680016855
+        ],
+        [
+          -78.95073040158424,
+          182.8454795999833
+        ],
+        [
+          -96.29856334780568,
+          245.26832400022988
+        ],
+        [
+          -118.94024652454686,
+          301.8011723999493
+        ],
+        [
+          -159.7866808493229,
+          403.8203484001932
+        ],
+        [
+          -188.02689628233168,
+          474.34471559996325
+        ],
+        [
+          -192.09249708759117,
+          484.5021804002183
+        ],
+        [
+          -195.0155402908838,
+          492.10360920021486
+        ],
+        [
+          -203.69897807746827,
+          514.6634052001109
+        ],
+        [
+          -227.99736977834678,
+          577.7752680001182
+        ],
+        [
+          -237.48059788725521,
+          617.1715620001469
+        ],
+        [
+          -260.43648440389455,
+          712.4783652001237
+        ],
+        [
+          -275.35638244339947,
+          777.3461136001198
+        ]
+      ]
+    },
+    {
+      "way": 50410905,
+      "tags": {
+        "cycleway": "opposite_lane",
+        "highway": "residential",
+        "lanes": "2",
+        "name": "余庆路",
+        "name:en": "Yuqing Road",
+        "oneway": "yes",
+        "surface": "asphalt"
+      },
+      "en_m": [
+        [
+          -18.814115203589836,
+          -16.403083199805423
+        ],
+        [
+          15.967242509440313,
+          -81.58200119988449
+        ],
+        [
+          78.06524825867304,
+          -197.97054479985684
+        ],
+        [
+          133.24125919434647,
+          -304.31275560008316
+        ],
+        [
+          238.75645387785463,
+          -527.988131999871
+        ],
+        [
+          310.9470517915508,
+          -687.362533199969
+        ],
+        [
+          317.01212840464973,
+          -698.4090539999536
+        ],
+        [
+          321.30624073057317,
+          -711.7004412001137
+        ]
+      ]
+    },
+    {
+      "way": 657297357,
+      "tags": {
+        "check_date:cycleway": "2026-12-29",
+        "cycleway:both": "lane",
+        "cycleway:left:oneway": "-1",
+        "highway": "residential",
+        "lanes": "2",
+        "name": "天平路",
+        "name:en": "Tianping Road",
+        "oneway": "yes",
+        "oneway:bicycle": "no",
+        "surface": "asphalt"
+      },
+      "en_m": [
+        [
+          -46.87342568397995,
+          -419.3121492000094
+        ],
+        [
+          -33.714970616147205,
+          -251.16943320009727
+        ],
+        [
+          -29.27803859014701,
+          -190.09128599977214
+        ],
+        [
+          -27.94505471870506,
+          -183.81232799983218
+        ],
+        [
+          -25.574247691477954,
+          -150.05042640010748
+        ],
+        [
+          -18.975977531967132,
+          -56.21056559990137
+        ],
+        [
+          -18.814115203589836,
+          -16.403083199805423
+        ]
+      ]
+    },
+    {
+      "way": 85711357,
+      "tags": {
+        "bicycle": "no",
+        "foot": "yes",
+        "highway": "secondary",
+        "lanes": "4",
+        "name": "淮海中路",
+        "name:en": "Middle Huaihai Road",
+        "name:zh": "淮海中路",
+        "name:zh-Hans": "淮海中路",
+        "name:zh-Hant": "淮海中路",
+        "name:zh-Latn-pinyin": "Huáihǎi Zhōnglù",
+        "source": "interpolation",
+        "surface": "asphalt"
+      },
+      "en_m": [
+        [
+          -18.814115203589836,
+          -16.403083199805423
+        ],
+        [
+          -54.785637087985215,
+          -42.6080088000531
+        ],
+        [
+          -64.98296369863033,
+          -50.03162639994578
+        ],
+        [
+          -132.0510950243343,
+          -102.7193076001345
+        ]
+      ]
+    },
+    {
+      "way": 1235082261,
+      "tags": {
+        "bicycle": "no",
+        "foot": "yes",
+        "highway": "secondary",
+        "lanes": "4",
+        "name": "淮海中路",
+        "name:en": "Middle Huaihai Road",
+        "name:zh": "淮海中路",
+        "name:zh-Hans": "淮海中路",
+        "name:zh-Hant": "淮海中路",
+        "name:zh-Latn-pinyin": "Huáihǎi Zhōnglù",
+        "source": "interpolation",
+        "surface": "asphalt"
+      },
+      "en_m": [
+        [
+          65.42094411436385,
+          43.26368760021384
+        ],
+        [
+          61.99327130305102,
+          40.81878360006951
+        ],
+        [
+          37.75200748166195,
+          23.526644400139816
+        ],
+        [
+          -18.814115203589836,
+          -16.403083199805423
+        ]
+      ]
+    }
+  ],
+  "junction": {
+    "node": 9768681083,
+    "en_m": [
+      -18.718902070205353,
+      -15.791857199769339
+    ],
+    "note": "traffic signals map point; no crosswalk lines or width evidence"
+  },
+  "plaza": {
+    "area_m2_approx": 500,
+    "width_increase_m": 3.6,
+    "reported_previous_sidewalk_width_m": 2,
+    "derived_local_width_approx_m": 5.6,
+    "exact_polygon_unresolved": true
+  },
+  "map_tree_node": {
+    "id": 11524248567,
+    "en_m": [
+      64.81158005880887,
+      27.294019199945865
+    ],
+    "note": "east context only; not plaza trees"
+  },
+  "photo_candidates": [
+    {
+      "title": "File:2026-10-02 Wukang Mansion 上海武康大楼 01.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:2026-10-02_Wukang_Mansion_%E4%B8%8A%E6%B5%B7%E6%AD%A6%E5%BA%B7%E5%A4%A7%E6%A5%BC_01.jpg",
+      "license": "CC BY 4.0",
+      "licenseURL": "https://creativecommons.org/licenses/by/4.0",
+      "date": "2026-10-02 20:33:15",
+      "sha256": "a692d625b9027da7ac03087ebbe0aa0c7d95f8ea9e6442c185cc3dc157f07129",
+      "actualWidth": 4096,
+      "actualHeight": 3072,
+      "lat_lon": [
+        31.205804999999998,
+        121.433098
+      ],
+      "en_m": [
+        -35.00986923369413,
+        -19.070251200178234
+      ]
+    },
+    {
+      "title": "File:Wukang Mansion 20250504-1.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Wukang_Mansion_20250504-1.jpg",
+      "license": "CC0",
+      "licenseURL": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "date": "2025-05-04 16:23:29",
+      "sha256": "3fe153e6df67c07fd55ad4a037651e0808289330a08d8ba0f1e43410b124503b",
+      "actualWidth": 5184,
+      "actualHeight": 3456
+    },
+    {
+      "title": "File:Wukang Mansion 20250504-2.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Wukang_Mansion_20250504-2.jpg",
+      "license": "CC0",
+      "licenseURL": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "date": "2025-05-04 16:26:19",
+      "sha256": "e77cf84deabc74e392815a31c417b9ad7063749ae64e92e6d01829ce1e6aad28",
+      "actualWidth": 5184,
+      "actualHeight": 3456
+    },
+    {
+      "title": "File:Wukang Mansion 20250504-3.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Wukang_Mansion_20250504-3.jpg",
+      "license": "CC0",
+      "licenseURL": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "date": "2025-05-04 16:30:48",
+      "sha256": "366efe88f3bb07b72cbebebd7f06a28ee36f4c493574943e572464d8592fd178",
+      "actualWidth": 5184,
+      "actualHeight": 3456
+    },
+    {
+      "title": "File:Wukang Mansion 20251128.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Wukang_Mansion_20251128.jpg",
+      "license": "CC BY 4.0",
+      "licenseURL": "https://creativecommons.org/licenses/by/4.0",
+      "date": "2025-11-28 13:29:03",
+      "sha256": "71cadd5ea643645d35731c8f845a19ecf0bbf9fa864e4abf3a39a089228dc189",
+      "actualWidth": 5724,
+      "actualHeight": 7155,
+      "lat_lon": [
+        31.205648333333333,
+        121.43319
+      ],
+      "en_m": [
+        -26.250260940672682,
+        -36.48093120004553
+      ]
+    },
+    {
+      "title": "File:Wukang Mansion 20260418 (1).jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Wukang_Mansion_20260418_(1).jpg",
+      "license": "CC0",
+      "licenseURL": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "date": "2026-04-18 12:42:13",
+      "sha256": "386737d0f20e8316c2fb871632c19e18378016bba5dd8f3d869474ac6aa2f444",
+      "actualWidth": 2791,
+      "actualHeight": 3666,
+      "lat_lon": [
+        31.205972166666665,
+        121.43317494444445
+      ],
+      "en_m": [
+        -27.683747563118438,
+        -0.49268520009847805
+      ]
+    },
+    {
+      "title": "File:Wukang Mansion 20260418 (2).jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Wukang_Mansion_20260418_(2).jpg",
+      "license": "CC0",
+      "licenseURL": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "date": "2026-04-18 12:43:34",
+      "sha256": "595175590a98ee356db0f2e63a99c5228a100a5fd87f146dab50905b77c87a2d",
+      "actualWidth": 2743,
+      "actualHeight": 2645,
+      "lat_lon": [
+        31.205794444444443,
+        121.43323333333333
+      ],
+      "en_m": [
+        -22.124358483187248,
+        -20.24331120011189
+      ]
+    },
+    {
+      "title": "File:Wukang Mansion 20260418 (3).jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Wukang_Mansion_20260418_(3).jpg",
+      "license": "CC0",
+      "licenseURL": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "date": "2026-04-18 12:44:17",
+      "sha256": "3914ed8c196df1ce0fcd4ddc5bcea056a9200f7b7620523e5672a487d9ec92c1",
+      "actualWidth": 2704,
+      "actualHeight": 2710,
+      "lat_lon": [
+        31.20576663888889,
+        121.43318608333334
+      ],
+      "en_m": [
+        -26.62317904642858,
+        -23.33339819994336
+      ]
+    }
+  ],
+  "same_date_baselines_m": {
+    "05_to_06": 20.518139153794234,
+    "05_to_07": 22.86532256321517,
+    "06_to_07": 5.457840610238678
+  },
+  "warnings": [
+    "Map outlines are approximate plan bounds, not a survey of facade planes, sidewalks, curb lines, or street trees.",
+    "Photo GPS is a pose prior only; calibration still required.",
+    "No surveyed walkable route polygon or traffic-signal phase."
+  ]
+}

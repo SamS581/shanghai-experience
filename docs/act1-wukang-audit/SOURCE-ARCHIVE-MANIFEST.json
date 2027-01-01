@@ -1,0 +1,85 @@
+{
+  "title": "Act1 Wukang owner-private source artifact manifest",
+  "artifact_filename": "Wukang-Act1-20270101-private-source.zip",
+  "archive_bytes": 60295589,
+  "sha256": "ad62ccc73b30104a7a8cb07835577f9dc559bd71e21e4398b36bffc31d08dbb8",
+  "internal_files": [
+    {
+      "path": "private/photo-00.jpg",
+      "bytes": 3118988,
+      "sha256": "a692d625b9027da7ac03087ebbe0aa0c7d95f8ea9e6442c185cc3dc157f07129"
+    },
+    {
+      "path": "private/photo-01.jpg",
+      "bytes": 6623615,
+      "sha256": "3fe153e6df67c07fd55ad4a037651e0808289330a08d8ba0f1e43410b124503b"
+    },
+    {
+      "path": "private/photo-02.jpg",
+      "bytes": 7466116,
+      "sha256": "e77cf84deabc74e392815a31c417b9ad7063749ae64e92e6d01829ce1e6aad28"
+    },
+    {
+      "path": "private/photo-03.jpg",
+      "bytes": 7832215,
+      "sha256": "366efe88f3bb07b72cbebebd7f06a28ee36f4c493574943e572464d8592fd178"
+    },
+    {
+      "path": "private/photo-04.jpg",
+      "bytes": 29124486,
+      "sha256": "71cadd5ea643645d35731c8f845a19ecf0bbf9fa864e4abf3a39a089228dc189"
+    },
+    {
+      "path": "private/photo-05.jpg",
+      "bytes": 2183616,
+      "sha256": "386737d0f20e8316c2fb871632c19e18378016bba5dd8f3d869474ac6aa2f444"
+    },
+    {
+      "path": "private/photo-06.jpg",
+      "bytes": 1808432,
+      "sha256": "595175590a98ee356db0f2e63a99c5228a100a5fd87f146dab50905b77c87a2d"
+    },
+    {
+      "path": "private/photo-07.jpg",
+      "bytes": 1822930,
+      "sha256": "3914ed8c196df1ce0fcd4ddc5bcea056a9200f7b7620523e5672a487d9ec92c1"
+    },
+    {
+      "path": "private/photo-register-private.json",
+      "bytes": 11321,
+      "sha256": "0de7b63204420e78a0344b686e49532e7517100f5d565e193779ddf5a3eb240d"
+    },
+    {
+      "path": "private/osm-area.json",
+      "bytes": 260767,
+      "sha256": "dbff50bdf1d2ef16e32ce829fe1aca25b57df09a829f563fa6979df2eb2199e8"
+    },
+    {
+      "path": "private/osm-way293434151.json",
+      "bytes": 4430,
+      "sha256": "8ccd66d32d8b326de75d5697d5ef075eb70ed23afbdec9ec84ffbe6d610729e9"
+    },
+    {
+      "path": "map_audit.py",
+      "bytes": 3822,
+      "sha256": "d2e5dbf5d63df0d62b8bc2615415cb0dfcf48168accef81ac756531d7b7e529a"
+    },
+    {
+      "path": "acquire.py",
+      "bytes": 2216,
+      "sha256": "1ed5c08de8169476391730054a53fb239697ac1eb5c02cc7f8ab2a019b18483c"
+    },
+    {
+      "path": "docs/ACT1-WUKANG-SOURCE-AUDIT.md",
+      "bytes": 15793,
+      "sha256": "c8560f1f93ba04a95db4a54163079bb66b964c421bd1362a1b492f782d5f9d06"
+    },
+    {
+      "path": "docs/wukang-map-evidence.json",
+      "bytes": 14244,
+      "sha256": "12ce8a7deca89a29936079cd5e618f4117ec69327f23b086ecfda921fa0e90fc"
+    }
+  ],
+  "rights": "Photographer licenses: six CC0, two CC BY 4.0, exact filenames and source attribution retained in private photo-register; map data \u00a9 OpenStreetMap contributors ODbL 1.0. No third-party nonredistributable government or archival images included. Keep archive private pending release rights and privacy review.",
+  "note": "No remote private archive IDs, direct photo bytes or raw OSM snapshots in Git. Map evidence JSON is derived ODbL and remains separately attributed. Preserve whole-photo holdouts."
+}
