@@ -60,3 +60,35 @@ A/B is required in the pier pocket rather than cosmetic brightness alone.
 Build:
 `npx esbuild act34-roam-v46-reversible-seam.js --bundle --minify --format=esm --outfile=staged-dist/act34-roam-v46-reversible-seam.js`
 `python tools/verify_act34_v43_throttled_route.py --candidate v46 --from-end --out private-review/v46-throttled-from-end`
+
+## Actual corrected native replay PASS
+
+The new actual V46 browser run used `--candidate v46 --from-end` with
+the exact V44 combined staging/range/bank/lazy HDR flags. It again
+replayed only the previous land endpoint→connector→terminal join,
+not all five acts or even the entire Bund approach. The run used the
+original actual scene/controller and rendered the initial walking
+scene; no extra matched gate screenshot requested in this corrected
+native replay. The earlier V43 held-gate screenshot is preserved
+separately. All 3,672 connector and 1,641 terminal support checks, no
+errors/failed/external requests. Actual step sequence, all zero
+blocked moves:
+
+- Guided pending: connector arc 611.618639m, bearing 275°.
+- Pending manual reverse: arc 610.673639m, bearing 353.3993°.
+- Guide returned to exact seam 611.618639m, pose unchanged through
+  exact high-resolution readiness. One certified proxy geometry request,
+  exact full atlas via separate verified image; no mesh/geometry change.
+- Terminal crossing: arc .128m, bearing 353.3993° unchanged.
+- Actual terminal-local reverse heading 227.648° (explicit user look)
+  entered connector at exact 611.618639m and preserved heading.
+- Same held input stayed at seam (no bounce or blocked movement).
+- Explicit turn back to connector bearing 353.3993° retreated to
+  611.078639m, clearing hold.
+- Guide recrossed terminal to arc 2.048m with gaze intact.
+
+Root browser exited cleanly, all assertions passed. Native actual
+report privately archived. This qualifies the corrected connector
+reversal and gated upgrade; full Bund start, held and recrossed
+matched actual images, boat/depart/landing and entire five-act
+journey remain separate validation gates. No production default change.

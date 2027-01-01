@@ -614,3 +614,11 @@ bounce while allowing steer/guide. Three native source tests pass;
 corrected explicit terminal-heading actual replay pending. No full
 route claim. V45 shared physical mode rig also compiled and lifecycle
 tested; no actual lighting selection.
+
+Corrected V46 actual connector-from-end held-atlas native replay qualified:
+611.618639m guided progress and free-look, .945m pending retreat, atomic
+full detail preserving pose, terminal .128m, explicit terminal-tangent
+reverse onto connector seam, held movement no bounce, .54m steered
+retreat and guided recross to terminal2.048m. Zero blocked moves, native
+5,313 support checks and no request/browser errors. This is not full
+Bund/ferry/whole journey visual coverage; continue source fidelity.

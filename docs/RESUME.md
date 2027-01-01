@@ -245,3 +245,13 @@ mode HDR stream. Build pinned esbuild command in ACT34-V44-STREAM-CULL.md
 and run tools/verify_act34_v44_stream_cull.py --one. All flags remain opt-in.
 The actual V42 exact cull proof is privately archived; do not infer V44
 combined performance from independent V42/V43 results.
+
+Latest V46 optional actual connector-from-end route proof passes.
+Restore prior V44 plus V45 and V46 incremental builds from private
+manifests; build exact V46 source with pinned esbuild command in
+ACT34-V46-REVERSIBLE-SEAM.md. Run
+`python tools/verify_act34_v43_throttled_route.py --candidate v46 --from-end --out private-review/v46-native`
+for actual native seam replay; remove --from-end for full preceding
+approach, add --views for expensive held/recross matched images.
+V45 shared lighting A/B proof is independent; not selected until
+actual visual/runtime review.
