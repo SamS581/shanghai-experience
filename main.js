@@ -1,0 +1,180 @@
+import * as T from 'three'
+import {world} from './world.js'
+import {act,advance,center,height,ease,clamp,drift,stops,times} from './route.js'
+const $=id=>document.getElementById(id),canvas=document.querySelector('canvas')
+const renderer=new T.WebGLRenderer({canvas,antialias:true,preserveDrawingBuffer:true})
+renderer.toneMapping=T.ACESFilmicToneMapping
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFShadowMap
+const scene=new T.Scene(),cam=new T.PerspectiveCamera(64,1,.05,3500)
+function resize(){renderer.setPixelRatio(Math.min(1.5,devicePixelRatio));renderer.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()}
+onresize=resize;resize()
+const env=world(scene),sun=new T.DirectionalLight(0xffdb9f,3),sky=new T.HemisphereLight(0xe4efff,0xae8773,1.58)
+scene.add(sky,sun,sun.target);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048)
+Object.assign(sun.shadow.camera,{left:-36,right:36,top:36,bottom:-36,near:.1,far:170})
+sun.shadow.normalBias=.045;sun.shadow.bias=-.00015
+scene.background=new T.Color();scene.fog=new T.FogExp2(0xffebcb,.009)
+const palette=[0xffe6bc,0xffbb78,0x596c98,0x34446a,0x101c38].map(c=>new T.Color(c))
+const p={s:0,x:0,boat:0,lift:0}
+let yaw=.29,pitch=.29,guide=false,breeze=false,started=false,t=0,lastInput=0,aim=null,joy=[0,0],drag,shoot=false,unlocked=false
+let keys=new Set(),album={},audio=true,cc=true
+try{album=JSON.parse(localStorage.postcards||'{}');unlocked=localStorage.complete==='yes'}catch{}
+for(let i=0;i<5;i++){
+ const c=document.createElementNS('http://www.w3.org/2000/svg','circle')
+ c.setAttribute('cx',10+50*i);c.setAttribute('cy',21-54*i/4*(1-i/4));c.setAttribute('r',3.6);document.querySelector('svg').append(c)
+ $('jump').add(new Option(stops[i],i))
+}
+function goto(i){
+ Object.assign(p,{s:[0,108,246,481,510,661][i],x:0,boat:i>=4?82:0,lift:i===5?15:0})
+ yaw=i===5?Math.PI:.2;pitch=i===5?-.6:.14;aim=null;setGuide(false);$('strip').hidden=true
+}
+$('jump').add(new Option('Observatory',5));$('jump').onchange=()=>goto(+$('jump').value)
+const setGuide=b=>{guide=b;$('guide').textContent=b?'Pause drift':'Guide me';$('guide').classList.toggle('on',b);aim=null}
+$('guide').onclick=()=>setGuide(!guide)
+$('thread').onclick=()=>{$('thread').classList.toggle('on',breeze=!breeze)}
+$('info').onclick=()=>{$('card').hidden=false;setGuide(false)}
+$('close').onclick=()=>$('card').hidden=true
+$('cc').onclick=()=>{$('cc').classList.toggle('on',cc=!cc)}
+$('sound').onclick=()=>{audio=!audio;$('sound').classList.toggle('on',audio);if(ctx)ctx[audio?'resume':'suspend']();if(!audio)window.speechSynthesis?.cancel()}
+$('era').onclick=()=>{if(p.s>=320&&p.s<480)$('peel').hidden=!$('peel').hidden;else notify('Era study available along the Bund railing.')}
+let flash='',until=0
+function notify(msg){flash=msg;until=t+4}
+function strip(index){
+ const el=$('strip');el.replaceChildren();el.hidden=false
+ for(const [i,url] of Object.entries(album)){
+ if(index!==undefined&&+i!==index)continue
+ const a=document.createElement('a'),im=new Image();im.src=url;a.href=url;a.download=stops[i]+'.jpg';a.title=stops[i];a.append(im);el.append(a)
+ }
+ if(!el.children.length)notify('No postcard captured here yet.')
+}
+$('photo').onclick=()=>{
+ if(shoot){
+ const c=document.createElement('canvas');c.width=Math.min(1280,canvas.width);c.height=c.width/cam.aspect
+ c.getContext('2d').drawImage(canvas,0,0,c.width,c.height)
+ album[act(p.s)]=c.toDataURL('image/jpeg',.91)
+ try{localStorage.postcards=JSON.stringify(album)}catch{notify('Storage full. Download your postcard now.')}
+ strip(act(p.s));setTimeout(()=>$('strip').hidden=true,5500)
+ }
+ shoot=!shoot;$('frame').hidden=!shoot;$('photo').textContent=shoot?'Capture':'Postcard'
+}
+const ray=new T.Raycaster(),markers=[]
+for(let i=0;i<4;i++){
+ let m=new T.Mesh(new T.SphereGeometry(.24),new T.MeshBasicMaterial({color:0xffcb69}));m.position.set(-7+i*4.6,547.2, -1253);scene.add(m);markers.push(m)
+}
+canvas.onpointerdown=e=>{drag=[e.clientX,e.clientY,0];canvas.setPointerCapture(e.pointerId)}
+canvas.onpointermove=e=>{
+ if(!drag)return
+ const dx=e.clientX-drag[0],dy=e.clientY-drag[1]
+ yaw-=dx*.004;pitch=clamp(pitch-dy*.004,-1.55,1.55);drag=[e.clientX,e.clientY,drag[2]+Math.hypot(dx,dy)];lastInput=t
+}
+canvas.onpointerup=e=>{
+ if(!drag||drag[2]>5){drag=null;return}drag=null
+ ray.setFromCamera(new T.Vector2(e.clientX/innerWidth*2-1,1-e.clientY/innerHeight*2),cam)
+ const hit=ray.intersectObjects(markers)[0]
+ if(hit&&p.lift===15){strip(markers.indexOf(hit.object));return}
+ const d=ray.ray.direction
+ if(d.y<-.04){setGuide(false);let k=Math.min(12,-1.65/d.y);aim=[p.x+k*d.x,p.s-k*d.z]}
+}
+$('joy').onpointerdown=e=>{$('joy').setPointerCapture(e.pointerId);setGuide(false)}
+$('joy').onpointermove=e=>{if(!$('joy').hasPointerCapture(e.pointerId))return
+ const r=$('joy').getBoundingClientRect();joy=[clamp((e.clientX-r.left-50)/40,-1,1),clamp((50-e.clientY+r.top)/40,-1,1)]
+ $('joy').firstChild.style.transform='translate('+joy[0]*32+'px,'+(-joy[1]*32)+'px)'}
+$('joy').onlostpointercapture=()=>{joy=[0,0];$('joy').firstChild.style.transform=''}
+onkeydown=e=>{keys.add(e.code);if(/^Key[WASD]$/.test(e.code))setGuide(false);if(e.code==='KeyG'&&!e.repeat)setGuide(!guide);if(e.code==='KeyB'&&!e.repeat)$('thread').click()}
+onkeyup=e=>keys.delete(e.code);onblur=()=>{keys.clear();drag=null}
+const ribbon=new T.Mesh(new T.PlaneGeometry(1,1,1,65),new T.MeshBasicMaterial({color:0xffce81,transparent:true,opacity:.48,side:T.DoubleSide}))
+ribbon.frustumCulled=false;scene.add(ribbon)
+function thread(){
+ ribbon.visible=breeze||guide||t-lastInput>18
+ if(!ribbon.visible)return
+ let a=ribbon.geometry.attributes.position
+ for(let j=0;j<=65;j++){
+ const s=Math.min(p.s+j*.26,p.boat<82?504.5:p.lift<15?651:671)
+ for(let k=0;k<2;k++)a.setXYZ(j*2+k,center(s)+(p.x-center(p.s))*Math.exp(-j/8)+(k-.5)*.16,height(s,p.lift)+.065+.015*Math.sin(j*.5-t*3),-s-env.deck.position.z*-1)
+ }
+ a.needsUpdate=true
+}
+const lines=[
+'Look up at the curved corner. When László Hudec designed these apartments in 1924, he tucked the shop windows back behind an arcade. Follow that line of arches and you can see how the building makes room for the pavement.',
+'Follow the rail to the next bend. Each time the bridge changes direction, a different edge of the pond comes into view. Watch the roof across the water. As the daylight fades, the lights trace out the curve of its eaves.',
+'Look along the row of buildings for the clock above the waterfront. From down here, you can pick out individual columns and windows. Keep that scale in mind when we reach the river and see the whole street from the other bank.',
+'Pick a point on the far shore and watch it against the railing. The buildings seem to slide past one another as we cross. Turn around for a moment and you can see the Bund beginning to flatten into a single long facade.',
+'Look up from the walkway and trace the edges of the towers. The closer you get to their bases, the harder it is to compare their heights. In a moment we will be looking back down from the hundred and eighteenth floor.'
+]
+let ctx,filter,source,step=0,spoken=new Set(),talk=-1,remain=0,paused=false
+function initAudio(){
+ if(!window.AudioContext)return
+ ctx=new AudioContext();filter=ctx.createBiquadFilter();filter.connect(ctx.destination)
+ let buf=ctx.createBuffer(1,ctx.sampleRate*3,ctx.sampleRate),data=buf.getChannelData(0),v=0
+ for(let i=0;i<data.length;i++)data[i]=v=.95*v+.05*(Math.random()*2-1)
+ function noise(gain,end){let n=ctx.createBufferSource(),g=ctx.createGain();n.buffer=buf;n.loop=true;g.gain.value=gain;n.connect(g).connect(end);n.start()}
+ noise(.22,filter);source=ctx.createPanner();source.panningModel='HRTF';source.refDistance=4;source.connect(filter);noise(.7,source)
+}
+function tone(hz,len,vol){
+ if(!ctx||!audio)return
+ let o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=hz;o.type='triangle';o.connect(g).connect(filter);g.gain.value=vol;g.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+len);o.start();o.stop(ctx.currentTime+len)
+}
+function sound(dt,d,i){
+ const roof=Math.abs(p.s-100)<4||Math.abs(p.s-177)<4||p.s>645&&p.s<652
+ if(ctx){
+ filter.frequency.setTargetAtTime(roof?480:5600,ctx.currentTime,.12)
+ source.setPosition(5*Math.cos(yaw)-8*Math.sin(yaw),0,-8*Math.cos(yaw)-5*Math.sin(yaw))
+ step+=d;if(step>.72){tone(p.s<100?95:p.s<171?148:p.s<480?85:p.s<505?255:340,.13,.048);step=0}
+ }
+ const target=[12,121,338,487,540][i],focus=Math.cos(yaw-[.3,0,-.8,0,0][i])>.32
+ if(!spoken.has(i)&&Math.abs(p.s-target)<17&&focus){
+ spoken.add(i);talk=i;remain=20
+ if(audio&&window.speechSynthesis){speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(lines[i]);u.lang='en-US';speechSynthesis.speak(u)}
+ }
+ if(talk===i&&remain>0){
+ if(paused===focus){paused=!focus;window.speechSynthesis?.[paused?'pause':'resume']()}
+ if(focus)remain-=dt
+ }else if(paused){window.speechSynthesis?.cancel();window.speechSynthesis?.resume();paused=false}
+ $('caption').textContent=t<until?flash:cc&&talk===i&&focus&&remain>0?lines[i]:''
+}
+$('start').onclick=()=>{started=true;$('intro').hidden=true;lastInput=t;initAudio();$('cc').classList.add('on');$('sound').classList.add('on')}
+let last=performance.now(),previous=-1
+function draw(now){
+ const dt=Math.min(.1,(now-last)/1000);last=now;t+=dt
+ const s=p.s,x=p.x
+ if(started){
+ const a=joy[0]+keys.has('KeyD')-keys.has('KeyA'),b=joy[1]+keys.has('KeyW')-keys.has('KeyS')
+ let dx=a*Math.cos(yaw)-b*Math.sin(yaw),ds=b*Math.cos(yaw)+a*Math.sin(yaw)
+ if(aim){dx=aim[0]-x;ds=aim[1]-s;if(Math.hypot(dx,ds)<.12)aim=null}
+ const k=dt*1.35/Math.max(aim?0.12:1,Math.hypot(dx,ds))
+ const [u,v]=guide?drift(p,dt):[dx*k,ds*k]
+ advance(p,u,v,dt)
+ if(aim&&Math.hypot(p.s-s,p.x-x)<.00001)aim=null
+ if(s<465&&p.s>=465)tone(109,2,.19)
+ }
+ const d=Math.hypot(p.s-s,p.x-x),i=act(p.s)
+ if(d>.0001)lastInput=t
+ document.body.classList.toggle('moving',d>.0001)
+ if(previous!==i){
+ previous=i;$('label').textContent=stops[i]+'　·　'+times[i];$('jump').value=i
+ document.querySelectorAll('circle').forEach((el,j)=>el.setAttribute('fill',j<=i?'#ffcd83':'#ffffff77'))
+ }
+ $('info').hidden=!(p.s>182&&p.s<237)
+ if(p.s<320||p.s>=480)$('peel').hidden=true
+ if(p.s>=660&&s<660){
+ setGuide(false);unlocked=true;try{localStorage.complete='yes'}catch{}
+ strip();notify('Look back across the river. Select a light for your postcard.')
+ }
+ $('jump').hidden=$('dial').hidden=!unlocked
+ env.deck.position.z=-600*ease(p.boat/82);env.lift.position.y=height(645,p.lift)
+ const sway=.045*Math.sin(t*1.7)*Math.sin(Math.PI*p.boat/82)
+ env.deck.position.y=sway
+ cam.position.set(p.x,height(p.s,p.lift)+1.65+sway,-p.s+env.deck.position.z)
+ cam.rotation.set(pitch,yaw,0,'YXZ')
+ let light=$('dial').selectedIndex?$('dial').selectedIndex-1+($('dial').selectedIndex===4?1:0):clamp(p.s/140,0,2)+clamp((p.s-340)/150)+clamp(p.boat/82*.7+(p.s-505)/90,0,1)
+ let j=Math.floor(light)
+ scene.background.copy(palette[j]).lerp(palette[Math.min(4,j+1)],light-j)
+ scene.fog.color.copy(scene.background);scene.fog.density=.012-.01135*ease((p.s-285)/80)
+ sky.intensity=1.68-.98*clamp(light/2);sun.intensity=3.1-2.95*clamp(light/2)
+ sun.position.copy(cam.position).add(new T.Vector3(40,42-7*light,28));sun.target.position.copy(cam.position)
+ env.eaves.emissive.set(0xff9a32);env.eaves.emissiveIntensity=2*ease((p.s-138)/5)
+ thread();if(started)sound(dt,d,i)
+ renderer.render(scene,cam)
+ requestAnimationFrame(draw)
+}
+if(location.search.includes('review'))window.review={p,goto,cam,renderer,look:(a,b)=>{yaw=a;pitch=b},start:()=>{started=true;$('intro').hidden=true;audio=false}}
+requestAnimationFrame(draw)
