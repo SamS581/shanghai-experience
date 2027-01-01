@@ -222,6 +222,14 @@ export function buildCrossing(){
   const group=k.finish();group.position.z=end*18.5;return group
  }
  return {vessel,west:pier(1),east:pier(-1),update(t){
-  gates[0].visible=t>0;gates[1].visible=t<1
+  // The two barriers telescope independently near each landing.
+  const close=Math.min(1,Math.max(0,t*82/1.6))
+  const approach=Math.min(1,Math.max(0,(1-t)*82/1.6))
+  for(const [index,f] of [close,approach].entries()){
+   const gate=gates[index]
+   gate.visible=f>0
+   gate.scale.x=Math.max(.001,f*f*(3-2*f))
+   gate.position.x=1.66*(1-gate.scale.x)
+  }
  }}
 }

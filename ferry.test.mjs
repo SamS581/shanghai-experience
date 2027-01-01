@@ -19,3 +19,23 @@ test('walk surfaces meet at both gates and doorways clear the passenger',()=>{
  assert.equal(height(517,0),4.8)
  assert.equal(height(525,0),8)
 })
+import {advance,drift} from './route.js'
+test('the bow lookout leaves sightline and gate clearance until docking',()=>{
+ const p={s:484,boat:.1,lift:0,x:0}
+ for(let frame=0;frame<900;frame++){
+ const before=p.s
+ advance(p,...drift(p,.1),.1)
+ assert.ok(p.s-before<=.074001)
+ if(p.boat<82)assert.ok(p.s<=502.651)
+ if(p.boat>40&&p.boat<80)assert.ok(Math.abs(p.s-502.65)<1e-6)
+ }
+ assert.ok(p.s>505)
+})
+test('door jambs block forward movement without a sideways camera jump',()=>{
+ const p={s:498.99,x:2.45,boat:30,lift:0}
+ advance(p,0,.06,.05)
+ assert.equal(p.x,2.45)
+ assert.equal(p.s,498.99)
+ for(let i=0;i<30;i++)advance(p,-.04,.04,.05)
+ assert.ok(p.s>=499&&p.x<=1.4)
+})

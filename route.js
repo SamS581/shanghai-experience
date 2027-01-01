@@ -11,10 +11,12 @@ export const width=s=>s<94?2.85:s<106?1.55:s<171?1.19:s<182?1.5:s<466?3:s<481?1.
 export const act=s=>+(s>=100)+ +(s>=240)+ +(s>=480)+ +(s>=505)
 export const height=(s,lift)=>1.8*clamp((s-468)/12)+3*clamp((s-505)/12)+3.2*clamp((s-517)/8)+538*ease(lift/15)
 export function advance(p,dx,ds,dt){
- const riding=p.boat>0&&p.boat<82
- const lo=riding?480.4:p.boat===82?480.4:p.lift>0?645.4:-4
+ const lo=p.lift>0?645.4:p.boat>0?480.4:-4
  const hi=p.boat<82?504.6:p.lift<15?651.6:671
- p.s=clamp(p.s+ds,p.lift>0?645.4:lo,hi)
+ const candidate=clamp(p.s+ds,lo,hi)
+ // Slide against the door jamb instead of pulling the passenger sideways.
+ const allowed=Math.abs(p.x+dx-center(candidate))<=width(candidate)
+ if(candidate<465||candidate>519||allowed||width(candidate)>=width(p.s))p.s=candidate
  if(p.s>=484||p.boat>0)p.boat=Math.min(82,p.boat+dt)
  if(p.s>=648||p.lift>0)p.lift=Math.min(15,p.lift+dt)
  const c=center(p.s),w=width(p.s)
@@ -23,6 +25,14 @@ export function advance(p,dx,ds,dt){
 }
 export function drift(p,dt){
  const step=.74*dt
+ if(p.boat>0&&p.boat<82){
+  // Walk through the cabin to the open viewing area. Leave room at the gate.
+  // Manual walking cancels the guide and can explore the entire upper deck.
+  const goal=502.65
+  const dx=clamp(-p.x,-step,step)
+  const ds=Math.min(Math.max(0,goal-p.s),Math.sqrt(Math.max(0,step*step-dx*dx)))
+  return [dx,ds]
+ }
  const slope=(center(p.s+.1)-center(p.s))/.1
  const ds=step/Math.hypot(1,slope)
  const dx=center(p.s+ds)-p.x
