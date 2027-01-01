@@ -17,3 +17,15 @@ Install Python Playwright, set CHROME to a Chromium executable, and run `python 
 [Checkpoint 02 · Wukang corner](docs/REVIEW-02.md) · [Reference notes](docs/WUKANG.md)
 
 [Checkpoint 03 · browser verification](docs/REVIEW-03.md) · Latest verified standalone build is checkpoint 03.
+
+
+## Static HTTP development (Phase 0)
+```sh
+npm ci
+npm test
+npm run build
+python -m http.server 8000 --directory dist/app
+```
+Open localhost:8000. `dist/app` is the primary web deliverable. The older compatibility preview can be regenerated with `python pack.py`; open `dist/Shanghai-Dusk-to-Neon.html` without a server. It is not the future high-resolution streamed edition.
+
+Codec proof: install pinned Khronos encoder (`bash tools/install-ktx-linux.sh`; add the printed installation bin directory to PATH), then `node tools/build-static.mjs --codec-proof && python tools/compressed-fixture.py && python tools/codec-proof.py`. Use CHROME to point at an actual Chromium executable. See docs/PHOTOREALISM-MASTERPLAN.md for status and limitations.

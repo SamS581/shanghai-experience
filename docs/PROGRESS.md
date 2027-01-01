@@ -1,0 +1,7 @@
+# Progress — Phase 0 (separate development branch)
+- Original five-act prototype remains the baseline on main; newer root Act3/4 geographic/geometry candidate is separate, not overwritten.
+- AGENTS + four skill procedures present; exact dependency compatibility and WGS84/GLB audit reconciled in masterplan.
+- HTTP static app ESM, same-origin codecs, original offline lite fallback. Pinned KTX 4.4.2 official archive hash verified. Original 2,612-byte fixture genuinely includes EXT_meshopt_compression and KHR_texture_basisu, single renderer-owned loader, actual compressed framebuffer checker proof. Actual postprocessing and N8AO imports passed; no production lighting change.
+- Actual HTTP and offline lite user-entry control smoke pass (start, drift, postcards, ferry/lift and unlock). All 21 native main-base unit tests pass; expanded true browser QA covers additional detail and lighting camera positions, logs memory and enforces budget thresholds. Individual extended viewpoint acceptance and hardware frame time remain to verify; no P0/P1 clearance claim.
+- Private artifacts: Phase0-Foundation-proof.zip, Phase0-Foundation-build.zip and Checkpoint-Phase0-Foundation.json (same-origin test and old main build, not root V27 assets).
+- Next: calibrated lighting stack after actual production scene comparison; legacy materials not yet migrated; strict scene-wide visual gate and hardware performance still open. No photorealism claim.

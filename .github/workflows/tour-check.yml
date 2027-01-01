@@ -2,10 +2,14 @@ name: Tour checkpoint
 on:
   workflow_dispatch:
   push:
-    branches: [main]
+    branches: [main, 'dot/photoreal-foundation']
     paths:
       - '.github/workflows/tour-check.yml'
       - 'docs/checkpoint.txt'
+      - 'tools/**'
+      - 'package*.json'
+      - 'main.js'
+      - 'verify.py'
 permissions:
   contents: read
 jobs:
@@ -26,7 +30,7 @@ jobs:
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y imagemagick fonts-noto-cjk
-          python -m pip install playwright==1.51.0
+          python -m pip install playwright==1.51.0 Pillow==11.1.0
           python -m playwright install --with-deps chromium
           python - <<'PY' >> "$GITHUB_ENV"
           from playwright.sync_api import sync_playwright
@@ -38,11 +42,18 @@ jobs:
           npm ci
           npm test
           npm run build
+          bash tools/install-ktx-linux.sh
+          export PATH="$PWD/.tools/ktx/KTX-Software-4.4.2-Linux-x86_64/bin:$PATH"
+          node tools/build-static.mjs --codec-proof
+          python tools/compressed-fixture.py
+          python tools/codec-proof.py
           python pack.py
           python smoke.py
+          python smoke.py --offline
           python verify.py --corner
           python verify.py --shops
           python verify.py
+          python verify.py --extended
           python ferry-proof.py
           sha256sum dist/Shanghai-Dusk-to-Neon.html
       - name: Retain checkpoint for review
@@ -50,7 +61,10 @@ jobs:
         with:
           name: shanghai-browser-review
           path: |
+            dist/app
             dist/Shanghai-Dusk-to-Neon.html
             review/*.jpg
+            review/*.png
+            review/*.json
           retention-days: 7
           if-no-files-found: error

@@ -13,3 +13,7 @@ Use a shared tangent frame for the wings and the circular nose at Wukang. Sweep 
 
 ## 006 · 2027-01-01 · Calibrated surface scans
 Adopt four CC0 scans for the first district. The same geometry is reused across instances with different dimensions. Calculate planar texture coordinates in metres so scaling a panel does not change brick dimensions. Integrate offline via a checksummed manifest and embedded WebP derivative. See [sources and memory cost](MATERIALS.md).
+
+
+### Phase 0 ADR — static-first ESM and pinned codec compatibility
+Keep exact r188; installed 6.39.7 postprocessing release accepts r188 despite stale upstream-manifest snapshots. N8AO imported but not yet selected or rendered as main scene lighting. KTX2Loader eagerly uses import.meta.url; IIFE proof failed "Invalid URL", ESM proof passed. Two build outputs maintain offline lite fallback. Self-host decoder WASM/JS from exact dependency and retain upstream license. Validate via an original synthetic quad, not a downloaded model or claimed photoreal asset. No renderer migration or production assets selected in this ADR.
