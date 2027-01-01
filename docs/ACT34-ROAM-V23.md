@@ -40,3 +40,20 @@ also omitting these costly options on software Chromium. Run
 The actual joined comparison and view-specific render costs will be
 recorded in a subsequent verified checkpoint. Compilation alone does
 not select the candidate or establish photorealism.
+
+## Actual matched root browser result
+Both 640×410 walking-height pairs rendered using identical camera world ENY
+coordinates (42,186,1.65) and (50,210,1.65). Native connector 3672 and
+terminal 1641 probes passed in both variants, all four frames at 1.65m
+actual eye height, zero browser/failed/external requests. Optional people,
+local probe and ferry passengers were disabled equally. The actual
+comparison shows clearly legible six-column relief and warm dusk stone
+rather than the former dark generic frontage. The very fine masonry
+joints produce conspicuous black specks/aliasing at walking distance,
+foreground vegetation remains too low and sparse, and the Customs clock
+face and surrounding buildings remain synthetic. Keep the candidate
+optional; no full-scene photorealism selection. Submitted triangles rose
+5.68M→5.93M and 5.83M→6.07M including reflection/composite passes, draw
+calls 331→364 and 354→387. No hardware frame-rate claim.
+Private visual proof: `Act34-V23-No12-actual-proof.zip`, manifested
+with `Checkpoint-Act34-V23-actual.json`.

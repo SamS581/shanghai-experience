@@ -358,3 +358,9 @@ V22 runtime as an optional independent entry. The three private CC0-derived
 2K materials match the worker's verified source manifest. All 177 compiled
 runtime members checksum-verified; paired actual V22/V23 dusk review underway.
 Main and prior verified runtime preserved; no final visual gate claimed.
+
+V23 root four matched actual browser renders completed: identical 1.65m
+eye cameras, native connector/terminal probes passed and no errors or
+external requests. No.12 relief and warm masonry clearly improve evening
+legibility, but observed stone speckling and synthetic trees/adjacent
+context disqualify final promotion. Retain opt-in; archive actual proof.
