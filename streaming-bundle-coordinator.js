@@ -9,17 +9,18 @@ export function validateManifest(m){
  return {assets,bundles,closure:ids=>{const out=new Set();for(const id of ids)walk(id,new Set(),out);return [...out];}};
 }
 export function createBundleCoordinator(manifest,{fetchBytes,sha256,decode,disposeAsset,prepareScene,disposeScene,commitVisible,baseRequired=[]}){
- const {assets,bundles,closure}=validateManifest(manifest),states=new Map(),retired=[];let sequence=0,active=null,pending=null;
+ const {assets,bundles,closure}=validateManifest(manifest),states=new Map(),retired=[],failedDisposals=[];let sequence=0,active=null,pending=null,retireChain=Promise.resolve();
+ async function disposeOwned(h,a){try{await disposeAsset(h,a);}catch(e){failedDisposals.push({h,a,error:String(e)});}}
  const required=new Set(baseRequired);for(const id of required)if(!bundles.has(id))throw Error('Missing protected base bundle');
  function retain(hash){
   let s=states.get(hash);if(!s){const controller=new AbortController(),a=assets.get(hash);s={refs:0,controller,phase:'fetch',handle:null,promise:null};states.set(hash,s);
-   s.promise=(async()=>{try{const bytes=await fetchBytes(a,controller.signal);if(controller.signal.aborted)throw abortError();if(bytes.byteLength!==a.bytes||await sha256(bytes)!==hash)throw Error('Asset checksum/length mismatch: '+a.path);if(controller.signal.aborted)throw abortError();s.phase='decode';const h=await decode(a,bytes,controller.signal);if(controller.signal.aborted){await disposeAsset(h,a);throw abortError();}s.handle=h;s.phase='ready';return h;}catch(e){s.phase='failed';if(states.get(hash)===s&&s.refs===0)states.delete(hash);throw e;}})();s.promise.catch(()=>{});
+   s.promise=(async()=>{try{const bytes=await fetchBytes(a,controller.signal);if(controller.signal.aborted)throw abortError();if(bytes.byteLength!==a.bytes||await sha256(bytes)!==hash)throw Error('Asset checksum/length mismatch: '+a.path);if(controller.signal.aborted)throw abortError();s.phase='decode';const h=await decode(a,bytes,controller.signal);if(controller.signal.aborted){await disposeOwned(h,a);throw abortError();}s.handle=h;s.phase='ready';return h;}catch(e){s.phase='failed';if(states.get(hash)===s&&s.refs===0)states.delete(hash);throw e;}})();s.promise.catch(()=>{});
   }s.refs++;return s;
  }
  async function drop(hash,s){
   if(--s.refs<0)throw Error('Unbalanced asset reference');if(s.refs)return;
   if(states.get(hash)===s)states.delete(hash);s.controller.abort();
-  if(s.phase==='ready'){const h=s.handle;s.handle=null;s.phase='disposed';await disposeAsset(h,assets.get(hash));}
+  if(s.phase==='ready'){const h=s.handle;s.handle=null;s.phase='disposed';await disposeOwned(h,assets.get(hash));}
   else await s.promise.catch(()=>{});
  }
  function makeLease(ids){const order=closure([...required,...ids]);const hashes=[...new Set(order.flatMap(id=>bundles.get(id).assets))],rows=hashes.map(h=>[h,retain(h)]);let released=false;
@@ -45,8 +46,8 @@ export function createBundleCoordinator(manifest,{fetchBytes,sha256,decode,dispo
    return {committed:true,bundles:lease.order,retirementError};
   }catch(e){if(staged)await disposeScene(staged);await lease.release();if(pending===job)pending=null;throw e;}})();job.finished.catch(()=>{});return job.finished;
  }
- async function retryRetired(){for(const old of [...retired]){if(!old.sceneDisposed){await disposeScene(old.scene);old.sceneDisposed=true;}await old.lease.release();retired.splice(retired.indexOf(old),1);}}
- function snapshot(){return {active:active?.lease.order??[],pending:pending?.token??null,retired:retired.length,assets:[...states].map(([sha,s])=>({sha,refs:s.refs,phase:s.phase}))};}
+ function retryRetired(){const task=retireChain.catch(()=>{}).then(async()=>{for(const old of [...retired]){if(!old.sceneDisposed){await disposeScene(old.scene);old.sceneDisposed=true;}await old.lease.release();retired.splice(retired.indexOf(old),1);}for(const d of [...failedDisposals]){await disposeAsset(d.h,d.a);failedDisposals.splice(failedDisposals.indexOf(d),1);}});retireChain=task;return task;}
+ function snapshot(){return {active:active?.lease.order??[],pending:pending?.token??null,retired:retired.length,failedDisposals:failedDisposals.length,assets:[...states].map(([sha,s])=>({sha,refs:s.refs,phase:s.phase}))};}
  async function close(){await cancelPending();if(active){retired.push(active);active=null;}await retryRetired();}
  return {transition,cancelPending,snapshot,close,retryRetired};
 }
