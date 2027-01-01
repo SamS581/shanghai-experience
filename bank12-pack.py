@@ -16,9 +16,13 @@ def pack(source,files,name):
    data=z.read(row['restore'])
    assert hashlib.sha256(data).hexdigest()==row['sha256'] and len(data)==row['bytes']
  return records
-overlay=pack(root,['bank12-v19.html','dist/bank12-v19.js']+['bank12-stone/'+n+'.webp' for n in ('stone','normal','rough')],'Bund12-V19-overlay')
+overlay=pack(root,['bank12-v19.html','dist/bank12-v19.js']+['bank12-stone/'+n+'.webp' for n in ('stone','normal','rough')],'Bund12-lit-V19-overlay')
 if '--proofs' in sys.argv:
- proof=pack(out,['bank12/'+str(i)+'-'+m+'.jpg' for i in range(4) for m in ('before','after')]+
-    ['bank12/joined-'+str(i)+'-'+str(m)+'.jpg' for i in range(2) for m in (0,1)]+
-    ['bank12/poses.json','bank12/joined.json','bank-test-final.log'],'Bund12-WebGL-proofs')
+ proof=pack(out,['bank12/joined-'+str(i)+'-'+str(m)+'.jpg' for i in range(2) for m in (0,1)]+
+   ['wash12/joined-'+str(i)+'-1.jpg' for i in range(2)]+
+   ['bank12/joined.json','wash12/joined.json'],'Bund12-joined-proofs')
+ for i in range(2):
+  raw=json.loads((out/'bank12/joined.json').read_text())
+  lit=json.loads((out/'wash12/joined.json').read_text())
+  assert raw['0'][i]['camera']==raw['1'][i]['camera']==lit['1'][i]['camera']
  (out/'bank12-files.json').write_text(json.dumps(dict(overlay=overlay,proof=proof),indent=2))
