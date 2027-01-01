@@ -1,0 +1,41 @@
+{
+  "sourceRole": "same conditional fit source, NOT an independent accuracy figure",
+  "polygon": [
+    [
+      911,
+      501
+    ],
+    [
+      957,
+      499
+    ],
+    [
+      978,
+      502
+    ],
+    [
+      979,
+      530
+    ],
+    [
+      957,
+      529
+    ],
+    [
+      911,
+      528
+    ]
+  ],
+  "pixels": 1965,
+  "baseline": {
+    "MAE": 0.1147040529528181,
+    "meanSourceRGB8": 115.8576759966073,
+    "meanRenderRGB8": 128.32858354537743
+  },
+  "candidate": {
+    "MAE": 0.06815879193068236,
+    "meanSourceRGB8": 115.8576759966073,
+    "meanRenderRGB8": 131.54045801526718
+  },
+  "relativeMAEReduction": 0.4057856703745375
+}

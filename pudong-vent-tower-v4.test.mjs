@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';
+import * as T from 'three';
+import {addVentTowerV4} from './pudong-vent-tower-v4.js';
+const g=new T.Group(),s=new T.Scene();
+await assert.rejects(addVentTowerV4(s,g),/exact stale native proxy suppression/);
+const m=new T.Mesh(new T.BoxGeometry(1,1,1,2,1,1),new T.MeshStandardMaterial({name:'Dusk bays 165166855'}));g.add(m);
+await assert.rejects(addVentTowerV4(s,g),/exact stale native proxy suppression/);m.visible=false;
+await assert.rejects(addVentTowerV4(s,g),/exact stale native proxy suppression/);
+assert.equal(s.children.length,0);
+console.log('PASS vent tower rejects absent, visible and wrong-size old proxy before loading any asset');

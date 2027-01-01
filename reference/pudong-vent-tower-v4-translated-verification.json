@@ -1,0 +1,78 @@
+{
+  "baseline": {
+    "views": {
+      "vent-a-dusk": {
+        "triangles": 1870182,
+        "calls": 199,
+        "camera": [
+          -317.44929191666984,
+          1.65,
+          -387.5943499999389
+        ]
+      },
+      "vent-b-night": {
+        "triangles": 1953212,
+        "calls": 239,
+        "camera": [
+          -282.44929191666984,
+          1.65,
+          -472.5943499999389
+        ]
+      }
+    },
+    "scope": null,
+    "errors": [],
+    "failed": [],
+    "external": []
+  },
+  "candidate": {
+    "views": {
+      "vent-a-dusk": {
+        "triangles": 1874150,
+        "calls": 217,
+        "camera": [
+          -317.44929191666984,
+          1.65,
+          -387.5943499999389
+        ]
+      },
+      "vent-b-night": {
+        "triangles": 1957180,
+        "calls": 257,
+        "camera": [
+          -282.44929191666984,
+          1.65,
+          -472.5943499999389
+        ]
+      }
+    },
+    "scope": {
+      "id": "165166855",
+      "fit": {
+        "xmin": -13.14765079,
+        "xmax": 13.89985728,
+        "zmin": -17.17985588,
+        "zmax": 13.61721331,
+        "lo": 39.01260962,
+        "hi": 54.89820686
+      },
+      "triangles": 1984,
+      "drawCalls": 9,
+      "conditionalFit": true,
+      "oldProxyVisible": false
+    },
+    "errors": [],
+    "failed": [],
+    "external": []
+  },
+  "changes": {
+    "vent-a-dusk": {
+      "changedPixelRatio8": 0.03932,
+      "MAE": 0.005332633986928105
+    },
+    "vent-b-night": {
+      "changedPixelRatio8": 0.058375,
+      "MAE": 0.012496640522875817
+    }
+  }
+}
