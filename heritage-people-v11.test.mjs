@@ -1,0 +1,5 @@
+import test from 'node:test';import assert from 'node:assert/strict';import * as T from 'three';import {makePedestrianLoop,addHeritagePeopleV11} from './heritage-people-v11.js';
+test('closed pedestrian loop follows mapped edge, has smooth turn, and stays separated from guide',()=>{
+ const plan={east:s=>16+s*.04,center:s=>[13+s*.04,s],bounds:s=>({lo:-1,hi:16+s*.04}),clearance:(e,s)=>({valid:true,marginM:Math.min(e+1,15.5+s*.04-e)})};const l=makePedestrianLoop(plan,-20,20);assert.ok(l.length>72&&l.length<90);let a=l.pose(0),b=l.pose(l.length),d=l.pose(2.24);assert.equal(a.e,b.e);assert.equal(a.s,b.s);assert.ok(Math.hypot(d.e-a.e,d.s-a.s)>2.0);assert.ok(l.pts.every(([e,s])=>Math.abs(e-plan.center(s)[0])>4));assert.ok(l.pts.every(([e,s])=>plan.clearance(e,s).marginM>3));assert.ok(l.pts.every(([,s])=>s>=-20&&s<=20));
+});
+test('disabled V11 loads no external avatars and adds no fake pedestrian geometry',async()=>{const scene=new T.Scene(),no=await addHeritagePeopleV11(scene,null);assert.deepEqual(no.audit(),{enabled:false});assert.equal(no.group.children.length,0);assert.deepEqual(no.snapshot(),[]);});
