@@ -1,0 +1,263 @@
+{
+  "schema": 1,
+  "base": "b046fc8a44fe5329061154abe54660bf4978fc02",
+  "building": "177998982",
+  "eastEdge": {
+    "index": 16,
+    "fromEN": [
+      -79.38,
+      -103.28
+    ],
+    "toEN": [
+      -79.67,
+      -115.31
+    ],
+    "heightM": 28.7,
+    "sourceImagePx": [
+      1920,
+      1277
+    ],
+    "photoMainFaceX": [
+      340,
+      785
+    ],
+    "photoBayCenterX": [
+      457,
+      646
+    ],
+    "photoGroundArchExtents": [
+      [
+        414,
+        550
+      ],
+      [
+        590,
+        730
+      ]
+    ],
+    "photoEastRoofTextX": [
+      375,
+      745
+    ],
+    "manualRectification": {
+      "imageCornersPx": [
+        [
+          340.0,
+          995.0
+        ],
+        [
+          785.0,
+          983.0
+        ],
+        [
+          779.0,
+          285.0
+        ],
+        [
+          337.0,
+          278.0
+        ]
+      ],
+      "nominalPlaneCornersM": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          12.033494920429392,
+          0.0
+        ],
+        [
+          12.033494920429392,
+          28.7
+        ],
+        [
+          0.0,
+          28.7
+        ]
+      ],
+      "homography": [
+        [
+          0.02605710862749469,
+          -0.00010902555911085551,
+          -8.750936502032893
+        ],
+        [
+          -0.001060901309139927,
+          -0.03934175688060564,
+          39.50575454131019
+        ],
+        [
+          -5.8833900502474296e-05,
+          1.005915694376725e-05,
+          1.0
+        ]
+      ],
+      "mappedReferenceMarks": [
+        {
+          "label": "lower left arch axis",
+          "imagePx": [
+            457,
+            928
+          ],
+          "nominalPlaneXYM": [
+            3.110583998426384,
+            2.556647024662315
+          ]
+        },
+        {
+          "label": "lower right main arch axis",
+          "imagePx": [
+            646,
+            928
+          ],
+          "nominalPlaneXYM": [
+            8.216357735284793,
+            2.3794860638813433
+          ]
+        },
+        {
+          "label": "left arch observed span L",
+          "imagePx": [
+            413,
+            860
+          ],
+          "nominalPlaneXYM": [
+            1.947358726465921,
+            5.316887518660965
+          ]
+        },
+        {
+          "label": "left arch observed span R",
+          "imagePx": [
+            550,
+            860
+          ],
+          "nominalPlaneXYM": [
+            5.619947691242373,
+            5.21191068533912
+          ]
+        },
+        {
+          "label": "main arch observed span L",
+          "imagePx": [
+            590,
+            860
+          ],
+          "nominalPlaneXYM": [
+            6.703701622172991,
+            5.180932795665006
+          ]
+        },
+        {
+          "label": "main arch observed span R",
+          "imagePx": [
+            730,
+            860
+          ],
+          "nominalPlaneXYM": [
+            10.538436774954825,
+            5.071321195557319
+          ]
+        },
+        {
+          "label": "left upper pair 1",
+          "imagePx": [
+            435,
+            388
+          ],
+          "nominalPlaneXYM": [
+            2.5979528966869134,
+            24.306871840904535
+          ]
+        },
+        {
+          "label": "left upper pair 2",
+          "imagePx": [
+            495,
+            388
+          ],
+          "nominalPlaneXYM": [
+            4.211237024453361,
+            24.329594919245068
+          ]
+        },
+        {
+          "label": "right upper grouped window",
+          "imagePx": [
+            647,
+            388
+          ],
+          "nominalPlaneXYM": [
+            8.351002665774812,
+            24.387903444916486
+          ]
+        },
+        {
+          "label": "roof sign approx left",
+          "imagePx": [
+            375,
+            263
+          ],
+          "nominalPlaneXYM": [
+            1.0114448928962754,
+            29.33055031524994
+          ]
+        },
+        {
+          "label": "roof sign approx right",
+          "imagePx": [
+            745,
+            270
+          ],
+          "nominalPlaneXYM": [
+            11.088061308656252,
+            29.297691604435474
+          ]
+        }
+      ],
+      "limits": "Oblique manual source photo plane using existing nominal dimensions; facade projected ratios only, no surveyed calibration, roof/out-of-plane objects not measured."
+    }
+  },
+  "sources": [
+    {
+      "url": "https://www.swatch-art-peace-hotel.com/en/building",
+      "role": "official operator restoration and building description"
+    },
+    {
+      "url": "https://www.swatch-art-peace-hotel.com/sites/default/files/images/module/slider-box/swatch-art-peace-hotel-outside-11_0.jpg",
+      "sha256": "0cad19be850d7aa73e2b65d771fc66891e0393dd65f5ccdcfe0ed1814568d945",
+      "role": "actual almost-front East Bund face; two main vertical groups, Omega retail arch/central arch, terracotta/white wall, English cornice sign, two distinct rooftop structures"
+    },
+    {
+      "url": "https://www.swatch-art-peace-hotel.com/sites/default/files/images/module/slider-box/dsc_1386.jpg",
+      "sha256": "e2c806d819ad63a814ea58cb8de195b2f6b1114e894904005e2c837697b734f4",
+      "role": "independent southeast oblique confirmation of east portion and north-east corner roof lantern"
+    },
+    {
+      "url": "https://www.swatch-art-peace-hotel.com/sites/default/files/images/module/slider-box/jim_3644.jpg",
+      "sha256": "dc1f2a2a36332772fb5f0d8bfb653a4516873e9a34cf3a60465d18af195cffb2",
+      "role": "actual roof photographer view: pale polygonal lantern, green standing-seam roof, distinct Baroque pavilion with oval openings and copper roof; plan positions not dimensioned"
+    },
+    {
+      "url": "https://www.swatch-art-peace-hotel.com/sites/default/files/files/module/file-box/peacehotel_2018_web.pdf",
+      "sha256": "e699dc53e41a7b4ff0b5e49445532bc6d25e90b8f3ac30c9c98cf3c63d543a05",
+      "role": "operator plan p11 printed20\u201321 and terrace restoration p32 printed62\u201363"
+    }
+  ],
+  "roof": {
+    "northLanternCenterEN": [
+      -82.6,
+      -118.5
+    ],
+    "radiusM": 2.5,
+    "northMaxY": 34.58,
+    "source": "Existing center anchor retained, radius and height bounded within original roof envelope; observed pale octagonal wall, arched window faces, stepped copper-green flared roof profiles.",
+    "visibleSourceMorphology": {
+      "NE": "pale octagonal windowed lantern green flared metal dome, source image spire; existing anchor/radius fits plan footprint, verify native crown geometry before selection",
+      "SW": "second distinct wider ornate Baroque east roof pavilion with oval openings and draped green roof, central small lantern; source actual roof photo confirms but depth/location not dimensioned; plan only, not modeled"
+    }
+  },
+  "uncertainty": "No measured survey or calibrated photographic camera; native mapped edge, PC1 neighboring rings and nominal existing 28.7m wall elevation retained. East two bay axes transcribed from operator frontal image, dimensions authored relative to map. Southern Baroque pavilion observed but exact footprint/depth and second small rooftop tower placement uncertain: explicitly defer rather than invent. Only existing NE crown replaced in first PE1 candidate. No copied source pixels embedded.",
+  "moduleStatus": "CPU diagnosis/documented source plan only; no new geometry or root modification."
+}
