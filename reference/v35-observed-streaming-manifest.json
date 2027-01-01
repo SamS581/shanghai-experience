@@ -1,0 +1,827 @@
+{
+  "source": "V35 actual local 200-response paths, exact corresponding pack bytes; diagnostic grouping only",
+  "observedDeclaredBytes": 34807007,
+  "assets": [
+    {
+      "path": "act34-roam-v35.html",
+      "bytes": 502,
+      "sha256": "ef0fbe7129af0ffbbaf81aad898951a304b4018175a37749807304326ee6452a",
+      "aliases": [
+        "act34-roam-v35.html"
+      ]
+    },
+    {
+      "path": "dist/act34-roam-v35.js",
+      "bytes": 3545183,
+      "sha256": "f65a03e51f77e704be03c9376e38a5a18896b38b8e0125b26943d07bec1e6c32",
+      "aliases": [
+        "dist/act34-roam-v35.js"
+      ]
+    },
+    {
+      "path": "private-assets/heritage-v6/v4-sources/street-controls.json",
+      "bytes": 70319,
+      "sha256": "a681188671dc54c6b87e5251f14be2d25b3883ab1730a95715fb9d5560f94e9f",
+      "aliases": [
+        "private-assets/heritage-v6/v4-sources/street-controls.json"
+      ]
+    },
+    {
+      "path": "private-assets/heritage-v7/texture/clean_asphalt_color.webp",
+      "bytes": 288660,
+      "sha256": "de28f4e4cb1e48996748e0bf51f9f0139ad1be21c83cf79b139adaa60871562e",
+      "aliases": [
+        "private-assets/heritage-v7/texture/clean_asphalt_color.webp",
+        "private-assets/f03-textures/clean_asphalt_color.webp"
+      ]
+    },
+    {
+      "path": "private-assets/heritage-v7/texture/clean_asphalt_normal.webp",
+      "bytes": 286028,
+      "sha256": "a3ec86bdd59ea0f00d54c307d5de8d7a4fb482d97a5677ab8f6f3f725117f0d2",
+      "aliases": [
+        "private-assets/heritage-v7/texture/clean_asphalt_normal.webp",
+        "private-assets/f03-textures/clean_asphalt_normal.webp"
+      ]
+    },
+    {
+      "path": "private-assets/heritage-v7/texture/clean_asphalt_roughness.webp",
+      "bytes": 295928,
+      "sha256": "565d3762c3cf63b7e69c61cd6577627296dbe1160704c7dab7d18881686ea77c",
+      "aliases": [
+        "private-assets/heritage-v7/texture/clean_asphalt_roughness.webp",
+        "private-assets/f03-textures/clean_asphalt_roughness.webp"
+      ]
+    },
+    {
+      "path": "private-assets/heritage-v7/texture/granite_tile_04_neutral.webp",
+      "bytes": 48676,
+      "sha256": "b908466a5628c1a915e0c57318d2201a097025088bd89e289b34ded53ea92810",
+      "aliases": [
+        "private-assets/heritage-v7/texture/granite_tile_04_neutral.webp",
+        "private-assets/f03-textures/granite_tile_04_neutral.webp"
+      ]
+    },
+    {
+      "path": "private-assets/heritage-v7/texture/granite_tile_04_normal.webp",
+      "bytes": 7712,
+      "sha256": "72ad536324e3cbfad722463d56dab696beb033faa73cd9254f6deff896be3395",
+      "aliases": [
+        "private-assets/heritage-v7/texture/granite_tile_04_normal.webp",
+        "private-assets/f03-textures/granite_tile_04_normal.webp"
+      ]
+    },
+    {
+      "path": "private-assets/heritage-v7/texture/granite_tile_04_roughness.webp",
+      "bytes": 57958,
+      "sha256": "bc4c8817218b04bc8aa001ef02e73adf4e748b86da12ebfbafbcb352e96e6a0d",
+      "aliases": [
+        "private-assets/heritage-v7/texture/granite_tile_04_roughness.webp",
+        "private-assets/f03-textures/granite_tile_04_roughness.webp"
+      ]
+    },
+    {
+      "path": "private-assets/heritage-v7/texture/sandstone_blocks_04_neutral.webp",
+      "bytes": 32886,
+      "sha256": "fd8a86fd41221163f7ce54ad38db2b2ff4b0a27cc14cb65d5936f68dbc34cb2a",
+      "aliases": [
+        "private-assets/heritage-v7/texture/sandstone_blocks_04_neutral.webp",
+        "private-assets/f03-textures/sandstone_blocks_04_neutral.webp"
+      ]
+    },
+    {
+      "path": "private-assets/heritage-v7/texture/sandstone_blocks_04_normal.webp",
+      "bytes": 29488,
+      "sha256": "3fceb861eeda963dbc4ecd2a4bd6d363f3193ac0581e53854ceca9cae92d4a4c",
+      "aliases": [
+        "private-assets/heritage-v7/texture/sandstone_blocks_04_normal.webp",
+        "private-assets/f03-textures/sandstone_blocks_04_normal.webp"
+      ]
+    },
+    {
+      "path": "private-assets/heritage-v7/texture/sandstone_blocks_04_roughness.webp",
+      "bytes": 44632,
+      "sha256": "bf99f23bcd5b9fbf448eef05e0e32f59591a0d7c76380099b5d0988236541cb8",
+      "aliases": [
+        "private-assets/heritage-v7/texture/sandstone_blocks_04_roughness.webp",
+        "private-assets/f03-textures/sandstone_blocks_04_roughness.webp"
+      ]
+    },
+    {
+      "path": "private-assets/heritage-v7/texture/street-bark-Diffuse.webp",
+      "bytes": 397812,
+      "sha256": "76f848351e0d478fcf485e40b01b0eb0b50f0f1bb8e14dab579543a30bd8ee91",
+      "aliases": [
+        "private-assets/heritage-v7/texture/street-bark-Diffuse.webp",
+        "private-assets/f03-textures/street-bark-Diffuse.webp"
+      ]
+    },
+    {
+      "path": "private-assets/heritage-v7/texture/street-bark-Rough.webp",
+      "bytes": 71038,
+      "sha256": "4f39da662525eb521a488bc313977312164494f6344b500f861d981768c04d39",
+      "aliases": [
+        "private-assets/heritage-v7/texture/street-bark-Rough.webp",
+        "private-assets/f03-textures/street-bark-Rough.webp"
+      ]
+    },
+    {
+      "path": "private-assets/heritage-v7/texture/street-bark-nor_gl.webp",
+      "bytes": 546372,
+      "sha256": "8b33a5bdedab7f9cf4ddaba7ef78fcab7366137797b6045328815c7b97afa652",
+      "aliases": [
+        "private-assets/heritage-v7/texture/street-bark-nor_gl.webp",
+        "private-assets/f03-textures/street-bark-nor_gl.webp"
+      ]
+    },
+    {
+      "path": "private-assets/heritage-v7/texture/street-twig-0.webp",
+      "bytes": 36246,
+      "sha256": "e4611b5000e926d6315baa23328db8c020fa8c07023e3cf0ebe1b9d2cc52aeef",
+      "aliases": [
+        "private-assets/heritage-v7/texture/street-twig-0.webp",
+        "private-assets/f03-textures/street-twig-0.webp"
+      ]
+    },
+    {
+      "path": "private-assets/heritage-v7/texture/street-twig-1.webp",
+      "bytes": 35836,
+      "sha256": "0dd905da970374f1892e85864ff0e9de4c51cd7741758d122bef90341613f486",
+      "aliases": [
+        "private-assets/heritage-v7/texture/street-twig-1.webp",
+        "private-assets/f03-textures/street-twig-1.webp"
+      ]
+    },
+    {
+      "path": "private-assets/heritage-v7/texture/street-twig-2.webp",
+      "bytes": 37488,
+      "sha256": "9acec0f026187cea236603375b2d03de29c7a88d8b05b9732eaae59390f29ebc",
+      "aliases": [
+        "private-assets/heritage-v7/texture/street-twig-2.webp",
+        "private-assets/f03-textures/street-twig-2.webp"
+      ]
+    },
+    {
+      "path": "private-assets/heritage-v7/texture/street-seat-Diffuse.webp",
+      "bytes": 60870,
+      "sha256": "c4d836a83fa85c0b83a7276c64dcaa12dce186c4fc67884d253d236fd78f8821",
+      "aliases": [
+        "private-assets/heritage-v7/texture/street-seat-Diffuse.webp"
+      ]
+    },
+    {
+      "path": "private-assets/heritage-v7/texture/street-seat-nor_gl.webp",
+      "bytes": 33178,
+      "sha256": "8b04b615d975410ec816c416d644370dba989eaf77fec6554b2d6bb727a73f63",
+      "aliases": [
+        "private-assets/heritage-v7/texture/street-seat-nor_gl.webp"
+      ]
+    },
+    {
+      "path": "private-assets/heritage-v7/texture/street-seat-Rough.webp",
+      "bytes": 56436,
+      "sha256": "c0fe0744bbc1656940c0b47d36c9f33482ab3109b09f6c1093f0cf1ec6dbf8d5",
+      "aliases": [
+        "private-assets/heritage-v7/texture/street-seat-Rough.webp"
+      ]
+    },
+    {
+      "path": "private-assets/heritage-v7/texture/pavement_03_color.webp",
+      "bytes": 511930,
+      "sha256": "b15b279dbb36b0836d3a220b0a18634315de2baa83b5b89079cd77d5c4ab4318",
+      "aliases": [
+        "private-assets/heritage-v7/texture/pavement_03_color.webp"
+      ]
+    },
+    {
+      "path": "private-assets/heritage-v7/texture/pavement_03_normal.webp",
+      "bytes": 562730,
+      "sha256": "8ecc6ea8a17ace0ef0e6f742dc1b394b363c0b16c7a80d16adac76db7247844f",
+      "aliases": [
+        "private-assets/heritage-v7/texture/pavement_03_normal.webp"
+      ]
+    },
+    {
+      "path": "private-assets/heritage-v7/texture/pavement_03_roughness.webp",
+      "bytes": 169454,
+      "sha256": "6d7224e29e2bd4c81081933880cfcda2d7c26157bed008c2c26ff94925152ea0",
+      "aliases": [
+        "private-assets/heritage-v7/texture/pavement_03_roughness.webp"
+      ]
+    },
+    {
+      "path": "private-assets/heritage-v7/texture/asphalt_01_color.webp",
+      "bytes": 27332,
+      "sha256": "c0726d8fbd87907b545f6a3ed039b721bbc43aeaa7a86d630c6c36dd60a56358",
+      "aliases": [
+        "private-assets/heritage-v7/texture/asphalt_01_color.webp"
+      ]
+    },
+    {
+      "path": "private-assets/heritage-v7/texture/asphalt_01_normal.webp",
+      "bytes": 84962,
+      "sha256": "8d91bcf19aae100584791c9982db07b7bd8a3fcc5eef977354d9afd12f09c0f3",
+      "aliases": [
+        "private-assets/heritage-v7/texture/asphalt_01_normal.webp"
+      ]
+    },
+    {
+      "path": "private-assets/heritage-v7/texture/asphalt_01_roughness.webp",
+      "bytes": 680,
+      "sha256": "66c694de7722b49d29c5e74dd3c9909683af58f517200171211c2a665802c261",
+      "aliases": [
+        "private-assets/heritage-v7/texture/asphalt_01_roughness.webp"
+      ]
+    },
+    {
+      "path": "private-assets/heritage-v7/texture/red_brick_color.webp",
+      "bytes": 262144,
+      "sha256": "57b463fe1bf7c706e372773a7b7bf3e1fb2195c7760611dd413f8fe813ed91c0",
+      "aliases": [
+        "private-assets/heritage-v7/texture/red_brick_color.webp"
+      ]
+    },
+    {
+      "path": "private-assets/heritage-v7/texture/red_brick_normal.webp",
+      "bytes": 430114,
+      "sha256": "14bc89388fb7ea7a04b02930c3c7b35275c494db1691d6e89758b2070d8b7082",
+      "aliases": [
+        "private-assets/heritage-v7/texture/red_brick_normal.webp"
+      ]
+    },
+    {
+      "path": "private-assets/heritage-v7/texture/red_brick_roughness.webp",
+      "bytes": 18184,
+      "sha256": "9962d04366edbfe64559d3498490a48bc5b3cbd98fd82ceabb957529d50cb8a7",
+      "aliases": [
+        "private-assets/heritage-v7/texture/red_brick_roughness.webp"
+      ]
+    },
+    {
+      "path": "private-assets/heritage-v7/texture/granite_tile_04_color.webp",
+      "bytes": 54314,
+      "sha256": "07fc46dafb5258dacf5c1d69feb0ebed32ab2190a03ae19c632c139dac0f3f98",
+      "aliases": [
+        "private-assets/heritage-v7/texture/granite_tile_04_color.webp"
+      ]
+    },
+    {
+      "path": "private-assets/heritage-v7/texture/sandstone_blocks_04_color.webp",
+      "bytes": 36598,
+      "sha256": "bfd83a7188ec539810f9acdb83b6c5001e8e37b1b2fa16f3ef5dd4ed6cae2c74",
+      "aliases": [
+        "private-assets/heritage-v7/texture/sandstone_blocks_04_color.webp"
+      ]
+    },
+    {
+      "path": "private-assets/heritage-v7/texture/peace-stone-native.webp",
+      "bytes": 27180,
+      "sha256": "76d93ed3dc8eae1ddc318658d93ee6405a2a37bbd79e4ec7405e6c3d36bd9865",
+      "aliases": [
+        "private-assets/heritage-v7/texture/peace-stone-native.webp"
+      ]
+    },
+    {
+      "path": "private-assets/heritage-v7/texture/bank-stone-native.webp",
+      "bytes": 35900,
+      "sha256": "a191749e6391e6b46ac6baeb60f5528c958e75531eb18673b5bf4d0b840affa1",
+      "aliases": [
+        "private-assets/heritage-v7/texture/bank-stone-native.webp"
+      ]
+    },
+    {
+      "path": "private-assets/heritage-v7/texture/peace-panel-native.webp",
+      "bytes": 1400,
+      "sha256": "f0353f48b83bccf48f934cdabf59c6033054e4a8f76519bb29abcd0099b075a0",
+      "aliases": [
+        "private-assets/heritage-v7/texture/peace-panel-native.webp"
+      ]
+    },
+    {
+      "path": "private-assets/heritage-v7/texture/cream_brick_color.webp",
+      "bytes": 15864,
+      "sha256": "9801d6937cdc8ae8eaebc1b0eff618088da9560494029bffeb6a4401547b61b5",
+      "aliases": [
+        "private-assets/heritage-v7/texture/cream_brick_color.webp"
+      ]
+    },
+    {
+      "path": "private-assets/heritage-v7/texture/bank-bronze-native.webp",
+      "bytes": 1530,
+      "sha256": "b37d2c14b98ddf2bfdba32fad1ed20ca4d49de6031611f15495768604a315848",
+      "aliases": [
+        "private-assets/heritage-v7/texture/bank-bronze-native.webp"
+      ]
+    },
+    {
+      "path": "private-assets/heritage-v7/texture/frontage-nia-v7.webp",
+      "bytes": 8886,
+      "sha256": "dfcba2934c378eb32f9377f3a412a61d389d07fd638744e86ab1aeb78ef13de4",
+      "aliases": [
+        "private-assets/heritage-v7/texture/frontage-nia-v7.webp"
+      ]
+    },
+    {
+      "path": "private-assets/heritage-v7/texture/frontage-taiwan-v7.webp",
+      "bytes": 18392,
+      "sha256": "54f1212bf53ad86bca596cbf10a177af5d4a0abaf641495a3197cdf3702bad2c",
+      "aliases": [
+        "private-assets/heritage-v7/texture/frontage-taiwan-v7.webp"
+      ]
+    },
+    {
+      "path": "private-assets/heritage-v7/texture/frontage-bund18-v7.webp",
+      "bytes": 5514,
+      "sha256": "c9537c13ecd03f670ccde68af21a0e57835484381fa22f9e52a3cf5ce5216805",
+      "aliases": [
+        "private-assets/heritage-v7/texture/frontage-bund18-v7.webp"
+      ]
+    },
+    {
+      "path": "heritage-v10-assets/aia-hanzi.png",
+      "bytes": 9689,
+      "sha256": "a4c60063f0027c016621f451bce4cd017cc7a643c99993975bbe7a57782fc223",
+      "aliases": [
+        "heritage-v10-assets/aia-hanzi.png"
+      ]
+    },
+    {
+      "path": "heritage-v10-assets/cmb-hanzi.png",
+      "bytes": 11568,
+      "sha256": "dfde6b0efbbb5c9ed2e2d8ff3e3a21d30fbdc1a535bf0c70bb69fe0f836a7563",
+      "aliases": [
+        "heritage-v10-assets/cmb-hanzi.png"
+      ]
+    },
+    {
+      "path": "heritage-v10-assets/cmb-english.png",
+      "bytes": 5224,
+      "sha256": "de762045073a9c4e661bdf639515603f7634828723ee8ef0658317bc497ffcdd",
+      "aliases": [
+        "heritage-v10-assets/cmb-english.png"
+      ]
+    },
+    {
+      "path": "private-assets/heritage-v7/texture/customs-stone-v3.webp",
+      "bytes": 29638,
+      "sha256": "7010300db9181b99ec0c1c85e097c838b29bb025a09e932f41c027beee39f500",
+      "aliases": [
+        "private-assets/heritage-v7/texture/customs-stone-v3.webp"
+      ]
+    },
+    {
+      "path": "private-assets/heritage-v7/texture/customs-bronze-v3.webp",
+      "bytes": 5664,
+      "sha256": "6bdd329f6a992b5cadf14f89ab4d5dd4740353273ca5f6f2adb9038aabe176f6",
+      "aliases": [
+        "private-assets/heritage-v7/texture/customs-bronze-v3.webp"
+      ]
+    },
+    {
+      "path": "private-assets/heritage-v7/texture/customs-frieze-v3.webp",
+      "bytes": 3528,
+      "sha256": "38bcf8dbf1316eacccefe8414ad4cfbbace60d82d3f91f8755e3d5226c37c109",
+      "aliases": [
+        "private-assets/heritage-v7/texture/customs-frieze-v3.webp"
+      ]
+    },
+    {
+      "path": "private-assets/heritage-v7/texture/hsbc-stone-v3.webp",
+      "bytes": 30476,
+      "sha256": "f2d621f72440647ec26325f222f9bc0a10a8e161f8233fc053802c4a03ace80d",
+      "aliases": [
+        "private-assets/heritage-v7/texture/hsbc-stone-v3.webp"
+      ]
+    },
+    {
+      "path": "private-assets/heritage-v7/texture/communications-wall-v3.webp",
+      "bytes": 40550,
+      "sha256": "6c3c7a795ad7e107ed8f2aa5116336b935eaec9f6a1734a897a8cd8affbee987",
+      "aliases": [
+        "private-assets/heritage-v7/texture/communications-wall-v3.webp"
+      ]
+    },
+    {
+      "path": "private-assets/heritage-v7/texture/russo-cream-v3.webp",
+      "bytes": 9526,
+      "sha256": "47df8dfc834f22288ef378585ecb867ed3a32d2ba7ac1dcfeb30a881f46db1e6",
+      "aliases": [
+        "private-assets/heritage-v7/texture/russo-cream-v3.webp"
+      ]
+    },
+    {
+      "path": "private-assets/heritage-v7/texture/bank-sign-native.webp",
+      "bytes": 25506,
+      "sha256": "777d76520ac18136514f3d0b324571ad98ad6daaf39d8ced69621e64768171d7",
+      "aliases": [
+        "private-assets/heritage-v7/texture/bank-sign-native.webp"
+      ]
+    },
+    {
+      "path": "private-assets/heritage-v7/texture/peace-crest-native.webp",
+      "bytes": 9196,
+      "sha256": "1a316b28b37ee540cc40945c2f21c0a931ba30d3578a0fe7fd7152e9751422ad",
+      "aliases": [
+        "private-assets/heritage-v7/texture/peace-crest-native.webp"
+      ]
+    },
+    {
+      "path": "private-assets/heritage-v7/texture/customs-stone-v3-roughness.webp",
+      "bytes": 6908,
+      "sha256": "c7bcb8f0faef11aaecd20e321de567479a031f8a5bdaa037ddca00ac0e0302d3",
+      "aliases": [
+        "private-assets/heritage-v7/texture/customs-stone-v3-roughness.webp",
+        "private-assets/heritage-v7/texture/hsbc-stone-v3-roughness.webp"
+      ]
+    },
+    {
+      "path": "private-assets/heritage-v7/texture/customs-stone-v3-normal.webp",
+      "bytes": 9076,
+      "sha256": "148f93d8d9f2f0e973d2af5cb60f6eb7c23143a8128ab152e9ca69c617e8fbf8",
+      "aliases": [
+        "private-assets/heritage-v7/texture/customs-stone-v3-normal.webp",
+        "private-assets/heritage-v7/texture/hsbc-stone-v3-normal.webp"
+      ]
+    },
+    {
+      "path": "bank12-stone/stone.webp",
+      "bytes": 1703748,
+      "sha256": "2dd896d106b4108cd1be043df1713f70c08b7738974d8ff0886cb91572233154",
+      "aliases": [
+        "bank12-stone/stone.webp"
+      ]
+    },
+    {
+      "path": "bank12-stone/normal.webp",
+      "bytes": 761932,
+      "sha256": "9979b02b4c2d0149d1a98c4f4c9d73ce139689abf5b42aace56e181f9fd8b172",
+      "aliases": [
+        "bank12-stone/normal.webp"
+      ]
+    },
+    {
+      "path": "bank12-stone/rough.webp",
+      "bytes": 1358408,
+      "sha256": "b2fcf905ec343378f697589f56109dd6d6eb636a28ce6ba3885bc98233cdd7aa",
+      "aliases": [
+        "bank12-stone/rough.webp"
+      ]
+    },
+    {
+      "path": "canopy-v13b-assets/leaf-v13b-nor_gl.webp",
+      "bytes": 33994,
+      "sha256": "b55cb3bbbf5ffbb07f4a9ea57696bac32cd0589474a4adff9b7d89ea85b10228",
+      "aliases": [
+        "canopy-v13b-assets/leaf-v13b-nor_gl.webp"
+      ]
+    },
+    {
+      "path": "canopy-v13b-assets/leaf-v13b-diff.webp",
+      "bytes": 21802,
+      "sha256": "063529306efe29b7729e3b3b4c8e206d8c2db6758704a0094a26abd5f61decdf",
+      "aliases": [
+        "canopy-v13b-assets/leaf-v13b-diff.webp"
+      ]
+    },
+    {
+      "path": "canopy-v13b-assets/leaf-v13b-rough.webp",
+      "bytes": 11322,
+      "sha256": "da859dc8933372e76289e1e471e4789c00371aa49b07c9933a8765ff23769293",
+      "aliases": [
+        "canopy-v13b-assets/leaf-v13b-rough.webp"
+      ]
+    },
+    {
+      "path": "heritage-v12-assets/bund-granite-diff.webp",
+      "bytes": 1632288,
+      "sha256": "85edad033b9dd8ec8a4b7e7486055cd1255f6f3cf0d2fa4edd649d1e13426e97",
+      "aliases": [
+        "heritage-v12-assets/bund-granite-diff.webp"
+      ]
+    },
+    {
+      "path": "heritage-v12-assets/bund-granite-rough.webp",
+      "bytes": 1697238,
+      "sha256": "e9a443bb24d727054d36bfe4f1127382fe81bf76b62a8a8c297c65960ee555d4",
+      "aliases": [
+        "heritage-v12-assets/bund-granite-rough.webp"
+      ]
+    },
+    {
+      "path": "heritage-v12-assets/bund-granite-nor_gl.webp",
+      "bytes": 775096,
+      "sha256": "620507d8e2e8eedaed48c6b5a0f8c99487d4bcdf130c6dd76feeb01410ab7329",
+      "aliases": [
+        "heritage-v12-assets/bund-granite-nor_gl.webp"
+      ]
+    },
+    {
+      "path": "nanjing-v33-assets/stone.webp",
+      "bytes": 85036,
+      "sha256": "f1b3dcced47344c579c7bd40f9f62516791b9550dc12fe437cad3e8ed0b2d69a",
+      "aliases": [
+        "nanjing-v33-assets/stone.webp"
+      ]
+    },
+    {
+      "path": "nanjing-v33-assets/normal.webp",
+      "bytes": 286476,
+      "sha256": "89fcf7be98bb589b2c018e66b0d0622f19f2ba88e7add6748485d3ffa92ed2c2",
+      "aliases": [
+        "nanjing-v33-assets/normal.webp"
+      ]
+    },
+    {
+      "path": "nanjing-v33-assets/rough.webp",
+      "bytes": 80766,
+      "sha256": "71c3cde6f6d2997c2ac5b3d1c72f69a4041c955195f3c301e194bf13210b3dbe",
+      "aliases": [
+        "nanjing-v33-assets/rough.webp"
+      ]
+    },
+    {
+      "path": "private-assets/sky-hdri-v1/overcast-candidate/bluehour-pure-sky.webp",
+      "bytes": 26708,
+      "sha256": "4bcff0d06b64878de1a21a7f6609a31434550a0610a6ca54755a37eb655721c8",
+      "aliases": [
+        "private-assets/sky-hdri-v1/overcast-candidate/bluehour-pure-sky.webp"
+      ]
+    },
+    {
+      "path": "private-assets/pudong-architectural-heroes-meshopt.glb",
+      "bytes": 9795672,
+      "sha256": "71679a273d76b28579a76ca2bfc6210081ef79c0393b024e551892ec0791a4ef",
+      "aliases": [
+        "private-assets/pudong-architectural-heroes-meshopt.glb"
+      ]
+    },
+    {
+      "path": "private-assets/ifc-night-panels-trial.jpg",
+      "bytes": 467954,
+      "sha256": "0854e770534aaf435779c6589a9c2d45cc389d3c697bfd48274b841bd6f10f96",
+      "aliases": [
+        "private-assets/ifc-night-panels-trial.jpg"
+      ]
+    },
+    {
+      "path": "private-assets/pudong-night-panels.jpg",
+      "bytes": 1699998,
+      "sha256": "605f7aea29aa35535f2a07c38e9c07865268e8cb2b73f5e9e348ceac58446af2",
+      "aliases": [
+        "private-assets/pudong-night-panels.jpg"
+      ]
+    },
+    {
+      "path": "private-assets/bank-tree-components.json",
+      "bytes": 58857,
+      "sha256": "68c763608a1e2290da7930a30f4fe73796266b1e6a77e3351642c920fb34e55b",
+      "aliases": [
+        "private-assets/bank-tree-components.json"
+      ]
+    },
+    {
+      "path": "private-assets/pudong-projected-local-charts.json",
+      "bytes": 8114,
+      "sha256": "b31d816fa7fd7524dbb5963865a9ef0f7a91af183642569d19639cb14e586d69",
+      "aliases": [
+        "private-assets/pudong-projected-local-charts.json"
+      ]
+    },
+    {
+      "path": "private-assets/pudong-projected-local-charts-3.json",
+      "bytes": 4388,
+      "sha256": "55a1a1319f59731b39cec437255dc931fff5e60e7670f3e0f234955f5bd2404b",
+      "aliases": [
+        "private-assets/pudong-projected-local-charts-3.json"
+      ]
+    },
+    {
+      "path": "private-assets/pudong-projected-local-charts.webp",
+      "bytes": 631170,
+      "sha256": "b953a641169979e6f045bcbe20094ff4caa66546e058bd57db5c9161366cd3e2",
+      "aliases": [
+        "private-assets/pudong-projected-local-charts.webp"
+      ]
+    },
+    {
+      "path": "private-assets/pudong-projected-local-charts-3.webp",
+      "bytes": 191868,
+      "sha256": "6c8b5f81e35ad2558d5634d79ae74ad5d76d2d1d8d266ae987873c115aa9d80f",
+      "aliases": [
+        "private-assets/pudong-projected-local-charts-3.webp"
+      ]
+    },
+    {
+      "path": "private-assets/pudong-source2-depth.png",
+      "bytes": 142907,
+      "sha256": "d756b01b445fd7e3848ef59243e1d4595eedd58ece3aaf8c2bac300afb54ba7e",
+      "aliases": [
+        "private-assets/pudong-source2-depth.png"
+      ]
+    },
+    {
+      "path": "private-assets/pudong-source3-depth.png",
+      "bytes": 143733,
+      "sha256": "d528a510c08e355a057fe0155a550958d2957e36b2910b9b0d2558501d366afb",
+      "aliases": [
+        "private-assets/pudong-source3-depth.png"
+      ]
+    },
+    {
+      "path": "private-assets/pudong-waterfront-globes-v3.png",
+      "bytes": 1296967,
+      "sha256": "61b45f1b6680b65d104941201859c5479ec3b8e3100038e2a41c461f16d15322",
+      "aliases": [
+        "private-assets/pudong-waterfront-globes-v3.png"
+      ]
+    },
+    {
+      "path": "private-assets/pudong-vent-sign-mask-v4.png",
+      "bytes": 44648,
+      "sha256": "68840ad1b5ec2be59492849a3162da08991347bff481983bfcb20764a4e7e0ef",
+      "aliases": [
+        "private-assets/pudong-vent-sign-mask-v4.png"
+      ]
+    },
+    {
+      "path": "private-assets/pudong-superbrand-sign-v5.png",
+      "bytes": 14190,
+      "sha256": "7f529ac8c575c9f310e722a157249ccb1a397b135fa19b24813def17f84a5414",
+      "aliases": [
+        "private-assets/pudong-superbrand-sign-v5.png"
+      ]
+    },
+    {
+      "path": "private-assets/pudong-riverwing-sign-v8.png",
+      "bytes": 25849,
+      "sha256": "4664863f09aae36e8dc6d5fb564707e97eaa94b97a3bf1e1bdbcadbb18b83e44",
+      "aliases": [
+        "private-assets/pudong-riverwing-sign-v8.png"
+      ]
+    },
+    {
+      "path": "f10-assets/gravity.png",
+      "bytes": 274820,
+      "sha256": "f065b9cb894107a63a467b46fd13ed5027efd8209cb48bbe7197444abacae03b",
+      "aliases": [
+        "f10-assets/gravity.png"
+      ]
+    },
+    {
+      "path": "f10-assets/chop.png",
+      "bytes": 462151,
+      "sha256": "ebf98381981075af09e056de84e43b91fdd99531bbce4024023ac6f5788a6aa0",
+      "aliases": [
+        "f10-assets/chop.png"
+      ]
+    },
+    {
+      "path": "f10-assets/capillary.png",
+      "bytes": 383258,
+      "sha256": "f1286970d5f6a7a6df594eba4198c6854b08da42779e43e74a29198bcc78cc89",
+      "aliases": [
+        "f10-assets/capillary.png"
+      ]
+    }
+  ],
+  "bundles": [
+    {
+      "id": "shell-current-monolithic",
+      "depends": [],
+      "assets": [
+        "ef0fbe7129af0ffbbaf81aad898951a304b4018175a37749807304326ee6452a",
+        "f65a03e51f77e704be03c9376e38a5a18896b38b8e0125b26943d07bec1e6c32"
+      ],
+      "observedPaths": 2,
+      "observedBytes": 3545685
+    },
+    {
+      "id": "act3-west",
+      "depends": [
+        "shell-current-monolithic",
+        "skyline-current-full"
+      ],
+      "assets": [
+        "a681188671dc54c6b87e5251f14be2d25b3883ab1730a95715fb9d5560f94e9f",
+        "de28f4e4cb1e48996748e0bf51f9f0139ad1be21c83cf79b139adaa60871562e",
+        "a3ec86bdd59ea0f00d54c307d5de8d7a4fb482d97a5677ab8f6f3f725117f0d2",
+        "565d3762c3cf63b7e69c61cd6577627296dbe1160704c7dab7d18881686ea77c",
+        "b908466a5628c1a915e0c57318d2201a097025088bd89e289b34ded53ea92810",
+        "72ad536324e3cbfad722463d56dab696beb033faa73cd9254f6deff896be3395",
+        "bc4c8817218b04bc8aa001ef02e73adf4e748b86da12ebfbafbcb352e96e6a0d",
+        "fd8a86fd41221163f7ce54ad38db2b2ff4b0a27cc14cb65d5936f68dbc34cb2a",
+        "3fceb861eeda963dbc4ecd2a4bd6d363f3193ac0581e53854ceca9cae92d4a4c",
+        "bf99f23bcd5b9fbf448eef05e0e32f59591a0d7c76380099b5d0988236541cb8",
+        "76f848351e0d478fcf485e40b01b0eb0b50f0f1bb8e14dab579543a30bd8ee91",
+        "4f39da662525eb521a488bc313977312164494f6344b500f861d981768c04d39",
+        "8b33a5bdedab7f9cf4ddaba7ef78fcab7366137797b6045328815c7b97afa652",
+        "e4611b5000e926d6315baa23328db8c020fa8c07023e3cf0ebe1b9d2cc52aeef",
+        "0dd905da970374f1892e85864ff0e9de4c51cd7741758d122bef90341613f486",
+        "9acec0f026187cea236603375b2d03de29c7a88d8b05b9732eaae59390f29ebc",
+        "c4d836a83fa85c0b83a7276c64dcaa12dce186c4fc67884d253d236fd78f8821",
+        "8b04b615d975410ec816c416d644370dba989eaf77fec6554b2d6bb727a73f63",
+        "c0fe0744bbc1656940c0b47d36c9f33482ab3109b09f6c1093f0cf1ec6dbf8d5",
+        "b15b279dbb36b0836d3a220b0a18634315de2baa83b5b89079cd77d5c4ab4318",
+        "8ecc6ea8a17ace0ef0e6f742dc1b394b363c0b16c7a80d16adac76db7247844f",
+        "6d7224e29e2bd4c81081933880cfcda2d7c26157bed008c2c26ff94925152ea0",
+        "c0726d8fbd87907b545f6a3ed039b721bbc43aeaa7a86d630c6c36dd60a56358",
+        "8d91bcf19aae100584791c9982db07b7bd8a3fcc5eef977354d9afd12f09c0f3",
+        "66c694de7722b49d29c5e74dd3c9909683af58f517200171211c2a665802c261",
+        "57b463fe1bf7c706e372773a7b7bf3e1fb2195c7760611dd413f8fe813ed91c0",
+        "14bc89388fb7ea7a04b02930c3c7b35275c494db1691d6e89758b2070d8b7082",
+        "9962d04366edbfe64559d3498490a48bc5b3cbd98fd82ceabb957529d50cb8a7",
+        "07fc46dafb5258dacf5c1d69feb0ebed32ab2190a03ae19c632c139dac0f3f98",
+        "bfd83a7188ec539810f9acdb83b6c5001e8e37b1b2fa16f3ef5dd4ed6cae2c74",
+        "76d93ed3dc8eae1ddc318658d93ee6405a2a37bbd79e4ec7405e6c3d36bd9865",
+        "a191749e6391e6b46ac6baeb60f5528c958e75531eb18673b5bf4d0b840affa1",
+        "f0353f48b83bccf48f934cdabf59c6033054e4a8f76519bb29abcd0099b075a0",
+        "9801d6937cdc8ae8eaebc1b0eff618088da9560494029bffeb6a4401547b61b5",
+        "b37d2c14b98ddf2bfdba32fad1ed20ca4d49de6031611f15495768604a315848",
+        "dfcba2934c378eb32f9377f3a412a61d389d07fd638744e86ab1aeb78ef13de4",
+        "54f1212bf53ad86bca596cbf10a177af5d4a0abaf641495a3197cdf3702bad2c",
+        "c9537c13ecd03f670ccde68af21a0e57835484381fa22f9e52a3cf5ce5216805",
+        "a4c60063f0027c016621f451bce4cd017cc7a643c99993975bbe7a57782fc223",
+        "dfde6b0efbbb5c9ed2e2d8ff3e3a21d30fbdc1a535bf0c70bb69fe0f836a7563",
+        "de762045073a9c4e661bdf639515603f7634828723ee8ef0658317bc497ffcdd",
+        "7010300db9181b99ec0c1c85e097c838b29bb025a09e932f41c027beee39f500",
+        "6bdd329f6a992b5cadf14f89ab4d5dd4740353273ca5f6f2adb9038aabe176f6",
+        "38bcf8dbf1316eacccefe8414ad4cfbbace60d82d3f91f8755e3d5226c37c109",
+        "f2d621f72440647ec26325f222f9bc0a10a8e161f8233fc053802c4a03ace80d",
+        "6c3c7a795ad7e107ed8f2aa5116336b935eaec9f6a1734a897a8cd8affbee987",
+        "47df8dfc834f22288ef378585ecb867ed3a32d2ba7ac1dcfeb30a881f46db1e6",
+        "777d76520ac18136514f3d0b324571ad98ad6daaf39d8ced69621e64768171d7",
+        "1a316b28b37ee540cc40945c2f21c0a931ba30d3578a0fe7fd7152e9751422ad",
+        "c7bcb8f0faef11aaecd20e321de567479a031f8a5bdaa037ddca00ac0e0302d3",
+        "148f93d8d9f2f0e973d2af5cb60f6eb7c23143a8128ab152e9ca69c617e8fbf8",
+        "2dd896d106b4108cd1be043df1713f70c08b7738974d8ff0886cb91572233154",
+        "9979b02b4c2d0149d1a98c4f4c9d73ce139689abf5b42aace56e181f9fd8b172",
+        "b2fcf905ec343378f697589f56109dd6d6eb636a28ce6ba3885bc98233cdd7aa",
+        "b55cb3bbbf5ffbb07f4a9ea57696bac32cd0589474a4adff9b7d89ea85b10228",
+        "063529306efe29b7729e3b3b4c8e206d8c2db6758704a0094a26abd5f61decdf",
+        "da859dc8933372e76289e1e471e4789c00371aa49b07c9933a8765ff23769293",
+        "85edad033b9dd8ec8a4b7e7486055cd1255f6f3cf0d2fa4edd649d1e13426e97",
+        "e9a443bb24d727054d36bfe4f1127382fe81bf76b62a8a8c297c65960ee555d4",
+        "620507d8e2e8eedaed48c6b5a0f8c99487d4bcdf130c6dd76feeb01410ab7329",
+        "f1b3dcced47344c579c7bd40f9f62516791b9550dc12fe437cad3e8ed0b2d69a",
+        "89fcf7be98bb589b2c018e66b0d0622f19f2ba88e7add6748485d3ffa92ed2c2",
+        "71c3cde6f6d2997c2ac5b3d1c72f69a4041c955195f3c301e194bf13210b3dbe"
+      ],
+      "observedPaths": 65,
+      "observedBytes": 13371310
+    },
+    {
+      "id": "skyline-current-full",
+      "depends": [
+        "shell-current-monolithic"
+      ],
+      "assets": [
+        "4bcff0d06b64878de1a21a7f6609a31434550a0610a6ca54755a37eb655721c8",
+        "71679a273d76b28579a76ca2bfc6210081ef79c0393b024e551892ec0791a4ef",
+        "0854e770534aaf435779c6589a9c2d45cc389d3c697bfd48274b841bd6f10f96",
+        "605f7aea29aa35535f2a07c38e9c07865268e8cb2b73f5e9e348ceac58446af2",
+        "68c763608a1e2290da7930a30f4fe73796266b1e6a77e3351642c920fb34e55b",
+        "b31d816fa7fd7524dbb5963865a9ef0f7a91af183642569d19639cb14e586d69",
+        "55a1a1319f59731b39cec437255dc931fff5e60e7670f3e0f234955f5bd2404b",
+        "b953a641169979e6f045bcbe20094ff4caa66546e058bd57db5c9161366cd3e2",
+        "6c8b5f81e35ad2558d5634d79ae74ad5d76d2d1d8d266ae987873c115aa9d80f",
+        "d756b01b445fd7e3848ef59243e1d4595eedd58ece3aaf8c2bac300afb54ba7e",
+        "d528a510c08e355a057fe0155a550958d2957e36b2910b9b0d2558501d366afb",
+        "61b45f1b6680b65d104941201859c5479ec3b8e3100038e2a41c461f16d15322",
+        "68840ad1b5ec2be59492849a3162da08991347bff481983bfcb20764a4e7e0ef",
+        "7f529ac8c575c9f310e722a157249ccb1a397b135fa19b24813def17f84a5414",
+        "4664863f09aae36e8dc6d5fb564707e97eaa94b97a3bf1e1bdbcadbb18b83e44"
+      ],
+      "observedPaths": 15,
+      "observedBytes": 14553023
+    },
+    {
+      "id": "ferry-context",
+      "depends": [
+        "act3-west",
+        "skyline-current-full"
+      ],
+      "assets": [
+        "de28f4e4cb1e48996748e0bf51f9f0139ad1be21c83cf79b139adaa60871562e",
+        "a3ec86bdd59ea0f00d54c307d5de8d7a4fb482d97a5677ab8f6f3f725117f0d2",
+        "565d3762c3cf63b7e69c61cd6577627296dbe1160704c7dab7d18881686ea77c",
+        "b908466a5628c1a915e0c57318d2201a097025088bd89e289b34ded53ea92810",
+        "72ad536324e3cbfad722463d56dab696beb033faa73cd9254f6deff896be3395",
+        "bc4c8817218b04bc8aa001ef02e73adf4e748b86da12ebfbafbcb352e96e6a0d",
+        "fd8a86fd41221163f7ce54ad38db2b2ff4b0a27cc14cb65d5936f68dbc34cb2a",
+        "3fceb861eeda963dbc4ecd2a4bd6d363f3193ac0581e53854ceca9cae92d4a4c",
+        "bf99f23bcd5b9fbf448eef05e0e32f59591a0d7c76380099b5d0988236541cb8",
+        "76f848351e0d478fcf485e40b01b0eb0b50f0f1bb8e14dab579543a30bd8ee91",
+        "4f39da662525eb521a488bc313977312164494f6344b500f861d981768c04d39",
+        "8b33a5bdedab7f9cf4ddaba7ef78fcab7366137797b6045328815c7b97afa652",
+        "e4611b5000e926d6315baa23328db8c020fa8c07023e3cf0ebe1b9d2cc52aeef",
+        "0dd905da970374f1892e85864ff0e9de4c51cd7741758d122bef90341613f486",
+        "9acec0f026187cea236603375b2d03de29c7a88d8b05b9732eaae59390f29ebc",
+        "f065b9cb894107a63a467b46fd13ed5027efd8209cb48bbe7197444abacae03b",
+        "ebf98381981075af09e056de84e43b91fdd99531bbce4024023ac6f5788a6aa0",
+        "f1286970d5f6a7a6df594eba4198c6854b08da42779e43e74a29198bcc78cc89"
+      ],
+      "observedPaths": 18,
+      "observedBytes": 3336989
+    }
+  ]
+}
