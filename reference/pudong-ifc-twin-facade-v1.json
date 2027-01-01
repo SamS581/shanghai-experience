@@ -1,0 +1,818 @@
+{
+  "sourceHashes": {
+    "towers-reference-only.jpg": "a66384234bf537562f1875253cc7e7f349df123854fa16bad63dab61bf90f54f",
+    "hero-reference-only.jpg": "fe6fe40c39b138ef74e573338c83a1d826157e2df81edf7cacb7cc7b5b7da704",
+    "night-reference-only.jpg": "2ab48c5a5cf58fcedc1c89d210f894a0e75cfb3dd8fea3eb5ea2be82845d8d84",
+    "cvu-north-outline-reference-only.png": "dc88af0ccb373aafb7f6c03f2abac9b17585d631fcb2e60791666182fd5ee76d",
+    "cc0-day-reference-only.jpg": "e42bd635f209f143c0f0d1e8cf6a9ea0d9f219a87b5614733f74a18fca7d53eb",
+    "cc0-night2-reference-only.jpg": "8f8e3f708113c9de77c909881994006e72e2b38debd144df6be52904c4e9aa51"
+  },
+  "sourcePhotoMetrics": {
+    "verticalMullionApparentRatio": 0.16526832379888248,
+    "horizontalSpandrelApparentRatio": 0.3006539502761882,
+    "horizontalSignalPitchPx": 10.0,
+    "verticalSignalPitchPx": 22.0,
+    "validatedColumnIntervals": 141,
+    "validatedRowIntervals": 41,
+    "rows": [
+      {
+        "y": 545,
+        "peakX": [
+          989,
+          998,
+          1008,
+          1017,
+          1026,
+          1036,
+          1045,
+          1054,
+          1064,
+          1073,
+          1082,
+          1092,
+          1101,
+          1111,
+          1120,
+          1127
+        ],
+        "validIntervals": 14
+      },
+      {
+        "y": 565,
+        "peakX": [
+          982,
+          991,
+          1000,
+          1010,
+          1019,
+          1028,
+          1038,
+          1047,
+          1057,
+          1066,
+          1076,
+          1085,
+          1095,
+          1104,
+          1114,
+          1124
+        ],
+        "validIntervals": 15
+      },
+      {
+        "y": 588,
+        "peakX": [
+          984,
+          993,
+          1003,
+          1012,
+          1021,
+          1031,
+          1041,
+          1050,
+          1060,
+          1069,
+          1079,
+          1089,
+          1098,
+          1108,
+          1117,
+          1127
+        ],
+        "validIntervals": 15
+      },
+      {
+        "y": 610,
+        "peakX": [
+          986,
+          995,
+          1005,
+          1014,
+          1024,
+          1034,
+          1043,
+          1053,
+          1063,
+          1072,
+          1082,
+          1092,
+          1101,
+          1111,
+          1121,
+          1128
+        ],
+        "validIntervals": 14
+      },
+      {
+        "y": 632,
+        "peakX": [
+          981,
+          988,
+          997,
+          1007,
+          1017,
+          1026,
+          1036,
+          1046,
+          1056,
+          1065,
+          1075,
+          1085,
+          1095,
+          1105,
+          1114,
+          1124
+        ],
+        "validIntervals": 14
+      },
+      {
+        "y": 654,
+        "peakX": [
+          983,
+          990,
+          999,
+          1009,
+          1019,
+          1029,
+          1039,
+          1048,
+          1058,
+          1068,
+          1078,
+          1088,
+          1098,
+          1108,
+          1118,
+          1128
+        ],
+        "validIntervals": 14
+      },
+      {
+        "y": 677,
+        "peakX": [
+          982,
+          992,
+          1002,
+          1012,
+          1021,
+          1031,
+          1041,
+          1051,
+          1061,
+          1071,
+          1081,
+          1091,
+          1101,
+          1111,
+          1121
+        ],
+        "validIntervals": 14
+      },
+      {
+        "y": 700,
+        "peakX": [
+          984,
+          994,
+          1004,
+          1014,
+          1024,
+          1034,
+          1044,
+          1054,
+          1064,
+          1074,
+          1084,
+          1094,
+          1104,
+          1115,
+          1125
+        ],
+        "validIntervals": 14
+      },
+      {
+        "y": 721,
+        "peakX": [
+          986,
+          996,
+          1006,
+          1016,
+          1026,
+          1036,
+          1046,
+          1056,
+          1067,
+          1077,
+          1087,
+          1097,
+          1107,
+          1118,
+          1128
+        ],
+        "validIntervals": 14
+      },
+      {
+        "y": 743,
+        "peakX": [
+          981,
+          988,
+          998,
+          1008,
+          1018,
+          1029,
+          1039,
+          1049,
+          1059,
+          1069,
+          1080,
+          1090,
+          1100,
+          1110,
+          1121
+        ],
+        "validIntervals": 13
+      }
+    ],
+    "columns": [
+      {
+        "x": 1007,
+        "peakY": [
+          521,
+          540,
+          562,
+          582,
+          602,
+          622,
+          640,
+          666,
+          688,
+          710,
+          729,
+          755,
+          778
+        ],
+        "validIntervals": 9
+      },
+      {
+        "x": 1027,
+        "peakY": [
+          519,
+          542,
+          558,
+          578,
+          601,
+          621,
+          639,
+          662,
+          687,
+          709,
+          729,
+          754,
+          777
+        ],
+        "validIntervals": 9
+      },
+      {
+        "x": 1052,
+        "peakY": [
+          518,
+          537,
+          559,
+          579,
+          597,
+          616,
+          642,
+          664,
+          681,
+          704,
+          730,
+          752,
+          776
+        ],
+        "validIntervals": 8
+      },
+      {
+        "x": 1077,
+        "peakY": [
+          512,
+          539,
+          558,
+          575,
+          594,
+          618,
+          639,
+          658,
+          684,
+          706,
+          723,
+          751,
+          774,
+          798
+        ],
+        "validIntervals": 9
+      },
+      {
+        "x": 1102,
+        "peakY": [
+          511,
+          537,
+          552,
+          576,
+          596,
+          612,
+          636,
+          661,
+          680,
+          700,
+          727,
+          750,
+          768,
+          796
+        ],
+        "validIntervals": 6
+      }
+    ]
+  },
+  "towers": [
+    {
+      "id": "164968674",
+      "name": "South Tower",
+      "publishedArchitecturalM": 249.9,
+      "publishedOccupiedM": 229.8,
+      "publishedFloorsAboveGrade": 48,
+      "nominalMeanFloorM": 4.88936170212766,
+      "nativeTopBottomM": [
+        248.50378996016812,
+        -1.3671777817673387
+      ],
+      "nativeEnvelopeHeightM": 249.87096774193546,
+      "nativeWholeTriangles": 28,
+      "nativePartialTrianglesUnselected": 10,
+      "nativeSourceMaterialTriangles": {
+        "Distant unobserved bays": {
+          "count": 22,
+          "yMin": -1.3671777817673387,
+          "yMax": 248.50378996016812
+        },
+        "IFC photographic upper glass trial": {
+          "count": 6,
+          "yMin": -1.3671777817673387,
+          "yMax": 248.50378996016812
+        }
+      },
+      "nativeExactEdges": [
+        {
+          "edge": 0,
+          "lengthM": 17.736030863102346,
+          "actualEndpointsEN": [
+            [
+              1033.7167411871956,
+              148.07481612598053
+            ],
+            [
+              1040.0994432960244,
+              131.52706991790524
+            ]
+          ],
+          "edgeDirectedIncreasingSouth": false
+        },
+        {
+          "edge": 1,
+          "lengthM": 18.688774342832904,
+          "actualEndpointsEN": [
+            [
+              1040.0994432960244,
+              131.52706991790524
+            ],
+            [
+              1039.3902541728214,
+              112.85175634022039
+            ]
+          ],
+          "edgeDirectedIncreasingSouth": false
+        },
+        {
+          "edge": 2,
+          "lengthM": 22.780765024531313,
+          "actualEndpointsEN": [
+            [
+              1039.3902541728214,
+              112.85175634022039
+            ],
+            [
+              1021.4241297183397,
+              98.84527115695676
+            ]
+          ],
+          "edgeDirectedIncreasingSouth": false
+        },
+        {
+          "edge": 3,
+          "lengthM": 19.39026760888188,
+          "actualEndpointsEN": [
+            [
+              1021.4241297183397,
+              98.84527115695676
+            ],
+            [
+              1002.0396270174517,
+              99.318063905759
+            ]
+          ],
+          "edgeDirectedIncreasingSouth": true
+        },
+        {
+          "edge": 4,
+          "lengthM": 12.52482560559088,
+          "actualEndpointsEN": [
+            [
+              1002.0396270174517,
+              99.318063905759
+            ],
+            [
+              994.1794475686158,
+              109.06941434980331
+            ]
+          ],
+          "edgeDirectedIncreasingSouth": true
+        },
+        {
+          "edge": 5,
+          "lengthM": 33.12587229217286,
+          "actualEndpointsEN": [
+            [
+              994.1794475686158,
+              109.06941434980331
+            ],
+            [
+              995.5978258150224,
+              142.16490676595367
+            ]
+          ],
+          "edgeDirectedIncreasingSouth": true
+        },
+        {
+          "edge": 6,
+          "lengthM": 22.634335617577563,
+          "actualEndpointsEN": [
+            [
+              995.5978258150224,
+              142.16490676595367
+            ],
+            [
+              1017.1689949791204,
+              149.0204016235848
+            ]
+          ],
+          "edgeDirectedIncreasingSouth": true
+        },
+        {
+          "edge": 7,
+          "lengthM": 16.574740918039897,
+          "actualEndpointsEN": [
+            [
+              1017.1689949791204,
+              149.0204016235848
+            ],
+            [
+              1033.7167411871956,
+              148.07481612598053
+            ]
+          ],
+          "edgeDirectedIncreasingSouth": false
+        }
+      ],
+      "modulePitchInterpretation": "Only local study: 2.07 m nominal, based on 33.13 m exact south native broad edge divided into an inferred 16 panels. Actual pitch and source face correspondence unverified."
+    },
+    {
+      "id": "423304682",
+      "name": "North Tower",
+      "publishedArchitecturalM": 259.9,
+      "publishedOccupiedM": 239.1,
+      "publishedFloorsAboveGrade": 56,
+      "nominalMeanFloorM": 4.347272727272727,
+      "nativeTopBottomM": [
+        258.43243768501327,
+        -1.3671777817673387
+      ],
+      "nativeEnvelopeHeightM": 259.7996154667806,
+      "nativeWholeTriangles": 31,
+      "nativePartialTrianglesUnselected": 9,
+      "nativeSourceMaterialTriangles": {
+        "Distant unobserved bays": {
+          "count": 21,
+          "yMin": -1.3671777817673387,
+          "yMax": 258.43243768501327
+        },
+        "IFC photographic upper glass trial": {
+          "count": 10,
+          "yMin": -1.3671777817673387,
+          "yMax": 258.43243768501327
+        }
+      },
+      "nativeExactEdges": [
+        {
+          "edge": 0,
+          "lengthM": 24.315524688583558,
+          "actualEndpointsEN": [
+            [
+              1092.106645664261,
+              85.37067781609562
+            ],
+            [
+              1113.8551121091598,
+              96.24491103854507
+            ]
+          ],
+          "edgeDirectedIncreasingSouth": true
+        },
+        {
+          "edge": 1,
+          "lengthM": 15.551935183510842,
+          "actualEndpointsEN": [
+            [
+              1113.8551121091598,
+              96.24491103854507
+            ],
+            [
+              1128.5116873220263,
+              91.04419080172124
+            ]
+          ],
+          "edgeDirectedIncreasingSouth": false
+        },
+        {
+          "edge": 2,
+          "lengthM": 31.47713374126396,
+          "actualEndpointsEN": [
+            [
+              1128.5116873220263,
+              91.04419080172124
+            ],
+            [
+              1140.5679024164813,
+              61.9674367503892
+            ]
+          ],
+          "edgeDirectedIncreasingSouth": false
+        },
+        {
+          "edge": 3,
+          "lengthM": 26.09584705818251,
+          "actualEndpointsEN": [
+            [
+              1140.5679024164813,
+              61.9674367503892
+            ],
+            [
+              1121.4197960899942,
+              44.23770867030862
+            ]
+          ],
+          "edgeDirectedIncreasingSouth": false
+        },
+        {
+          "edge": 4,
+          "lengthM": 18.003411504874258,
+          "actualEndpointsEN": [
+            [
+              1121.4197960899942,
+              44.23770867030862
+            ],
+            [
+              1104.872049881919,
+              37.14581743827637
+            ]
+          ],
+          "edgeDirectedIncreasingSouth": false
+        },
+        {
+          "edge": 5,
+          "lengthM": 12.730334359588813,
+          "actualEndpointsEN": [
+            [
+              1104.872049881919,
+              37.14581743827637
+            ],
+            [
+              1093.9978166594694,
+              43.764915921506486
+            ]
+          ],
+          "edgeDirectedIncreasingSouth": true
+        },
+        {
+          "edge": 6,
+          "lengthM": 20.3025816398279,
+          "actualEndpointsEN": [
+            [
+              1093.9978166594694,
+              43.764915921506486
+            ],
+            [
+              1084.5419616834267,
+              61.73104037598819
+            ]
+          ],
+          "edgeDirectedIncreasingSouth": true
+        },
+        {
+          "edge": 7,
+          "lengthM": 14.514814390098032,
+          "actualEndpointsEN": [
+            [
+              1084.5419616834267,
+              61.73104037598819
+            ],
+            [
+              1080.5232233186082,
+              75.67842646565146
+            ]
+          ],
+          "edgeDirectedIncreasingSouth": true
+        },
+        {
+          "edge": 8,
+          "lengthM": 15.10348997675548,
+          "actualEndpointsEN": [
+            [
+              1080.5232233186082,
+              75.67842646565146
+            ],
+            [
+              1092.106645664261,
+              85.37067781609562
+            ]
+          ],
+          "edgeDirectedIncreasingSouth": true
+        }
+      ],
+      "modulePitchInterpretation": "Only local study: 2.07 m nominal, based on 33.13 m exact south native broad edge divided into an inferred 16 panels. Actual pitch and source face correspondence unverified."
+    }
+  ],
+  "conditionalSourceHorizontalFit": [
+    {
+      "source": "day",
+      "gpsEN": [
+        0.09517916929097196,
+        -198.80262500025125
+      ],
+      "conditionalYawFocalCentre": [
+        77.95906440418392,
+        972.0786778133407,
+        732.9943137306528
+      ],
+      "anchorXErrorsPx": [
+        -0.0015353672548030772,
+        1.674566444760103,
+        -0.11636594426977354,
+        -1.0994261508803902
+      ],
+      "passesHorizontalOnly": true,
+      "projectedMappedRingXPx": {
+        "164968674": [
+          843.7068684054061,
+          827.7745311386582,
+          811.8944263224931,
+          804.334738274498,
+          809.8710535301716,
+          820.6606828973119,
+          849.8719125327304,
+          849.3535640557461
+        ],
+        "423304682": [
+          776.2056380577518,
+          780.4996042241669,
+          773.0155738743524,
+          747.2113807888355,
+          736.134755817442,
+          733.2401654637697,
+          740.803606945896,
+          757.8484176546124,
+          770.3819623978804
+        ]
+      }
+    },
+    {
+      "source": "night2",
+      "gpsEN": [
+        7.423975223631896,
+        -218.58287500005514
+      ],
+      "conditionalYawFocalCentre": [
+        74.39828349380727,
+        1571.9070930653609,
+        999.9999999999999
+      ],
+      "anchorXErrorsPx": [
+        0.31257662060909297,
+        -0.4002855336232187,
+        34.198060480308186,
+        -4.922740872593749
+      ],
+      "passesHorizontalOnly": false,
+      "projectedMappedRingXPx": {
+        "164968674": [
+          1111.1591761699049,
+          1085.5443507315513,
+          1060.1656640204842,
+          1048.5995384735465,
+          1058.0697485532733,
+          1075.5765995134243,
+          1122.1502643604151,
+          1120.6513980991076
+        ],
+        "423304682": [
+          1001.4160127966352,
+          1007.7529053569745,
+          995.3363861183299,
+          953.4387905101144,
+          936.0261400230519,
+          931.7738038275085,
+          944.2948037228716,
+          972.0630425800488,
+          992.3591180228925
+        ]
+      }
+    }
+  ],
+  "sourceRakeMarksAt1500px": {
+    "dayNorth": [
+      [
+        734,
+        360
+      ],
+      [
+        741,
+        358
+      ],
+      [
+        752,
+        360
+      ],
+      [
+        770,
+        367
+      ],
+      [
+        777,
+        376
+      ]
+    ],
+    "daySouth": [
+      [
+        799,
+        364
+      ],
+      [
+        807,
+        362
+      ],
+      [
+        842,
+        356
+      ]
+    ],
+    "nightNorth": [
+      [
+        901,
+        443
+      ],
+      [
+        918,
+        439
+      ],
+      [
+        954,
+        445
+      ],
+      [
+        968,
+        457
+      ]
+    ],
+    "nightSouth": [
+      [
+        983,
+        432
+      ],
+      [
+        1001,
+        424
+      ],
+      [
+        1043,
+        414
+      ]
+    ],
+    "cvuOutline": {
+      "note": "CTBUH north-tower 275x415 paired outline. Left roof rises left-to-right? actual highest left, right slopes down; normalized elevation evidence only, orientation unverified. Right top and mid facade show different rakes and chamfer lines. Three broad paired mechanical bands visible on both. Do not assign outline corners in EN until multi-view camera calibration passes."
+    }
+  },
+  "modulePrototype": {
+    "nominalPanelWidthM": 2.07,
+    "nominalSpandrelHeightFraction": 0.301,
+    "nominalMullionProfileWidthM": 0.085,
+    "metallicLowEGlassMaterial": "physical low-E dark-backed glass, stainless steel, pale glass-faced spandrel. Apparent width includes reflections; .085m actual modeled profile explicitly inferred. No image texture, no exact interior or light program."
+  },
+  "decision": "CPU preparation only; full flat native roofs are incorrect, but exact folded upper crown and face registration are unresolved. Do not replace native shells or claim full source-verified geometry. Build a repeatable isolated module as structural look-dev first."
+}

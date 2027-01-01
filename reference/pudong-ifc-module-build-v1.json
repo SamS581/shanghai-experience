@@ -1,0 +1,69 @@
+{
+  "sourceReportSHA256": "09c0bfa8fd3b4687cd65cef30fc90c22ab0d9353521679946741e46b78febb9b",
+  "status": "isolated CPU authored prototype only, not selected or spatially attached",
+  "moduleWidthPerBayM": 2.07,
+  "spandrelFraction": 0.301,
+  "profileWidthM": 0.085,
+  "blenderVersion": "4.3.2",
+  "towers": [
+    {
+      "id": "164968674",
+      "floorHeightM": 4.88936170212766,
+      "widthHeightM": [
+        8.28,
+        9.77872340425532
+      ],
+      "boundsMin": [
+        0.0,
+        -0.009999997913837433,
+        0.0
+      ],
+      "boundsMax": [
+        8.279999732971191,
+        0.12999999523162842,
+        9.77872371673584
+      ],
+      "vertices": 2912,
+      "triangles": 5616,
+      "parts": {
+        "glass": 8,
+        "spandrel": 8,
+        "seal": 24,
+        "back": 2,
+        "gasket": 5,
+        "steel": 5
+      },
+      "materialSlots": 5
+    },
+    {
+      "id": "423304682",
+      "floorHeightM": 4.347272727272727,
+      "widthHeightM": [
+        8.28,
+        8.694545454545453
+      ],
+      "boundsMin": [
+        0.0,
+        -0.009999997913837433,
+        0.0
+      ],
+      "boundsMax": [
+        8.279999732971191,
+        0.12999999523162842,
+        8.69454574584961
+      ],
+      "vertices": 2912,
+      "triangles": 5616,
+      "parts": {
+        "glass": 8,
+        "spandrel": 8,
+        "seal": 24,
+        "back": 2,
+        "gasket": 5,
+        "steel": 5
+      },
+      "materialSlots": 5
+    }
+  ],
+  "render": "Actual scoped CPU Cycles controlled material preview at 720x480 16 spp, no actual scene or browser"
+}
