@@ -1,0 +1,32 @@
+# Pudong physical skyline web portability, checkpoint 01
+
+2027-01-01. Independent candidate, not integrated into main. The earlier paused Bund project contains a useful privately saved CP1424 Blender study that is much more geographically and architecturally advanced than the new prototype's generic tower blocks. Reusing the owner's existing model as read-only source avoids remaking those structures. The source copy is preserved in the designated private Drive source folder. The original source includes owner-supplied photo derivatives; **never publish this GLB or the offline diagnostic to public Git**. This is a technical and artistic handoff, not a lifelike quality claim.
+
+## Port and corrections
+
+- Retain 1,024 east-bank source mesh objects, 213,046 source vertices and 236,395 original faces. After material batching into one mesh, joined vertex and face counts are identical. Triangulated browser representation is 291,268 triangles in 107 material primitives. Includes geometry of the Pearl Tower, Shanghai Tower, SWFC aperture, Jin Mao steps, mapped secondary buildings and the east bank/trees. The imported shapes use source world coordinates; a rigid rotation and translation places them in the metric Act 3–4 frame. No camera-specific movement of the towers.
+- Simplify unsupported camera-ray-specific Blender shader graphs into standard glTF PBR. Fourteen private observed photo materials retain source UV and source channel factors; 63 repeating facade materials retain known UV bay cadence and their existing palette and line widths; 30 source constant PBR materials retain their authored factors. Photo materials contain fixed daylight lighting and are not true de-lit material maps. Small procedural variations and original camera-only haze are approximated or omitted. The generated windows for truly unobserved background geometry in the optional context trial are estimates, not actual surveyed fenestration.
+- Initial GLTF port was black: ray-specific shader lighting did not export directly, and a Sky-derived PMREM produced all-black PBR in software WebGL. Use directional/hemisphere lighting for this diagnostic. Removed unused zero-valued original color attributes that were not part of the source shader; preserved both `IFC Surface` and `Bays` UVs (60 materials require Bays). A trial that dropped Bays UVs yielded large plain facades and was rejected. Current GLB includes both correct UVs and no unused vertex colors.
+- Port directional sky gradients from representative CP1424 **rendered** daylight and dusk sky colors (not independent real sky calibration). Replaced black post-sunset analytic Sky fallback. Same-scene planar reflections have a broadening/filter step and finer multiscale ripples in the context variant. Context water is less mirror-like but still too patterned and not independently measured against real river video. The real blue-hour/neon lighting remains unresolved: present dusk is merely the previous light-colored study appearance, not an actual 18:30 night illumination state.
+
+## Actual browser validation
+
+Uncompressed GLB 31,115,304 B, compressed GLB 10,432,300 B (66.47% smaller). Meshopt geometry compression, 16-bit position/UV target, 12-bit normal target; out-of-range repeated UVs remain unquantized. 8 real browser frames each for uncompressed, meshopt and finer-ripple context variant, all without page/console errors. Same-camera compression differences on 1000x600 images: channel absolute mean 0.222–0.720 / 255, 95th percentile 1–2 / 255. This is *compression parity*, not source-photograph realism validation. Main prototype earlier independently rendered all eight route views without errors and all eight Node tests passed. Offline context diagnostic loads via `file://`, both reveal and ferry station rendered, zero HTTP requests and browser errors. Hardware FPS not verified. Reflections add an extra draw pass (native view 215 draws, 583,982 submitted triangles) so keep budget optimization for later, not claim device performance.
+
+Private Drive `03_compiled_builds_and_bundles`: `pudong-CP1424-web-meshopt.glb` (private photo derivative; do not redistribute), `Shanghai-Pudong-Web-Diagnostic-01.html` (offline preview only; 1–4 station keys, N toggles lighting). `04_visual_proofs_and_renders/Pudong-web-visual-proof-01.jpg` shows actual prior prototype, independent geographic views, and same-camera previous native Blender dusk vs web. `02_source_scenes_and_assets/Bund-Skyline-CP1424-source.blend` is an exact copy of the owner's prior model so the port can be regenerated. See checksummed private manifest in `05_manifests_and_checkpoints` for exact paths. Do not copy the path/ID data into public Git.
+
+## How to reproduce privately
+
+Download the source copy and verify its SHA-256 using the private manifest. With Blender 4.3.2 and Node 24, run from root of this branch:
+
+```sh
+npm ci --cache /tmp/shanghai-neon-npm-cache --no-audit --no-fund
+node --test bund-frame.test.mjs
+blender -b private-assets/Bund-Skyline-CP1424-source.blend -t 4 --python tools/export_prior_pudong.py -- private-assets/pudong-CP1424-web-candidate.glb
+npx --yes @gltf-transform/cli@4.5.1 meshopt private-assets/pudong-CP1424-web-candidate.glb private-assets/pudong-CP1424-web-meshopt.glb --quantize-position 16 --quantize-texcoord 16 --quantize-normal 12 --level high
+./node_modules/.bin/esbuild pudong-preview.js --bundle --format=esm --outfile=dist/pudong-preview.js
+CHROME=/tmp/chromium python tools/verify_pudong_preview.py --meshopt --context --out review/pudong
+python tools/pack_private_pudong.py private-assets/pudong-CP1424-web-meshopt.glb private-assets/Shanghai-Pudong-Web-Diagnostic-01.html --context
+```
+
+Open the offline HTML on desktop; don't use the diagnostic as the final experience. Numeric diagnostics expose actual frame counts and raycast tool. The current state represents a substantial advance over generic box skyline placement, but the closer ferry views expose blurry old photo-derived walls, estimated blank context and low-poly trees. Next: source-calibrate fresh lower bank facade geometry/appearance from real closer ferry photographs; add source-supported actual geometric facade textures with daytime/twilight variants, improved waterfront and plants, correct boarding/shore context, then verify all views. Do not simply sharpen stretched original photos or inflate image metrics. Integrate with current main only after those checks in the real walk.
