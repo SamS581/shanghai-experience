@@ -1,0 +1,25 @@
+{
+  "baseCommit":"f21380d15aaa44f625638fc1ada854bf70f14e86",
+  "foundationCommit":"cc7a0e3a07e1f37d269749033b73f975e24bb84f",
+  "sourceId":"177998986",
+  "faceIndex":4,
+  "fromEN":[-210.33,-117.8],
+  "toEN":[-79.67,-144.62],
+  "relativePlanMidpoint":0.4824742268041237,
+  "portalWidthM":5.45,
+  "portalTopM":6.66,
+  "thresholdHeightM":0.18,
+  "canopyWidthM":6.35,
+  "canopyProjectionM":2.24,
+  "nominalCanopyHeightM":3.64,
+  "minWalkingSoffitM":3.27,
+  "coordinateSystem":"asset +X along HN1 mapped face, +Y up, +Z toward Nanjing Rd; ground-relative; origin middle opening center",
+  "sourceEvidence":"reference/nanjing-hotel-approach-hn1.json and docs/NANJING-HOTEL-HN1.md",
+  "sources":[
+    "https://m.thepaper.cn/baijiahao_26000920",
+    "https://imagepphcloud.thepaper.cn/pph/image/286/658/831.jpg",
+    "https://imagepphcloud.thepaper.cn/pph/image/286/658/822.jpg",
+    "https://youimg1.c-ctrip.com/target/0100x1200083ebo4j2081.jpg"
+  ],
+  "uncertainty":"Source-supported three canopy arrangement, middle doorway, scroll iron fascia, observed sign lettering, dark bronze glazing, green textile and flag character; exact dimensions selected from HN1 authored fit, not a dimensioned survey. Door interior, stone joints, hardware relief, trim profiles, lamps and hidden details are authored approximations."
+}
