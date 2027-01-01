@@ -514,3 +514,9 @@ all existing native geometry and source licenses. State-offul streaming
 foundation independently committed d902c6877735460ad55f2dd559e706ba0d686477,
 actual V35 cold 100 paths/83 unique hashes; 2.23MB potential exact network
 dedup, source-backed visible skyline LOD and ESM split required.
+V36 actual full three representative eye-height Nanjing views passed, exact
+native 3,672/1,641/162 checks, zero errors/requests outside local. 6.55–6.68M
+multipass triangles/835–952 calls, actual 35.8MB HTTP declared. Real
+improvement in lower Peace front but full scene remains visibly synthetic.
+Next targeted physically coherent Palace cream tile/red clay bay returns,
+restored upward cornice wash and source directional glaze reflection.
