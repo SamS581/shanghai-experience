@@ -5,7 +5,7 @@ import source from './reference/bund-heritage-source.json' with {type:'json'};
 const V=(x,y,z)=>new T.Vector3(x,y,z), UP=V(0,1,0), src=source.frame;
 export const worldEN=(e,s,y=0)=>V(src.anchorEN[0]-e,y,src.anchorSceneXZ[1]-(s-src.anchorEN[1]));
 const material=(c,r=.68,m=0)=>new T.MeshStandardMaterial({color:c,roughness:r,metalness:m});
-function materials(path,detail=false,block3=false,frontage7=false,frontage9=false) {
+function materials(path,detail=false,block3=false,frontage7=false,frontage9=false,frontage10=false) {
  const stone=material(0xd4d0cb), limestone=material(0xc9c3b9), granite=material(0xbcb8b1), copper=material(0x547b6e,.68,.36), darkMetal=material(0x3c3934,.5,.5);
  if(path) for(const [m,id] of [[stone,'sandstone_blocks_04'],[granite,'granite_tile_04']]) {
    const loader=new T.TextureLoader();
@@ -44,6 +44,15 @@ function materials(path,detail=false,block3=false,frontage7=false,frontage9=fals
     set.v9Ceiling=material(0x555552,.31,.51);set.v9LobbyPractical=new T.MeshStandardMaterial({color:0xe9dec6,emissive:0xffdec0,emissiveIntensity:1.1});
     // Existing native Poly Haven CC0 cut granite maps; source stone color swatches remain independent.
     if(path)for(const m of [set.v7Nia,set.v7Taiwan,set.v7Bund18,set.v9Modern,set.v9ModernTrim]){let n=loader.load(path+'/street-seat-nor_gl.webp'),r=loader.load(path+'/street-seat-Rough.webp');n.wrapS=n.wrapT=r.wrapS=r.wrapT=T.RepeatWrapping;n.channel=r.channel=1;m.normalMap=n;m.roughnessMap=r;const grain=(m===set.v9Modern||m===set.v9ModernTrim)?.22:.38;m.normalScale.set(grain,grain);}
+  }
+  if(frontage10){
+    const sign=(file)=>{const a=new T.MeshStandardMaterial({color:0xffffff,roughness:.50,metalness:.18,transparent:true,alphaTest:.2,depthWrite:false,side:T.DoubleSide});if(path){const map=loader.load('./heritage-v10-assets/'+file+'.png');map.colorSpace=T.SRGBColorSpace;a.map=map;}return a;};
+    set.v10AiaText=sign('aia-hanzi');set.v10CmbText=sign('cmb-hanzi');set.v10CmbEnglish=sign('cmb-english');
+    set.v10SignRed=new T.MeshStandardMaterial({color:0xb9232a,roughness:.42,metalness:.18,emissive:0x9b0c16,emissiveIntensity:.13});
+    set.v10SignWhite=material(0xf1eddf,.44,.04);
+    set.v10ShopGlass=new T.MeshPhysicalMaterial({color:0x8eabb6,roughness:.18,metalness:.04,opacity:.40,transparent:true,depthWrite:false,clearcoat:.70});
+    set.v10ShopBack=new T.MeshStandardMaterial({color:0x786c56,roughness:.82,emissive:0xc39151,emissiveIntensity:.24});
+    set.v10ShopShelf=material(0x5b4632,.61,.12);set.v10Display=new T.MeshStandardMaterial({color:0x9d8a71,roughness:.49,emissive:0xc99b62,emissiveIntensity:.12});
   }
   if(block3){
    set.customsStone=surface(0xe5dbce,'customs-stone-v3.webp',.73,0,[4.0,4.0]);
@@ -131,6 +140,14 @@ function column(f,m,x,y,w,r,h,rTop=r) {append(m,new T.CylinderGeometry(rTop,r,h,
 function band(f,m,y,h,depth=.34,offset=.13){box(f,m,f.L/2,y,offset,f.L+.05,h,depth);}
 function pane(f,x,bot,W,H,k,depth=.52,noTrim=false){
  const {m}=current;
+ if(current.frontage10&&k===m.v10ShopGlass){
+   box(f,m.v10ShopBack,x,bot+H/2,-depth-.28,W+.04,H+.04,.08);
+   for(let q of [.23,.52,.80]){box(f,m.v10ShopShelf,x,bot+H*q,-depth-.12,W*.84,.055,.23);for(let i=0;i<5;i++){let xx=x+W*(i-2)/6;box(f,m.v10Display,xx,bot+H*q+.13,-depth-.11,W*.092,.15+.04*((i*3)%4),.12);}}
+   box(f,k,x,bot+H/2,-depth,W-.16,H-.16,.045);
+   for(const a of [-1,1])box(f,m.darkMetal,x+a*(W/2-.055),bot+H/2,-depth+.06,.11,H,.12);
+   for(const y of [bot+.055,bot+H-.055,bot+H*.73])box(f,m.darkMetal,x,y,-depth+.06,W,.10,.125);
+   return;
+ }
  box(f,current.detail?(k===m.glassWarm?m.interiorWarm:m.interior):m.shadow,x,bot+H/2,-depth-.16,W+.04,H+.04,.1);
  if(current.detail&&Math.floor(x*19+bot*11)%4!==0){
   let cw=W*(.20+((Math.floor(x*17+bot*37)%7)/30));box(f,m.curtain,x-W/2+cw/2+.05,bot+H/2,-depth-.09,cw,H-.11,.035);
@@ -734,6 +751,33 @@ function v7Door(f,x,b,w,h,wall,ornate=false){
 function v7Rustication(f,mat,x0,x1,start,end,course=.53){
  const {m}=current;let j=0;for(let y=start+course/2;y<end-.04;y+=course){const h=Math.min(course-.038,end-y+course/2);box(f,mat,(x0+x1)/2,y,.07,x1-x0-.012,h,.26);box(f,m.v7Joint,(x0+x1)/2,y+h/2+.013,.095,x1-x0,.015,.25);if(j++%2===0&&x1-x0>1.3)box(f,m.v7Joint,(x0+x1)/2,y,.201,.015,h,.015);}
 }
+function v10RaisedLetters(f,x,y,z,width,height,mat){
+ // AIA upper sign is clearly visible in 2025 Suicasmo CC0 reference. Model
+ // three red raised letters with actual thickness and an A-shaped aperture.
+ const W=width/3.15,H=height;
+ for(let k=0;k<3;k++){
+  const xx=x+(k-1)*W*1.06;
+  if(k===1){box(f,mat,xx,y,z,W*.26,H,.14);continue;}
+  const s=new T.Shape();s.moveTo(-W*.49,-H*.5);s.lineTo(-W*.27,-H*.5);s.lineTo(-W*.15,-H*.18);s.lineTo(W*.15,-H*.18);s.lineTo(W*.27,-H*.5);s.lineTo(W*.49,-H*.5);s.lineTo(W*.11,H*.5);s.lineTo(-W*.11,H*.5);s.closePath();
+  const hole=new T.Path();hole.moveTo(-W*.1,-H*.03);hole.lineTo(W*.1,-H*.03);hole.lineTo(0,H*.25);hole.closePath();s.holes.push(hole);
+  append(mat,new T.ExtrudeGeometry(s,{depth:.13,bevelEnabled:true,bevelSize:.02,bevelThickness:.018,bevelSegments:1}),f.basis.clone().multiply(new T.Matrix4().makeTranslation(xx,y,z)));
+ }
+}
+function v10CmbBadge(f,x,y,z,r){
+ const {m}=current;const disc=new T.CylinderGeometry(r,r,.13,48);disc.rotateX(Math.PI/2);append(m.v10SignRed,disc,f.basis.clone().multiply(new T.Matrix4().makeTranslation(x,y,z)));
+ // Observed red disk and white stylized M/mountain bank emblem. Original
+ // vector approximation; no unrelated marks or claims of tenant operations.
+ const p=[[-.69,-.38],[-.38,.55],[-.03,.12],[.28,.57],[.69,-.38],[.47,-.38],[.22,.19],[-.03,-.05],[-.30,.19],[-.48,-.38]];
+ let sh=new T.Shape(p.map(([a,b])=>new T.Vector2(a*r,b*r)));append(m.v10SignWhite,new T.ShapeGeometry(sh),f.basis.clone().multiply(new T.Matrix4().makeTranslation(x,y,z+.077)));
+ box(f,m.v10SignWhite,x,y-r*.40,z+.083,r*1.25,r*.105,.018);
+ for(let i=0;i<7;i++)box(f,m.v10SignWhite,x+r*.60,y+(i-3)*r*.085,z+.074,r*.31,r*.033,.008);
+}
+function v10Pediment(f,mat,x,y,w,rise,depth=.24){
+ const S=new T.Shape();S.moveTo(-w*.5,0);S.lineTo(w*.5,0);S.lineTo(0,rise);S.closePath();
+ append(mat,new T.ExtrudeGeometry(S,{depth,bevelEnabled:false}),f.basis.clone().multiply(new T.Matrix4().makeTranslation(x,y,.10)));
+ box(f,mat,x,y-.06,.24,w+.13,.12,depth+.22);
+ for(const a of [-1,1]){const A=V(x+a*w*.53,y+.03,.29),B=V(x,y+rise+.09,.29),mid=A.clone().lerp(B,.5),d=B.clone().sub(A);append(mat,new T.BoxGeometry(d.length(),.13,.37),f.basis.clone().multiply(new T.Matrix4().compose(mid,new T.Quaternion().setFromUnitVectors(V(1,0,0),d.normalize()),V(1,1,1))));}
+}
 function v7AIA(f,h){
  const {m}=current,L=f.L,wall=m.v7Nia,trim=m.v7Trim,base=.07,B=8.65,shaftTop=28.7;
  // two rusticated side entries and a recessed, two-column central opening
@@ -752,6 +796,8 @@ function v7AIA(f,h){
  for(let x of [L*.27,L*.5,L*.73])v7Order(f,trim,x,29.03,33.20,.20,false,false,.35);
  for(let x of [L*.125,L*.875]){box(f,wall,x,31.10,-1.85,L*.22,4.40,2.38);let p=subface(f,x-L*.11,L*.22);archRow(p,[p.L*.5],28.91,p.L*.48,3.55,33.43,wall);v7Cornice(p,trim,33.48,p.L,p.L/2,.55);box(f,wall,x,34.9,-1.15,L*.19,2.72,2.85);for(let dx of [-.055,.055]){box(f,m.v7Dark,x+L*dx,35.04,.34,.28,1.6,.06);column(f,trim,x+L*dx,35.05,.44,.12,1.9);}box(f,trim,x,36.37,-1.13,L*.21,.38,3.05);box(f,trim,x,36.77,-1.13,L*.155,.43,2.50);}
  v7Cornice(upper,trim,33.42,upper.L,upper.L/2,.53);
+ if(current.frontage10){v10RaisedLetters(f,L*.5,30.38,.68,L*.29,1.66,m.v10SignRed);decal(f,m.v10AiaText,L*.5,27.46,.24,L*.26,.60);}
+
 }
 function v7Taiwan(f,h){
  const {m}=current,L=f.L,wall=m.v7Taiwan,trim=m.v7Trim,B=1.1,C=13.45;
@@ -767,11 +813,13 @@ function v7Taiwan(f,h){
  // Raised parapet behind the cornice; omit photographed brand lettering rather
  // than invent it. Roof/occlusion geometry remains inside mapped footprint.
  box(f,wall,L/2,21.60,-.18,L,1.03,.82);box(f,trim,L/2,22.17,.03,L+.04,.22,.87);
+ if(current.frontage10){v10CmbBadge(f,L*.21,19.12,.70,L*.074);decal(f,m.v10CmbText,L*.60,19.47,.60,L*.52,1.32);decal(f,m.v10CmbEnglish,L*.60,18.16,.60,L*.54,.46);}
+
 }
 function v7Bund18(f,h){
  const {m}=current,L=f.L,wall=m.v7Bund18,trim=m.v7Trim,lo=.08,base=5.20,hallTop=17.22;
  const baseCols=[.14,.34,.55,.73,.89].map((p,i)=>[L*p,L*(i===2?.106:.093)]);
- openings(f,lo,[[.75,3.55]],baseCols,{top:base,wall,dusk:true,depth:.66,noTrim:true});v7Door(f,L*.55,.08,L*.107,4.25,trim,true);
+ openings(f,lo,[[.75,3.55]],baseCols,{top:base,wall,dusk:true,depth:.66,noTrim:true,...(current.frontage10?{lightPattern:(r,c)=>c===2?m.glassDark:m.v10ShopGlass}:{})});v7Door(f,L*.55,.08,L*.107,4.25,trim,true);
  for(let a of [-1,0,1]){let x=L*.55+a*.17;box(f,trim,x,.16,.50,L*.14,.27,.82);}
  for(let i=0;i<baseCols.length-1;i++){const a=baseCols[i],b=baseCols[i+1];v7Rustication(f,trim,a[0]+a[1]/2+.03,b[0]-b[1]/2-.03,.45,base-.12,.62);}
  v7Cornice(f,trim,base,L,L/2,.58);
@@ -780,12 +828,14 @@ function v7Bund18(f,h){
  for(let x of [L*.435,L*.585])v7Order(f,trim,x,base+.38,hallTop-.2,L*.031,true,false,.53);
  for(let x of [L*.132,L*.868]){let side=subface(f,x-L*.115,L*.23);openings(side,base+.24,[[6.40,3.7],[12.25,3.1]],[[side.L*.5,side.L*.53]],{top:hallTop,wall,dusk:true,depth:.49});box(f,trim,x,6.12,.25,L*.135,.27,.60);for(let q=x-L*.06;q<x+L*.06;q+=.20)box(f,m.darkMetal,q,6.46,.42,.045,.58,.045);box(f,m.darkMetal,x,6.73,.42,L*.13,.06,.12);
   for(let a of [-1,1]){let dx=a*L*.040;box(f,trim,x+dx,10.36,.1,L*.084,.20,.32);}
+  if(current.frontage10){v10Pediment(f,trim,x,10.42,L*.142,.56,.24);for(let dx of [-.055,.055]){box(f,trim,x+dx*L,8.07,.06,.24,3.44,.32);box(f,trim,x+dx*L,6.17,.12,.38,.20,.48);}}
  }
  for(let x of [L*.265,L*.75])box(f,wall,x,(base+hallTop)/2,-.30,L*.075,hallTop-base,.62);
  v7Cornice(f,trim,hallTop,L,L/2,.75);
  const upperCols=[.13,.345,.5,.655,.87].map(p=>[p*L,L*.07]);openings(f,hallTop+.23,[[18.30,2.53]],upperCols,{top:22.45,wall,dusk:true,depth:.40});
  v7Cornice(f,trim,22.43,L,L/2,.86);
  const pent=subface(f,L*.24,L*.52);box(f,wall,L*.5,24.02,-3.55,pent.L,2.85,5.75);openings(pent,22.6,[[23.28,1.46]],Array.from({length:7},(_,i)=>[(i+.5)*pent.L/7,pent.L*.077]),{top:25.48,wall,dusk:true,depth:.36,noTrim:true});v7Cornice(pent,trim,25.48,pent.L,pent.L/2,.60);
+ if(current.frontage10)v10Pediment(pent,trim,pent.L/2,25.58,pent.L*.98,.62,.55);
 }
 function v7International(f,h){
  // The old 'public service centre' is now Bund International Building (15-1).
@@ -902,8 +952,9 @@ function v9InternationalSide(f,h){
  box(f,W,f.L/2,21.74,-.24,f.L,2.68,.56);box(f,m.v9ModernTrim,f.L/2,23.13,.05,f.L+.04,.18,.72);
 }
 
-export function createHeritage(scene,{texturePath=null,baseline=false,detail=false,block3=false,frontage7=false,frontage9=false,groundElevation=null}={}){
- frontage7=frontage7||frontage9;detail=detail||block3||frontage7;current={m:materials(texturePath,detail,block3,frontage7,frontage9),batch:new Map(),detail,block3,frontage7,frontage9};const {m}=current;
+export function createHeritage(scene,{texturePath=null,baseline=false,detail=false,block3=false,frontage7=false,frontage9=false,frontage10=false,groundElevation=null}={}){
+ frontage9=frontage9||frontage10;frontage7=frontage7||frontage9;detail=detail||block3||frontage7;current={m:materials(texturePath,detail,block3,frontage7,frontage9,frontage10),batch:new Map(),detail,block3,frontage7,frontage9,frontage10};const {m}=current;
+ if(frontage10)for(const [k,v] of Object.entries(m))if(v?.isMaterial)v.userData.heritageMaterial=k;
  for(const b of source.buildings){
   current.elevation=groundElevation?groundElevation(b.ring.reduce((z,p)=>z+p[1],0)/b.ring.length):0;
   const ring=b.ring.map(([e,s])=>worldEN(e,s)),center=ring.reduce((a,b)=>a.add(b),V(0,0,0)).multiplyScalar(1/ring.length);

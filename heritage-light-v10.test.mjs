@@ -1,0 +1,12 @@
+import test from 'node:test';import assert from 'node:assert/strict';import * as T from 'three';import {createHeritage} from './heritage-geometry.js';import {addHeritageLightV10} from './heritage-light-v10.js';
+test('V10 signage and storefront geometry are opt-in, finite, physically separated and bounded',()=>{
+ const s=new T.Scene(),v=createHeritage(s,{frontage10:true,block3:true});const tags=new Set(v.children.map(o=>o.material.userData.heritageMaterial));for(const n of ['v10AiaText','v10CmbText','v10CmbEnglish','v10SignRed','v10ShopGlass','v10ShopBack','v10ShopShelf','v10Display'])assert.ok(tags.has(n),n);
+ const bounds=new T.Box3().setFromObject(v);assert.ok(Math.abs(bounds.max.y-79.1483)<.03);assert.ok(v.children.every(o=>o.geometry.attributes.position.array.every(Number.isFinite)));
+ const red=v.children.find(o=>o.material.userData.heritageMaterial==='v10SignRed');assert.ok(red.geometry.attributes.position.count>200);
+ const glass=v.children.find(o=>o.material.userData.heritageMaterial==='v10ShopGlass');assert.ok(glass.material.transparent&&glass.material.opacity<.5);
+ const unchanged=createHeritage(new T.Scene(),{frontage9:true,block3:true});assert.ok(unchanged.children.every(o=>!o.material.userData.heritageMaterial?.startsWith('v10')));
+});
+test('V10 image-based local lighting composes with existing shader and preserves scene environment and disabled state',()=>{
+ const scene=new T.Scene(),g=new T.Group();scene.add(g);let mat=new T.MeshStandardMaterial({color:0xffffff});mat.userData.heritageMaterial='v7Nia';g.add(new T.Mesh(new T.BoxGeometry(1,1,1),mat));const plain=mat.customProgramCacheKey();const no=addHeritageLightV10(null,scene,g,new T.Vector3(),{enabled:false});assert.equal(no.needsCapture('day'),false);assert.equal(no.audit().enabled,false);assert.equal(mat.customProgramCacheKey(),plain);
+ const l=addHeritageLightV10(null,scene,g,new T.Vector3(),{enabled:true});assert.equal(l.audit().localOnly,true);assert.ok(l.needsCapture('dusk'));const shader={uniforms:{},vertexShader:'#include <common>\n#include <project_vertex>',fragmentShader:'#include <common>\n#include <lights_fragment_end>'};mat.onBeforeCompile(shader);assert.ok(shader.fragmentShader.includes('reflectedLight.indirectDiffuse'));assert.ok(shader.fragmentShader.includes('v10Warm'));assert.equal(scene.environment,null);assert.equal(l.audit().probeCount,0);assert.ok(mat.customProgramCacheKey().includes('heritage-v10-linear-uplight'));
+});
