@@ -18,3 +18,15 @@ test('heritage is built in surveyed-scale shared EN convention, not a photo pane
  const base=createHeritage(new T.Scene(),{baseline:true});
  assert.equal(base.children.length,1);
 });
+test('source-feature v2 maintains metric footprint frame, spectral surface UVs and finite geometry',()=>{
+ const g=createHeritage(new T.Scene(),{detail:true});
+ const tris=g.children.reduce((sum,o)=>sum+o.geometry.attributes.position.count/3,0);
+ assert.ok(tris>650000&&tris<850000);
+ assert.ok(g.children.length>=20&&g.children.length<=25);
+ const bounds=new T.Box3().setFromObject(g);
+ assert.ok(bounds.max.y>=79.1&&bounds.max.y<79.3); // Customs remains full old physical silhouette
+ const chartMesh=g.children.filter(o=>o.material.userData.metric);
+ assert.equal(chartMesh.length,4);
+ for(const child of chartMesh)assert.equal(child.geometry.attributes.uv1.count,child.geometry.attributes.position.count);
+ for(const child of g.children)assert.ok(child.geometry.attributes.position.array.every(Number.isFinite));
+});
