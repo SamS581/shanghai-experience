@@ -1,0 +1,43 @@
+<!doctype html><meta charset=utf-8><title>Ferry11 lower-only actual corridor evidence</title><script type=importmap>{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script><script type=module>
+import * as T from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {canOccupy,navFloor} from './ferry-f04-domain.js';
+async function main(){
+ const g=await new GLTFLoader().loadAsync('./Ferry11-native.glb'),root=g.scene;root.updateMatrixWorld(true);
+ const pi=3.141592653589793,ray=new T.Raycaster(),report={floorTests:0,bodyRayTests:0,blocked:[],maxFloorOffsetM:0,bodyRadiusM:.24,headHeightM:1.75,scope:'lower-only corridor cross aisle and side lanes, no stair access'};
+ const gates=[],floors=[];root.traverse(o=>{if(o.userData.ferryGateSide)gates.push(o);if(o.isMesh&&/F04.lower.native.floor/.test(o.name))floors.push(o);});
+ if(gates.length!==2||floors.length!==1)throw Error('wrong native Ferry11 asset');
+ for(const side of [-1,1]){
+  for(const g of gates)g.visible=g.userData.ferryGateSide!==side;
+  const obstacles=[];root.traverseVisible(o=>{if(o.isMesh&&!floors.includes(o)){o.geometry.computeBoundingBox();let bb=o.geometry.boundingBox.clone().applyMatrix4(o.matrixWorld);if(bb.min.y<-.90&&bb.max.y>-2.65)obstacles.push(o);}});
+  // Index actual imported triangles once, then test exact double-sided
+  // ray/triangle intersections only in the spatial neighborhood.
+  const grid=new Map(),cell=.50,c=(x)=>Math.floor(x/cell),A=new T.Vector3(),B=new T.Vector3(),C=new T.Vector3();
+  let triangleCount=0;
+  for(const o of obstacles){const p=o.geometry.attributes.position,idx=o.geometry.index,N=idx?.count??p.count;
+   for(let i=0;i<N;i+=3){A.fromBufferAttribute(p,idx?idx.getX(i):i).applyMatrix4(o.matrixWorld);B.fromBufferAttribute(p,idx?idx.getX(i+1):i+1).applyMatrix4(o.matrixWorld);C.fromBufferAttribute(p,idx?idx.getX(i+2):i+2).applyMatrix4(o.matrixWorld);
+    if(Math.min(A.y,B.y,C.y)>-.90||Math.max(A.y,B.y,C.y)<-2.65)continue;
+    const t={a:A.clone(),b:B.clone(),c:C.clone(),name:o.name};triangleCount++;
+    for(let x=c(Math.min(A.x,B.x,C.x));x<=c(Math.max(A.x,B.x,C.x));x++)for(let z=c(Math.min(A.z,B.z,C.z));z<=c(Math.max(A.z,B.z,C.z));z++){const k=x+':'+z,a=grid.get(k)??[];a.push(t);grid.set(k,a);}
+   }
+  }
+  report.actualCandidateTriangles=(report.actualCandidateTriangles??0)+triangleCount;
+  function localCandidates(x,z){const all=new Set();for(let i=c(x-.24);i<=c(x+.24);i++)for(let j=c(z-.24);j<=c(z+.24);j++)for(const p of grid.get(i+':'+j)??[])all.add(p);return [...all];}
+  const out=new T.Vector3();
+  const samples=[];for(let x=1.6;x<=4.88;x+=.12)samples.push([side*x,0]);samples.push([side*4.88,0]);
+  for(let z=-7.6;z<=6.85;z+=.24)samples.push([side*1.6,z]);
+  for(const [x,z] of samples){
+   const valid=canOccupy('lower',x,z,side)&&!(Math.abs(x)<.76&&(z>-6.73&&z<-3.07||z>2.65&&z<6.31));if(!valid)throw Error('unapproved lower point');
+   const y=navFloor('lower',x,z);ray.set(new T.Vector3(x,y+.10,z),new T.Vector3(0,-1,0));ray.far=.2;let hit=ray.intersectObjects(floors,false)[0];report.floorTests++;
+   if(!hit)throw Error('missing lower floor '+[x,z]);report.maxFloorOffsetM=Math.max(report.maxFloorOffsetM,Math.abs(hit.point.y-y));
+   // Physical standing volume sampled radial rays at foot/knee/chest/eye and head.
+   for(const h of [.12,.55,1.0,1.65,1.75])for(let i=0;i<8;i++){
+    const v=new T.Vector3(Math.cos(i*pi/4),0,Math.sin(i*pi/4));ray.set(new T.Vector3(x,y+h,z),v);ray.far=.24;let h0=null;const cand=localCandidates(x,z);for(const q of cand){const P=ray.ray.intersectTriangle(q.a,q.b,q.c,false,out);if(P){let d=P.distanceTo(ray.ray.origin);if(d<=.24&&(!h0||d<h0.m))h0={name:q.name,m:d};}}report.bodyRayTests++;
+    if(h0)report.blocked.push({side,x,z,height:h,...h0});
+   }
+  }
+ }
+ return report;
+}
+main().then(r=>window.ferryLowerProof=r).catch(e=>{window.ferryLowerError=String(e.stack||e);console.error(e);});
+</script>
