@@ -36,3 +36,28 @@ All six native source/atlas/gate tests passed, including bad length, altered
 bytes, invalid origin and HTTP fail closed, exact mutually exclusive visibility,
 bounds and height. Actual visual proof is pending and no default selection has
 been made.
+
+## Actual full-scene native paired result
+
+The exact optional V63 look is kept fixed (south/north/inland context enabled,
+existing Peace/Palace/Paving review unchanged); only the three terminus
+structures switch between native near and source-projected far. Dusk native
+WebGL at NanjingMid, heading 260°, pitch 4°, eye 1.65m, 640×410.
+Both actual passes use native water/pavement reflection, same view and mode.
+One verified atlas request, no failed requests/external network/browser errors.
+OFF native full submitted geometry 3,697,833 triangles / 846 calls; ON
+2,963,283 / 810; exact OFF restoration 3,697,833 / 846. Net 734,550 fewer
+triangle submissions (-19.86%) and 36 fewer calls (-4.26%) for this full
+view across all passes (not GPU frame-time). RGB MAE 0.02155/255, 233
+pixels with max-channel difference >8 out of 262,400 (0.089%); differences
+are restricted to a small distant facade region. The complete original
+PNG returns pixel-identically. Viewed both full images and magnified
+distant details; low-frequency facade appearance and silhouette remain
+visually consistent, with slight local dark recess/color changes. This is
+strong eligibility to prefer the optional LOD for this specific view, not
+general visual selection or production default. Still need at least one
+translated view toward the western boundary and daylight/night shading
+parity, then consider automatic distance selection. Actual performance
+of physical integrated/discrete laptop hardware remains untested. The
+far atlas uses additional material texture memory; native geometry is
+retained and scene still exceeds the overall draw/triangle goals.

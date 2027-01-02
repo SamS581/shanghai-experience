@@ -931,3 +931,12 @@ view and restore. Separate distant terminus material-projected LOD
 CPU candidate achieved 246,880→2,030 triangles / 20→8 calls (native
 source geometry retained near); three silhouette masks IoU >.99,
 actual web shading parity pending.
+
+**V64 actual distant Henan material LOD:** exact source-native near vs
+source-model-projected far, verified same-root NanjingMid dusk pair and
+byte-identical native restoration. 734,550 fewer submitted triangles
+(-19.86%) and 36 fewer calls for the full scene in this view; only 233 of
+262,400 pixels change >8, visually tiny distant-only difference. Keep
+optional pending translated and other lighting views before selecting
+automatic mode. Not a hardware FPS claim. This reduces oversubmission,
+not yet the scene's shader/material/geometry realism gap.
