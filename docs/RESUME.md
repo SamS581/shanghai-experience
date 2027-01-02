@@ -352,3 +352,12 @@ Restore into an empty directory; the script rejects inconsistent
 existing source/asset bytes, symlinks, duplicate paths and mismatched
 hashes. Do not put this private archive in git or treat it as a release.
 Latest subsequent source-only commits may be applied separately.
+
+V58 optional native scanned brick plus source-surface-denoised
+Palace wash uses the consolidated V57 review worktree and exact
+private Act34-V58-Palace-Masonry-Runtime.zip, as recorded by
+its private manifest. Restore the separately pinned V58 source
+files through the latest calibration branch. See
+docs/PALACE-MASONRY-V58.md, and rebuild/check the compiled V58
+SHA256 b46fca0b4985331c0f48d31c9f94f85b172267d544925e2a99ad25bde79624b8.
+No new photograph textures embedded.

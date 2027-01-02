@@ -838,3 +838,15 @@ and checksummed manifest preserve 966 files; V57 rebundled identically
 after empty-workspace recovery. Current phase remains the Act 3–4
 hero-quality vertical slice; full photorealism and desktop performance
 are not yet achieved.
+
+V58 replaces the pale Palace facade material using a measured
+texture period from a real CC0 scan and physically bounded
+source-relative recolor, with native 32,020 geometric edge checks.
+Physically baked illumination is source-space-filtered instead of
+a screen-space blur. All five actual full-root matching close views
+passed and restored exactly to the V57 image. Source-visible brick
+and warm relief are substantially clearer, but architecture and
+glazing remain synthetic; gain24 preferred only as a review candidate.
+V56's translated daylight local-scene review also passed three
+reversible frames; source-conditioned slate-gray ground is clearer but
+full-scene and night validation remain outstanding.

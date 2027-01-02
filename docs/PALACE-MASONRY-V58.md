@@ -77,3 +77,28 @@ python tools/verify_act34_v58_palace_masonry.py --out private-review/v58-palace-
 Private Act34-V58-Palace-Masonry-Runtime.zip, Act34-V58-Denoised-Physical-Source.zip
 and matching manifest are checksum-verified; restore on exact V57 consolidated
 runtime plus current source branch, not main. The 64-sample identical rig is a separate trial.
+
+## Actual V58 full-root native visual review
+Five actual 640×410 native 1.65m NanjingMid dusk views at the same
+source-derived heading 197.667521°/pitch 37.025107° completed:
+original off, brick alone, brick + physical gain12, brick +
+gain24, and restored off. All had 3,176,907 submitted triangles
+and 534 draws; native connector, terminal and Nanjing support
+qualified, no errors or failed/external requests. The V58 initial
+PNG is **byte-identical to the V57 original off PNG** and the
+restored V58 PNG is byte-identical to it. Actual RGB changes
+are 9.503/19.006/18.439 per255 for the three active variants.
+These differences are not photo accuracy scores.
+
+Visual inspection: the previously featureless cream surface is
+now distinctly fine, cool-gray brick with visible scanned mortar;
+the source-space-filtered physical wash removes the severe V57
+speckle and produces relief-following warmer sill/cornice lighting.
+Gain24 has more convincing architectural illumination than gain12
+and the brick-only V39 strip, but the current facade still has
+simplified window surrounds, dark synthetic glazing, a dark
+generic background and some broad light mottling. Retain the
+gain24 combination as the preferred **optional** candidate in
+this specific view, not a production or photorealism selection.
+Independent broad and translated views and the planned source
+roof/cupola correction remain necessary.
