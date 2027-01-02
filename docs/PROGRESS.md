@@ -1519,3 +1519,16 @@ Far reflection stripe ratio8.77/2.59/4.03→6.90/1.97/2.59 water-only
 (fixed actual crop diagnostic, uncalibrated source), near little change.
 C1 replaces cartoon green/pink waterfront with neutral darker physical
 glass/hall; closer view needed. No default. See ACT34-V98-RIVER-CONVENTION-LAB.md.
+
+Updated ACT34-HERO-ENVIRONMENT-QUALITY-GATE.md consolidates the subjective
+actual visual scorecard and ordered work: joined West review, facade
+physical lighting/glass, moving-ferry source water/skyline, physical
+cabin, then complete Act3/4 full representative quality gate. People/cars
+deferred per owner; no claim that technical tests equal near-photo.
+
+V99 actual joined West day Palace and Peace eight frames pass,
+both exact restores and zero browser errors. PHB2/Peace relief/lower
+Palace/NPM1 co-ownership proven; incremental PCR1 near Palace MAE .296,
+max21, Peace unchanged. Geometry and pavement better but dark flat
+source glazing and facade light still fail quality bar. Actual FDT1
+opaque façade native daylight physical light transport next.

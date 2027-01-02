@@ -35,3 +35,25 @@ python tools/compose_act34_v99_west_physical.test.py
 CHROME=/tmp/chromium python tools/verify_act34_v99_west_physical.py --out private-review/v99-west-day --views palace peace --mode day --size 640 410
 ```
 Private source overlay/checksums archived, actual verification pending.
+
+## Actual source West daylight integrated proof
+
+Two fixed native 1.65m cameras, 640×410, West-local scope.
+All eight actual frames pass, no browser/failed/external requests,
+both exact OFF restores. Same source PCF1 state held on.
+
+| Camera | Off aggregate triangles/draws | Geometry+paving/joint | Combined joint MAE vs off |
+|---|---:|---:|---:|
+| Palace Mid195/4 | 3,072,702/451 | 3,167,764/459 | 15.69617 |
+| Peace Mid287/14 | 1,748,723/468 | 1,843,785/476 | 4.55500 |
+
+PHB2 continuous geometry, Peace relief, lower Palace and NPM1 daytime
+coexist in this actual native scene. The individually toggled PCR1
+clay-only incremental comparison (joint vs geometry+paving) Palace
+MAE .29603, max21, 11,813 pixels >8, Peace exactly unchanged. Source
+material color is slightly less red; no claim of measured source
+albedo or actual photographic error. Geometry relief/cornices and
+warmer daylight floor appear better, but still schematic and dark
+glazing; actual face light transport and glossy depth are needed.
+This proves source co-ownership, not the complete or accepted polished
+city. Actual source-level proof archived privately. No default promoted.
