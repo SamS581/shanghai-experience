@@ -1,0 +1,157 @@
+{
+  "scope": "Actual V89 Water source geometry, camera positions from V89 integrated run, source fov51/aspect640x410 and configured distortion bound 1.15. CPU only; no scene draw or occlusion assumptions.",
+  "views": [
+    {
+      "name": "start",
+      "sourceReceiverTriangles": 2,
+      "sourceCameraPosition": [
+        169.71221711084746,
+        1.5200000047683715,
+        -332.9918003702426
+      ],
+      "heading": 78,
+      "pitch": 4,
+      "aspect": 1.5609756097560976,
+      "assumedDistortionScale": 1.15,
+      "conservativeBound": {
+        "valid": true,
+        "empty": false,
+        "triangles": 2,
+        "clippedTriangles": 2,
+        "clippedVertices": 8,
+        "minDistance": 11.95766637450727,
+        "uv": [
+          -0.0013906285082733315,
+          -0.0007137725667026409,
+          1.0021033427479042,
+          0.425531161789297
+        ],
+        "maxClipError": 0.019403353548738088,
+        "maxSampleError": 0.009095708880255415
+      },
+      "expandedUV": [
+        0,
+        0,
+        1,
+        0.5956389376612969
+      ],
+      "retainedTargetPixels": 313344,
+      "originalTargetPixels": 524288,
+      "scissoredPixels": 210944
+    },
+    {
+      "name": "mid",
+      "sourceReceiverTriangles": 2,
+      "sourceCameraPosition": [
+        130.61234430444492,
+        1.5380000039935093,
+        -324.55379429515926
+      ],
+      "heading": 195,
+      "pitch": 4,
+      "aspect": 1.5609756097560976,
+      "assumedDistortionScale": 1.15,
+      "conservativeBound": {
+        "valid": true,
+        "empty": false,
+        "triangles": 2,
+        "clippedTriangles": 2,
+        "clippedVertices": 8,
+        "minDistance": 11.423522737244925,
+        "uv": [
+          -0.0013549605234934674,
+          -0.0006731458776591347,
+          1.0020853836066737,
+          0.42533940520709296
+        ],
+        "maxClipError": 0.019732673042112382,
+        "maxSampleError": 0.009450431137165536
+      },
+      "expandedUV": [
+        0,
+        0,
+        1,
+        0.5954471810790929
+      ],
+      "retainedTargetPixels": 313344,
+      "originalTargetPixels": 524288,
+      "scissoredPixels": 210944
+    },
+    {
+      "name": "reveal",
+      "sourceReceiverTriangles": 2,
+      "sourceCameraPosition": [
+        0,
+        1.65,
+        -320
+      ],
+      "heading": 95,
+      "pitch": 6,
+      "aspect": 1.5609756097560976,
+      "assumedDistortionScale": 1.15,
+      "conservativeBound": {
+        "valid": true,
+        "empty": false,
+        "triangles": 2,
+        "clippedTriangles": 2,
+        "clippedVertices": 8,
+        "minDistance": 14.865294137734663,
+        "uv": [
+          -0.0011779479285011893,
+          -0.0005502473946788343,
+          1.001739808864923,
+          0.38848322049053025
+        ],
+        "maxClipError": 0.01718635717764551,
+        "maxSampleError": 0.00892381272048859
+      },
+      "expandedUV": [
+        0,
+        0,
+        1,
+        0.5528993957444942
+      ],
+      "retainedTargetPixels": 291840,
+      "originalTargetPixels": 524288,
+      "scissoredPixels": 232448
+    },
+    {
+      "name": "ferryEast",
+      "sourceReceiverTriangles": 2,
+      "sourceCameraPosition": [
+        -506.8523777494305,
+        1.52,
+        -1092.628142010461
+      ],
+      "heading": 80,
+      "pitch": 5,
+      "aspect": 1.5609756097560976,
+      "assumedDistortionScale": 1.15,
+      "conservativeBound": {
+        "valid": true,
+        "empty": false,
+        "triangles": 2,
+        "clippedTriangles": 1,
+        "clippedVertices": 4,
+        "minDistance": 12.889774805736925,
+        "uv": [
+          -0.00135907469906791,
+          -0.0006367848045088462,
+          1.0020505465614333,
+          0.4069169282915578
+        ],
+        "maxClipError": 0.018621431688040476,
+        "maxSampleError": 0.009291364290352176
+      },
+      "expandedUV": [
+        0,
+        0,
+        1,
+        0.5759430430838887
+      ],
+      "retainedTargetPixels": 303104,
+      "originalTargetPixels": 524288,
+      "scissoredPixels": 221184
+    }
+  ]
+}
