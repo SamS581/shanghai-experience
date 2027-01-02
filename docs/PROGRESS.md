@@ -1396,3 +1396,11 @@ See ACT34-V94-PALACE-LOWER-ACTUAL.md. Peace relief V94 first actual
 runtime refused exact V76 base batch count changed by Palace
 engineering geometry; corrected V94b selected source variant tested
 native/minified4/4 with upper bake and PRV86, actual proof underway.
+
+V94b actual exact selected V76 Peace lower frieze/granite source
+joint review passes Mid287 680×460 1.65m dusk west-local:
+1,719,772/462→1,767,068/464, MAE.26597,2,039px>8,
+exact restore, zero errors/failed/external. Visible actual curved
+medallion/shield relief replaces generic crossed motifs, while
+surrounding lighting/material realism still insufficient.
+See ACT34-PEACE-RELIEF-ACTUAL.md, optional only.
