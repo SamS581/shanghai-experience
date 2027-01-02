@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "terminalSourceSHA256": "aed66d31d4261f85834ba340b83bd44e605d14b1794521a6cf85332b6c5d923e",
+  "terminalRouteSHA256": "3682b86d79b6b91068e44a9ef66373b93044e45afb0e0d9479d33c3267b5322e",
+  "riverSourceSHA256": "ec8ae00e72c351977e49cc23305ea6319c963ef50193c6998a487abf26ce6508",
+  "timeSamples": 601,
+  "hullSamplesPerPose": 647,
+  "totalSamples": 388847,
+  "waterOutside": 0,
+  "pierOverlap": 0,
+  "authoredCenterPathM": 977.0410423427427,
+  "westBerthEN": [
+    280.528945368296,
+    563.4983179203242
+  ],
+  "westClearEN": [
+    296.13522055951654,
+    549.4468349147517
+  ],
+  "eastClearEN": [
+    1168.8789118416498,
+    885.0361675709596
+  ],
+  "eastBerthEN": [
+    1183.3558361631442,
+    869.823716677375
+  ],
+  "yaw": [
+    0.7330216431790546,
+    1.2037036633664697,
+    0.8101671639101301
+  ],
+  "durationAuthoredS": 82,
+  "limitations": "Exact earlier F05 modeled side-berth maneuver sampled against Overture water and OSM pier polygons. Not surveyed, not marine-engineering navigation, no claim of actual service trajectory."
+}

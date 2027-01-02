@@ -65,3 +65,11 @@ source-native Ferry 11 as moving local vessel and continuous off-berth deck
 preview controller. 44 tests/build pass; six native primary browser frames verify moving-deck
 entry, actual WASD/guide input, 1.65m floor and terminal-bounded preview. See `docs/REVIEW-06D.md`. Authentic terminal berth/boarding and
 real disembarkation still explicitly open.
+
+### 2027-01-02 · Phase 2, checkpoint 06E (development, visual audit pending)
+Consolidated paired prior native F05 terminals and source-modeled exact
+side-berth gate/plate route into the same metric city. Actual user route is
+now designed to transition at the gate into lower deck, modeled full Huangpu
+crossing and Dongchang terminal exit. Full mapped hull sweep (388,847 samples)
+and 47 native controller tests pass; actual primary browser proof required.
+No surveyed docking/stair claim or Act 5 completion. See `docs/REVIEW-06E.md`.

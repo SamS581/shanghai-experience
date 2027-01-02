@@ -4,6 +4,7 @@ import {loadF10Textures,installF10WaterV2} from './ferry-water-f10-v2.js'
 import {bundFrame,toWorld} from './bund-frame.js'
 import {metricWestRoute} from './metric-walk.js'
 import {ferryPreviewPose,upperEye,metricFerrySource} from './metric-ferry.js'
+import {dockedCrossing,portPose,terminalJourneySource} from './metric-port-journey.js'
 import lanternSource from './reference/metric-lanterns.json' with {type:'json'}
 import metricAnchors from './reference/metric-hero-anchors.json' with {type:'json'}
 import {metricSource,buildMappedPlane,positionMappedPlane,METRIC_WATER_Y} from './metric-geography.js'
@@ -21,7 +22,7 @@ export async function createMetricCity(scene,env){
  pier.name='Mapped Jinling pier support (inferred datum; no boarding geometry yet)';pier.receiveShadow=true;root.add(pier)
  const supportMeshes=new Set([ground,pier]),supportRay=new T.Raycaster(new T.Vector3(),new T.Vector3(0,-1,0),0,4)
  function floorAt(x,z){supportRay.ray.origin.set(x,3,z);for(const mesh of supportMeshes)mesh.updateWorldMatrix(true,false);const hit=supportRay.intersectObjects([...supportMeshes],false)[0];return hit?.point.y??null}
- function setWalkPosition(world){ferryReview=null;positionFerry(0);const floor=floorAt(world[0],world[2]);if(floor===null)return false;active=true;review={world:[world[0],floor+1.65,world[2]],walking:true};return true}
+ function setWalkPosition(world){ferryReview=null;terminalReview=null;if(handles?.some(h=>h.key==='terminals'))positionDocked(0);else positionFerry(0);const floor=floorAt(world[0],world[2]);if(floor===null)return false;active=true;review={world:[world[0],floor+1.65,world[2]],walking:true};return true}
 
  const normal=env.water[1].material.uniforms.normalSampler.value
  const water=positionMappedPlane(new Water(buildMappedPlane(metricSource.river.water),{textureWidth:1024,textureHeight:512,waterNormals:normal,waterColor:0x284754,sunDirection:new T.Vector3(.5,.8,.3),distortionScale:.27,fog:true}),METRIC_WATER_Y)
@@ -31,10 +32,17 @@ export async function createMetricCity(scene,env){
  const [ae,as]=bundFrame.frame.anchorEN
  const modelRoot=new T.Group();modelRoot.rotation.y=Math.PI;modelRoot.position.set(ae,0,as-320);root.add(modelRoot)
  const ferryRoot=new T.Group();ferryRoot.name='Ferry 11 local metric vessel';root.add(ferryRoot)
- let ferryReview=null
+ let ferryReview=null,terminalReview=null,terminalNodes=[],gateNodes=[],terminalEmitters=new Map()
  function positionFerry(progress,elapsed=null){const pose=ferryPreviewPose(progress),bob=elapsed===null?0:.026*Math.sin(elapsed*.7),roll=elapsed===null?0:.006*Math.sin(elapsed*.63);ferryRoot.position.set(pose.world[0],pose.world[1]+bob,pose.world[2]);ferryRoot.rotation.set(0,pose.yaw,roll,'YXZ');ferryRoot.updateMatrixWorld(true);return pose}
  positionFerry(0)
- function setFerryReview(progress,x,z,elapsed=null){upperEye(progress,x,z);ferryReview={progress,x,z,elapsed};positionFerry(progress,elapsed);active=true;const eye=ferryRoot.localToWorld(new T.Vector3(x,1.65,z));review={world:eye.toArray(),ferry:true};return review}
+ function setDock(bank){for(const node of terminalNodes){const u=node.userData;node.visible=u.terminalState==='plate-open'?u.terminalBank===bank:u.terminalBank!==bank}for(const node of gateNodes){node.visible=node.userData.ferryGateSide!==(bank==='west'?1:bank==='east'?-1:0)}}
+ function positionDocked(progress,elapsed=null){const pose=dockedCrossing(progress),moving=elapsed!==null&&progress>0&&progress<1,bob=moving?.026*Math.sin(elapsed*.7):0,roll=moving?.006*Math.sin(elapsed*.63):0;ferryRoot.position.set(pose.world[0],pose.world[1]+bob,pose.world[2]);ferryRoot.rotation.set(0,pose.yaw,roll,'YXZ');ferryRoot.updateMatrixWorld(true);setDock(pose.dock);return pose}
+ function setPortPosition(state){
+  const pose=portPose(state);ferryReview=null;terminalReview={stage:state.stage,arc:state.arc,elapsed:state.elapsed,dock:pose.ship.dock,riding:state.riding};positionDocked(state.elapsed/82,state.riding?state.elapsed:null);active=true;
+  const world=state.stage==='lower'?ferryRoot.localToWorld(new T.Vector3(state.x,-2.72+1.65,state.z)).toArray():pose.world
+  review={world,port:true};return review
+ }
+ function setFerryReview(progress,x,z,elapsed=null){terminalReview=null;setDock(null);upperEye(progress,x,z);ferryReview={progress,x,z,elapsed};positionFerry(progress,elapsed);active=true;const eye=ferryRoot.localToWorld(new T.Vector3(x,1.65,z));review={world:eye.toArray(),ferry:true};return review}
  const lanterns=lanternSource.positionsEUpS.map(p=>({p,world:toWorld(p[0],p[2],p[1])}));
  const nearLights=Array.from({length:4},()=>{const l=new T.PointLight(0xffdfae,0,17,2);modelRoot.add(l);return l});
  function extractHeroTops(model){
@@ -58,13 +66,14 @@ export async function createMetricCity(scene,env){
   if(handles===next||handles&&next&&handles.length===next.length&&handles.every((h,i)=>h.key===next[i].key&&h.model===next[i].model))return
   const desired=next??[]
   for(const entry of handles??[])if(!desired.some(h=>h.model===entry.model)){
-   entry.model.scene.traverse(obj=>{if(obj.isMesh){neon.delete(obj.material);lanternMaterials.delete(obj.material);westEmission.delete(obj.material);supportMeshes.delete(obj)}pipeline.unregister(obj)});(entry.key==='ferry'?ferryRoot:modelRoot).remove(entry.model.scene)
+   entry.model.scene.traverse(obj=>{terminalNodes=terminalNodes.filter(n=>n!==obj);gateNodes=gateNodes.filter(n=>n!==obj);if(obj.isMesh){neon.delete(obj.material);lanternMaterials.delete(obj.material);westEmission.delete(obj.material);terminalEmitters.delete(obj.material);supportMeshes.delete(obj)}pipeline.unregister(obj)});(entry.key==='ferry'?ferryRoot:modelRoot).remove(entry.model.scene)
   }
   for(const entry of desired)if(!handles?.some(h=>h.model===entry.model)){
    const {key,model}=entry;
    (key==='ferry'?ferryRoot:modelRoot).add(model.scene);model.scene.traverse(obj=>{
+    if(key==='terminals'&&obj.userData.terminalState)terminalNodes.push(obj);if(key==='ferry'&&obj.userData.ferryGateSide)gateNodes.push(obj)
     if(!obj.isMesh)return
-    obj.castShadow=(key==='west-promenade'||key==='west-heritage'||key==='ferry')&&!obj.material.transparent;obj.receiveShadow=true
+    obj.castShadow=(key==='west-promenade'||key==='west-heritage'||key==='ferry'||key==='terminals')&&!obj.material.transparent;obj.receiveShadow=true
     const m=obj.material
     if(key==='west-promenade'&&(/granite paving|mapped Zhongshan roadway/i.test(m.name)))supportMeshes.add(obj)
     // Bloom only true mapped emissive sources, not opaque glass/stone.
@@ -78,12 +87,14 @@ export async function createMetricCity(scene,env){
      const id=m.userData.nativeSourceMaterial,fixture=[32,37,42,57,67,109,116,163,210].includes(id),strength=m.emissiveIntensity
      m.emissiveIntensity=0;if(fixture)m.userData.fixture=true
      westEmission.set(m,{night:fixture?Math.min(strength,4.5):Math.min(strength,.30),fixture})
-    }else if(key==='west-promenade'&&m.name==='Lantern warm opal diffuser'){m.emissive.set(0xffdfae);m.emissiveIntensity=0;m.userData.fixture=true;lanternMaterials.add(m)}else if(m.emissiveMap&&m.emissiveIntensity>1.1)m.userData.fixture=true
+    }else if(key==='terminals'&&m.emissive?.getHex()){const fixture=/^led$|diffuser/i.test(m.name);terminalEmitters.set(m,{night:fixture?Math.min(m.emissiveIntensity,4.5):Math.min(m.emissiveIntensity,.25),fixture});m.emissiveIntensity=0;if(fixture)m.userData.fixture=true}
+    else if(key==='west-promenade'&&m.name==='Lantern warm opal diffuser'){m.emissive.set(0xffdfae);m.emissiveIntensity=0;m.userData.fixture=true;lanternMaterials.add(m)}else if(m.emissiveMap&&m.emissiveIntensity>1.1)m.userData.fixture=true
     pipeline.register(obj)
    })
   }
   handles=next
-  const hero=desired.find(e=>e.key==='heroes');if(hero)extractHeroTops(hero.model);else heroTops.clear()
+  const hero=desired.find(e=>e.key==='heroes');if(hero)extractHeroTops(hero.model);else heroTops.clear();
+  pier.visible=!desired.some(e=>e.key==='terminals');if(pier.visible)supportMeshes.add(pier);else supportMeshes.delete(pier);if(terminalReview)positionDocked(terminalReview.elapsed/82,terminalReview.riding?terminalReview.elapsed:null);else if(!ferryReview&&desired.some(e=>e.key==='terminals'))positionDocked(0);else setDock(null)
  }
  function update(t,light=2){
   spectrum.setMode(light<1.6?'day':light<3.6?'dusk':'night')
@@ -91,17 +102,18 @@ export async function createMetricCity(scene,env){
   const lamp=T.MathUtils.smoothstep(light,1.5,2.7)
   for(const m of lanternMaterials)m.emissiveIntensity=2.8*lamp
   for(const [m,source] of westEmission)m.emissiveIntensity=source.night*T.MathUtils.smoothstep(light,1.35,3.8)
+  for(const [m,source] of terminalEmitters)m.emissiveIntensity=source.night*T.MathUtils.smoothstep(light,1.35,3.8)
   if(active&&handles&&review&&lanternMaterials.size){const pos=review.world,near=[...lanterns].sort((a,b)=>Math.hypot(a.world[0]-pos[0],a.world[2]-pos[2])-Math.hypot(b.world[0]-pos[0],b.world[2]-pos[2])).slice(0,4);nearLights.forEach((l,i)=>{l.position.set(...near[i].p);l.intensity=110*lamp})}else for(const l of nearLights)l.intensity=0
   root.visible=active&&!!handles;water.visible=root.visible;water.material.uniforms.time.value=t*.32
   if(root.visible){if(!snapshot)snapshot=legacy.map(o=>o.visible);for(const node of legacy)node.visible=false}
   else if(snapshot){legacy.forEach((o,i)=>o.visible=snapshot[i]);snapshot=null}
  }
  function setReview(pose){
-  ferryReview=null;positionFerry(0);if(!pose){active=false;review=null;return}
+  ferryReview=null;terminalReview=null;positionFerry(0);setDock(null);if(!pose){active=false;review=null;return}
   const {e,s,y=1.65}=pose
   if(![e,s,y].every(Number.isFinite)||y<1.6)throw Error('Invalid metric eye pose')
   active=true;review={...pose,world:toWorld(e,s,y)}
  }
- function stats(){return {active,visible:root.visible,loaded:!!handles,eye:review?.world??null,models:handles?handles.map(h=>h.model.scene.uuid):[],modelKeys:handles?handles.map(h=>h.key):[],legacyVisible:root.visible?legacy.filter(n=>n.visible).length:undefined,source:metricSource.river.sourceRelease,ferry:ferryReview?{...ferryReview,previewLengthM:metricFerrySource.previewLengthM,supportExpected:1.65}:null,westEmitters:{roles:westEmission.size,fixtures:[...westEmission.values()].filter(r=>r.fixture).length},lanterns:{mapped:lanterns.length,active:nearLights.filter(l=>l.intensity>0).length},neon:{materials:neon.size,min:neon.size?Math.min(...[...neon].map(m=>m.emissiveIntensity)):0,max:neon.size?Math.max(...[...neon].map(m=>m.emissiveIntensity)):0},water:spectrum.audit()}}
- return {mount,update,setReview,setWalkPosition,setFerryReview,floorAt,landmarks,position:()=>review?.world??null,stats}
+ function stats(){return {active,visible:root.visible,loaded:!!handles,eye:review?.world??null,models:handles?handles.map(h=>h.model.scene.uuid):[],modelKeys:handles?handles.map(h=>h.key):[],legacyVisible:root.visible?legacy.filter(n=>n.visible).length:undefined,source:metricSource.river.sourceRelease,terminal:terminalReview?{...terminalReview,openPlates:terminalNodes.filter(n=>n.userData.terminalState==='plate-open'&&n.visible).length,closedBarriers:terminalNodes.filter(n=>n.userData.terminalState==='barrier-closed'&&n.visible).length,openGates:gateNodes.filter(n=>!n.visible).length}:null,ferry:ferryReview?{...ferryReview,previewLengthM:metricFerrySource.previewLengthM,supportExpected:1.65}:null,westEmitters:{roles:westEmission.size,fixtures:[...westEmission.values()].filter(r=>r.fixture).length},lanterns:{mapped:lanterns.length,active:nearLights.filter(l=>l.intensity>0).length},neon:{materials:neon.size,min:neon.size?Math.min(...[...neon].map(m=>m.emissiveIntensity)):0,max:neon.size?Math.max(...[...neon].map(m=>m.emissiveIntensity)):0},water:spectrum.audit()}}
+ return {mount,update,setReview,setWalkPosition,setFerryReview,setPortPosition,floorAt,landmarks,position:()=>review?.world??null,stats}
 }
