@@ -1134,3 +1134,9 @@ engineering review. All 1,048,576 actual source texels checked,
 native source pin/lifecycle tests passed; partial day-only authored
 color compensation is not calibrated reflectance. No geometry or
 draw changes. Actual matched visual comparison pending.
+
+V77 actual PGL1 west-local dusk OFF/ON/OFF completed, same local
+heritage/real planar receiver (not far skyline). All 2,972,565
+tris /484 calls, exact restore; walls visibly brighten with a more
+continuous wash. Old geometry only; no production selection; V80
+new engineering native bake separate. Verified private proof.

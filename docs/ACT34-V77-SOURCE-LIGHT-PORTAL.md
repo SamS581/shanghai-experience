@@ -30,3 +30,20 @@ on its changed source meshes until separate preparation/re-bake.
 
 Both compile in V77 root, separately optional. Native independent
 proofs; actual visual A/B pending.
+
+## Actual PGL1 west-local source light proof
+The full scene first readback stalled in cloud software rendering;
+it was stopped before a framebuffer. The exact source west-local
+test retained real heritage, local pavement, lights, sky and the
+planar receiver, excluding the distant city. Three 480x308 dusk
+frames at NanjingMid, bearing195, pitch4, 1.65m eye, same PRT1/PRD1
+and old V2 baked field ON: OFF/ON/exact OFF restore all 2,972,565
+triangles and 484 calls. Mean RGB difference7.0637/255, 34,738
+pixels over8; restore byte-identical; no browser errors, failed or
+external requests. The upper pale walls and red piers lighten
+clearly and more continuously without increasing draws. Lower shop
+and wet pavement remain stylized. This proves the source-light
+approach in the earlier geometry, not current V76 engineering
+geometry; the latter needs its own V80 bake. No production default.
+Private matched screenshots, raw original output and source report
+archived with checksum manifest.
