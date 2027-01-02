@@ -1247,3 +1247,8 @@ lower grey-green upholstery and broad roof beams are evident,
 but glass and cabin materiality remain synthetic. Keep optional,
 not selected for release. Private comparison and SHA manifest
 verified; see ACT34-V89-FERRY-CABIN.md.
+
+FR1 V84 actual vessel-local dusk OFF/ON/OFF passes 1.65 m
+and exact restoration, 24,124 fewer submitted triangles, two
+extra calls. Corrected rail profile visible; still synthetic.
+Optional only. Verified private actual proof and manifest.

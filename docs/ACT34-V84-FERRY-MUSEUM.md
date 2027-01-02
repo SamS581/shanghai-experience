@@ -29,3 +29,15 @@ errors/failed/external. Both real source-supported red exhibit
 islands and educational panels clearly visible. Cabin still
 game-like and actual stairs incomplete; local scope omits city/
 river, no full-scene claim. Preferred authentic layout for review.
+
+## FR1 actual dusk review (2027-01-02)
+Vessel-local 480 x 308 three-frame OFF/ON/OFF at 1.65 m passed;
+246,757 triangles/50 calls to 222,633/52, then exact restoration.
+MAE .9225/255; 4,927 pixels over 8/255. No browser errors,
+failed requests, or external requests. The paler source-derived
+ring and horizontal profile read better than the prior dark rail,
+but the entire scene remains synthetic in this isolated scope.
+Keep optional; no claim of full scene or hardware performance.
+Private proof ZIP SHA-256 188ebf5108ee8418a9942ffc4e364efa283d5d3286370719ecb5d6fdda035d3d;
+comparison and verified private manifest. No source photo pixels
+added to GitHub.
