@@ -1,0 +1,195 @@
+{
+  "schema": 1,
+  "receiverGeometrySHA256s": [
+    "67b6e8d877cd5404cba85122fbb08c3035afb2a6e5f4d352ad5b5748a784ddf6",
+    "f328bb459c202e6e8fb44692710c4d5b312523934f60882832ed07e537b595ed"
+  ],
+  "threeRevision": "188",
+  "waterVertexSHA256": "4008bcd3f71a82bfb0bcbe78c267ce23bf954c3d225d79c6ba456bbbdfe31ca3",
+  "waterVertexChunkGraphSHA256": "5f75d3b1b2363c92e10ad1f5632c85c8ead3939c33510aea71a98ce36bd6d9c3",
+  "waterSourceSnippetSHA256": "c9dee49b38cd552337c3a8b8f493823552b7731fc83d1729564b727cd95160b7",
+  "waterSourceFileSHA256": "a4bd6501ccdc0d22114dfe735ba76fa0e6cac33eeacae77f498e5e70262a78e7",
+  "sourceKnownFragments": [
+    "34e716f3f8a089c4c3065f8887152f10574cdb0f5a11217bdcd791344f008410",
+    "5cd5d30efc65127b7d87b2a64dba888830951ef9705a48db1457f343f2e70202",
+    "5fb847c0abe2b7b0f82bb8ca4a4a8b9ce94d36d8b92caea9c2fec290c0332e42",
+    "600609b20d61eb6962d4b9e86aabff2d82482b87dfae356c7f63b4a4bb67a6a6",
+    "67d152b3d6659ba8b08d2804d4e051d7a2c0b62b51bce04eac975d7ab01a8705",
+    "6f132de12afd81deaa5ee9f8e26de45d3efddf33c49c6373f4e83c18982f8a07",
+    "7823af891ab0468050f50995e7b4d91e39e9f6c682cc45c71f1170b193a419cf",
+    "8a5ac4562a01f1984fb6c0294b4d71a2deadc749979608292ec4be17f230b92b",
+    "b8804fb1e94b3e553d34474bd661d65f3f3e420591bddd67b4aac2965746d387",
+    "c1b6a3dcc6d59cd07ede3cffc8a60520352eb7e38e590c37d994e27fa88c2f5c",
+    "c66faf4c8573039c5ea5ae649d181ebbf22192a0d96293a457dc89440a35cec4",
+    "c873496f4b16c86b86f1814bbaf19f0918193330a21b0d9dc0321fd98f0bce00",
+    "da14cd0fadfa05271e57a444268078e24b8f5ac9935d859d5f2833a1c02d28bd",
+    "e04fbf359d223419e173b5118f1cc9cd0cd22b70b1603fdedba9c86377007d93",
+    "e18d08ea6f9b0b4a11bfafaf507b6ebbf2755f095d205f88a6a1ca0115788cd7",
+    "e3b55364f01e9fc6f6216de73d34322d34c1a4c406023bb7ee08c0bef25a20a7"
+  ],
+  "sourceVariantCount": 20,
+  "infiniteSkyVertexSHA256": "7d2218b135549e32bfb4ab92624d42d5b67545aa6ee06759257950496e78abd3",
+  "infiniteSkySourceSHA256": "5743df3d95c9c4f5af469bba8d90dd3c1adc1bc71beac365d56d0806231494bf",
+  "excludedVariants": [
+    {
+      "options": {
+        "waterStudy": true,
+        "riverChop": false,
+        "waterv4": "1",
+        "f09": false,
+        "f10": false
+      },
+      "reason": "Error: River V4 requires chop/atmosphere water baseline"
+    },
+    {
+      "options": {
+        "waterStudy": true,
+        "riverChop": false,
+        "waterv4": "1",
+        "f09": false,
+        "f10": true
+      },
+      "reason": "Error: River V4 requires chop/atmosphere water baseline"
+    },
+    {
+      "options": {
+        "waterStudy": true,
+        "riverChop": false,
+        "waterv4": "1",
+        "f09": true,
+        "f10": false
+      },
+      "reason": "Error: River V4 requires chop/atmosphere water baseline"
+    },
+    {
+      "options": {
+        "waterStudy": true,
+        "riverChop": false,
+        "waterv4": "1",
+        "f09": true,
+        "f10": true
+      },
+      "reason": "Error: River V4 requires chop/atmosphere water baseline"
+    },
+    {
+      "options": {
+        "waterStudy": true,
+        "riverChop": false,
+        "waterv4": "strong",
+        "f09": false,
+        "f10": false
+      },
+      "reason": "Error: River V4 requires chop/atmosphere water baseline"
+    },
+    {
+      "options": {
+        "waterStudy": true,
+        "riverChop": false,
+        "waterv4": "strong",
+        "f09": false,
+        "f10": true
+      },
+      "reason": "Error: River V4 requires chop/atmosphere water baseline"
+    },
+    {
+      "options": {
+        "waterStudy": true,
+        "riverChop": false,
+        "waterv4": "strong",
+        "f09": true,
+        "f10": false
+      },
+      "reason": "Error: River V4 requires chop/atmosphere water baseline"
+    },
+    {
+      "options": {
+        "waterStudy": true,
+        "riverChop": false,
+        "waterv4": "strong",
+        "f09": true,
+        "f10": true
+      },
+      "reason": "Error: River V4 requires chop/atmosphere water baseline"
+    },
+    {
+      "options": {
+        "waterStudy": false,
+        "riverChop": false,
+        "waterv4": "1",
+        "f09": false,
+        "f10": false
+      },
+      "reason": "Error: River V4 requires chop/atmosphere water baseline"
+    },
+    {
+      "options": {
+        "waterStudy": false,
+        "riverChop": false,
+        "waterv4": "1",
+        "f09": false,
+        "f10": true
+      },
+      "reason": "Error: River V4 requires chop/atmosphere water baseline"
+    },
+    {
+      "options": {
+        "waterStudy": false,
+        "riverChop": false,
+        "waterv4": "1",
+        "f09": true,
+        "f10": false
+      },
+      "reason": "Error: River V4 requires chop/atmosphere water baseline"
+    },
+    {
+      "options": {
+        "waterStudy": false,
+        "riverChop": false,
+        "waterv4": "1",
+        "f09": true,
+        "f10": true
+      },
+      "reason": "Error: River V4 requires chop/atmosphere water baseline"
+    },
+    {
+      "options": {
+        "waterStudy": false,
+        "riverChop": false,
+        "waterv4": "strong",
+        "f09": false,
+        "f10": false
+      },
+      "reason": "Error: River V4 requires chop/atmosphere water baseline"
+    },
+    {
+      "options": {
+        "waterStudy": false,
+        "riverChop": false,
+        "waterv4": "strong",
+        "f09": false,
+        "f10": true
+      },
+      "reason": "Error: River V4 requires chop/atmosphere water baseline"
+    },
+    {
+      "options": {
+        "waterStudy": false,
+        "riverChop": false,
+        "waterv4": "strong",
+        "f09": true,
+        "f10": false
+      },
+      "reason": "Error: River V4 requires chop/atmosphere water baseline"
+    },
+    {
+      "options": {
+        "waterStudy": false,
+        "riverChop": false,
+        "waterv4": "strong",
+        "f09": true,
+        "f10": true
+      },
+      "reason": "Error: River V4 requires chop/atmosphere water baseline"
+    }
+  ]
+}
