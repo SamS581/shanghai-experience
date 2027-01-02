@@ -1258,3 +1258,12 @@ passed, exact restoration, no error/failed/external; dark glazing
 persists, so preserve morphology as optional. Reference evidence
 suggests real directional opposite-façade reflection rather than
 unsupported emissive fill. Independent optics candidate underway.
+
+V89 integrated latest source candidates passed 4 actual full-scene
+640×410 dusk 1.65 m views with native Palace V76/denoised lighting,
+PRV86, V79 crowd and FC1/FRo1/FM1/FR1; actual full skyline upgrade.
+No errors/failed/external requests. Representative visual quality
+still synthetic; 1.75–7.63M aggregate triangles and 450–1486 calls
+exceed architecture budget. Source-bound lighting, cabin/glass,
+human realism and exact reflection work reduction prioritized.
+See ACT34-V89-INTEGRATED-QUALITY.md and verified private proof.
