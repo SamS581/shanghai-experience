@@ -698,3 +698,9 @@ three screen draws only and exactly restores prior frame; 976 pixels
 changed >8 channel levels, MAE .1047/255. Minor edge smoothing visible
 in magnified crops, not a decisive photorealism improvement. Keep it
 optional while physical environment work continues.
+
+V50 actual full-scene matched browser passed; continuous physical
+wall-wash removes discrete V48 blobs. Native camera/geometry/draws
+unchanged and restored frame exact. Color shifts toward warm stone
+but remains too dark relative to site photography; retain optional
+and test bounded source-relative lighting intensity, not global exposure.

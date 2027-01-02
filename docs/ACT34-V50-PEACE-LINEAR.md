@@ -47,3 +47,18 @@ median-normalized neighbor-delta P90 16.06→.435. 14–22 m .662→.455,
 22–30 m .542→.520, 30–36 m .876→.376, crown 9.146→1.653. This is
 a real improvement in light continuity, not an actual runtime visual
 score. The right comparison is a browser image at matched eye height.
+
+## Actual V50 browser proof
+Three matched native full-scene WebGL frames (off/on/off), 640×410,
+eye-height 1.65 m, NanjingMid, heading 42.091667°, pitch 43.090039°.
+3,672 connector + 1,641 terminal + 162 Nanjing native probes passed.
+1,758,614 submitted triangles /383 calls unchanged. No errors, failed
+or external requests. Restored baseline exact. Active MAE2.8272/255,
+59,050 pixels >8, max122. Exact native projected conservative visible
+surface mask 95,207 pixels: median sRGB [59,56,47]→[69,62,48],
+linear R:G:B 1:.904:.650→1:.809:.497, median luma .03994→.04982.
+The render shows a distinctly more continuous but still underpowered
+wash: the obvious repeated spot pools disappear; the stone is subtly
+warmer but still too dim/desaturated versus the real N13 reference.
+Keep optional, not default. Next test source-relative intensity
+calibration without any new lighting geometry or global exposure.
