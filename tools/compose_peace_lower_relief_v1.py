@@ -33,6 +33,6 @@ function peaceLowerReliefAudit(){return {requested:query.get('peaceLowerRelief')
 function setPeaceLowerReliefReview(relief,granite){if(!peaceLowerRelief||!peaceLowerGranite||peacePlanar||streetCanyon||sourceDepth)throw Error('PLR1 exact source controls unavailable');const prior=peaceLowerRelief.audit().active,priorGranite=peaceLowerGranite.audit().active;try{peaceLowerRelief.setEnabled(relief);peaceLowerGranite.setEnabled(granite);exactRangeCull?.reset();return peaceLowerReliefAudit();}catch(e){peaceLowerRelief.setEnabled(prior);peaceLowerGranite.setEnabled(priorGranite);throw e;}}
 window.act34BootTrace.push('review exposed');window.act34Review={preparePeaceLowerReliefReview,peaceLowerReliefAudit,setPeaceLowerReliefReview,""")
 a.output.mkdir(exist_ok=True,parents=True)
-(a.output/"act34-roam-v94-peace-relief.js").write_text(s)
-(a.output/"act34-roam-v94-peace-relief.html").write_bytes(h.replace(b"act34-roam-v93-physical-lab.js",b"act34-roam-v94-peace-relief.js"))
+(a.output/"act34-roam-v94b-peace-relief.js").write_text(s)
+(a.output/"act34-roam-v94b-peace-relief.html").write_bytes(h.replace(b"act34-roam-v93-physical-lab.js",b"act34-roam-v94b-peace-relief.js"))
 print("source derivative",hashlib.sha256(s.encode()).hexdigest())

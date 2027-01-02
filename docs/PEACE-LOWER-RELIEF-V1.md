@@ -24,9 +24,13 @@ Build from exact V93 source:
 python tools/compose_peace_lower_relief_v1.py ROOT_V93_DIR DERIVATIVE_DIR
 # copy new PLR1/PLG1 source files + reference json into derivative same directory
 # exact native source module dependencies and node_modules from V93
-node_modules/.bin/esbuild act34-roam-v94-peace-relief.js --bundle --format=esm --minify --target=es2022 --outfile=staged-dist/act34-roam-v94-peace-relief.js
+node_modules/.bin/esbuild act34-roam-v94b-peace-relief.js --bundle --format=esm --minify --target=es2022 --outfile=staged-dist/act34-roam-v94b-peace-relief.js
 PLG1_BYTES=peace-lower-relief-v1-assets/peace-granite-relative.rgba8 node --test peace-lower-relief-v1.test.mjs
 python tools/verify_peace_lower_relief_v1.py --out private-review/v94-peace --views mid start --mode dusk
 ```
 
 Actual driver is prepared but not run here. It keeps existing source physical west scene, legal native 1.65 m positions, prior Peace retail and other root verified controls; toggles independently source carving and source finish, compares OFF/ON/OFF exact restore. Additional daytime validation recommended. The private CPU geometry plate is exact native triangle rasterization, neutral approximate depth/flat-normal diagnostic, **not an actual browser render or photoreal claim**; the material plate comparison shows source flat granite swatches and normalized source-only variation. Full-scene realism still requires eye inspection and source lighting.
+
+## V94b exact selected-source correction
+
+The first real V94 boot qualified native scene and route but preparation stopped before any frame at b7afa0 pin. The engineering V76 Palace survey uses a dedicated base for its arched entrance instead of the earlier generic portal. This removes one unrelated 12-triangle Palace box that shared the PeaceBase material batch. The exact V76 position count is 4,104 rather than 4,140 and the same Peace ornament partition starts at triangle 444 (not 456), ends exclusively at 888 (not 900); its ordered local millimeter FNV remains **272f7323**. The trim partition is unchanged 30,888 positions, [5148,7368), FNV 76791ad1. Variant is selected from exact native survey audit, never guessed from a count or fuzzy matching. Legacy source remains separately pinned. Both require the original wash program key, exact material color, native topology and bounded ordered-position signature. The V76 test selects actual V4 upper bake at gain 96 and PRV86 lower storefront, proves neither is affected and rejects one moved vertex under unchanged count and shader. No browser proof yet; corrected entry is distinct v94b and original v94 remains intact.
