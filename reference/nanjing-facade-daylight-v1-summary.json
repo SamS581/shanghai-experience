@@ -1,0 +1,114 @@
+{
+  "independentNativeSunRays": 12,
+  "independentMaxDistanceErrorM": 7.105427357601002e-15,
+  "sourceSceneSha256": "290c3ddb0252717389adb338a8ad302c852b96d2dd13a5c4d528bcddd9becef1",
+  "sourceScope": "Exact Palace targets and source heritage + native road + Nanjing floor/lamp triangles within source horizontal 120m camera square; no actors, no outer backdrop or shader replicas. Exact native camera.; PHB2 exact retained source red/trim spans, three continuous straight regular runs and thirty calibrated upper-window wraps. No old V85 for new geometry.",
+  "sourceOpaqueTriangles": 846670,
+  "sourceMeshCount": 107,
+  "sourceCamera": {
+    "sourceCamera": [
+      130.61234430444492,
+      1.5380000039935093,
+      -324.55379429515926
+    ],
+    "position": [
+      0,
+      0,
+      1.5380000039935093
+    ],
+    "bearing": 195,
+    "elevation": 4,
+    "verticalFOV": 51,
+    "size": [
+      640,
+      410
+    ],
+    "eyeHeight": 1.65,
+    "sourceFrameSHA": "70b3a4598bc54757269c7fe0b75365cd8f0a31e296b006fe17a94b3217462467"
+  },
+  "daySun": [
+    260,
+    16
+  ],
+  "sampleDirections": 64,
+  "sourceFrame": {
+    "origin": [
+      130.61234430444492,
+      0,
+      -324.55379429515926
+    ],
+    "A": [
+      98.48070808333019,
+      0,
+      -333.13434999993893
+    ],
+    "U": [
+      0.9757343266413874,
+      0,
+      -0.21895781286283952
+    ],
+    "N": [
+      0.21895781286283952,
+      0,
+      0.9757343266413874
+    ],
+    "grade": 0,
+    "L": 69.9678161728662,
+    "conversion": "Three x,y,z -> Blender x,-z,y; subtract local horizontal camera origin"
+  },
+  "summary": {
+    "palace": {
+      "samples": 77,
+      "skyMedian": 0.16129032258064516,
+      "skyMin": 0,
+      "skyMax": 0.4838709677419355,
+      "sunFacing": 74,
+      "sunOccluded": 74,
+      "sourceMeshes": [
+        35,
+        29,
+        116,
+        20,
+        25,
+        21,
+        24,
+        40,
+        32,
+        47,
+        31,
+        26,
+        19
+      ]
+    },
+    "peace": {
+      "samples": 76,
+      "skyMedian": 0.41935483870967744,
+      "skyMin": 0,
+      "skyMax": 0.967741935483871,
+      "sunFacing": 8,
+      "sunOccluded": 8,
+      "sourceMeshes": [
+        57,
+        58,
+        78,
+        79,
+        82,
+        48,
+        62,
+        64,
+        71,
+        54,
+        88,
+        80,
+        53,
+        65,
+        84,
+        83,
+        87,
+        86
+      ]
+    }
+  },
+  "limits": "Actual scoped source PHB2/PCF native triangles (opaque only), not full city. Source ray first surface at normal incidence; returns partially missing, uncalibrated normals and slope, sky visibility relative to unobstructed upper hemisphere, no bounced radiance. No lightweight runtime transport or actual render yet.",
+  "fullNativeDiagnosticSha256": "ac09ec478ab49074448ec7db6faab0b150e845e539fac526cc4549d9519d330a"
+}
