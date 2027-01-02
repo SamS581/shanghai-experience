@@ -1,3 +1,4 @@
+import {makeSkinBounds} from './heritage-people-v63-skin-bounds.js';
 import * as T from 'three';
 import {clone} from 'three/addons/utils/SkeletonUtils.js';
 import {addHeritagePeopleV20Near,sampleContact,sampledFloor} from './heritage-people-v20-near.js';
@@ -34,7 +35,7 @@ function contacts(group,count){
  const p1=new T.Vector3(),p2=new T.Vector3(),pos=new T.Vector3(),q=new T.Quaternion(),mat=new T.Matrix4();
  return {mesh,reset(){mesh.count=0;},write(a){const k=mesh.count++;pos.copy(a.root.position);pos.y+=.018;q.setFromAxisAngle(up,a.root.rotation.y).multiply(flatQ);mat.compose(pos,q,scale1);mesh.setMatrixAt(k,mat);for(let i=0;i<2;i++){const [f,t]=a.feet[i];f.getWorldPosition(p1);t.getWorldPosition(p2);p1.lerp(p2,.58);a.root.worldToLocal(p1);(i?right:left).setXYZ(k,p1.x,p1.z,T.MathUtils.clamp(1-Math.max(0,p1.y-.055)/.24,0,1));}},upload(){left.needsUpdate=true;right.needsUpdate=true;mesh.instanceMatrix.needsUpdate=true;},dispose(){g.dispose();m.dispose();mesh.dispose();}};
 }
-export function addFarStreetLifeV61(group,D,{sourceAsset,sourceVisibility,registerDependent,groundAt,toWorld,mappedMargin=null}={}){
+export function addFarStreetLifeV61(group,D,{sourceAsset,sourceVisibility,registerDependent,groundAt,toWorld,mappedMargin=null,farNativeCull=false}={}){
  if(!sourceAsset||!sourceVisibility||!registerDependent||!groundAt||!toWorld)throw Error('V61 requires exact near owner + native floor callbacks');
  const L=peopleV61Layout(D),plan=auditV61Layout(D,L,{groundAt:null,mappedMargin});if(!plan.valid)throw Error('V61 invalid mapped plan '+JSON.stringify(plan));
  const actors=[],support=[],farGroup=new T.Group();farGroup.name='optional anonymous native Nanjing continuation V61';group.add(farGroup);
@@ -46,9 +47,9 @@ export function addFarStreetLifeV61(group,D,{sourceAsset,sourceVisibility,regist
   for(const a of L.actors){const asset=sourceAsset(a.model);if(!asset?.scene)throw Error('V61 exact source model missing '+a.model);const clip=asset.animations.find(c=>c.name==='Walk');if(!clip)throw Error('Missing native gait');const curve=sampleContact(asset,clip),sourceSpeed=asset.parser.json.asset.extras.rootMotion.Walk.sourceSpeedMps;
    if(!Number.isFinite(sourceSpeed)||sourceSpeed<=0)throw Error('Native gait speed missing');
    const model=clone(asset.scene),root=new T.Group();model.scale.setScalar(a.scale);root.add(model);farGroup.add(root);
-   let draws=0,triangles=0;model.traverse(m=>{if(m.isSkinnedMesh){m.frustumCulled=false;m.castShadow=false;m.receiveShadow=true;draws++;triangles+=(m.geometry.index?.count??m.geometry.attributes.position.count)/3;}});
+   const skinBounds=[];let draws=0,triangles=0;model.traverse(m=>{if(m.isSkinnedMesh){m.frustumCulled=false;if(farNativeCull){try{skinBounds.push(makeSkinBounds(m));m.frustumCulled=true;}catch(e){console.warn("V63 source retained without cull",m.name,e.message);}}m.castShadow=false;m.receiveShadow=true;draws++;triangles+=(m.geometry.index?.count??m.geometry.attributes.position.count)/3;}});
    const mixer=new T.AnimationMixer(model);mixer.clipAction(clip).play();
-   actors.push({...a,sourceModel:a.model,asset,model,root,mixer,clip,curve,sourceSpeed,feet:getFeet(model),draws,triangles,lastTick:-Infinity,suppressed:false,current:null});}
+   actors.push({...a,sourceModel:a.model,asset,model,root,mixer,clip,curve,sourceSpeed,skinBounds,feet:getFeet(model),draws,triangles,lastTick:-Infinity,suppressed:false,current:null});}
   contact=contacts(farGroup,actors.length);
   function update(t=0,camera=null){if(closed)return;const nearByModel=new Map(sourceVisibility().map(a=>[a.model,a]));contact.reset();
    for(const a of actors){const d=a.offset+L.travel(a,t),p=L.pose(a,t),s=support[a.loop],len=L.loops[a.loop].length,x=((d%len)+len)%len/len*s.n,i=Math.floor(x),y=T.MathUtils.lerp(s.floor[i%s.n],s.floor[(i+1)%s.n],x-i);
@@ -61,10 +62,10 @@ export function addFarStreetLifeV61(group,D,{sourceAsset,sourceVisibility,regist
     // Native skinned gait, exact motion phase; far samples run no slower than
     // 30Hz. Preserve absolute time across visibility changes and repeat loops.
     if(a.root.visible&&(t<a.lastTick||t-a.lastTick>=1/30||!a.current?.visible)){a.mixer.setTime(time);a.model.position.y=-sampledFloor(a.curve.curve,time,a.clip.duration)*a.scale+.006;a.lastTick=t;}
-    a.root.updateMatrixWorld(true);if(a.root.visible)contact.write(a);
+    a.root.updateMatrixWorld(true);if(a.root.visible){for(const b of a.skinBounds)b.update();contact.write(a);}
     a.current={id:a.id,model:a.sourceModel,e:p.e,s:p.s,y,yaw:p.yaw,visible:a.root.visible,suppressed:a.suppressed,inRange,distanceM:distance,sourceSpeedMps:a.sourceSpeed,clipTime:((time%a.clip.duration)+a.clip.duration)%a.clip.duration,heightM:height};
    }contact.upload();}
-  function audit(){return {...plan,enabled:!closed,closed,maxNativeStepM:stepMax,nativeFloorSupportSamples:support.reduce((n,a)=>n+a.n,0),borrowedSourceModels:new Set(actors.map(a=>a.sourceModel)).size,additionalSourceFetches:0,maximumAdditionalBodyDraws:actors.reduce((n,a)=>n+a.draws,0),maximumAdditionalTriangles:actors.reduce((n,a)=>n+a.triangles,0),visibleAdditionalBodyDraws:actors.filter(a=>a.root.visible).reduce((n,a)=>n+a.draws,0),visibleAdditionalTriangles:actors.filter(a=>a.root.visible).reduce((n,a)=>n+a.triangles,0),contactDraws:1,visibleContacts:contact?.mesh.count??0,sameSourceSuppressed:actors.filter(a=>a.suppressed).length,sourceNativeSkinning:true,looping:true,visible,limits:plan.limits+' Borrowed exact source materials/geometries; shared native skinning, no shader skin approximation, no added source fetches. Contact shade follows posed source foot/toe over actual floor; direct camera suppression has angular hysteresis, reflection and visual continuity unverified.'};}
+  function audit(){return {...plan,enabled:!closed,closed,maxNativeStepM:stepMax,nativeFloorSupportSamples:support.reduce((n,a)=>n+a.n,0),borrowedSourceModels:new Set(actors.map(a=>a.sourceModel)).size,additionalSourceFetches:0,maximumAdditionalBodyDraws:actors.reduce((n,a)=>n+a.draws,0),maximumAdditionalTriangles:actors.reduce((n,a)=>n+a.triangles,0),visibleAdditionalBodyDraws:actors.filter(a=>a.root.visible).reduce((n,a)=>n+a.draws,0),visibleAdditionalTriangles:actors.filter(a=>a.root.visible).reduce((n,a)=>n+a.triangles,0),contactDraws:1,visibleContacts:contact?.mesh.count??0,sameSourceSuppressed:actors.filter(a=>a.suppressed).length,sourceNativeSkinning:true,farNativeCull,culledSkinnedMeshes:actors.reduce((n,a)=>n+a.skinBounds.length,0),looping:true,visible,limits:plan.limits+' Borrowed exact source materials/geometries; shared native skinning, no shader skin approximation, no added source fetches. Contact shade follows posed source foot/toe over actual floor; direct camera suppression has angular hysteresis, reflection and visual continuity unverified.'};}
   unregister=registerDependent(dispose);update();
   return {group:farGroup,update,audit,snapshot:()=>closed?[]:actors.map(a=>a.current),setVisible(on){visible=!!on;farGroup.visible=visible;},dispose};
  }catch(e){dispose();throw e;}
