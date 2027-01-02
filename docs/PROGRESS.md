@@ -863,3 +863,21 @@ actual eight arches, recessed glazing, terracotta trims and green
 copper cap. Exact native 1,752 fallback triangle suppression,
 9 merged draws/8,008 replacement triangles and 16 native aperture
 rays passed. Scoped browser verification is separate.
+
+Two V60 native cupola views pass exact reversible rendering. Visible
+arched lanterns are better aligned in appearance with the reference,
+but the dome/needle are hidden by current low camera angles; retain
+optional until a farther calibrated viewpoint verifies silhouette.
+No further high-sample Palace lightmap result: the 64-sample CPU
+trial timed out at its stated cap without final output.
+
+Next substantial target: replace generic street continuation west of
+the Peace/Palace frontage and populate believable human-scale street
+life. Independent source research branch
+dot/nanjing-west-context-research-v1 (aa3deb4ae89acea07fa6e808db1d4ff5642067bf)
+has a fresh OSM bounding map and municipal/architect/operator evidence
+for actual nearest street blocks; the current west context ends
+near 200m inland, leaving visible gaps where real buildings extend
+to the full 495m pedestrian extension. See its source-supported note.
+Avoid expanding walkable route until the visual evaluation of the
+actual corridor is compelling; use mapped sightline context first.

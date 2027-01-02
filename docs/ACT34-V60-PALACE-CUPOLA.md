@@ -47,3 +47,17 @@ result is technically valid but not sufficiently visible to
 evaluate source roof shape or select as final. Test farther east
 (crossing/reveal) and consider exact alternate-geometry range
 records if selecting after actual visuals.
+
+## Actual scoped crossing-view comparison
+A second native eye-height view from crossing (heading245.2692°,
+pitch42.3767°) passes all three matched actual WebGL frames,
+no errors/failed/external requests, exact restoration. Baseline
+1,368,219 tris/201 draws, active1,790,011/215, restored baseline.
+MAE .3375/255, 1,559 changed pixels (>8 max channel). The illuminated
+recessed lantern apertures are visible more clearly from this angle,
+but cap/finial are still occluded by the upward sightline. The
+warm candidate is a more plausible visible lantern than the dark
+generic fallback, but the exterior dome silhouette is not verified
+from either of these native ground stations. Keep optional and
+test a farther mapped sightline before promotion. Source geometric
+candidate itself remains exact and independently recoverable.
