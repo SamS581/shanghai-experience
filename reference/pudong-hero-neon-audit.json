@@ -1,0 +1,414 @@
+{
+  "baselineMasterSha256": "7f78f9ec798cf784054eb000fbb7e3be373ea179022f869abf3bbefa6f5badc8",
+  "geometryUnchanged": true,
+  "categoryMaterials": 10,
+  "affectedSlots": 44,
+  "dayIntensity": 0,
+  "moodBindingRequired": true,
+  "assignments": [
+    {
+      "object": "swfc preserved measured upper structure",
+      "material": "NEON | SWFC cobalt aperture and edge bands | Pudong | SWFC stee",
+      "category": "SWFC cobalt aperture and edge bands",
+      "emissiveTexture": "swfc-blue",
+      "day": 0,
+      "dusk": 0.44,
+      "night": 2.1
+    },
+    {
+      "object": "swfc preserved measured upper structure",
+      "material": "NEON | SWFC cobalt aperture and edge bands | Pudong | SWFC stee",
+      "category": "SWFC cobalt aperture and edge bands",
+      "emissiveTexture": "swfc-blue",
+      "day": 0,
+      "dusk": 0.44,
+      "night": 2.1
+    },
+    {
+      "object": "swfc preserved measured upper structure",
+      "material": "NEON | SWFC cobalt aperture and edge bands | Pudong | SWFC stee",
+      "category": "SWFC cobalt aperture and edge bands",
+      "emissiveTexture": "swfc-blue",
+      "day": 0,
+      "dusk": 0.44,
+      "night": 2.1
+    },
+    {
+      "object": "swfc preserved measured upper structure",
+      "material": "NEON | SWFC cobalt aperture and edge bands | Pudong | SWFC stee",
+      "category": "SWFC cobalt aperture and edge bands",
+      "emissiveTexture": "swfc-blue",
+      "day": 0,
+      "dusk": 0.44,
+      "night": 2.1
+    },
+    {
+      "object": "swfc preserved measured upper structure",
+      "material": "NEON | SWFC cobalt aperture and edge bands | Pudong | SWFC rece",
+      "category": "SWFC cobalt aperture and edge bands",
+      "emissiveTexture": "swfc-blue",
+      "day": 0,
+      "dusk": 0.44,
+      "night": 2.1
+    },
+    {
+      "object": "SWFC physical lower shell",
+      "material": "NEON | SWFC cobalt aperture and edge bands | Pudong | SWFC stee",
+      "category": "SWFC cobalt aperture and edge bands",
+      "emissiveTexture": "swfc-blue",
+      "day": 0,
+      "dusk": 0.44,
+      "night": 2.1
+    },
+    {
+      "object": "SWFC physical lower shell",
+      "material": "NEON | SWFC cobalt aperture and edge bands | Pudong | SWFC stee",
+      "category": "SWFC cobalt aperture and edge bands",
+      "emissiveTexture": "swfc-blue",
+      "day": 0,
+      "dusk": 0.44,
+      "night": 2.1
+    },
+    {
+      "object": "jinmao preserved measured upper structure",
+      "material": "NEON | Jin Mao warm tier and spire bands | Pudong | Jin Mao sta",
+      "category": "Jin Mao warm tier and spire bands",
+      "emissiveTexture": "jinmao-gold",
+      "day": 0,
+      "dusk": 0.5,
+      "night": 2.0
+    },
+    {
+      "object": "jinmao preserved measured upper structure",
+      "material": "NEON | Jin Mao warm tier and spire bands | Pudong | Jin Mao sta",
+      "category": "Jin Mao warm tier and spire bands",
+      "emissiveTexture": "jinmao-gold",
+      "day": 0,
+      "dusk": 0.5,
+      "night": 2.0
+    },
+    {
+      "object": "jinmao preserved measured upper structure",
+      "material": "NEON | Jin Mao warm tier and spire bands | Pudong | Jin Mao sta",
+      "category": "Jin Mao warm tier and spire bands",
+      "emissiveTexture": "jinmao-gold",
+      "day": 0,
+      "dusk": 0.5,
+      "night": 2.0
+    },
+    {
+      "object": "jinmao preserved measured upper structure",
+      "material": "NEON | Jin Mao warm tier and spire bands | Pudong | Jin Mao sta",
+      "category": "Jin Mao warm tier and spire bands",
+      "emissiveTexture": "jinmao-gold",
+      "day": 0,
+      "dusk": 0.5,
+      "night": 2.0
+    },
+    {
+      "object": "jinmao preserved measured upper structure",
+      "material": "NEON | Jin Mao warm tier and spire bands | Pudong | Jin Mao sta",
+      "category": "Jin Mao warm tier and spire bands",
+      "emissiveTexture": "jinmao-gold",
+      "day": 0,
+      "dusk": 0.5,
+      "night": 2.0
+    },
+    {
+      "object": "Jin Mao physical stepped lower tier",
+      "material": "NEON | Jin Mao warm tier and spire bands | Pudong | Jin Mao sta",
+      "category": "Jin Mao warm tier and spire bands",
+      "emissiveTexture": "jinmao-gold",
+      "day": 0,
+      "dusk": 0.5,
+      "night": 2.0
+    },
+    {
+      "object": "Jin Mao physical stepped lower tier",
+      "material": "NEON | Jin Mao warm tier and spire bands | Pudong | Jin Mao sta",
+      "category": "Jin Mao warm tier and spire bands",
+      "emissiveTexture": "jinmao-gold",
+      "day": 0,
+      "dusk": 0.5,
+      "night": 2.0
+    },
+    {
+      "object": "Jin Mao physical stepped lower tier.001",
+      "material": "NEON | Jin Mao warm tier and spire bands | Pudong | Jin Mao sta",
+      "category": "Jin Mao warm tier and spire bands",
+      "emissiveTexture": "jinmao-gold",
+      "day": 0,
+      "dusk": 0.5,
+      "night": 2.0
+    },
+    {
+      "object": "Jin Mao physical stepped lower tier.001",
+      "material": "NEON | Jin Mao warm tier and spire bands | Pudong | Jin Mao sta",
+      "category": "Jin Mao warm tier and spire bands",
+      "emissiveTexture": "jinmao-gold",
+      "day": 0,
+      "dusk": 0.5,
+      "night": 2.0
+    },
+    {
+      "object": "Jin Mao physical stepped lower tier.002",
+      "material": "NEON | Jin Mao warm tier and spire bands | Pudong | Jin Mao sta",
+      "category": "Jin Mao warm tier and spire bands",
+      "emissiveTexture": "jinmao-gold",
+      "day": 0,
+      "dusk": 0.5,
+      "night": 2.0
+    },
+    {
+      "object": "Jin Mao physical stepped lower tier.002",
+      "material": "NEON | Jin Mao warm tier and spire bands | Pudong | Jin Mao sta",
+      "category": "Jin Mao warm tier and spire bands",
+      "emissiveTexture": "jinmao-gold",
+      "day": 0,
+      "dusk": 0.5,
+      "night": 2.0
+    },
+    {
+      "object": "Jin Mao physical stepped lower tier.003",
+      "material": "NEON | Jin Mao warm tier and spire bands | Pudong | Jin Mao sta",
+      "category": "Jin Mao warm tier and spire bands",
+      "emissiveTexture": "jinmao-gold",
+      "day": 0,
+      "dusk": 0.5,
+      "night": 2.0
+    },
+    {
+      "object": "Jin Mao physical stepped lower tier.003",
+      "material": "NEON | Jin Mao warm tier and spire bands | Pudong | Jin Mao sta",
+      "category": "Jin Mao warm tier and spire bands",
+      "emissiveTexture": "jinmao-gold",
+      "day": 0,
+      "dusk": 0.5,
+      "night": 2.0
+    },
+    {
+      "object": "Jin Mao physical stepped lower tier.004",
+      "material": "NEON | Jin Mao warm tier and spire bands | Pudong | Jin Mao sta",
+      "category": "Jin Mao warm tier and spire bands",
+      "emissiveTexture": "jinmao-gold",
+      "day": 0,
+      "dusk": 0.5,
+      "night": 2.0
+    },
+    {
+      "object": "Jin Mao physical stepped lower tier.004",
+      "material": "NEON | Jin Mao warm tier and spire bands | Pudong | Jin Mao sta",
+      "category": "Jin Mao warm tier and spire bands",
+      "emissiveTexture": "jinmao-gold",
+      "day": 0,
+      "dusk": 0.5,
+      "night": 2.0
+    },
+    {
+      "object": "Jin Mao physical stepped lower tier.005",
+      "material": "NEON | Jin Mao warm tier and spire bands | Pudong | Jin Mao sta",
+      "category": "Jin Mao warm tier and spire bands",
+      "emissiveTexture": "jinmao-gold",
+      "day": 0,
+      "dusk": 0.5,
+      "night": 2.0
+    },
+    {
+      "object": "Jin Mao physical stepped lower tier.005",
+      "material": "NEON | Jin Mao warm tier and spire bands | Pudong | Jin Mao sta",
+      "category": "Jin Mao warm tier and spire bands",
+      "emissiveTexture": "jinmao-gold",
+      "day": 0,
+      "dusk": 0.5,
+      "night": 2.0
+    },
+    {
+      "object": "Jin Mao physical stepped lower tier.006",
+      "material": "NEON | Jin Mao warm tier and spire bands | Pudong | Jin Mao sta",
+      "category": "Jin Mao warm tier and spire bands",
+      "emissiveTexture": "jinmao-gold",
+      "day": 0,
+      "dusk": 0.5,
+      "night": 2.0
+    },
+    {
+      "object": "Jin Mao physical stepped lower tier.006",
+      "material": "NEON | Jin Mao warm tier and spire bands | Pudong | Jin Mao sta",
+      "category": "Jin Mao warm tier and spire bands",
+      "emissiveTexture": "jinmao-gold",
+      "day": 0,
+      "dusk": 0.5,
+      "night": 2.0
+    },
+    {
+      "object": "Jin Mao physical stepped lower tier.007",
+      "material": "NEON | Jin Mao warm tier and spire bands | Pudong | Jin Mao sta",
+      "category": "Jin Mao warm tier and spire bands",
+      "emissiveTexture": "jinmao-gold",
+      "day": 0,
+      "dusk": 0.5,
+      "night": 2.0
+    },
+    {
+      "object": "Jin Mao physical stepped lower tier.007",
+      "material": "NEON | Jin Mao warm tier and spire bands | Pudong | Jin Mao sta",
+      "category": "Jin Mao warm tier and spire bands",
+      "emissiveTexture": "jinmao-gold",
+      "day": 0,
+      "dusk": 0.5,
+      "night": 2.0
+    },
+    {
+      "object": "Jin Mao physical stepped lower tier.008",
+      "material": "NEON | Jin Mao warm tier and spire bands | Pudong | Jin Mao sta",
+      "category": "Jin Mao warm tier and spire bands",
+      "emissiveTexture": "jinmao-gold",
+      "day": 0,
+      "dusk": 0.5,
+      "night": 2.0
+    },
+    {
+      "object": "Jin Mao physical stepped lower tier.008",
+      "material": "NEON | Jin Mao warm tier and spire bands | Pudong | Jin Mao sta",
+      "category": "Jin Mao warm tier and spire bands",
+      "emissiveTexture": "jinmao-gold",
+      "day": 0,
+      "dusk": 0.5,
+      "night": 2.0
+    },
+    {
+      "object": "Jin Mao physical stepped lower tier.009",
+      "material": "NEON | Jin Mao warm tier and spire bands | Pudong | Jin Mao sta",
+      "category": "Jin Mao warm tier and spire bands",
+      "emissiveTexture": "jinmao-gold",
+      "day": 0,
+      "dusk": 0.5,
+      "night": 2.0
+    },
+    {
+      "object": "Jin Mao physical stepped lower tier.009",
+      "material": "NEON | Jin Mao warm tier and spire bands | Pudong | Jin Mao sta",
+      "category": "Jin Mao warm tier and spire bands",
+      "emissiveTexture": "jinmao-gold",
+      "day": 0,
+      "dusk": 0.5,
+      "night": 2.0
+    },
+    {
+      "object": "Upper stepped flanges",
+      "material": "NEON | Jin Mao warm tier and spire bands | Pudong | Jin Mao sta",
+      "category": "Jin Mao warm tier and spire bands",
+      "emissiveTexture": "jinmao-gold",
+      "day": 0,
+      "dusk": 0.5,
+      "night": 2.0
+    },
+    {
+      "object": "Upper stepped flanges",
+      "material": "NEON | Jin Mao warm tier and spire bands | Pudong | Jin Mao sil",
+      "category": "Jin Mao warm tier and spire bands",
+      "emissiveTexture": "jinmao-gold",
+      "day": 0,
+      "dusk": 0.5,
+      "night": 2.0
+    },
+    {
+      "object": "Pearl tower CP1415",
+      "material": "NEON | pearl red pod lattice | Pudong | Pearl red-violet pane a",
+      "category": "pearl red pod lattice",
+      "emissiveTexture": "pearl-dots",
+      "day": 0,
+      "dusk": 0.75,
+      "night": 3.0
+    },
+    {
+      "object": "Pearl tower CP1415",
+      "material": "NEON | pearl red shaft and legs | Pudong | Pearl pale concrete ",
+      "category": "pearl red shaft and legs",
+      "emissiveTexture": "pearl-wash",
+      "day": 0,
+      "dusk": 0.7,
+      "night": 2.8
+    },
+    {
+      "object": "Pearl tower CP1415",
+      "material": "NEON | pearl segmented crown and bands | Pudong | Pearl brushed",
+      "category": "pearl segmented crown and bands",
+      "emissiveTexture": "pearl-trim",
+      "day": 0,
+      "dusk": 0.6,
+      "night": 2.8
+    },
+    {
+      "object": "Pearl tower CP1415",
+      "material": "NEON | pearl recessed red glass | Pudong | Pearl recessed tinte",
+      "category": "pearl recessed red glass",
+      "emissiveTexture": "pearl-wash",
+      "day": 0,
+      "dusk": 0.24,
+      "night": 0.8
+    },
+    {
+      "object": "Pearl tower CP1415",
+      "material": "NEON | pearl segmented crown and bands | Pudong | Pearl spire s",
+      "category": "pearl segmented crown and bands",
+      "emissiveTexture": "pearl-trim",
+      "day": 0,
+      "dusk": 0.6,
+      "night": 2.8
+    },
+    {
+      "object": "Pearl mapped inclined support 1",
+      "material": "NEON | pearl red shaft and legs | Pudong | Pearl pale concrete ",
+      "category": "pearl red shaft and legs",
+      "emissiveTexture": "pearl-wash",
+      "day": 0,
+      "dusk": 0.7,
+      "night": 2.8
+    },
+    {
+      "object": "Pearl mapped inclined support 2",
+      "material": "NEON | pearl red shaft and legs | Pudong | Pearl pale concrete ",
+      "category": "pearl red shaft and legs",
+      "emissiveTexture": "pearl-wash",
+      "day": 0,
+      "dusk": 0.7,
+      "night": 2.8
+    },
+    {
+      "object": "Pearl mapped inclined support 3",
+      "material": "NEON | pearl red shaft and legs | Pudong | Pearl pale concrete ",
+      "category": "pearl red shaft and legs",
+      "emissiveTexture": "pearl-wash",
+      "day": 0,
+      "dusk": 0.7,
+      "night": 2.8
+    },
+    {
+      "object": "Shanghai Tower source-informed continuous exterior",
+      "material": "NEON | Shanghai cyan seam and violet crown | Pudong | Shanghai ",
+      "category": "Shanghai cyan seam and violet crown",
+      "emissiveTexture": "shanghai-ribbon",
+      "day": 0,
+      "dusk": 0.5,
+      "night": 2.7
+    },
+    {
+      "object": "Jin Mao bounded source seam connector",
+      "material": "NEON | Jin Mao warm tier and spire bands | Pudong | Jin Mao sta",
+      "category": "Jin Mao warm tier and spire bands",
+      "emissiveTexture": "jinmao-gold",
+      "day": 0,
+      "dusk": 0.5,
+      "night": 2.0
+    }
+  ],
+  "authoredImages": [
+    "Authored neon swfc-blue",
+    "Authored neon jinmao-gold",
+    "Authored neon pearl-dots",
+    "Authored neon pearl-wash",
+    "Authored neon pearl-trim",
+    "Authored neon shanghai-ribbon"
+  ]
+}

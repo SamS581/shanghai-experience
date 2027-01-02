@@ -1,0 +1,942 @@
+{
+  "baselineMasterSha256": "bcf239bede2fa65b73d60fd2cde35bc0e49a154aaa08442554e17d50d3600e0f",
+  "geometryUnchanged": true,
+  "categoryMaterials": 17,
+  "affectedSlots": 103,
+  "dayIntensity": 0,
+  "moodBindingRequired": true,
+  "assignments": [
+    {
+      "object": "40778072+803292747 | Convention source-chart globe north",
+      "material": "NEON | Convention green-white interior level ribbons | Conventi",
+      "category": "Convention green-white interior level ribbons",
+      "emissiveTexture": "convention-globe-glow",
+      "day": 0,
+      "dusk": 0.48,
+      "night": 2.1
+    },
+    {
+      "object": "40778072+803292747 | Convention source-chart globe south",
+      "material": "NEON | Convention green-white interior level ribbons | Conventi",
+      "category": "Convention green-white interior level ribbons",
+      "emissiveTexture": "convention-globe-glow",
+      "day": 0,
+      "dusk": 0.48,
+      "night": 2.1
+    },
+    {
+      "object": "40778072+803292747 | Convention natural cream stone",
+      "material": "NEON | Convention bounded rose pilaster uplight | Native detail",
+      "category": "Convention bounded rose pilaster uplight",
+      "emissiveTexture": "convention-stone-uplight",
+      "day": 0,
+      "dusk": 0.2,
+      "night": 0.8
+    },
+    {
+      "object": "40778072+803292747 | Convention lower ribbon windows",
+      "material": "NEON | Convention selective window interior | Native detail | C",
+      "category": "Convention selective window interior",
+      "emissiveTexture": "convention-window-light",
+      "day": 0,
+      "dusk": 0.35,
+      "night": 0.95
+    },
+    {
+      "object": "40778072+803292747 | Convention architectural rose-lit stone",
+      "material": "NEON | Convention bounded rose pilaster uplight | Convention Ce",
+      "category": "Convention bounded rose pilaster uplight",
+      "emissiveTexture": "convention-stone-uplight",
+      "day": 0,
+      "dusk": 0.2,
+      "night": 0.8
+    },
+    {
+      "object": "40778072+803292747 | Convention deep arch glazing",
+      "material": "NEON | Convention selective window interior | Native detail",
+      "category": "Convention selective window interior",
+      "emissiveTexture": "convention-window-light",
+      "day": 0,
+      "dusk": 0.35,
+      "night": 0.95
+    },
+    {
+      "object": "40778072+803292747 | MAP lower long mirror gallery",
+      "material": "NEON | MAP lower blue gallery | MAP | dark neutral mirror galle",
+      "category": "MAP lower blue gallery",
+      "emissiveTexture": null,
+      "day": 0,
+      "dusk": 0.28,
+      "night": 1.6
+    },
+    {
+      "object": "40778072+803292747 | MAP upper long mirror gallery",
+      "material": "NEON | MAP upper neutral luminous gallery | MAP | dark neutral ",
+      "category": "MAP upper neutral luminous gallery",
+      "emissiveTexture": null,
+      "day": 0,
+      "dusk": 0.45,
+      "night": 3.2
+    },
+    {
+      "object": "40778072+803292747 | MAP recessed side and entrance glazing",
+      "material": "NEON | MAP entrance warm circulation | Native detail | MAP rece",
+      "category": "MAP entrance warm circulation",
+      "emissiveTexture": null,
+      "day": 0,
+      "dusk": 0.18,
+      "night": 0.65
+    },
+    {
+      "object": "165166855 | Vent warm recessed linear soffit lighting",
+      "material": "NEON | Source native architectural warm recessed lighting | Nat",
+      "category": "Source native architectural warm recessed lighting",
+      "emissiveTexture": null,
+      "day": 0,
+      "dusk": 0.35,
+      "night": 1.0
+    },
+    {
+      "object": "40779113 | Mall warm retail floor ribbon glass",
+      "material": "NEON | Source native architectural warm recessed lighting |",
+      "category": "Source native architectural warm recessed lighting",
+      "emissiveTexture": null,
+      "day": 0,
+      "dusk": 0.35,
+      "night": 1.0
+    },
+    {
+      "object": "281580982 | River Wing warm guest windows",
+      "material": "NEON | Source native architectural warm recessed lighting |.001",
+      "category": "Source native architectural warm recessed lighting",
+      "emissiveTexture": null,
+      "day": 0,
+      "dusk": 0.35,
+      "night": 1.0
+    },
+    {
+      "object": "281580982 | River Wing roof cornice warm grazing lights",
+      "material": "NEON | River Wing upper crown gold accent | Native detail | Riv",
+      "category": "River Wing upper crown gold accent",
+      "emissiveTexture": null,
+      "day": 0,
+      "dusk": 0.32,
+      "night": 1.6
+    },
+    {
+      "object": "281580982 | River Wing illuminated upper glazing",
+      "material": "NEON | River Wing upper crown gold accent | Native detail |",
+      "category": "River Wing upper crown gold accent",
+      "emissiveTexture": null,
+      "day": 0,
+      "dusk": 0.32,
+      "night": 1.6
+    },
+    {
+      "object": "Drum pilaster.023",
+      "material": "NEON | Measured native rooftop gold accents | East context | wa",
+      "category": "Measured native rooftop gold accents",
+      "emissiveTexture": null,
+      "day": 0,
+      "dusk": 0.3,
+      "night": 1.35
+    },
+    {
+      "object": "Drum pilaster.023",
+      "material": "NEON | Measured native rooftop gold accents | East context | ma",
+      "category": "Measured native rooftop gold accents",
+      "emissiveTexture": null,
+      "day": 0,
+      "dusk": 0.3,
+      "night": 1.35
+    },
+    {
+      "object": "Harbour setback roof",
+      "material": "NEON | Measured native rooftop gold accents | East context | ho",
+      "category": "Measured native rooftop gold accents",
+      "emissiveTexture": null,
+      "day": 0,
+      "dusk": 0.3,
+      "night": 1.35
+    },
+    {
+      "object": "Harbour setback roof",
+      "material": "NEON | Measured native rooftop gold accents | East context | br",
+      "category": "Measured native rooftop gold accents",
+      "emissiveTexture": null,
+      "day": 0,
+      "dusk": 0.3,
+      "night": 1.35
+    },
+    {
+      "object": "Harbour setback roof",
+      "material": "NEON | Measured native rooftop gold accents | East context | ma",
+      "category": "Measured native rooftop gold accents",
+      "emissiveTexture": null,
+      "day": 0,
+      "dusk": 0.3,
+      "night": 1.35
+    },
+    {
+      "object": "Drum pilaster.001",
+      "material": "NEON | Measured native rooftop gold accents | East context | wa",
+      "category": "Measured native rooftop gold accents",
+      "emissiveTexture": null,
+      "day": 0,
+      "dusk": 0.3,
+      "night": 1.35
+    },
+    {
+      "object": "Drum pilaster.001",
+      "material": "NEON | Measured native rooftop gold accents | East context | ma",
+      "category": "Measured native rooftop gold accents",
+      "emissiveTexture": null,
+      "day": 0,
+      "dusk": 0.3,
+      "night": 1.35
+    },
+    {
+      "object": "Drum pilaster.017",
+      "material": "NEON | Measured native rooftop gold accents | East context | wa",
+      "category": "Measured native rooftop gold accents",
+      "emissiveTexture": null,
+      "day": 0,
+      "dusk": 0.3,
+      "night": 1.35
+    },
+    {
+      "object": "Drum pilaster.017",
+      "material": "NEON | Measured native rooftop gold accents | East context | ma",
+      "category": "Measured native rooftop gold accents",
+      "emissiveTexture": null,
+      "day": 0,
+      "dusk": 0.3,
+      "night": 1.35
+    },
+    {
+      "object": "Stone ledge.003",
+      "material": "NEON | Measured native rooftop gold accents | East context | wa",
+      "category": "Measured native rooftop gold accents",
+      "emissiveTexture": null,
+      "day": 0,
+      "dusk": 0.3,
+      "night": 1.35
+    },
+    {
+      "object": "Stone ledge.003",
+      "material": "NEON | Measured native rooftop gold accents | East context | ma",
+      "category": "Measured native rooftop gold accents",
+      "emissiveTexture": null,
+      "day": 0,
+      "dusk": 0.3,
+      "night": 1.35
+    },
+    {
+      "object": "Drum pilaster.030",
+      "material": "NEON | Measured native rooftop gold accents | East context | wa",
+      "category": "Measured native rooftop gold accents",
+      "emissiveTexture": null,
+      "day": 0,
+      "dusk": 0.3,
+      "night": 1.35
+    },
+    {
+      "object": "Drum pilaster.030",
+      "material": "NEON | Measured native rooftop gold accents | East context | ma",
+      "category": "Measured native rooftop gold accents",
+      "emissiveTexture": null,
+      "day": 0,
+      "dusk": 0.3,
+      "night": 1.35
+    },
+    {
+      "object": "Drum pilaster.011",
+      "material": "NEON | Measured native rooftop gold accents | East context | wa",
+      "category": "Measured native rooftop gold accents",
+      "emissiveTexture": null,
+      "day": 0,
+      "dusk": 0.3,
+      "night": 1.35
+    },
+    {
+      "object": "Drum pilaster.011",
+      "material": "NEON | Measured native rooftop gold accents | East context | ma",
+      "category": "Measured native rooftop gold accents",
+      "emissiveTexture": null,
+      "day": 0,
+      "dusk": 0.3,
+      "night": 1.35
+    },
+    {
+      "object": "Drum pilaster.024",
+      "material": "NEON | Measured native rooftop gold accents | East context | wa",
+      "category": "Measured native rooftop gold accents",
+      "emissiveTexture": null,
+      "day": 0,
+      "dusk": 0.3,
+      "night": 1.35
+    },
+    {
+      "object": "Drum pilaster.024",
+      "material": "NEON | Measured native rooftop gold accents | East context | ma",
+      "category": "Measured native rooftop gold accents",
+      "emissiveTexture": null,
+      "day": 0,
+      "dusk": 0.3,
+      "night": 1.35
+    },
+    {
+      "object": "Drum pilaster.002",
+      "material": "NEON | Measured native rooftop gold accents | East context | wa",
+      "category": "Measured native rooftop gold accents",
+      "emissiveTexture": null,
+      "day": 0,
+      "dusk": 0.3,
+      "night": 1.35
+    },
+    {
+      "object": "Drum pilaster.002",
+      "material": "NEON | Measured native rooftop gold accents | East context | ma",
+      "category": "Measured native rooftop gold accents",
+      "emissiveTexture": null,
+      "day": 0,
+      "dusk": 0.3,
+      "night": 1.35
+    },
+    {
+      "object": "Drum pilaster.018",
+      "material": "NEON | Measured native rooftop gold accents | East context | wa",
+      "category": "Measured native rooftop gold accents",
+      "emissiveTexture": null,
+      "day": 0,
+      "dusk": 0.3,
+      "night": 1.35
+    },
+    {
+      "object": "Drum pilaster.018",
+      "material": "NEON | Measured native rooftop gold accents | East context | ma",
+      "category": "Measured native rooftop gold accents",
+      "emissiveTexture": null,
+      "day": 0,
+      "dusk": 0.3,
+      "night": 1.35
+    },
+    {
+      "object": "Stone ledge.004",
+      "material": "NEON | Measured native rooftop gold accents | East context | wa",
+      "category": "Measured native rooftop gold accents",
+      "emissiveTexture": null,
+      "day": 0,
+      "dusk": 0.3,
+      "night": 1.35
+    },
+    {
+      "object": "Stone ledge.004",
+      "material": "NEON | Measured native rooftop gold accents | East context | ma",
+      "category": "Measured native rooftop gold accents",
+      "emissiveTexture": null,
+      "day": 0,
+      "dusk": 0.3,
+      "night": 1.35
+    },
+    {
+      "object": "Drum pilaster.031",
+      "material": "NEON | Measured native rooftop gold accents | East context | wa",
+      "category": "Measured native rooftop gold accents",
+      "emissiveTexture": null,
+      "day": 0,
+      "dusk": 0.3,
+      "night": 1.35
+    },
+    {
+      "object": "Drum pilaster.031",
+      "material": "NEON | Measured native rooftop gold accents | East context | ma",
+      "category": "Measured native rooftop gold accents",
+      "emissiveTexture": null,
+      "day": 0,
+      "dusk": 0.3,
+      "night": 1.35
+    },
+    {
+      "object": "Dome finial",
+      "material": "NEON | Measured native rooftop gold accents | East context | br",
+      "category": "Measured native rooftop gold accents",
+      "emissiveTexture": null,
+      "day": 0,
+      "dusk": 0.3,
+      "night": 1.35
+    },
+    {
+      "object": "Dome finial",
+      "material": "NEON | Measured native rooftop gold accents | East context | ma",
+      "category": "Measured native rooftop gold accents",
+      "emissiveTexture": null,
+      "day": 0,
+      "dusk": 0.3,
+      "night": 1.35
+    },
+    {
+      "object": "Drum pilaster.012",
+      "material": "NEON | Measured native rooftop gold accents | East context | wa",
+      "category": "Measured native rooftop gold accents",
+      "emissiveTexture": null,
+      "day": 0,
+      "dusk": 0.3,
+      "night": 1.35
+    },
+    {
+      "object": "Drum pilaster.012",
+      "material": "NEON | Measured native rooftop gold accents | East context | ma",
+      "category": "Measured native rooftop gold accents",
+      "emissiveTexture": null,
+      "day": 0,
+      "dusk": 0.3,
+      "night": 1.35
+    },
+    {
+      "object": "Drum pilaster.025",
+      "material": "NEON | Measured native rooftop gold accents | East context | wa",
+      "category": "Measured native rooftop gold accents",
+      "emissiveTexture": null,
+      "day": 0,
+      "dusk": 0.3,
+      "night": 1.35
+    },
+    {
+      "object": "Drum pilaster.025",
+      "material": "NEON | Measured native rooftop gold accents | East context | ma",
+      "category": "Measured native rooftop gold accents",
+      "emissiveTexture": null,
+      "day": 0,
+      "dusk": 0.3,
+      "night": 1.35
+    },
+    {
+      "object": "Drum pilaster.003",
+      "material": "NEON | Measured native rooftop gold accents | East context | wa",
+      "category": "Measured native rooftop gold accents",
+      "emissiveTexture": null,
+      "day": 0,
+      "dusk": 0.3,
+      "night": 1.35
+    },
+    {
+      "object": "Drum pilaster.003",
+      "material": "NEON | Measured native rooftop gold accents | East context | ma",
+      "category": "Measured native rooftop gold accents",
+      "emissiveTexture": null,
+      "day": 0,
+      "dusk": 0.3,
+      "night": 1.35
+    },
+    {
+      "object": "Drum pilaster.019",
+      "material": "NEON | Measured native rooftop gold accents | East context | wa",
+      "category": "Measured native rooftop gold accents",
+      "emissiveTexture": null,
+      "day": 0,
+      "dusk": 0.3,
+      "night": 1.35
+    },
+    {
+      "object": "Drum pilaster.019",
+      "material": "NEON | Measured native rooftop gold accents | East context | ma",
+      "category": "Measured native rooftop gold accents",
+      "emissiveTexture": null,
+      "day": 0,
+      "dusk": 0.3,
+      "night": 1.35
+    },
+    {
+      "object": "Drum pilaster.013",
+      "material": "NEON | Measured native rooftop gold accents | East context | wa",
+      "category": "Measured native rooftop gold accents",
+      "emissiveTexture": null,
+      "day": 0,
+      "dusk": 0.3,
+      "night": 1.35
+    },
+    {
+      "object": "Drum pilaster.013",
+      "material": "NEON | Measured native rooftop gold accents | East context | ma",
+      "category": "Measured native rooftop gold accents",
+      "emissiveTexture": null,
+      "day": 0,
+      "dusk": 0.3,
+      "night": 1.35
+    },
+    {
+      "object": "BOC projecting cornice",
+      "material": "NEON | Measured native rooftop gold accents | East context | br",
+      "category": "Measured native rooftop gold accents",
+      "emissiveTexture": null,
+      "day": 0,
+      "dusk": 0.3,
+      "night": 1.35
+    },
+    {
+      "object": "BOC projecting cornice",
+      "material": "NEON | Measured native rooftop gold accents | East context | ma",
+      "category": "Measured native rooftop gold accents",
+      "emissiveTexture": null,
+      "day": 0,
+      "dusk": 0.3,
+      "night": 1.35
+    },
+    {
+      "object": "Drum pilaster.026",
+      "material": "NEON | Measured native rooftop gold accents | East context | wa",
+      "category": "Measured native rooftop gold accents",
+      "emissiveTexture": null,
+      "day": 0,
+      "dusk": 0.3,
+      "night": 1.35
+    },
+    {
+      "object": "Drum pilaster.026",
+      "material": "NEON | Measured native rooftop gold accents | East context | ma",
+      "category": "Measured native rooftop gold accents",
+      "emissiveTexture": null,
+      "day": 0,
+      "dusk": 0.3,
+      "night": 1.35
+    },
+    {
+      "object": "Drum pilaster.007",
+      "material": "NEON | Measured native rooftop gold accents | East context | wa",
+      "category": "Measured native rooftop gold accents",
+      "emissiveTexture": null,
+      "day": 0,
+      "dusk": 0.3,
+      "night": 1.35
+    },
+    {
+      "object": "Drum pilaster.007",
+      "material": "NEON | Measured native rooftop gold accents | East context | ma",
+      "category": "Measured native rooftop gold accents",
+      "emissiveTexture": null,
+      "day": 0,
+      "dusk": 0.3,
+      "night": 1.35
+    },
+    {
+      "object": "Drum pilaster.004",
+      "material": "NEON | Measured native rooftop gold accents | East context | wa",
+      "category": "Measured native rooftop gold accents",
+      "emissiveTexture": null,
+      "day": 0,
+      "dusk": 0.3,
+      "night": 1.35
+    },
+    {
+      "object": "Drum pilaster.004",
+      "material": "NEON | Measured native rooftop gold accents | East context | ma",
+      "category": "Measured native rooftop gold accents",
+      "emissiveTexture": null,
+      "day": 0,
+      "dusk": 0.3,
+      "night": 1.35
+    },
+    {
+      "object": "Drum pilaster.020",
+      "material": "NEON | Measured native rooftop gold accents | East context | wa",
+      "category": "Measured native rooftop gold accents",
+      "emissiveTexture": null,
+      "day": 0,
+      "dusk": 0.3,
+      "night": 1.35
+    },
+    {
+      "object": "Drum pilaster.020",
+      "material": "NEON | Measured native rooftop gold accents | East context | ma",
+      "category": "Measured native rooftop gold accents",
+      "emissiveTexture": null,
+      "day": 0,
+      "dusk": 0.3,
+      "night": 1.35
+    },
+    {
+      "object": "Drum pilaster.014",
+      "material": "NEON | Measured native rooftop gold accents | East context | wa",
+      "category": "Measured native rooftop gold accents",
+      "emissiveTexture": null,
+      "day": 0,
+      "dusk": 0.3,
+      "night": 1.35
+    },
+    {
+      "object": "Drum pilaster.014",
+      "material": "NEON | Measured native rooftop gold accents | East context | ma",
+      "category": "Measured native rooftop gold accents",
+      "emissiveTexture": null,
+      "day": 0,
+      "dusk": 0.3,
+      "night": 1.35
+    },
+    {
+      "object": "Stone ledge",
+      "material": "NEON | Measured native rooftop gold accents | East context | wa",
+      "category": "Measured native rooftop gold accents",
+      "emissiveTexture": null,
+      "day": 0,
+      "dusk": 0.3,
+      "night": 1.35
+    },
+    {
+      "object": "Stone ledge",
+      "material": "NEON | Measured native rooftop gold accents | East context | ma",
+      "category": "Measured native rooftop gold accents",
+      "emissiveTexture": null,
+      "day": 0,
+      "dusk": 0.3,
+      "night": 1.35
+    },
+    {
+      "object": "BOC silver reveal",
+      "material": "NEON | Measured native rooftop gold accents | East context | br",
+      "category": "Measured native rooftop gold accents",
+      "emissiveTexture": null,
+      "day": 0,
+      "dusk": 0.3,
+      "night": 1.35
+    },
+    {
+      "object": "BOC silver reveal",
+      "material": "NEON | Measured native rooftop gold accents | East context | ma",
+      "category": "Measured native rooftop gold accents",
+      "emissiveTexture": null,
+      "day": 0,
+      "dusk": 0.3,
+      "night": 1.35
+    },
+    {
+      "object": "Drum pilaster.027",
+      "material": "NEON | Measured native rooftop gold accents | East context | wa",
+      "category": "Measured native rooftop gold accents",
+      "emissiveTexture": null,
+      "day": 0,
+      "dusk": 0.3,
+      "night": 1.35
+    },
+    {
+      "object": "Drum pilaster.027",
+      "material": "NEON | Measured native rooftop gold accents | East context | ma",
+      "category": "Measured native rooftop gold accents",
+      "emissiveTexture": null,
+      "day": 0,
+      "dusk": 0.3,
+      "night": 1.35
+    },
+    {
+      "object": "Drum pilaster.008",
+      "material": "NEON | Measured native rooftop gold accents | East context | wa",
+      "category": "Measured native rooftop gold accents",
+      "emissiveTexture": null,
+      "day": 0,
+      "dusk": 0.3,
+      "night": 1.35
+    },
+    {
+      "object": "Drum pilaster.008",
+      "material": "NEON | Measured native rooftop gold accents | East context | ma",
+      "category": "Measured native rooftop gold accents",
+      "emissiveTexture": null,
+      "day": 0,
+      "dusk": 0.3,
+      "night": 1.35
+    },
+    {
+      "object": "Drum pilaster.005",
+      "material": "NEON | Measured native rooftop gold accents | East context | wa",
+      "category": "Measured native rooftop gold accents",
+      "emissiveTexture": null,
+      "day": 0,
+      "dusk": 0.3,
+      "night": 1.35
+    },
+    {
+      "object": "Drum pilaster.005",
+      "material": "NEON | Measured native rooftop gold accents | East context | ma",
+      "category": "Measured native rooftop gold accents",
+      "emissiveTexture": null,
+      "day": 0,
+      "dusk": 0.3,
+      "night": 1.35
+    },
+    {
+      "object": "Drum pilaster.021",
+      "material": "NEON | Measured native rooftop gold accents | East context | wa",
+      "category": "Measured native rooftop gold accents",
+      "emissiveTexture": null,
+      "day": 0,
+      "dusk": 0.3,
+      "night": 1.35
+    },
+    {
+      "object": "Drum pilaster.021",
+      "material": "NEON | Measured native rooftop gold accents | East context | ma",
+      "category": "Measured native rooftop gold accents",
+      "emissiveTexture": null,
+      "day": 0,
+      "dusk": 0.3,
+      "night": 1.35
+    },
+    {
+      "object": "Drum cornice",
+      "material": "NEON | Measured native rooftop gold accents | East context | wa",
+      "category": "Measured native rooftop gold accents",
+      "emissiveTexture": null,
+      "day": 0,
+      "dusk": 0.3,
+      "night": 1.35
+    },
+    {
+      "object": "Drum cornice",
+      "material": "NEON | Measured native rooftop gold accents | East context | ma",
+      "category": "Measured native rooftop gold accents",
+      "emissiveTexture": null,
+      "day": 0,
+      "dusk": 0.3,
+      "night": 1.35
+    },
+    {
+      "object": "Drum pilaster.015",
+      "material": "NEON | Measured native rooftop gold accents | East context | wa",
+      "category": "Measured native rooftop gold accents",
+      "emissiveTexture": null,
+      "day": 0,
+      "dusk": 0.3,
+      "night": 1.35
+    },
+    {
+      "object": "Drum pilaster.015",
+      "material": "NEON | Measured native rooftop gold accents | East context | ma",
+      "category": "Measured native rooftop gold accents",
+      "emissiveTexture": null,
+      "day": 0,
+      "dusk": 0.3,
+      "night": 1.35
+    },
+    {
+      "object": "Stone ledge.001",
+      "material": "NEON | Measured native rooftop gold accents | East context | wa",
+      "category": "Measured native rooftop gold accents",
+      "emissiveTexture": null,
+      "day": 0,
+      "dusk": 0.3,
+      "night": 1.35
+    },
+    {
+      "object": "Stone ledge.001",
+      "material": "NEON | Measured native rooftop gold accents | East context | ma",
+      "category": "Measured native rooftop gold accents",
+      "emissiveTexture": null,
+      "day": 0,
+      "dusk": 0.3,
+      "night": 1.35
+    },
+    {
+      "object": "Drum pilaster.028",
+      "material": "NEON | Measured native rooftop gold accents | East context | wa",
+      "category": "Measured native rooftop gold accents",
+      "emissiveTexture": null,
+      "day": 0,
+      "dusk": 0.3,
+      "night": 1.35
+    },
+    {
+      "object": "Drum pilaster.028",
+      "material": "NEON | Measured native rooftop gold accents | East context | ma",
+      "category": "Measured native rooftop gold accents",
+      "emissiveTexture": null,
+      "day": 0,
+      "dusk": 0.3,
+      "night": 1.35
+    },
+    {
+      "object": "Drum pilaster.009",
+      "material": "NEON | Measured native rooftop gold accents | East context | wa",
+      "category": "Measured native rooftop gold accents",
+      "emissiveTexture": null,
+      "day": 0,
+      "dusk": 0.3,
+      "night": 1.35
+    },
+    {
+      "object": "Drum pilaster.009",
+      "material": "NEON | Measured native rooftop gold accents | East context | ma",
+      "category": "Measured native rooftop gold accents",
+      "emissiveTexture": null,
+      "day": 0,
+      "dusk": 0.3,
+      "night": 1.35
+    },
+    {
+      "object": "Drum pilaster.006",
+      "material": "NEON | Measured native rooftop gold accents | East context | wa",
+      "category": "Measured native rooftop gold accents",
+      "emissiveTexture": null,
+      "day": 0,
+      "dusk": 0.3,
+      "night": 1.35
+    },
+    {
+      "object": "Drum pilaster.006",
+      "material": "NEON | Measured native rooftop gold accents | East context | ma",
+      "category": "Measured native rooftop gold accents",
+      "emissiveTexture": null,
+      "day": 0,
+      "dusk": 0.3,
+      "night": 1.35
+    },
+    {
+      "object": "Drum pilaster.022",
+      "material": "NEON | Measured native rooftop gold accents | East context | wa",
+      "category": "Measured native rooftop gold accents",
+      "emissiveTexture": null,
+      "day": 0,
+      "dusk": 0.3,
+      "night": 1.35
+    },
+    {
+      "object": "Drum pilaster.022",
+      "material": "NEON | Measured native rooftop gold accents | East context | ma",
+      "category": "Measured native rooftop gold accents",
+      "emissiveTexture": null,
+      "day": 0,
+      "dusk": 0.3,
+      "night": 1.35
+    },
+    {
+      "object": "Ping An dome",
+      "material": "NEON | Measured native rooftop gold accents | East context | br",
+      "category": "Measured native rooftop gold accents",
+      "emissiveTexture": null,
+      "day": 0,
+      "dusk": 0.3,
+      "night": 1.35
+    },
+    {
+      "object": "Ping An dome",
+      "material": "NEON | Measured native rooftop gold accents | East context | ma",
+      "category": "Measured native rooftop gold accents",
+      "emissiveTexture": null,
+      "day": 0,
+      "dusk": 0.3,
+      "night": 1.35
+    },
+    {
+      "object": "Drum pilaster",
+      "material": "NEON | Measured native rooftop gold accents | East context | wa",
+      "category": "Measured native rooftop gold accents",
+      "emissiveTexture": null,
+      "day": 0,
+      "dusk": 0.3,
+      "night": 1.35
+    },
+    {
+      "object": "Drum pilaster",
+      "material": "NEON | Measured native rooftop gold accents | East context | ma",
+      "category": "Measured native rooftop gold accents",
+      "emissiveTexture": null,
+      "day": 0,
+      "dusk": 0.3,
+      "night": 1.35
+    },
+    {
+      "object": "Drum pilaster.016",
+      "material": "NEON | Measured native rooftop gold accents | East context | wa",
+      "category": "Measured native rooftop gold accents",
+      "emissiveTexture": null,
+      "day": 0,
+      "dusk": 0.3,
+      "night": 1.35
+    },
+    {
+      "object": "Drum pilaster.016",
+      "material": "NEON | Measured native rooftop gold accents | East context | ma",
+      "category": "Measured native rooftop gold accents",
+      "emissiveTexture": null,
+      "day": 0,
+      "dusk": 0.3,
+      "night": 1.35
+    },
+    {
+      "object": "Stone ledge.002",
+      "material": "NEON | Measured native rooftop gold accents | East context | wa",
+      "category": "Measured native rooftop gold accents",
+      "emissiveTexture": null,
+      "day": 0,
+      "dusk": 0.3,
+      "night": 1.35
+    },
+    {
+      "object": "Stone ledge.002",
+      "material": "NEON | Measured native rooftop gold accents | East context | ma",
+      "category": "Measured native rooftop gold accents",
+      "emissiveTexture": null,
+      "day": 0,
+      "dusk": 0.3,
+      "night": 1.35
+    },
+    {
+      "object": "BOC vertical ribs",
+      "material": "NEON | Measured native rooftop gold accents | East context | br",
+      "category": "Measured native rooftop gold accents",
+      "emissiveTexture": null,
+      "day": 0,
+      "dusk": 0.3,
+      "night": 1.35
+    },
+    {
+      "object": "BOC vertical ribs",
+      "material": "NEON | Measured native rooftop gold accents | East context | ma",
+      "category": "Measured native rooftop gold accents",
+      "emissiveTexture": null,
+      "day": 0,
+      "dusk": 0.3,
+      "night": 1.35
+    },
+    {
+      "object": "Drum pilaster.029",
+      "material": "NEON | Measured native rooftop gold accents | East context | wa",
+      "category": "Measured native rooftop gold accents",
+      "emissiveTexture": null,
+      "day": 0,
+      "dusk": 0.3,
+      "night": 1.35
+    },
+    {
+      "object": "Drum pilaster.029",
+      "material": "NEON | Measured native rooftop gold accents | East context | ma",
+      "category": "Measured native rooftop gold accents",
+      "emissiveTexture": null,
+      "day": 0,
+      "dusk": 0.3,
+      "night": 1.35
+    },
+    {
+      "object": "Drum pilaster.010",
+      "material": "NEON | Measured native rooftop gold accents | East context | wa",
+      "category": "Measured native rooftop gold accents",
+      "emissiveTexture": null,
+      "day": 0,
+      "dusk": 0.3,
+      "night": 1.35
+    },
+    {
+      "object": "Drum pilaster.010",
+      "material": "NEON | Measured native rooftop gold accents | East context | ma",
+      "category": "Measured native rooftop gold accents",
+      "emissiveTexture": null,
+      "day": 0,
+      "dusk": 0.3,
+      "night": 1.35
+    }
+  ],
+  "authoredImages": [
+    "Authored neon convention-globe-glow",
+    "Authored neon convention-stone-uplight",
+    "Authored neon convention-window-light"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "hero": {
+    "meshNamesExact": 20,
+    "expandedTrianglesExact": 142832,
+    "expandedNormalsExact": 428496,
+    "expandedBaseTextureUVsExact": 670560,
+    "neonPrimitives": 26,
+    "baseTextureBytesExact": true,
+    "primitiveBasePBRFactorsExact": true
+  },
+  "context": {
+    "meshNamesExact": 244,
+    "expandedTrianglesExact": 127770,
+    "expandedNormalsExact": 383310,
+    "expandedBaseTextureUVsExact": 107886,
+    "neonPrimitives": 59,
+    "baseTextureBytesExact": true,
+    "primitiveBasePBRFactorsExact": true
+  }
+}
