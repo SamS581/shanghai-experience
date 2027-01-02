@@ -27,3 +27,11 @@ node_modules/.bin/esbuild act34-roam-v94-palace-lower.js --bundle --format=esm -
 python tools/verify-palace-lower-v94-root.py --root <independent-review> --out <private-proof> --views mid east west --mood dusk
 ```
 Matched actual eye-height source scene, off/on/restore PNG and exact restoration, V76 plan and route source tests, full source scene non-crowd, no network/errors. Try mid first for timing, east source display and west corrected arch separately; day structural and night material validation separately. Actual complete quality gate pending. `palaceLowerV94=review` initializes optional disabled candidate. `act34Review.setPalaceLowerV94(true|false)` and `setPalaceLowerV94Gain(0..1.5)`. Native shader assembly passing does not certify actual WebGL compilation. Root must inspect actual walking views for improved lighting, glass, reflection, case depth and source appearance, not select on geometry/metrics only.
+
+## Private recovery
+
+Archive and native proof are separately archived in the owner's Shanghai Experience Drive (compiled builds, visual proofs, and manifest folders); do not expose private identifiers in Git.
+
+- `Dusk-to-Neon-V94-palace-lower-overlay.zip`: 1,691,240 B, SHA-256 `6230771c0b39462b346464af416086295df512ab539fd159fdd1e435316a9bac`.
+- `Dusk-to-Neon-V94-palace-lower-native-proof.zip`: 191,766 B, SHA-256 `025f7d9478ba9b70c228c64f2621b4d17d75ed2b6207cba783caa63b57c5aa35`.
+- `Dusk-to-Neon-V94-palace-lower-manifest.json`: 3,797 B, SHA-256 `145172a5b755075f0dc3041ff18eb4d34d8235570b33863f741dac1e8e2f7dd1`. Contains individual ZIP-member paths/bytes/digests and exact base/source pins. All three archived hashes and owner-only status independently verified. Browser visual proof remains pending.
