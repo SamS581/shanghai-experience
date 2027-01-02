@@ -67,3 +67,27 @@ be pixel-identical in dusk and night:
 ```sh
 CHROME=/tmp/chromium python tools/verify_act34_v89_paving_physical_moods.py --root . --out private-review/npm1-moods --views down --moods dusk night --size 640 410 --variants transport joint
 ```
+
+## Dusk/night negative-control and material assessment
+
+First strict actual dusk transport-only gate failed by a single channel
+code in one pixel, not a physical illumination effect: mean abs RGB
+1.2703252e-6, max1, 0 pixels >8. The original failed proof is retained.
+Actual alternative shader mathematically identity but its compiled
+floating-point path can round differently. Explicit bounded gate now
+requires max1 and at most eight altered pixel positions, while the
+subsequent source OFF restore must still be byte-identical.
+Single-boot actual dusk and night at fixed 1.65m downward Peace both
+passed: four frames per mood; transport-only each exactly one changed
+pixel, max1, no >8, both full source restores byte-identical.
+All 1,756,580 triangles / 487 draws, zero browser/failed/external requests.
+
+Joint material + transport: actual dusk MAE10.51675, 165,474px>8, night
+MAE8.50778, 162,215px>8. The candidate darkens the warm surface and
+reduces sharp near-floor reflection highlights. Muted daytime stone is a
+credible improvement but the darker post-rain neon material quality is
+not independently convincing; retain previously qualified source dusk
+and night appearance for now. Review-select the daytime combination only
+in a future reversible integrated lab; no production/main change.
+Native daylight-only transport remains protected; do not claim exact
+cross-mood transport-only identity beyond sub-code rounding.

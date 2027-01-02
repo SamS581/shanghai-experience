@@ -1491,3 +1491,17 @@ six frames, unchanged geometry/draws and both exact restores.
 More coherent shadow and matte warmer ground, some insert glints remain
 too bright. Material and daytime visibility candidate is promising,
 actual dusk/night material/transport controls now in progress.
+
+V98 optional full native river scene composes exact RSP1 physical water
+and C1 Convention Centre geometry/glass/stone with V97 held active.
+Deterministic source/tamper test and compile pass. Separate and joint
+full actual visual proof pending. Main unchanged. See
+ACT34-V98-RIVER-CONVENTION-LAB.md.
+
+NPM1 actual dusk/night 8-frame independent transport/joint checks passed
+bounded neutral gate (one pixel/channel max1 each; exact source OFF
+restores, no errors). Richer matte daylight appears credible but joint
+material substantially darkens dusk/night and loses wet highlights.
+Keep daytime combination as review candidate; retain original dusk/night
+for coherent integrated visual work. Source mood gate bounded not
+bit-identical in the transport-only installed shader.
