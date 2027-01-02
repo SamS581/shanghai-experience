@@ -22,3 +22,20 @@ in same compiled root, no default change. See independent native
 proofs and `tools/verify_act34_v82_street_flow.py` for actual
 matched scene fresh-root comparison. Actual visual selection pending.
 Source and compiled runtime archived in private checksum manifests.
+
+## Actual full-scene native browser review
+Two fresh roots of the same V82 runtime, matched staged skyline
+proxy and old V73 cohort, at NanjingMid, az260, pitch4, 1.65m eye,
+480×308 dusk. Prior V74 all24 added models versus revised V79
+expanded32, source near18 and six middle retained at full texture,
+eight distal at512. Actual native boot verifies all requested
+source models (24 versus32) and collision/terminal checks, zero
+browser errors, failed or external requests. Native submitted
+3,531,396 triangles /1167 calls →3,576,840 /1182 (+45,444/+15);
+mean RGB difference1.1495/255, 3353 pixels over8. Actual camera
+shows two close full figures and more distributed midground,
+improving human scale and avoiding the prior empty foreground.
+Lighting, surface reflection and character skin/clothing remain
+visibly synthetic, not a lifelike street. This makes the revised
+layout preferable for further review, not production freeze.
+Private actual PNG/report and comparison exact hashes manifested.

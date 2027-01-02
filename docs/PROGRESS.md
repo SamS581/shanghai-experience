@@ -1167,3 +1167,9 @@ and F05 movement injection 9/9 root tests pass. Both together
 +1,556 native triangles and 29 draw meshes; actual browser/eye
 views and boarding tests pending. Real twin aft stairs still
 unresolved; no new invented stair layout.
+
+V82 actual full staged-proxy dusk pair passed: 24→32 added native
+models, 3.531M/1167→3.577M/1182 submissions. Clearly more visible
+close figures, though game-like lighting, material and character
+quality remain. No errors/failed/external requests. Full matched
+proof privately archived. V83 actual new engineering light next.
