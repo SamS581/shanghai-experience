@@ -1239,3 +1239,11 @@ V87 fixed minified native pin now passes actual hero-local three
 frames, exact restoration. Source storefront morphology improved
 but dark glazing remains and translated third bay not tested.
 No production selection, actual proof privately archived.
+
+V89 FRo1 and FC1 actual local-vessel browser gates now pass both
+three-frame daylight eye-height OFF/ON/OFF sequences with exact
+restoration, zero errors/failed/external requests. Correct source
+lower grey-green upholstery and broad roof beams are evident,
+but glass and cabin materiality remain synthetic. Keep optional,
+not selected for release. Private comparison and SHA manifest
+verified; see ACT34-V89-FERRY-CABIN.md.

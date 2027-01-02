@@ -13,5 +13,18 @@ ST2 actual twin lower stair flights image evidence retained; hidden
 upper landing remains unverified, don't reconstruct or teleport.
 Actual legal eye-height native review harness
 tools/verify_act34_v89_ferry_cabin.py --feature upholstery or roof
---scope vessel-local --restore. Actual renders and full scene
-selection pending. Source rights and proof archives private.
+--scope vessel-local --restore. Actual vessel-local browser gate completed in daylight: two matched
+OFF/ON/OFF triples at 1.65 m, 480 x 308, no console errors, failed
+requests or external requests. FC1 preserves 254,492 triangles and
+69 calls, changes 8,625 pixels above 8/255 (MAE 2.798), exact
+restore. FRo1 changes 245,244/32 to 246,364/33 submitted
+triangles/calls, 31,221 pixels above 8/255 (MAE 11.566), exact
+restore. The grey-green lower seats and broader roof beams agree
+better with reference evidence; the upper glass still reads as
+a flat solid-blue plane and cabin surfaces are visibly synthetic.
+Keep these as optional source-correct directions, not final quality
+selection. Full-city reflection, actual window view, and hardware
+performance are not asserted by this isolated scope. Private
+archive Dusk-to-Neon-V89-ferry-cabin-actual-proof.zip (SHA-256
+a4f824989bf88005a0f018c0c34ebeb8a6d6da871f4a7b5a38a953f4bfe55ffa),
+comparison and verified private manifest. Source rights private.
