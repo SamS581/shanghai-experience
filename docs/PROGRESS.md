@@ -1093,3 +1093,11 @@ true recessed modeled revolving-door vestibule, all exterior glass
 and adjacent source geometry retained. Native gates each passed.
 Both independently integrated, old native source variant only;
 actual visual comparisons pending, no default promotion.
+
+**V78 substantial native source cohort and depth-range candidates:**
+24 distinct licensed additional native avatars (10 near,14 context),
+native geometry/pose/contact/temporal clearance proofs pass; root
+optional exact paver integration and explicit tiers. Independent
+source depth proof removes ~1.085M submitted triangles over the
+three CPU subset passes, no actual parity/hardware claim yet.
+Both compile and remain separately optional; actual browser gates pending.

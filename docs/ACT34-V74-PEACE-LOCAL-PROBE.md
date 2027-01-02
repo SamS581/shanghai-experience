@@ -19,3 +19,11 @@ Use `tools/verify_act34_v74_peace_local_probe.py` for one complete
 actual OFF/capture/ON/restore comparison; keep optional, no main
 promotion. Existing actor, transom and continuation lamp options do not
 automatically enable.
+
+Jan 2 actual full-root attempt on Mid 80° dusk (480×308):
+native source preparation succeeded; no browser error/failed
+request, but the first full software framebuffer had not returned
+after the bounded ~4 minute review slot. Interrupted before HDR
+cube capture, not a visual failure or GPU benchmark. Keep candidate
+unselected. Next try explicit localized heritage-only source
+capture with documented context visibility, then full if successful.

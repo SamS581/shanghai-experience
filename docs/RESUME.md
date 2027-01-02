@@ -511,3 +511,19 @@ patch pins; remaining original branch views unchanged by default.
 Run `node --test palace-survey-v76.test.mjs`, and the matching
 fresh-browser diagnostic under tools. Source drawing numeric values
 only in Git; restore private proof/compiled manifest if needed.
+
+## V77–V78 optional preservation-first candidates
+V77 source Palace grazing and Peace central vestibule are independent
+exact-source variants on the old V75 geometry; don't enable them on
+V76 changed source until new proof. V78 source distinct cohort
+`distinctPeople=near|far|all` requires existing V73 actor queries
+(`humanLook=v70&midLife=v70`) and both actual native paver meshes.
+The source original actor GLBs/animations and optional 512/256
+texture-only alternatives are private, with exact separately verified
+V74 and V74T1 manifests; restore directories v74-native-assets,
+v74-mip512-assets, v74-mip256-assets according to manifest. Source pins
+in Git, large GLBs only Drive. V78 source depth must explicitly
+prepare after source display selection and before installing original
+outer range wrapper, compare verified actual framebuffer parity
+before promotion. Source-only V77/V78 compiled runtime archives and
+SHA file manifests in Drive. No default changes.
