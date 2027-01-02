@@ -1404,3 +1404,14 @@ exact restore, zero errors/failed/external. Visible actual curved
 medallion/shield relief replaces generic crossed motifs, while
 surrounding lighting/material realism still insufficient.
 See ACT34-PEACE-RELIEF-ACTUAL.md, optional only.
+
+PHB1 source-calibrated Palace bay8 three-storey native geometry actual
+daylight scoped Mid195 640×410 at1.65m with PCF1 held on: three frames,
+1,259,365/139→1,260,849/142, MAE1.259,7,515px>8, exact restore and
+zero errors. Real deep layered pale cornice and curved return
+morphology clearly changes one bay; transition to old neighbors is
+deliberate prototype, not continuous lifelike facade. New surface
+unbaked; actual matched physical Cycles scene prepared and unchanged-rig
+render underway. See ACT34-PHB1-ACTUAL-DAY.md. Do not select default.
+Codex 10:05 quota reset attempt immediately failed with same reported
+12:05 PM limit (timezone unconfirmed); root continues source work.
