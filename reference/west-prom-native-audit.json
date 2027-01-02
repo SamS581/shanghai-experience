@@ -1,0 +1,24 @@
+{
+  "triangles": 175256,
+  "meshes": 8,
+  "textures": 12,
+  "absolutePavementBounds": [
+    [
+      -78.18968963623047,
+      0.006000000052154064,
+      -237
+    ],
+    [
+      24.81454849243164,
+      0.006000000052154064,
+      27
+    ]
+  ],
+  "revealE": 12.5507080835515,
+  "revealS": -132.59435,
+  "eyeY": 1.656,
+  "pathBankClearanceM": 2.9957123160000005,
+  "pathInnerClearanceM": 24.03725131558875,
+  "shoreFollowSamples": 1501,
+  "glbSHA256": "4d8031f7f4245a4e43551c246a73771c5f42c03506147cdf37173b26f04b625e"
+}
