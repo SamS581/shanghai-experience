@@ -1422,3 +1422,13 @@ active, and V94 lower Palace case/structural occlusion. 3/3
 deterministic/tamper-failure composition tests + compile passed,
 exact upstream material/bake owner guarded. Daylight joint controlled
 comparison pending, no default. See ACT34-V96-ARCHITECTURE-LAB.md.
+
+PHB1 matched actual physical Cycles 640×410 32-spp original rig:
+source bay's layered relief and depth are materially clearer, but broad
+pale band is hot and the one-bay seam still visibly breaks continuity.
+Matched 320×205 24-spp equal-power fixture trial rejected (new ceramic
+linear luminance 2.88×, little clay benefit). Actual HDR retained; OIDN
+color and approximate-guide diagnostic, paired plates, and private
+checksummed manifest archived. See ACT34-PHB1-PHYSICAL-LOOKDEV.md.
+Next extend verified regular geometry continuously, preserve specials and
+turret, then fresh diffuse bake. No default or photorealism claim.
