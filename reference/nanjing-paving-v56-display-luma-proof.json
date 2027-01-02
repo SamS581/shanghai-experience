@@ -1,0 +1,178 @@
+{
+  "scope": "Projected source floor and V56 tile LUT interior samples, not source image heldout metric or full scene depth visibility. Screen region y>=285, exact 1.65m camera pose, l \u00b16.7m arc 2-78m, edge distance>25mm, display luma>80 filter for dark occlusion. Fixed actual source V96, no hidden image reconstruction.",
+  "frameSource": "actual V96 day 640x410, joint selected V56",
+  "data": {
+    "palace": {
+      "frameSha256": "05090a94d56040070763885b941f70a10edf5f49676c9f083e4046cd8c0a9e15",
+      "projectedNativeInteriorSamples": 12728,
+      "entries": [
+        {
+          "distanceM": [
+            2,
+            8
+          ],
+          "finish": 0,
+          "count": 7612,
+          "medianDisplayLuma": 162.0,
+          "above235Fraction": 0.0
+        },
+        {
+          "distanceM": [
+            2,
+            8
+          ],
+          "finish": 1,
+          "count": 1215,
+          "medianDisplayLuma": 156.9318,
+          "above235Fraction": 0.0
+        },
+        {
+          "distanceM": [
+            8,
+            20
+          ],
+          "finish": 0,
+          "count": 2571,
+          "medianDisplayLuma": 164.0,
+          "above235Fraction": 0.0
+        },
+        {
+          "distanceM": [
+            8,
+            20
+          ],
+          "finish": 1,
+          "count": 376,
+          "medianDisplayLuma": 159.79139999999998,
+          "above235Fraction": 0.0
+        },
+        {
+          "distanceM": [
+            20,
+            50
+          ],
+          "finish": 0,
+          "count": 0,
+          "medianDisplayLuma": null,
+          "above235Fraction": null
+        },
+        {
+          "distanceM": [
+            20,
+            50
+          ],
+          "finish": 1,
+          "count": 0,
+          "medianDisplayLuma": null,
+          "above235Fraction": null
+        },
+        {
+          "distanceM": [
+            2,
+            50
+          ],
+          "finish": 0,
+          "count": 10183,
+          "medianDisplayLuma": 162.2126,
+          "above235Fraction": 0.0
+        },
+        {
+          "distanceM": [
+            2,
+            50
+          ],
+          "finish": 1,
+          "count": 1591,
+          "medianDisplayLuma": 157.7192,
+          "above235Fraction": 0.0
+        }
+      ]
+    },
+    "peace": {
+      "frameSha256": "0589eef8aa7d55bfee689024309c997dc495395a2db4836f017c2d19255d20e9",
+      "projectedNativeInteriorSamples": 4050,
+      "entries": [
+        {
+          "distanceM": [
+            2,
+            8
+          ],
+          "finish": 0,
+          "count": 0,
+          "medianDisplayLuma": null,
+          "above235Fraction": null
+        },
+        {
+          "distanceM": [
+            2,
+            8
+          ],
+          "finish": 1,
+          "count": 0,
+          "medianDisplayLuma": null,
+          "above235Fraction": null
+        },
+        {
+          "distanceM": [
+            8,
+            20
+          ],
+          "finish": 0,
+          "count": 2978,
+          "medianDisplayLuma": 198.91660000000002,
+          "above235Fraction": 0.0
+        },
+        {
+          "distanceM": [
+            8,
+            20
+          ],
+          "finish": 1,
+          "count": 328,
+          "medianDisplayLuma": 226.5616,
+          "above235Fraction": 0.3628048780487805
+        },
+        {
+          "distanceM": [
+            20,
+            50
+          ],
+          "finish": 0,
+          "count": 652,
+          "medianDisplayLuma": 213.77419999999998,
+          "above235Fraction": 0.0
+        },
+        {
+          "distanceM": [
+            20,
+            50
+          ],
+          "finish": 1,
+          "count": 85,
+          "medianDisplayLuma": 248.0682,
+          "above235Fraction": 0.7411764705882353
+        },
+        {
+          "distanceM": [
+            2,
+            50
+          ],
+          "finish": 0,
+          "count": 3630,
+          "medianDisplayLuma": 202.7742,
+          "above235Fraction": 0.0
+        },
+        {
+          "distanceM": [
+            2,
+            50
+          ],
+          "finish": 1,
+          "count": 413,
+          "medianDisplayLuma": 230.5616,
+          "above235Fraction": 0.4406779661016949
+        }
+      ]
+    }
+  }
+}

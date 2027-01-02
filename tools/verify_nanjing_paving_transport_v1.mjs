@@ -1,0 +1,19 @@
+/** Independent Three native massing-wall ray validation of source map field.
+ * Does not validate detailed roof/shading or any actual photographic accuracy. */
+import * as T from 'three';import fs from 'node:fs';import path from 'node:path';import assert from 'node:assert/strict';import crypto from 'node:crypto';
+const [root,dir,out]=process.argv.slice(2);if(!root||!dir||!out)throw Error('usage root assetDir out.json');
+const meta=JSON.parse(fs.readFileSync(path.join(dir,'visibility.json'))),arr=fs.readFileSync(path.join(dir,'visibility.rgba8')),sha=a=>crypto.createHash('sha256').update(a).digest('hex');assert.equal(sha(arr),meta.sha256);
+const src={};for(const [f,h] of Object.entries(meta.sourcePins)){let b=fs.readFileSync(path.join(root,'reference',f));assert.equal(sha(b),h);src[f]=JSON.parse(b);}
+const R=[...src['nanjing-east-approach-v1.json'].rows,...src['nanjing-inland-context-v1.json'].rows.filter(r=>r.arc>80.0001)];
+let b=new Map(src['bund-frame.json'].context.map(q=>[String(q.id),q]));for(let q of src['nanjing-inland-context-v1.json'].buildings)if(!b.has(String(q.id)))b.set(String(q.id),q);
+let p=[];for(let q of meta.buildings){const ring=b.get(q.id).ring;for(let i=0;i<ring.length;i++){let [e,s]=ring[i],[E,S]=ring[(i+1)%ring.length];let A=[e,meta.gradeY,s],B=[E,meta.gradeY,S],C=[E,q.heightM,S],D=[e,q.heightM,s];p.push(...A,...B,...C,...A,...C,...D);}}
+let g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(p,3));g.computeBoundingBox();g.computeBoundingSphere();let m=new T.Mesh(g,new T.MeshBasicMaterial({side:T.DoubleSide}));m.updateMatrixWorld();let ray=new T.Raycaster();
+function isVisible(e,s,az,el){az*=Math.PI/180;el*=Math.PI/180;ray.set(new T.Vector3(e,meta.gradeY,s),new T.Vector3(Math.sin(az)*Math.cos(el),Math.sin(el),-Math.cos(az)*Math.cos(el)));ray.near=1e-5;ray.far=meta.rayMaxM/Math.cos(el);return ray.intersectObject(m,false).length===0;}
+let [W,H]=meta.dimensions,[x0,x1,y0,y1]=meta.boundsM;function xy(i,j){let l=x0+(i+.5)*(x1-x0)/W,arc=y0+(j+.5)*(y1-y0)/H,k=R.findIndex(r=>r.arc>arc)-1;if(k<0)throw Error('outside source row');let a=R[k],z=R[k+1],f=(arc-a.arc)/(z.arc-a.arc);let e=(1-f)*(a.center[0]+l*a.normal[0])+f*(z.center[0]+l*z.normal[0]),s=(1-f)*(a.center[1]+l*a.normal[1])+f*(z.center[1]+l*z.normal[1]);return {l,arc,e,s};}
+let pts=[];for(let row of [10,70,130,190,250,310,370,430])for(let x of [36,56])pts.push([x,row]);
+// Add source central valid penumbra cells from field, if any.
+for(let j=10;j<320&&pts.length<24;j++)for(let i=25;i<73&&pts.length<24;i++){let v=arr[(j*W+i)*4];if(v>0&&v<255&&pts.every(([a,b])=>Math.hypot(a-i,b-j)>5))pts.push([i,j]);}
+let results=[];for(let [i,j] of pts){let {l,arc,e,s}=xy(i,j),at=(j*W+i)*4,sun=0,sky=0;for(let [da,de] of meta.sunOffsetsDegrees)sun+=+isVisible(e,s,meta.sunAzimuthEl[0]+da,meta.sunAzimuthEl[1]+de)/meta.sunOffsetsDegrees.length;
+for(let a=0;a<meta.skyAzimuths;a++){let az=(a+.5)*360/meta.skyAzimuths,lo=0,hi=89.999;if(isVisible(e,s,az,0))hi=0;else for(let k=0;k<14;k++){let mid=(lo+hi)/2;if(isVisible(e,s,az,mid))hi=mid;else lo=mid;}sky+=Math.cos((lo+hi)*.5*Math.PI/180)**2/meta.skyAzimuths;}
+let sunError=Math.abs(arr[at]/255-sun),skyError=Math.abs(arr[at+1]/255-sky);results.push({i,j,l,arc,sun,sky,encodedSun:arr[at]/255,encodedSky:arr[at+1]/255,sunError,skyError});}
+let maxSun=Math.max(...results.map(x=>x.sunError)),maxSky=Math.max(...results.map(x=>x.skyError));assert(maxSun<=1/255+1e-9);assert(maxSky<=.0035);fs.writeFileSync(out,JSON.stringify({samples:results.length,wallTriangles:p.length/9,maxSun,maxSky,results,scope:'Independent native Three ray intersections on extruded source massing only; approximate roofs, no detailed scene/shader/photographic claim'},null,2)+'\n');console.log({samples:results.length,wallTriangles:p.length/9,maxSun,maxSky});

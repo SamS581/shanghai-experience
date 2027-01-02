@@ -1,0 +1,482 @@
+{
+  "schema": 1,
+  "dimensions": [
+    96,
+    448
+  ],
+  "byteLength": 172032,
+  "sha256": "257669643f919f99195d2b07fe71f9f65733d42e9a5c8e679e3c84cd1b2ca98d",
+  "boundsM": [
+    -13.0,
+    13.0,
+    0.0,
+    112.0
+  ],
+  "gradeY": -0.1119999960064888,
+  "rayMaxM": 240.0,
+  "skyAzimuths": 48,
+  "sunAzimuthEl": [
+    260,
+    16
+  ],
+  "sunOffsetsDegrees": [
+    [
+      0.0,
+      0.0
+    ],
+    [
+      0.25,
+      0.0
+    ],
+    [
+      -0.25,
+      0.0
+    ],
+    [
+      0.0,
+      0.25
+    ],
+    [
+      0.0,
+      -0.25
+    ]
+  ],
+  "sourcePins": {
+    "bund-frame.json": "d16b10db3b717c1e9c50a9909494018d9fc623244968f14a851698e5d37d474b",
+    "nanjing-east-approach-v1.json": "3953b89a8926f92c7964f686dc3271d1628f4ee088a7548b2290d6c343029230",
+    "nanjing-inland-context-v1.json": "a66ab14632239248a681ac7b26dda8415dc86948c0f62abd37b588a1058a336d",
+    "nanjing-hotel-approach-hn1.json": "ce64e9277fabfd6096bb0c83fe55884bc00fc3b17ca75fea05467627c8909d9a",
+    "nanjing-west-facades-v1.json": "f11c5256fed156efaba19817a3cf4ae5a578eb21f8f859d060c23028c0477f3e",
+    "nanjing-south-facades-v1.json": "eb634f1f9ad581517651d796fec46c1f2824522eff3b79f7fdd5050f78e45444"
+  },
+  "buildings": [
+    {
+      "id": "1156620261",
+      "heightM": 25.3,
+      "heightSource": "inland source interpreted massing",
+      "vertices": 7
+    },
+    {
+      "id": "1156620263",
+      "heightM": 29.2,
+      "heightSource": "inland source interpreted massing",
+      "vertices": 4
+    },
+    {
+      "id": "1196676110",
+      "heightM": 33,
+      "heightSource": "west source interpreted massing",
+      "vertices": 7
+    },
+    {
+      "id": "1196704492",
+      "heightM": 59.2,
+      "heightSource": "levels",
+      "vertices": 7
+    },
+    {
+      "id": "1196704493",
+      "heightM": 15,
+      "heightSource": "estimated",
+      "vertices": 4
+    },
+    {
+      "id": "1196704494",
+      "heightM": 59.2,
+      "heightSource": "levels",
+      "vertices": 6
+    },
+    {
+      "id": "1196704496",
+      "heightM": 22.2,
+      "heightSource": "levels",
+      "vertices": 4
+    },
+    {
+      "id": "1196704497",
+      "heightM": 37.0,
+      "heightSource": "levels",
+      "vertices": 4
+    },
+    {
+      "id": "1196704498",
+      "heightM": 25.9,
+      "heightSource": "levels",
+      "vertices": 6
+    },
+    {
+      "id": "1196704499",
+      "heightM": 37.0,
+      "heightSource": "levels",
+      "vertices": 6
+    },
+    {
+      "id": "1196709515",
+      "heightM": 66.6,
+      "heightSource": "levels",
+      "vertices": 5
+    },
+    {
+      "id": "1196709516",
+      "heightM": 23.0,
+      "heightSource": "inland source interpreted massing",
+      "vertices": 7
+    },
+    {
+      "id": "1196823094",
+      "heightM": 21.9,
+      "heightSource": "inland source interpreted massing",
+      "vertices": 8
+    },
+    {
+      "id": "1196823095",
+      "heightM": 25.55,
+      "heightSource": "inland source interpreted massing",
+      "vertices": 4
+    },
+    {
+      "id": "1196823096",
+      "heightM": 25.55,
+      "heightSource": "inland source interpreted massing",
+      "vertices": 8
+    },
+    {
+      "id": "1196823098",
+      "heightM": 25.55,
+      "heightSource": "inland source interpreted massing",
+      "vertices": 4
+    },
+    {
+      "id": "1197725294",
+      "heightM": 25.9,
+      "heightSource": "levels",
+      "vertices": 5
+    },
+    {
+      "id": "1197725298",
+      "heightM": 15,
+      "heightSource": "estimated",
+      "vertices": 4
+    },
+    {
+      "id": "160033736",
+      "heightM": 15,
+      "heightSource": "estimated",
+      "vertices": 10
+    },
+    {
+      "id": "177930855",
+      "heightM": 25.9,
+      "heightSource": "levels",
+      "vertices": 14
+    },
+    {
+      "id": "177930861",
+      "heightM": 18.5,
+      "heightSource": "levels",
+      "vertices": 17
+    },
+    {
+      "id": "177930863",
+      "heightM": 22.2,
+      "heightSource": "levels",
+      "vertices": 15
+    },
+    {
+      "id": "177931019",
+      "heightM": 25.9,
+      "heightSource": "levels",
+      "vertices": 5
+    },
+    {
+      "id": "177993356",
+      "heightM": 25.9,
+      "heightSource": "levels",
+      "vertices": 7
+    },
+    {
+      "id": "177995050",
+      "heightM": 59.2,
+      "heightSource": "levels",
+      "vertices": 4
+    },
+    {
+      "id": "177998982",
+      "heightM": 28.7,
+      "heightSource": "HN1 source fa\u00e7ade height",
+      "vertices": 35
+    },
+    {
+      "id": "177998983",
+      "heightM": 33.3,
+      "heightSource": "levels",
+      "vertices": 12
+    },
+    {
+      "id": "177998984",
+      "heightM": 15,
+      "heightSource": "estimated",
+      "vertices": 4
+    },
+    {
+      "id": "177998986",
+      "heightM": 41.2,
+      "heightSource": "HN1 source fa\u00e7ade height",
+      "vertices": 11
+    },
+    {
+      "id": "177998988",
+      "heightM": 15,
+      "heightSource": "estimated",
+      "vertices": 8
+    },
+    {
+      "id": "177998989",
+      "heightM": 33.3,
+      "heightSource": "levels",
+      "vertices": 12
+    },
+    {
+      "id": "178405872",
+      "heightM": 25.9,
+      "heightSource": "levels",
+      "vertices": 14
+    },
+    {
+      "id": "178405874",
+      "heightM": 18.5,
+      "heightSource": "levels",
+      "vertices": 8
+    },
+    {
+      "id": "178405875",
+      "heightM": 18.5,
+      "heightSource": "levels",
+      "vertices": 4
+    },
+    {
+      "id": "178406075",
+      "heightM": 22.2,
+      "heightSource": "levels",
+      "vertices": 8
+    },
+    {
+      "id": "178407318",
+      "heightM": 25.9,
+      "heightSource": "levels",
+      "vertices": 12
+    },
+    {
+      "id": "178407323",
+      "heightM": 33.3,
+      "heightSource": "levels",
+      "vertices": 6
+    },
+    {
+      "id": "178407326",
+      "heightM": 37.0,
+      "heightSource": "levels",
+      "vertices": 4
+    },
+    {
+      "id": "178407328",
+      "heightM": 33.3,
+      "heightSource": "levels",
+      "vertices": 6
+    },
+    {
+      "id": "178407330",
+      "heightM": 33.3,
+      "heightSource": "levels",
+      "vertices": 6
+    },
+    {
+      "id": "178407333",
+      "heightM": 33.3,
+      "heightSource": "levels",
+      "vertices": 6
+    },
+    {
+      "id": "320908499",
+      "heightM": 43.8,
+      "heightSource": "inland source interpreted massing",
+      "vertices": 13
+    },
+    {
+      "id": "380339822",
+      "heightM": 37.0,
+      "heightSource": "levels",
+      "vertices": 5
+    },
+    {
+      "id": "380339837",
+      "heightM": 25.9,
+      "heightSource": "levels",
+      "vertices": 8
+    },
+    {
+      "id": "380339863",
+      "heightM": 59.2,
+      "heightSource": "levels",
+      "vertices": 4
+    },
+    {
+      "id": "380339874",
+      "heightM": 44.4,
+      "heightSource": "levels",
+      "vertices": 4
+    },
+    {
+      "id": "380339893",
+      "heightM": 33.3,
+      "heightSource": "levels",
+      "vertices": 6
+    },
+    {
+      "id": "380339903",
+      "heightM": 14.8,
+      "heightSource": "levels",
+      "vertices": 5
+    },
+    {
+      "id": "380339914",
+      "heightM": 25.9,
+      "heightSource": "levels",
+      "vertices": 4
+    },
+    {
+      "id": "380339916",
+      "heightM": 21.9,
+      "heightSource": "inland source interpreted massing",
+      "vertices": 4
+    },
+    {
+      "id": "380339924",
+      "heightM": 22.2,
+      "heightSource": "levels",
+      "vertices": 7
+    },
+    {
+      "id": "380339946",
+      "heightM": 25.9,
+      "heightSource": "levels",
+      "vertices": 5
+    },
+    {
+      "id": "380339953",
+      "heightM": 22.2,
+      "heightSource": "levels",
+      "vertices": 7
+    },
+    {
+      "id": "380339956",
+      "heightM": 37.0,
+      "heightSource": "levels",
+      "vertices": 5
+    },
+    {
+      "id": "380339962",
+      "heightM": 29.6,
+      "heightSource": "levels",
+      "vertices": 4
+    },
+    {
+      "id": "380339970",
+      "heightM": 37.0,
+      "heightSource": "levels",
+      "vertices": 4
+    },
+    {
+      "id": "380339972",
+      "heightM": 22.2,
+      "heightSource": "levels",
+      "vertices": 9
+    },
+    {
+      "id": "380339984",
+      "heightM": 29.6,
+      "heightSource": "west source interpreted massing",
+      "vertices": 8
+    },
+    {
+      "id": "380339988",
+      "heightM": 29.6,
+      "heightSource": "levels",
+      "vertices": 4
+    },
+    {
+      "id": "380339993",
+      "heightM": 19.2,
+      "heightSource": "inland source interpreted massing",
+      "vertices": 9
+    },
+    {
+      "id": "380339997",
+      "heightM": 16.8,
+      "heightSource": "inland source interpreted massing",
+      "vertices": 9
+    },
+    {
+      "id": "380340017",
+      "heightM": 15,
+      "heightSource": "estimated",
+      "vertices": 6
+    },
+    {
+      "id": "380340023",
+      "heightM": 25.9,
+      "heightSource": "levels",
+      "vertices": 8
+    },
+    {
+      "id": "380340024",
+      "heightM": 15,
+      "heightSource": "estimated",
+      "vertices": 9
+    },
+    {
+      "id": "446966513",
+      "heightM": 29.6,
+      "heightSource": "levels",
+      "vertices": 8
+    },
+    {
+      "id": "446966514",
+      "heightM": 48.1,
+      "heightSource": "levels",
+      "vertices": 6
+    },
+    {
+      "id": "493784117",
+      "heightM": 22.2,
+      "heightSource": "levels",
+      "vertices": 4
+    },
+    {
+      "id": "493784118",
+      "heightM": 25.9,
+      "heightSource": "levels",
+      "vertices": 12
+    },
+    {
+      "id": "494081643",
+      "heightM": 14.8,
+      "heightSource": "levels",
+      "vertices": 11
+    }
+  ],
+  "edgeCount": 516,
+  "nativeReceiverSampleMask": "arc 0-80; l -8 to +6m, within conservative central strip",
+  "sampleCount": 16640,
+  "sunFraction": 0.9492307692307693,
+  "skyViewQuantiles": [
+    0.2936287362835733,
+    0.30716164783053396,
+    0.32179730691256464,
+    0.3344468951430051,
+    0.37872306027569835,
+    0.57691527165096,
+    0.6472875300093892
+  ],
+  "limits": "Exact source map footprints, approximate native/inland massing envelope heights not exact roof silhouettes or survey. Source direct light at authored az/el only. Cosine-weighted isotropic sky visibility from horizontal horizon integral, no environment radiance reconstruction. Arc 80-112 constant grade approximation fades to unmodified material. No dynamic occluders, no cast shadows on buildings, no measured photometry."
+}
