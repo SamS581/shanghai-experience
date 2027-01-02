@@ -55,3 +55,29 @@
 5. Keep the strict shipping test separate: `python verify.py --release`.
    Inspect actual images against references; record remaining quality and
    budget defects. Never claim real-hardware FPS from cloud software GL.
+
+### Metric city development (06C/06D)
+
+Restore the exact `dot/phase2-metric-city` head from Git, then find the
+06C (or next) private checkpoint manifest in `05_manifests_and_checkpoints`.
+The 06C backup explicitly maps the source-native hero, east, west and
+promenade assets and the small filtered context/build manifest to
+`dist/metric/`. For 06D, additionally restore the source-native ferry GLB
+from its agent manifest and verify the SHA recorded in `docs/REVIEW-06D.md`.
+No raw model payloads belong in public Git. After recovering the exact
+asset pins, run these from repo root in a fresh cloud:
+
+```sh
+export npm_config_cache=/tmp/shanghai-npm-cache
+npm ci
+python assets/build.py
+python tools/metric/f10-generate-spectral.py
+node tools/build-static.mjs --metric-city
+# System Chromium wrapper may survive a reset without its actual binary.
+export PLAYWRIGHT_BROWSERS_PATH=/tmp/dusk-pw
+python -m playwright install chromium
+export CHROME="$(python -c 'from playwright.sync_api import sync_playwright; p=sync_playwright().start(); print(p.chromium.executable_path); p.stop()')"
+python -m tools.verify_metric_city
+python -m tools.verify_metric_walk
+python -m tools.verify_metric_ferry
+```

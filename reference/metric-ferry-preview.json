@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "terminalSourceSHA256": "aed66d31d4261f85834ba340b83bd44e605d14b1794521a6cf85332b6c5d923e",
+  "riverSourceSHA256": "ec8ae00e72c351977e49cc23305ea6319c963ef50193c6998a487abf26ce6508",
+  "sourceLicense": "\u00a9 OpenStreetMap contributors, Overture Maps Foundation \u2014 ODbL 1.0",
+  "terminalChordM": 967.4356784479473,
+  "bearingDeg": 108.41465088549656,
+  "terminalEN": [
+    [
+      269.49030060999286,
+      559.9810999998667
+    ],
+    [
+      1187.3886936527033,
+      865.5859624998765
+    ]
+  ],
+  "startInsetM": 28,
+  "endInsetM": 38,
+  "previewLengthM": 901.4356784479473,
+  "previewDurationS": 82,
+  "sweptSampleCount": 13020,
+  "sweepIntersections": 0,
+  "conservativeHull": [
+    27.6,
+    11.2
+  ],
+  "reportedVesselLocal": {
+    "widthM": 10.6,
+    "lengthM": 27,
+    "upperY": 0,
+    "lowerY": -2.72,
+    "waterY": -3.52,
+    "forward": "-Z",
+    "starboard": "+X",
+    "gateX": [
+      -5.22,
+      5.22
+    ],
+    "gateZ": 0,
+    "safeUpperRingX": [
+      [
+        -4.9,
+        -4.12
+      ],
+      [
+        4.12,
+        4.9
+      ]
+    ],
+    "safeUpperRingZ": [
+      -8,
+      8
+    ]
+  },
+  "waterWorldY": -2.4,
+  "deckWorldY": 1.12,
+  "sourceAssetSHA256": "08220a4b8e937840bc7cfc1b0a236a6a0b7740410d8cdf879f39390c71e6c215",
+  "limits": [
+    "Source-map polygon sampling, not marine-engineering navigation or actual ferry maneuvering. Vessel previews on safe off-berth chord, not a real dock/boarding connection.",
+    "True terminal-to-terminal chord 967.44m, preview 901.44m between offset stations; time compressed 82s, real trip ~10 min. No fabricated operational hours.",
+    "Real paired stairs/upper landing and exact berth grade not surveyed; upper ring supported native geometry only."
+  ]
+}

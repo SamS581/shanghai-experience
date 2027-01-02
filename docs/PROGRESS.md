@@ -58,3 +58,11 @@ floor checks, input and guided drift. The same renderer runs all assets;
 no legacy skyline duplication. See `docs/REVIEW-06C.md`. Phase exit still
 requires the authentic ferry boarding/crossing, full integrated visual
 quality, geographic east approach, and delivery optimization.
+
+### 2027-01-02 · Phase 2, checkpoint 06D (development, visual audit pending)
+Recovered all 06C artifacts exactly after cloud reset. Integrated the
+source-native Ferry 11 as moving local vessel and continuous off-berth deck
+preview controller. Static tests/build pass; real primary browser render
+and supported deck input verification required before selecting the
+preview. See `docs/REVIEW-06D.md`. Authentic terminal berth/boarding and
+real disembarkation still explicitly open.

@@ -3,6 +3,7 @@ import {Water} from 'three/examples/jsm/objects/Water.js'
 import {loadF10Textures,installF10WaterV2} from './ferry-water-f10-v2.js'
 import {bundFrame,toWorld} from './bund-frame.js'
 import {metricWestRoute} from './metric-walk.js'
+import {ferryPreviewPose,upperEye,metricFerrySource} from './metric-ferry.js'
 import lanternSource from './reference/metric-lanterns.json' with {type:'json'}
 import metricAnchors from './reference/metric-hero-anchors.json' with {type:'json'}
 import {metricSource,buildMappedPlane,positionMappedPlane,METRIC_WATER_Y} from './metric-geography.js'
@@ -20,7 +21,7 @@ export async function createMetricCity(scene,env){
  pier.name='Mapped Jinling pier support (inferred datum; no boarding geometry yet)';pier.receiveShadow=true;root.add(pier)
  const supportMeshes=new Set([ground,pier]),supportRay=new T.Raycaster(new T.Vector3(),new T.Vector3(0,-1,0),0,4)
  function floorAt(x,z){supportRay.ray.origin.set(x,3,z);for(const mesh of supportMeshes)mesh.updateWorldMatrix(true,false);const hit=supportRay.intersectObjects([...supportMeshes],false)[0];return hit?.point.y??null}
- function setWalkPosition(world){const floor=floorAt(world[0],world[2]);if(floor===null)return false;active=true;review={world:[world[0],floor+1.65,world[2]],walking:true};return true}
+ function setWalkPosition(world){ferryReview=null;positionFerry(0);const floor=floorAt(world[0],world[2]);if(floor===null)return false;active=true;review={world:[world[0],floor+1.65,world[2]],walking:true};return true}
 
  const normal=env.water[1].material.uniforms.normalSampler.value
  const water=positionMappedPlane(new Water(buildMappedPlane(metricSource.river.water),{textureWidth:1024,textureHeight:512,waterNormals:normal,waterColor:0x284754,sunDirection:new T.Vector3(.5,.8,.3),distortionScale:.27,fog:true}),METRIC_WATER_Y)
@@ -29,6 +30,11 @@ export async function createMetricCity(scene,env){
  let handles=null,active=false,snapshot=null,review=null,heroTops=new Map(),neon=new Set(),lanternMaterials=new Set(),westEmission=new Map()
  const [ae,as]=bundFrame.frame.anchorEN
  const modelRoot=new T.Group();modelRoot.rotation.y=Math.PI;modelRoot.position.set(ae,0,as-320);root.add(modelRoot)
+ const ferryRoot=new T.Group();ferryRoot.name='Ferry 11 local metric vessel';root.add(ferryRoot)
+ let ferryReview=null
+ function positionFerry(progress,elapsed=null){const pose=ferryPreviewPose(progress),bob=elapsed===null?0:.026*Math.sin(elapsed*.7),roll=elapsed===null?0:.006*Math.sin(elapsed*.63);ferryRoot.position.set(pose.world[0],pose.world[1]+bob,pose.world[2]);ferryRoot.rotation.set(0,pose.yaw,roll,'YXZ');ferryRoot.updateMatrixWorld(true);return pose}
+ positionFerry(0)
+ function setFerryReview(progress,x,z,elapsed=null){upperEye(progress,x,z);ferryReview={progress,x,z,elapsed};positionFerry(progress,elapsed);active=true;const eye=ferryRoot.localToWorld(new T.Vector3(x,1.65,z));review={world:eye.toArray(),ferry:true};return review}
  const lanterns=lanternSource.positionsEUpS.map(p=>({p,world:toWorld(p[0],p[2],p[1])}));
  const nearLights=Array.from({length:4},()=>{const l=new T.PointLight(0xffdfae,0,17,2);modelRoot.add(l);return l});
  function extractHeroTops(model){
@@ -52,13 +58,13 @@ export async function createMetricCity(scene,env){
   if(handles===next||handles&&next&&handles.length===next.length&&handles.every((h,i)=>h.key===next[i].key&&h.model===next[i].model))return
   const desired=next??[]
   for(const entry of handles??[])if(!desired.some(h=>h.model===entry.model)){
-   entry.model.scene.traverse(obj=>{if(obj.isMesh){neon.delete(obj.material);lanternMaterials.delete(obj.material);westEmission.delete(obj.material);supportMeshes.delete(obj)}pipeline.unregister(obj)});modelRoot.remove(entry.model.scene)
+   entry.model.scene.traverse(obj=>{if(obj.isMesh){neon.delete(obj.material);lanternMaterials.delete(obj.material);westEmission.delete(obj.material);supportMeshes.delete(obj)}pipeline.unregister(obj)});(entry.key==='ferry'?ferryRoot:modelRoot).remove(entry.model.scene)
   }
   for(const entry of desired)if(!handles?.some(h=>h.model===entry.model)){
-   const {key,model}=entry
-   modelRoot.add(model.scene);model.scene.traverse(obj=>{
+   const {key,model}=entry;
+   (key==='ferry'?ferryRoot:modelRoot).add(model.scene);model.scene.traverse(obj=>{
     if(!obj.isMesh)return
-    obj.castShadow=key==='west-promenade'||key==='west-heritage';obj.receiveShadow=true
+    obj.castShadow=(key==='west-promenade'||key==='west-heritage'||key==='ferry')&&!obj.material.transparent;obj.receiveShadow=true
     const m=obj.material
     if(key==='west-promenade'&&(/granite paving|mapped Zhongshan roadway/i.test(m.name)))supportMeshes.add(obj)
     // Bloom only true mapped emissive sources, not opaque glass/stone.
@@ -91,11 +97,11 @@ export async function createMetricCity(scene,env){
   else if(snapshot){legacy.forEach((o,i)=>o.visible=snapshot[i]);snapshot=null}
  }
  function setReview(pose){
-  if(!pose){active=false;review=null;return}
+  ferryReview=null;positionFerry(0);if(!pose){active=false;review=null;return}
   const {e,s,y=1.65}=pose
   if(![e,s,y].every(Number.isFinite)||y<1.6)throw Error('Invalid metric eye pose')
   active=true;review={...pose,world:toWorld(e,s,y)}
  }
- function stats(){return {active,visible:root.visible,loaded:!!handles,eye:review?.world??null,models:handles?handles.map(h=>h.model.scene.uuid):[],modelKeys:handles?handles.map(h=>h.key):[],legacyVisible:root.visible?legacy.filter(n=>n.visible).length:undefined,source:metricSource.river.sourceRelease,westEmitters:{roles:westEmission.size,fixtures:[...westEmission.values()].filter(r=>r.fixture).length},lanterns:{mapped:lanterns.length,active:nearLights.filter(l=>l.intensity>0).length},neon:{materials:neon.size,min:neon.size?Math.min(...[...neon].map(m=>m.emissiveIntensity)):0,max:neon.size?Math.max(...[...neon].map(m=>m.emissiveIntensity)):0},water:spectrum.audit()}}
- return {mount,update,setReview,setWalkPosition,floorAt,landmarks,position:()=>review?.world??null,stats}
+ function stats(){return {active,visible:root.visible,loaded:!!handles,eye:review?.world??null,models:handles?handles.map(h=>h.model.scene.uuid):[],modelKeys:handles?handles.map(h=>h.key):[],legacyVisible:root.visible?legacy.filter(n=>n.visible).length:undefined,source:metricSource.river.sourceRelease,ferry:ferryReview?{...ferryReview,previewLengthM:metricFerrySource.previewLengthM,supportExpected:1.65}:null,westEmitters:{roles:westEmission.size,fixtures:[...westEmission.values()].filter(r=>r.fixture).length},lanterns:{mapped:lanterns.length,active:nearLights.filter(l=>l.intensity>0).length},neon:{materials:neon.size,min:neon.size?Math.min(...[...neon].map(m=>m.emissiveIntensity)):0,max:neon.size?Math.max(...[...neon].map(m=>m.emissiveIntensity)):0},water:spectrum.audit()}}
+ return {mount,update,setReview,setWalkPosition,setFerryReview,floorAt,landmarks,position:()=>review?.world??null,stats}
 }

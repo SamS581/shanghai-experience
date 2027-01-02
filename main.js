@@ -1,5 +1,6 @@
 import {createMetricCity} from './metric-city.js'
 import {metricWestRoute,newWalker,walkerPose,routeTangent,advanceWalker,aimWalker} from './metric-walk.js'
+import {metricFerrySource,newFerryWalker,ferryWalkPose,advanceFerryWalker,aimFerryWalker} from './metric-ferry.js'
 import {loadArcade,nativePocketStream} from './native-assets.js'
 import {sharedLight} from './shared-light.js'
 import {instrument,sights,support} from './review-meter.js'
@@ -53,7 +54,7 @@ if(__PHYSICAL__){
 }
 const p={s:0,x:0,boat:0,lift:0}
 let yaw=.51,pitch=.342,guide=false,breeze=false,started=false,t=0,lastInput=0,aim=null,joy=[0,0],drag,shoot=false,unlocked=false
-let keys=new Set(),album={},audio=true,cc=true,walker=null,walkEnded=false
+let keys=new Set(),album={},audio=true,cc=true,walker=null,walkEnded=false,ferryWalker=null,ferryEnded=false
 try{album=JSON.parse(localStorage.postcards||'{}');unlocked=localStorage.complete==='yes'}catch{}
 for(let i=0;i<5;i++){
  const c=document.createElementNS('http://www.w3.org/2000/svg','circle')
@@ -61,12 +62,12 @@ for(let i=0;i<5;i++){
  $('jump').add(new Option(stops[i],i))
 }
 function goto(i){
- walker=null;walkEnded=false;metric?.setReview(null);
+ walker=null;walkEnded=false;ferryWalker=null;ferryEnded=false;metric?.setReview(null);
  Object.assign(p,{s:[0,108,246,481,510,657][i],x:0,boat:i>=4?82:0,lift:i===5?15:0})
  yaw=i===5?Math.PI:i===0?.51:.2;pitch=i===5?-.46:i===0?.342:.14;aim=null;setGuide(false);$('strip').hidden=true
 }
 $('jump').add(new Option('Observatory',5));$('jump').onchange=()=>goto(+$('jump').value)
-const setGuide=b=>{guide=b;$('guide').textContent=b?'Pause drift':'Guide me';$('guide').classList.toggle('on',b);aim=null;if(walker)walker.aim=null}
+const setGuide=b=>{guide=b;$('guide').textContent=b?'Pause drift':'Guide me';$('guide').classList.toggle('on',b);aim=null;if(walker)walker.aim=null;if(ferryWalker)ferryWalker.aim=null}
 $('guide').onclick=()=>setGuide(!guide)
 $('thread').onclick=()=>{$('thread').classList.toggle('on',breeze=!breeze)}
 $('info').onclick=()=>{$('card').hidden=false;setGuide(false)}
@@ -110,7 +111,7 @@ canvas.onpointerup=e=>{
  const hit=ray.intersectObjects(markers)[0]
  if(hit&&p.lift===15){strip(markers.indexOf(hit.object));return}
  const d=ray.ray.direction
- if(d.y<-.04){setGuide(false);let k=Math.min(12,-1.65/d.y);if(walker)aimWalker(walker,cam.position.x+k*d.x,cam.position.z+k*d.z);else aim=[p.x+k*d.x,p.s-k*d.z]}
+ if(d.y<-.04){setGuide(false);let k=Math.min(12,-1.65/d.y);if(walker)aimWalker(walker,cam.position.x+k*d.x,cam.position.z+k*d.z);else if(ferryWalker)aimFerryWalker(ferryWalker,cam.position.x+k*d.x,cam.position.z+k*d.z);else aim=[p.x+k*d.x,p.s-k*d.z]}
 }
 $('joy').onpointerdown=e=>{$('joy').setPointerCapture(e.pointerId);setGuide(false)}
 $('joy').onpointermove=e=>{if(!$('joy').hasPointerCapture(e.pointerId))return
@@ -186,7 +187,17 @@ async function startMetricWalk(distance=0){
  await streaming.update(2);await streaming.wait();if(!metric.stats().loaded)throw Error('Metric source asset load failed');if(!syncWalker())throw Error('No mapped floor support at route start')
  started=true;$('intro').hidden=true;lastInput=t;audio=false
 }
-if(metric){$('start').textContent='Explore the mapped Bund →';$('intro').querySelector('p').textContent='Metric development walk · Nanjing arrival to Jinling pier. WASD / touch / drag to look. Guide me follows the real mapped route; ferry boarding and remaining acts are not yet commissioned.'}
+function syncFerryWalker(){
+ const progress=ferryWalker.elapsed/metricFerrySource.previewDurationS;p.s=480+24.5*progress;p.x=ferryWalker.x;p.boat=ferryWalker.elapsed;p.lift=0
+ metric.setFerryReview(progress,ferryWalker.x,ferryWalker.z,ferryWalker.elapsed)
+}
+async function startMetricFerry(progress=0,side=1){
+ if(!metric)throw Error('Not metric development build');goto(3);ferryWalker=newFerryWalker(progress,side);ferryEnded=false;syncFerryWalker();yaw=ferryWalkPose(ferryWalker).pose.yaw;pitch=.1
+ await streaming.update(3);await streaming.wait();if(!metric.stats().loaded||!metric.stats().modelKeys.includes('ferry'))throw Error('Native ferry asset load failed')
+ started=true;$('intro').hidden=true;lastInput=t;audio=false
+}
+const ferryButton=document.createElement('button');ferryButton.id='metric-ferry-preview';ferryButton.textContent='Off-berth ferry preview';ferryButton.hidden=true;document.querySelector('nav').append(ferryButton);ferryButton.onclick=()=>{ferryButton.disabled=true;void startMetricFerry().catch(e=>{console.error(e);ferryButton.disabled=false})}
+if(metric){$('start').textContent='Explore the mapped Bund →';$('intro').querySelector('p').textContent='Metric development walk · Nanjing arrival to Jinling pier. WASD / touch / drag to look. Guide me follows the real mapped route; ferry boarding is not yet commissioned. A separate, explicitly off-berth crossing preview is available at the terminal approach.'}
 $('start').onclick=async()=>{
  if(metric){$('start').disabled=true;$('start').textContent='Preparing the mapped walk…';try{await startMetricWalk()}catch(error){$('start').disabled=false;$('start').textContent='Retry mapped walk';console.error(error)}return}
  started=true;$('intro').hidden=true;lastInput=t;initAudio();$('cc').classList.add('on');$('sound').classList.add('on')
@@ -194,12 +205,15 @@ $('start').onclick=async()=>{
 let last=performance.now(),previous=-1
 function draw(now){
  const dt=Math.min(.1,(now-last)/1000);last=now;t+=dt
- const s=p.s,x=p.x,priorWalk=walker?walkerPose(walker).world:null
+ const s=p.s,x=p.x,priorWalk=walker?walkerPose(walker).world:null,priorFerry=ferryWalker?{x:ferryWalker.x,z:ferryWalker.z}:null
  if(started){
  const a=joy[0]+keys.has('KeyD')-keys.has('KeyA'),b=joy[1]+keys.has('KeyW')-keys.has('KeyS')
  let dx=a*Math.cos(yaw)-b*Math.sin(yaw),ds=b*Math.cos(yaw)+a*Math.sin(yaw)
  if(walker){const old={...walker};const pose=advanceWalker(walker,dx,-ds,dt,guide);if(!syncWalker()){Object.assign(walker,old);syncWalker();setGuide(false);notify('End of verified floor support.')}
  if(pose.end&&!walkEnded){walkEnded=true;setGuide(false);notify('Jinling pier. Ferry boarding is under development.')}else if(!pose.end)walkEnded=false
+ }else if(ferryWalker){
+ const pose=advanceFerryWalker(ferryWalker,dx,-ds,dt,guide);syncFerryWalker()
+ if(pose.finished&&!ferryEnded){ferryEnded=true;setGuide(false);notify('Off-berth preview complete. Actual docking and disembarkation are under development.')}
  }else{
  if(aim){dx=aim[0]-x;ds=aim[1]-s;if(Math.hypot(dx,ds)<.12)aim=null}
  const k=dt*1.35/Math.max(aim?0.12:1,Math.hypot(dx,ds))
@@ -209,13 +223,13 @@ function draw(now){
  if(s<465&&p.s>=465)tone(109,2,.19)
  }
  }
- const d=walker&&priorWalk?Math.hypot(walkerPose(walker).world[0]-priorWalk[0],walkerPose(walker).world[2]-priorWalk[2]):Math.hypot(p.s-s,p.x-x),i=act(p.s)
+ const d=walker&&priorWalk?Math.hypot(walkerPose(walker).world[0]-priorWalk[0],walkerPose(walker).world[2]-priorWalk[2]):ferryWalker&&priorFerry?Math.hypot(ferryWalker.x-priorFerry.x,ferryWalker.z-priorFerry.z):Math.hypot(p.s-s,p.x-x),i=act(p.s)
  if(streaming)void streaming.update(i,p.s-s)
  if(d>.0001)lastInput=t
  if(p.s<657&&s>=657)$('strip').hidden=true
  document.body.classList.toggle('moving',d>.0001)
  if(previous!==i){
- previous=i;$('label').textContent=stops[i]+'　·　'+times[i];$('jump').value=i
+ previous=i;$('label').textContent=ferryWalker?'Huangpu Ferry　·　winter 18:10–18:20 preview':stops[i]+'　·　'+times[i];$('jump').value=i
  document.querySelectorAll('circle').forEach((el,j)=>el.setAttribute('fill',j<=i?'#ffcd83':'#ffffff77'))
  }
  $('info').hidden=!(p.s>182&&p.s<237)
@@ -224,7 +238,7 @@ function draw(now){
  setGuide(false);unlocked=true;try{localStorage.complete='yes'}catch{}
  strip();notify('Look back across the river. Select a light for your postcard.')
  }
- $('jump').hidden=!!walker||!unlocked;$('dial').hidden=!walker&&!unlocked
+ $('jump').hidden=!!walker||!!ferryWalker||!unlocked;$('dial').hidden=!walker&&!ferryWalker&&!unlocked;ferryButton.hidden=!metric||!walker||!walkEnded
  if(!metric?.position()){env.deck.position.z=legacyDeckZ(p.boat/82);env.lift.position.y=height(645,p.lift)}
  const sway=.045*Math.sin(t*1.7)*Math.sin(Math.PI*p.boat/82)
  env.deck.position.y=sway
@@ -232,6 +246,7 @@ function draw(now){
  if(metric?.position())cam.position.set(...metric.position())
  cam.rotation.set(pitch,yaw,0,'YXZ')
  let light=$('dial').selectedIndex?$('dial').selectedIndex-1+($('dial').selectedIndex===4?1:0):clamp(p.s/140,0,2)+clamp((p.s-340)/150)+clamp(p.boat/82*.7+(p.s-505)/90,0,1)
+ if(ferryWalker&&!$('dial').selectedIndex)light=2.65+.35*ferryWalker.elapsed/metricFerrySource.previewDurationS
  let j=Math.floor(light)
  scene.background.copy(palette[j]).lerp(palette[Math.min(4,j+1)],light-j)
  dome.position.copy(cam.position);dome.material.uniforms.zenith.value.set(0x589ad0).lerp(new T.Color(0x02071b),clamp(light/3))
@@ -253,7 +268,8 @@ if(location.search.includes('review'))window.review={manual:true,
   metric?.setReview(null);goto(i);Object.assign(p,{s,x:center(s)+offset,boat:i===3?41:p.boat})
   yaw=a;pitch=b;$('dial').selectedIndex=dial
  },
- startMetricWalk,walkState:()=>walker?{...walker,position:metric.position(),distanceM:metricWestRoute.lengthM}:null,
+ startMetricWalk,startMetricFerry,ferryState:()=>ferryWalker?{...ferryWalker,position:metric.position(),previewLengthM:metricFerrySource.previewLengthM}:null,walkState:()=>walker?{...walker,position:metric.position(),distanceM:metricWestRoute.lengthM}:null,
+ metricFerryPose:(progress,x,z,a,b,dial)=>{if(!metric)throw Error("Not metric development build");goto(3);metric.setFerryReview(progress,x,z);yaw=a;pitch=b;$("dial").selectedIndex=dial},
  metricPose:(i,e,s,y,a,b,dial)=>{if(!metric)throw Error("Not metric development build");goto(i);metric.setReview({e,s,y});yaw=a;pitch=b;$("dial").selectedIndex=dial},
  metrics:()=>({...stats,metricCity:metric?.stats(),lighting:pipeline?.metrics(),arcade:env.arcade?.info,streaming:streaming?.snapshot(),position:cam.position.toArray(),eye:support(scene,cam),
   resolution:[canvas.width,canvas.height],mood:$('dial').selectedOptions[0].text,
