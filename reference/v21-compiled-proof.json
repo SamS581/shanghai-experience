@@ -1,0 +1,27 @@
+{
+  "artifacts": [
+    {
+      "path": "review/act34-roam-v47-crowd-v21.html",
+      "sha256": "7c49bb1f76016cebf3da66e168c27afd2622dd7355c2b4b6431cb53d1220639c",
+      "bytes": 519
+    },
+    {
+      "path": "review/act34-roam-v47-crowd-v21.js",
+      "sha256": "c8bf383f39f85825ebb340f62932aae21404d3e5c8c162915badca4f6bf1a908",
+      "bytes": 80670
+    },
+    {
+      "path": "review/staged-dist/act34-roam-v47-crowd-v21.js",
+      "sha256": "dc5a5ce685ac660cfa09d676043f0d43f164b791baa4e39f1592e7f12a9449bf",
+      "bytes": 3786101
+    },
+    {
+      "path": "heritage-shared-pinned-hdr-v21.js",
+      "sha256": "f31899e04ca27d47bc5afb781d2c1506ef63e4a2498b929e49822c49e2cb349d",
+      "bytes": 4097
+    }
+  ],
+  "sourceBase": "V19 exact adapter; V47 root unchanged",
+  "nativeOnly": true,
+  "compiledWithoutWarnings": true
+}

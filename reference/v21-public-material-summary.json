@@ -1,0 +1,513 @@
+{
+  "totals": {
+    "models": 12,
+    "materialPrimitives": 39,
+    "mappedUVSamples": 387696,
+    "imageRecords": 89
+  },
+  "sourceMaterialReportSHA256": "285c90fd801cc53c906fe59df633cd4e0043ba0c89029cb3df18abe9dbcf6606",
+  "models": [
+    {
+      "name": "andre_casual",
+      "sha256": "3e1fc471399c5e6b0278979db98c234824c286bc5dadc8c3d780378e724788b3",
+      "materialPrimitives": [
+        {
+          "material": "m007_head",
+          "node": "Body",
+          "baseLinearLumaP50": 0.022899,
+          "roughnessGreenP50": 0.870842,
+          "normalMapNegativeZAreaFraction": 0.0,
+          "faceNormalOppositionAreaFraction": 0.001479,
+          "vertexColor0WhiteOrAbsent": true,
+          "alphaModeSource": "OPAQUE",
+          "alphaAreaPassFractionV19": 1.0
+        },
+        {
+          "material": "m007_body",
+          "node": "Outfit_merged_exact",
+          "baseLinearLumaP50": 0.073619,
+          "roughnessGreenP50": 0.879267,
+          "normalMapNegativeZAreaFraction": 0.0,
+          "faceNormalOppositionAreaFraction": 0.004871,
+          "vertexColor0WhiteOrAbsent": true,
+          "alphaModeSource": "OPAQUE",
+          "alphaAreaPassFractionV19": 1.0
+        }
+      ]
+    },
+    {
+      "name": "carlos_casual",
+      "sha256": "0ca4e6c789263adf9056cadc9ac1337f5737fb2f13aeda894ffd25a44a08de0c",
+      "materialPrimitives": [
+        {
+          "material": "m011_head",
+          "node": "Body",
+          "baseLinearLumaP50": 0.049071,
+          "roughnessGreenP50": 0.905882,
+          "normalMapNegativeZAreaFraction": 0.0,
+          "faceNormalOppositionAreaFraction": 0.001457,
+          "vertexColor0WhiteOrAbsent": true,
+          "alphaModeSource": "OPAQUE",
+          "alphaAreaPassFractionV19": 1.0
+        },
+        {
+          "material": "m011_opacity",
+          "node": "Hair",
+          "baseLinearLumaP50": 0.022527,
+          "roughnessGreenP50": null,
+          "normalMapNegativeZAreaFraction": null,
+          "faceNormalOppositionAreaFraction": 0.0,
+          "vertexColor0WhiteOrAbsent": true,
+          "alphaModeSource": "BLEND",
+          "alphaAreaPassFractionV19": 0.525598
+        },
+        {
+          "material": "m011_body",
+          "node": "Outfit_merged_exact",
+          "baseLinearLumaP50": 0.068162,
+          "roughnessGreenP50": 0.901961,
+          "normalMapNegativeZAreaFraction": 0.0,
+          "faceNormalOppositionAreaFraction": 0.0,
+          "vertexColor0WhiteOrAbsent": true,
+          "alphaModeSource": "OPAQUE",
+          "alphaAreaPassFractionV19": 1.0
+        }
+      ]
+    },
+    {
+      "name": "emma_casual",
+      "sha256": "dbea565769cce376da1ba6e257dd415172caf389c8a6445d84453535c7ce35c3",
+      "materialPrimitives": [
+        {
+          "material": "f001_head",
+          "node": "Body",
+          "baseLinearLumaP50": 0.220922,
+          "roughnessGreenP50": 0.901191,
+          "normalMapNegativeZAreaFraction": 0.0,
+          "faceNormalOppositionAreaFraction": 0.000617,
+          "vertexColor0WhiteOrAbsent": true,
+          "alphaModeSource": "OPAQUE",
+          "alphaAreaPassFractionV19": 1.0
+        },
+        {
+          "material": "f001_opacity",
+          "node": "Hair",
+          "baseLinearLumaP50": 0.191785,
+          "roughnessGreenP50": null,
+          "normalMapNegativeZAreaFraction": null,
+          "faceNormalOppositionAreaFraction": 0.0,
+          "vertexColor0WhiteOrAbsent": true,
+          "alphaModeSource": "BLEND",
+          "alphaAreaPassFractionV19": 0.429598
+        },
+        {
+          "material": "f001_body",
+          "node": "Outfit_merged_exact",
+          "baseLinearLumaP50": 0.133657,
+          "roughnessGreenP50": 0.897129,
+          "normalMapNegativeZAreaFraction": 0.0,
+          "faceNormalOppositionAreaFraction": 0.0,
+          "vertexColor0WhiteOrAbsent": true,
+          "alphaModeSource": "OPAQUE",
+          "alphaAreaPassFractionV19": 1.0
+        }
+      ]
+    },
+    {
+      "name": "ethan_casual",
+      "sha256": "dd2e4d74b0e72995c580b308db23dffb1d559b0090c684314660da2fcef1c5c0",
+      "materialPrimitives": [
+        {
+          "material": "m002_head",
+          "node": "Body",
+          "baseLinearLumaP50": 0.026376,
+          "roughnessGreenP50": 0.89553,
+          "normalMapNegativeZAreaFraction": 0.0,
+          "faceNormalOppositionAreaFraction": 0.001725,
+          "vertexColor0WhiteOrAbsent": true,
+          "alphaModeSource": "OPAQUE",
+          "alphaAreaPassFractionV19": 1.0
+        },
+        {
+          "material": "m002_opacity",
+          "node": "Hair",
+          "baseLinearLumaP50": 0.011532,
+          "roughnessGreenP50": null,
+          "normalMapNegativeZAreaFraction": null,
+          "faceNormalOppositionAreaFraction": 0.0,
+          "vertexColor0WhiteOrAbsent": true,
+          "alphaModeSource": "BLEND",
+          "alphaAreaPassFractionV19": 0.673176
+        },
+        {
+          "material": "m002_body",
+          "node": "Outfit_merged_exact",
+          "baseLinearLumaP50": 0.281667,
+          "roughnessGreenP50": 0.87451,
+          "normalMapNegativeZAreaFraction": 0.0,
+          "faceNormalOppositionAreaFraction": 0.0002,
+          "vertexColor0WhiteOrAbsent": true,
+          "alphaModeSource": "OPAQUE",
+          "alphaAreaPassFractionV19": 1.0
+        }
+      ]
+    },
+    {
+      "name": "hannah_casual_shirt",
+      "sha256": "6e713e3c5e5b01345841d1b24bb433d0a22b28dab87fa406643d710bfb331cb3",
+      "materialPrimitives": [
+        {
+          "material": "f006_head",
+          "node": "Body",
+          "baseLinearLumaP50": 0.259845,
+          "roughnessGreenP50": 0.890169,
+          "normalMapNegativeZAreaFraction": 0.0,
+          "faceNormalOppositionAreaFraction": 0.001191,
+          "vertexColor0WhiteOrAbsent": true,
+          "alphaModeSource": "OPAQUE",
+          "alphaAreaPassFractionV19": 1.0
+        },
+        {
+          "material": "f006_opacity",
+          "node": "Hair",
+          "baseLinearLumaP50": 0.208459,
+          "roughnessGreenP50": null,
+          "normalMapNegativeZAreaFraction": null,
+          "faceNormalOppositionAreaFraction": 0.0,
+          "vertexColor0WhiteOrAbsent": true,
+          "alphaModeSource": "BLEND",
+          "alphaAreaPassFractionV19": 0.576479
+        },
+        {
+          "material": "Shoes",
+          "node": "Shoes",
+          "baseLinearLumaP50": 0.023196,
+          "roughnessGreenP50": 0.900371,
+          "normalMapNegativeZAreaFraction": 0.0,
+          "faceNormalOppositionAreaFraction": 0.0,
+          "vertexColor0WhiteOrAbsent": true,
+          "alphaModeSource": "OPAQUE",
+          "alphaAreaPassFractionV19": 1.0
+        },
+        {
+          "material": "Skin_shirt",
+          "node": "Skin_shirt",
+          "baseLinearLumaP50": 0.375279,
+          "roughnessGreenP50": 0.859664,
+          "normalMapNegativeZAreaFraction": 0.0,
+          "faceNormalOppositionAreaFraction": 0.025674,
+          "vertexColor0WhiteOrAbsent": true,
+          "alphaModeSource": "OPAQUE",
+          "alphaAreaPassFractionV19": 1.0
+        },
+        {
+          "material": "Top_shirt",
+          "node": "Top_shirt",
+          "baseLinearLumaP50": 0.858837,
+          "roughnessGreenP50": 0.890196,
+          "normalMapNegativeZAreaFraction": 0.0,
+          "faceNormalOppositionAreaFraction": 0.000728,
+          "vertexColor0WhiteOrAbsent": true,
+          "alphaModeSource": "OPAQUE",
+          "alphaAreaPassFractionV19": 1.0
+        },
+        {
+          "material": "Trousers",
+          "node": "Trousers",
+          "baseLinearLumaP50": 0.0259,
+          "roughnessGreenP50": 0.901961,
+          "normalMapNegativeZAreaFraction": 0.0,
+          "faceNormalOppositionAreaFraction": 0.0,
+          "vertexColor0WhiteOrAbsent": true,
+          "alphaModeSource": "OPAQUE",
+          "alphaAreaPassFractionV19": 1.0
+        }
+      ]
+    },
+    {
+      "name": "kenji_formal",
+      "sha256": "fb9c57b0de834f3efb6345b73bff829edaf858fbd127c1d0622efc4c1a4a0607",
+      "materialPrimitives": [
+        {
+          "material": "m008_head",
+          "node": "Body",
+          "baseLinearLumaP50": 0.027768,
+          "roughnessGreenP50": 0.902797,
+          "normalMapNegativeZAreaFraction": 0.0,
+          "faceNormalOppositionAreaFraction": 0.001325,
+          "vertexColor0WhiteOrAbsent": true,
+          "alphaModeSource": "OPAQUE",
+          "alphaAreaPassFractionV19": 1.0
+        },
+        {
+          "material": "m008_opacity",
+          "node": "Hair",
+          "baseLinearLumaP50": 0.004571,
+          "roughnessGreenP50": null,
+          "normalMapNegativeZAreaFraction": null,
+          "faceNormalOppositionAreaFraction": 0.0,
+          "vertexColor0WhiteOrAbsent": true,
+          "alphaModeSource": "BLEND",
+          "alphaAreaPassFractionV19": 0.773664
+        },
+        {
+          "material": "m008_body",
+          "node": "Outfit_merged_exact",
+          "baseLinearLumaP50": 0.022016,
+          "roughnessGreenP50": 0.890196,
+          "normalMapNegativeZAreaFraction": 0.0,
+          "faceNormalOppositionAreaFraction": 6e-06,
+          "vertexColor0WhiteOrAbsent": true,
+          "alphaModeSource": "OPAQUE",
+          "alphaAreaPassFractionV19": 1.0
+        }
+      ]
+    },
+    {
+      "name": "mei_casual",
+      "sha256": "92eb5717b0dac4912cfb0d97f2ad78ceba55ecedd528fda7c7053fdbf2f64432",
+      "materialPrimitives": [
+        {
+          "material": "f003_head",
+          "node": "Body",
+          "baseLinearLumaP50": 0.008226,
+          "roughnessGreenP50": 0.905882,
+          "normalMapNegativeZAreaFraction": 0.0,
+          "faceNormalOppositionAreaFraction": 0.005542,
+          "vertexColor0WhiteOrAbsent": true,
+          "alphaModeSource": "OPAQUE",
+          "alphaAreaPassFractionV19": 1.0
+        },
+        {
+          "material": "f003_opacity",
+          "node": "Hair",
+          "baseLinearLumaP50": 0.007214,
+          "roughnessGreenP50": null,
+          "normalMapNegativeZAreaFraction": null,
+          "faceNormalOppositionAreaFraction": 0.0,
+          "vertexColor0WhiteOrAbsent": true,
+          "alphaModeSource": "BLEND",
+          "alphaAreaPassFractionV19": 0.429355
+        },
+        {
+          "material": "f003_body",
+          "node": "Outfit_merged_exact",
+          "baseLinearLumaP50": 0.041269,
+          "roughnessGreenP50": 0.901961,
+          "normalMapNegativeZAreaFraction": 0.0,
+          "faceNormalOppositionAreaFraction": 0.001237,
+          "vertexColor0WhiteOrAbsent": true,
+          "alphaModeSource": "OPAQUE",
+          "alphaAreaPassFractionV19": 1.0
+        }
+      ]
+    },
+    {
+      "name": "mia_smart",
+      "sha256": "feb11e10e814157d56370a88949b0a25bf8c6cb47be965285699962b683c999a",
+      "materialPrimitives": [
+        {
+          "material": "f005_head",
+          "node": "Body",
+          "baseLinearLumaP50": 0.009712,
+          "roughnessGreenP50": 0.905882,
+          "normalMapNegativeZAreaFraction": 0.0,
+          "faceNormalOppositionAreaFraction": 0.001394,
+          "vertexColor0WhiteOrAbsent": true,
+          "alphaModeSource": "OPAQUE",
+          "alphaAreaPassFractionV19": 1.0
+        },
+        {
+          "material": "f005_opacity",
+          "node": "Hair",
+          "baseLinearLumaP50": 0.006351,
+          "roughnessGreenP50": null,
+          "normalMapNegativeZAreaFraction": null,
+          "faceNormalOppositionAreaFraction": 0.0,
+          "vertexColor0WhiteOrAbsent": true,
+          "alphaModeSource": "BLEND",
+          "alphaAreaPassFractionV19": 0.714325
+        },
+        {
+          "material": "f005_body",
+          "node": "Outfit_merged_exact",
+          "baseLinearLumaP50": 0.136695,
+          "roughnessGreenP50": 0.902077,
+          "normalMapNegativeZAreaFraction": 0.0,
+          "faceNormalOppositionAreaFraction": 0.001333,
+          "vertexColor0WhiteOrAbsent": true,
+          "alphaModeSource": "OPAQUE",
+          "alphaAreaPassFractionV19": 1.0
+        }
+      ]
+    },
+    {
+      "name": "noah_smart",
+      "sha256": "835f2da50804417e81940065a10e2dbcecae26f1940ddbe62a993d9b632c5899",
+      "materialPrimitives": [
+        {
+          "material": "m003_head",
+          "node": "Body",
+          "baseLinearLumaP50": 0.019399,
+          "roughnessGreenP50": 0.896347,
+          "normalMapNegativeZAreaFraction": 0.0,
+          "faceNormalOppositionAreaFraction": 0.001674,
+          "vertexColor0WhiteOrAbsent": true,
+          "alphaModeSource": "OPAQUE",
+          "alphaAreaPassFractionV19": 1.0
+        },
+        {
+          "material": "m003_opacity",
+          "node": "Hair",
+          "baseLinearLumaP50": 0.010338,
+          "roughnessGreenP50": null,
+          "normalMapNegativeZAreaFraction": null,
+          "faceNormalOppositionAreaFraction": 0.0,
+          "vertexColor0WhiteOrAbsent": true,
+          "alphaModeSource": "BLEND",
+          "alphaAreaPassFractionV19": 0.462266
+        },
+        {
+          "material": "m003_body",
+          "node": "Outfit_merged_exact",
+          "baseLinearLumaP50": 0.13328,
+          "roughnessGreenP50": 0.886842,
+          "normalMapNegativeZAreaFraction": 0.0,
+          "faceNormalOppositionAreaFraction": 0.003187,
+          "vertexColor0WhiteOrAbsent": true,
+          "alphaModeSource": "OPAQUE",
+          "alphaAreaPassFractionV19": 1.0
+        }
+      ]
+    },
+    {
+      "name": "olivia_smart",
+      "sha256": "0965181fc3047fdf1dbdd5e5f866a1ebee729ebc4f07cb8244e3f698c7b92b07",
+      "materialPrimitives": [
+        {
+          "material": "f018_head",
+          "node": "Body",
+          "baseLinearLumaP50": 0.056736,
+          "roughnessGreenP50": 0.909804,
+          "normalMapNegativeZAreaFraction": 0.0,
+          "faceNormalOppositionAreaFraction": 0.000377,
+          "vertexColor0WhiteOrAbsent": true,
+          "alphaModeSource": "OPAQUE",
+          "alphaAreaPassFractionV19": 1.0
+        },
+        {
+          "material": "f018_opacity",
+          "node": "Hair",
+          "baseLinearLumaP50": 0.047987,
+          "roughnessGreenP50": null,
+          "normalMapNegativeZAreaFraction": null,
+          "faceNormalOppositionAreaFraction": 0.0,
+          "vertexColor0WhiteOrAbsent": true,
+          "alphaModeSource": "BLEND",
+          "alphaAreaPassFractionV19": 0.510789
+        },
+        {
+          "material": "f018_body",
+          "node": "Outfit_merged_exact",
+          "baseLinearLumaP50": 0.02825,
+          "roughnessGreenP50": 0.882353,
+          "normalMapNegativeZAreaFraction": 0.0,
+          "faceNormalOppositionAreaFraction": 0.000536,
+          "vertexColor0WhiteOrAbsent": true,
+          "alphaModeSource": "OPAQUE",
+          "alphaAreaPassFractionV19": 1.0
+        }
+      ]
+    },
+    {
+      "name": "priya_casual",
+      "sha256": "22a3c166b550eed57b85aa7ffca6d5ed74fc317803a5c54f809aced38493b4c9",
+      "materialPrimitives": [
+        {
+          "material": "f008_head",
+          "node": "Body",
+          "baseLinearLumaP50": 0.019552,
+          "roughnessGreenP50": 0.886275,
+          "normalMapNegativeZAreaFraction": 0.0,
+          "faceNormalOppositionAreaFraction": 0.005716,
+          "vertexColor0WhiteOrAbsent": true,
+          "alphaModeSource": "OPAQUE",
+          "alphaAreaPassFractionV19": 1.0
+        },
+        {
+          "material": "f008_opacity",
+          "node": "Hair",
+          "baseLinearLumaP50": 0.018295,
+          "roughnessGreenP50": null,
+          "normalMapNegativeZAreaFraction": null,
+          "faceNormalOppositionAreaFraction": 0.0,
+          "vertexColor0WhiteOrAbsent": true,
+          "alphaModeSource": "BLEND",
+          "alphaAreaPassFractionV19": 0.572191
+        },
+        {
+          "material": "f008_body",
+          "node": "Outfit_merged_exact",
+          "baseLinearLumaP50": 0.092592,
+          "roughnessGreenP50": 0.882353,
+          "normalMapNegativeZAreaFraction": 0.0,
+          "faceNormalOppositionAreaFraction": 1.8e-05,
+          "vertexColor0WhiteOrAbsent": true,
+          "alphaModeSource": "OPAQUE",
+          "alphaAreaPassFractionV19": 1.0
+        }
+      ]
+    },
+    {
+      "name": "ryan_smart_formal",
+      "sha256": "4b5d6cdaa3a89aca5b37eebe74555c95bf371eaf0082f2ed72fee45b21bf2252",
+      "materialPrimitives": [
+        {
+          "material": "m014_head",
+          "node": "Body",
+          "baseLinearLumaP50": 0.135058,
+          "roughnessGreenP50": 0.880954,
+          "normalMapNegativeZAreaFraction": 0.0,
+          "faceNormalOppositionAreaFraction": 0.006634,
+          "vertexColor0WhiteOrAbsent": true,
+          "alphaModeSource": "OPAQUE",
+          "alphaAreaPassFractionV19": 1.0
+        },
+        {
+          "material": "m014_opacity",
+          "node": "Hair",
+          "baseLinearLumaP50": 0.012318,
+          "roughnessGreenP50": null,
+          "normalMapNegativeZAreaFraction": null,
+          "faceNormalOppositionAreaFraction": 0.0,
+          "vertexColor0WhiteOrAbsent": true,
+          "alphaModeSource": "BLEND",
+          "alphaAreaPassFractionV19": 0.595818
+        },
+        {
+          "material": "Outfit_formal",
+          "node": "Outfit_formal",
+          "baseLinearLumaP50": 0.021542,
+          "roughnessGreenP50": 0.890196,
+          "normalMapNegativeZAreaFraction": 0.0,
+          "faceNormalOppositionAreaFraction": 6e-06,
+          "vertexColor0WhiteOrAbsent": true,
+          "alphaModeSource": "OPAQUE",
+          "alphaAreaPassFractionV19": 1.0
+        },
+        {
+          "material": "Skin_formal",
+          "node": "Skin_formal",
+          "baseLinearLumaP50": 0.223218,
+          "roughnessGreenP50": 0.906353,
+          "normalMapNegativeZAreaFraction": 0.0,
+          "faceNormalOppositionAreaFraction": 0.0,
+          "vertexColor0WhiteOrAbsent": true,
+          "alphaModeSource": "OPAQUE",
+          "alphaAreaPassFractionV19": 1.0
+        }
+      ]
+    }
+  ],
+  "limits": "Exact source GLB hashes and CPU decoded original WebP texture pixels; area-weighted four barycentric samples per local mesh triangle, no texture mip filtering/shader execution, no shader normal/tangent reconstruction or alpha hair appearance claim. glTF role dictates base color sRGB, normal and roughness linear, native Three loader independently inspected. Source color maps are baked scans with possible lighting; no albedo regrading applied."
+}
