@@ -1,0 +1,232 @@
+{
+  "packBytes": 309566,
+  "packSHA256": "affbe4872415674204bb76849db784e9368b60730a1d8a5b086442be48cc3a1e",
+  "models": 12,
+  "resources": 21,
+  "native": 96962,
+  "selected": 60806,
+  "triangleReduction": 0.3728883480126235,
+  "smallViewport": {
+    "valid": true,
+    "failures": [],
+    "failureCount": 0,
+    "actors": 12,
+    "walkers": 12,
+    "bodySamples": 3904,
+    "floorProbes": 0,
+    "minGuideM": 32.12522541854342,
+    "minPoleM": 215.3931397393932,
+    "minPairM": 2.300015414656119,
+    "minMappedM": 10,
+    "maxFloorStepM": 0,
+    "loopLengthsM": [
+      116.02950014166133,
+      103.18202113251586
+    ],
+    "limits": "Twelve distinct borrowed, animated source models in two visual-context circulation lanes. Exact mapped way centerline, authored representative motion/density, no tracked visitors. The repeated source wardrobe is never within the user route/near cohort; recognizable simultaneous repetitions additionally suppressed by native per-camera silhouette-angle test in runtime. No user-route extension. Borrowed exact source materials/geometries; shared native skinning, no shader skin approximation, no added source fetches. Contact shade follows posed source foot/toe over actual floor; direct camera suppression has angular hysteresis, reflection and visual continuity unverified.",
+    "minFarNearM": 37.444085054841494,
+    "minSameSourceSeparationM": 37.444085054841494,
+    "minFarFarM": 2.3000003695763125,
+    "minForward": 0.9927144297901878,
+    "reviewDurationS": 1200,
+    "sourceModels": 12,
+    "enabled": true,
+    "closed": false,
+    "maxNativeStepM": 0,
+    "nativeFloorSupportSamples": 731,
+    "borrowedSourceModels": 12,
+    "additionalSourceFetches": 0,
+    "additionalIndexPackFetches": 1,
+    "maximumAdditionalBodyDraws": 39,
+    "maximumAdditionalTriangles": 96962,
+    "visibleAdditionalBodyDraws": 39,
+    "visibleAdditionalTriangles": 60806,
+    "nativeLODEnabled": true,
+    "nativeLODLoadError": null,
+    "nativeLODModels": [
+      {
+        "name": "andre_casual",
+        "originalTriangles": 6722,
+        "lodTriangles": 3440
+      },
+      {
+        "name": "mei_casual",
+        "originalTriangles": 9208,
+        "lodTriangles": 5210
+      },
+      {
+        "name": "carlos_casual",
+        "originalTriangles": 7456,
+        "lodTriangles": 3924
+      },
+      {
+        "name": "hannah_casual_shirt",
+        "originalTriangles": 8598,
+        "lodTriangles": 8598
+      },
+      {
+        "name": "kenji_formal",
+        "originalTriangles": 7448,
+        "lodTriangles": 3830
+      },
+      {
+        "name": "olivia_smart",
+        "originalTriangles": 9832,
+        "lodTriangles": 5996
+      },
+      {
+        "name": "priya_casual",
+        "originalTriangles": 8276,
+        "lodTriangles": 4488
+      },
+      {
+        "name": "noah_smart",
+        "originalTriangles": 7312,
+        "lodTriangles": 3970
+      },
+      {
+        "name": "emma_casual",
+        "originalTriangles": 8732,
+        "lodTriangles": 8732
+      },
+      {
+        "name": "ryan_smart_formal",
+        "originalTriangles": 7650,
+        "lodTriangles": 3948
+      },
+      {
+        "name": "mia_smart",
+        "originalTriangles": 8288,
+        "lodTriangles": 4794
+      },
+      {
+        "name": "ethan_casual",
+        "originalTriangles": 7440,
+        "lodTriangles": 3876
+      }
+    ],
+    "nativeLODActiveActors": 10,
+    "contactDraws": 1,
+    "visibleContacts": 12,
+    "sameSourceSuppressed": 0,
+    "sourceNativeSkinning": true,
+    "farNativeCull": true,
+    "culledSkinnedMeshes": 39,
+    "looping": true,
+    "visible": true
+  },
+  "largeViewport": {
+    "valid": true,
+    "failures": [],
+    "failureCount": 0,
+    "actors": 12,
+    "walkers": 12,
+    "bodySamples": 3904,
+    "floorProbes": 0,
+    "minGuideM": 32.12522541854342,
+    "minPoleM": 215.3931397393932,
+    "minPairM": 2.300015414656119,
+    "minMappedM": 10,
+    "maxFloorStepM": 0,
+    "loopLengthsM": [
+      116.02950014166133,
+      103.18202113251586
+    ],
+    "limits": "Twelve distinct borrowed, animated source models in two visual-context circulation lanes. Exact mapped way centerline, authored representative motion/density, no tracked visitors. The repeated source wardrobe is never within the user route/near cohort; recognizable simultaneous repetitions additionally suppressed by native per-camera silhouette-angle test in runtime. No user-route extension. Borrowed exact source materials/geometries; shared native skinning, no shader skin approximation, no added source fetches. Contact shade follows posed source foot/toe over actual floor; direct camera suppression has angular hysteresis, reflection and visual continuity unverified.",
+    "minFarNearM": 37.444085054841494,
+    "minSameSourceSeparationM": 37.444085054841494,
+    "minFarFarM": 2.3000003695763125,
+    "minForward": 0.9927144297901878,
+    "reviewDurationS": 1200,
+    "sourceModels": 12,
+    "enabled": true,
+    "closed": false,
+    "maxNativeStepM": 0,
+    "nativeFloorSupportSamples": 731,
+    "borrowedSourceModels": 12,
+    "additionalSourceFetches": 0,
+    "additionalIndexPackFetches": 1,
+    "maximumAdditionalBodyDraws": 39,
+    "maximumAdditionalTriangles": 96962,
+    "visibleAdditionalBodyDraws": 39,
+    "visibleAdditionalTriangles": 96962,
+    "nativeLODEnabled": true,
+    "nativeLODLoadError": null,
+    "nativeLODModels": [
+      {
+        "name": "andre_casual",
+        "originalTriangles": 6722,
+        "lodTriangles": 3440
+      },
+      {
+        "name": "mei_casual",
+        "originalTriangles": 9208,
+        "lodTriangles": 5210
+      },
+      {
+        "name": "carlos_casual",
+        "originalTriangles": 7456,
+        "lodTriangles": 3924
+      },
+      {
+        "name": "hannah_casual_shirt",
+        "originalTriangles": 8598,
+        "lodTriangles": 8598
+      },
+      {
+        "name": "kenji_formal",
+        "originalTriangles": 7448,
+        "lodTriangles": 3830
+      },
+      {
+        "name": "olivia_smart",
+        "originalTriangles": 9832,
+        "lodTriangles": 5996
+      },
+      {
+        "name": "priya_casual",
+        "originalTriangles": 8276,
+        "lodTriangles": 4488
+      },
+      {
+        "name": "noah_smart",
+        "originalTriangles": 7312,
+        "lodTriangles": 3970
+      },
+      {
+        "name": "emma_casual",
+        "originalTriangles": 8732,
+        "lodTriangles": 8732
+      },
+      {
+        "name": "ryan_smart_formal",
+        "originalTriangles": 7650,
+        "lodTriangles": 3948
+      },
+      {
+        "name": "mia_smart",
+        "originalTriangles": 8288,
+        "lodTriangles": 4794
+      },
+      {
+        "name": "ethan_casual",
+        "originalTriangles": 7440,
+        "lodTriangles": 3876
+      }
+    ],
+    "nativeLODActiveActors": 0,
+    "contactDraws": 1,
+    "visibleContacts": 12,
+    "sameSourceSuppressed": 0,
+    "sourceNativeSkinning": true,
+    "farNativeCull": true,
+    "culledSkinnedMeshes": 39,
+    "looping": true,
+    "visible": true
+  },
+  "sameAttributeChecks": 255,
+  "skinVertexChecks": 182418,
+  "failClosed": 2,
+  "sourceDisposals": 0,
+  "limits": "Exact licensed GLB pins and source geometry typed arrays verified; diagnostic image declarations stripped only. Runtime source/LOD ownership and transition tested; actual browser/reflector frame parity unverified."
+}

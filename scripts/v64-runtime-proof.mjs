@@ -1,0 +1,32 @@
+import fs from 'node:fs';import path from 'node:path';import assert from 'node:assert/strict';import crypto from 'node:crypto';import * as T from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {addFarStreetLifeV61} from '../heritage-people-v61.js';import {prepareV64IndexResources,geometrySourceDigest,sha256} from '../heritage-people-v64-index-runtime.js';
+import {peopleV61Layout,models} from '../heritage-people-v61-layout.mjs';
+import {peopleV19Layout} from '../heritage-people-v19-layout.mjs';
+import pins from '../heritage-v19-source-pins.json' with {type:'json'};
+import source from '../reference/nanjing-east-approach-v1.json' with {type:'json'};
+import {toWorld} from '../bund-frame.js';
+globalThis.self=globalThis;if(!globalThis.ProgressEvent)globalThis.ProgressEvent=class ProgressEvent {constructor(type,opts={}){this.type=type;Object.assign(this,opts);}};
+function noImages(f){const b=fs.readFileSync(f),n=b.readUInt32LE(12),j=JSON.parse(b.subarray(20,20+n).toString());const raw=b.subarray(28+n);j.materials=j.materials.map(m=>({name:m.name,doubleSided:m.doubleSided,alphaMode:m.alphaMode,alphaCutoff:m.alphaCutoff,pbrMetallicRoughness:{baseColorFactor:[1,1,1,1],metallicFactor:0,roughnessFactor:1}}));delete j.textures;delete j.images;delete j.samplers;delete j.extensionsUsed;delete j.extensionsRequired;const json=Buffer.from(JSON.stringify(j)),jb=Buffer.concat([json,Buffer.alloc((4-json.length%4)%4,0x20)]),head=Buffer.alloc(20),bin=Buffer.alloc(8);head.write('glTF',0);head.writeUInt32LE(2,4);head.writeUInt32LE(20+jb.length+8+raw.length,8);head.writeUInt32LE(jb.length,12);head.write('JSON',16);bin.writeUInt32LE(raw.length,0);bin.write('BIN\0',4);const result=Buffer.concat([head,jb,bin,raw]);return result.buffer.slice(result.byteOffset,result.byteOffset+result.byteLength);}
+
+const [assets,packPath,out]=process.argv.slice(2),templates=new Map(),records=[],sourceObjects=new Set();let sourceDisposals=0;
+for(const name of models){const file=path.resolve(assets,name+'.glb'),b=fs.readFileSync(file),sha=crypto.createHash('sha256').update(b).digest('hex');assert.equal(sha,pins.webp[name].sha256);assert.equal(b.length,pins.webp[name].bytes);
+ const asset=await new GLTFLoader().parseAsync(noImages(file),'');templates.set(name,asset);asset.scene.traverse(m=>{if(m.isSkinnedMesh){if(m.name==='Hair'){m.material.alphaTest=.42;m.material.transparent=false;}for(const v of [m.geometry,m.material]){if(!sourceObjects.has(v)){sourceObjects.add(v);v.addEventListener('dispose',()=>sourceDisposals++);}}}});}
+const packBytes=fs.readFileSync(packPath),pack=JSON.parse(packBytes),sourceAsset=name=>templates.get(name),owner=await prepareV64IndexResources(pack,sourceAsset),selected=owner.reports.reduce((n,r)=>n+r.lodTriangles,0),native=owner.reports.reduce((n,r)=>n+r.originalTriangles,0);
+assert.equal(native,96962);assert(selected<native);assert.equal(owner.resources.size,pack.models.reduce((n,m)=>n+m.meshes.length,0));
+let failClosed=0;const changed=structuredClone(pack),first=changed.models.find(m=>m.meshes.length);first.meshes[0].indexSHA256='0'.repeat(64);await assert.rejects(prepareV64IndexResources(changed,sourceAsset),/hash mismatch/);failClosed++;
+const sourceChanged=structuredClone(pack);sourceChanged.models.find(m=>m.meshes.length).meshes[0].sourceGeometrySHA256='0'.repeat(64);await assert.rejects(prepareV64IndexResources(sourceChanged,sourceAsset),/hash mismatch/);failClosed++;
+const D={rows:source.rows,path:source.rows.map(r=>({e:r.center[0],s:r.center[1]})),poles:[[0,0]],allowed:()=>true};let retire=null;
+const scene=new T.Scene(),far=addFarStreetLifeV61(scene,D,{sourceAsset,sourceVisibility:()=>[],registerDependent:f=>(retire=f,()=>retire=null),groundAt:()=>-.112,toWorld,mappedMargin:()=>10,lodOwner:owner,farNativeCull:true});
+const r=source.rows[80],camera={position:new T.Vector3(...toWorld(...r.center,1.52)),bearing:270,elevation:0,verticalFOV:51,aspect:16/9,viewportHeight:1080};
+far.update(.761,camera);const small=far.audit(),smallSnapshots=far.snapshot();assert.equal(small.nativeLODActiveActors,pack.models.filter(m=>m.meshes.length).length);assert.equal(small.visibleAdditionalTriangles,selected);assert.equal(small.visibleContacts,12);assert.equal(small.visibleAdditionalBodyDraws,39);
+const roots=far.group.children.filter(o=>o.isGroup);let sameAttributeChecks=0,skinVertexChecks=0;
+for(let i=0;i<roots.length;i++){const src=[],dst=[];templates.get(smallSnapshots[i].model).scene.traverse(o=>{if(o.isSkinnedMesh)src.push(o)});roots[i].traverse(o=>{if(o.isSkinnedMesh)dst.push(o)});for(let j=0;j<src.length;j++){const native=src[j],m=dst[j],expected=owner.resources.get(native.geometry);assert(m.geometry===(expected?.g??native.geometry),"Geometry reference mismatch");assert(m.material===native.material);assert(m.skeleton!==native.skeleton);
+ for(const k of Object.keys(native.geometry.attributes)){assert(m.geometry.getAttribute(k)===native.geometry.getAttribute(k));sameAttributeChecks++;}
+ // Native live frustum bound derived from whole source, subset still contained.
+ const pt=new T.Vector3(),p=m.geometry.attributes.position;for(const k of m.geometry.index.array){pt.fromBufferAttribute(p,k);m.applyBoneTransform(k,pt);assert(m.boundingSphere.containsPoint(pt));skinVertexChecks++;}
+}}
+far.update(.847,{...camera,viewportHeight:8000});const large=far.audit();assert.equal(large.nativeLODActiveActors,0);assert.equal(large.visibleAdditionalTriangles,native);assert.equal(large.visibleContacts,12);
+far.update(1.0,camera);assert.equal(far.audit().nativeLODActiveActors,small.nativeLODActiveActors);far.update(1.1,null);assert.equal(far.audit().nativeLODActiveActors,0);assert.equal(far.audit().visibleAdditionalTriangles,native);assert(retire);retire();assert.equal(sourceDisposals,0);
+const proof={packBytes:packBytes.length,packSHA256:await sha256(packBytes),models:pack.models.length,resources:pack.models.reduce((n,m)=>n+m.meshes.length,0),native,selected,triangleReduction:1-selected/native,smallViewport:small,largeViewport:large,sameAttributeChecks,skinVertexChecks,failClosed,sourceDisposals,limits:'Exact licensed GLB pins and source geometry typed arrays verified; diagnostic image declarations stripped only. Runtime source/LOD ownership and transition tested; actual browser/reflector frame parity unverified.'};
+fs.writeFileSync(out,JSON.stringify(proof,null,2));console.log(JSON.stringify(proof));
