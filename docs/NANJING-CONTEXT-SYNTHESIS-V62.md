@@ -76,3 +76,19 @@ source-confirmed near façades before adding distant detail. Potential
 next efficiency work: a low-frequency model-derived facade atlas/LOD
 for distant context, tested from fixed near and far native viewpoints,
 preserving actual near recesses and silhouette.
+
+## Actual optional street-life native A/B
+
+Same fixed 1.65m NanjingMid dusk view as architecture review, with all
+V62 context ON in both variants. Exact actor-disabled frame matches
+the previous V62 architecture ON PNG byte-for-byte, despite actor source
+payload initialization. Actor-disabled 3,628,069 triangles/809 calls;
+actor-enabled 4,008,769/962; exact restored baseline, no errors or
+external requests. Added +380,700 triangle submissions / +153 calls
+across full passes. 4 near actors visible, 12 far native animated
+actors enabled (79.6m+ from eye point, mostly very small in this view).
+863 pixels change >8, mean RGB difference .153/255. Actual image
+shows restrained pedestrian activity, but overall street remains too
+empty/synthetic; a single static view does not prove walking animation
+or contact shadow quality. Keep optional; optimize expensive distant
+actor geometry and verify near views and motion before any promotion.

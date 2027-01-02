@@ -901,3 +901,23 @@ these large visible obstructions and source-preserving distant LOD.
 Private proofs, exact runtime and checksum manifest archived. Optional
 native pedestrian candidate has independent grounding verification,
 but still requires actual user-eye-height visual validation.
+
+**V62 street life actual review:** actor-disabled matches architecture
+ON PNG exactly; enabling source-native 24-actor layout adds visibly
+restrained pedestrian activity, four near visible and twelve enabled
+far actors. Exact off/on/off with no browser failures. +380,700 total
+pass submissions / +153 draws for 863 changed pixels >8, too expensive
+for current impact; far actor LOD and near density/contact realism
+need visual and motion verification. No default promotion.
+
+**V63 near southwest visual target:** researcher verified exact No.61
+financial building developer exterior, with brown polished rose-granite,
+paired cyan casements, upper arches and projecting monumental bay. Our
+native review replaces only OSM 1196704494, preserves full mapped
+footprint and provisional 59.2m rear envelope behind a separately
+interpreted 38.5m street height. 23,328 tris/13 draws, 92 actual recessed
+glazing rays, all four local tests including independent original
+batch visibility passed. Source height/setback remain explicitly
+uncertain. Actual native A/B underway; no default selection. The
+Jialing adjacent restored Art Deco stepped mass is a separate source
+candidate, not part of this replacement.

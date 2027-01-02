@@ -374,3 +374,43 @@ passed. V60 geometry is independent and initially optional. On reset
 restore consolidated V57 first, then V58/V59/V60 incremental runtime
 archives, and exact latest Git source from calibration branch. Existing
 full source/compiled comparison evidence stays in private manifests.
+
+V61 and V62 are further optional source-specific west context reviews,
+not replacements for the V59 reviewed scene or main release. Rehydrate
+the exact same consolidated V57 plus V58–V60 runtime sequence above,
+then check private manifests `Act34-V61-Inland-Runtime.json` and
+`Act34-V62-Context-Synthesis-Runtime.json` in the requested Drive
+checkpoint folder. Validate their ZIP lengths and SHA-256 values before
+extracting into the same review worktree; don't overwrite mismatched
+non-identical source bytes. Retrieve exact current calibration branch
+source and the existing V18 compact merged actor-wardrobe archive if
+using the optional street-life feature. Its 12 GLBs must pass
+`heritage-v19-source-pins.json` before use. V62 does not require actor
+assets when `approachPeople` is omitted.
+
+```sh
+npm ci --cache /tmp/dusk-npm-cache
+node --test nanjing-inland-context-v1.test.mjs nanjing-west-facades-v1.test.mjs west-terminus-v1.test.mjs
+node_modules/.bin/esbuild act34-roam-v62-context-synthesis.js --bundle --minify --format=esm --outfile=/tmp/v62-rebuilt.js
+sha256sum /tmp/v62-rebuilt.js staged-dist/act34-roam-v62-context-synthesis.js
+# Expected b7e7bc4f7fd4eb3ad6d4e479ad1b6f947d2b01708063985d0bd72c5bb8be84db
+python tools/verify_act34_v62_context_synthesis.py --out private-review/v62-context-synthesis --station nanjingMid --heading 260 --pitch 4 --restore
+# Optional, separate actual browser slot:
+python tools/verify_act34_v62_street_life.py --out private-review/v62-street-life --station nanjingMid --heading 260 --pitch 4 --restore
+```
+
+V61 and V62 actual full-root context reversible comparisons passed
+but are not visually selected. Their actual proof archives and
+individual source references are kept in Drive; no third-party imagery
+or heavy compiled build is committed. A high-cost distant context
+candidate is not sufficient to satisfy the visual/performance gate.
+
+V63 independently isolated No61 source-specific southwest facade uses
+the same V62 stack plus `Act34-V63-South-Front-Runtime.zip` and manifest.
+Select `southFacades=review` to enable the review API; no change to default.
+Source and native test entries are in `docs/NANJING-SOUTH-FACADES-V1.md`.
+V63 compiled SHA256
+5c2d922a1ca7b1c3fb21ba4f72c864c5302932381aff1ed59f717e6c926a8513.
+Use actual `tools/verify_act34_v63_south_front.py` for the source-specific
+optional native A/B, heading 240 from NanjingMid. Restore the original
+source by disabling the review, not by deleting its native geometry.

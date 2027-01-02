@@ -1,0 +1,112 @@
+{
+  "version": "NSF1",
+  "buildings": [
+    {
+      "id": "1196704492",
+      "name": "Jialing Building",
+      "bank": "west",
+      "ring": [
+        [
+          -234.53,
+          -63.79
+        ],
+        [
+          -226.77,
+          -38.82
+        ],
+        [
+          -243.08,
+          -33.97
+        ],
+        [
+          -244.69,
+          -38.14
+        ],
+        [
+          -260.49,
+          -77.13
+        ],
+        [
+          -243.4,
+          -81.49
+        ],
+        [
+          -237.46,
+          -62.94
+        ]
+      ],
+      "heightSource": "levels",
+      "center": [
+        -241.48857142857145,
+        -56.61142857142857
+      ],
+      "sceneCenter": [
+        254.0392795119016,
+        -395.98292142851034
+      ],
+      "nativeHeight": 59.2
+    },
+    {
+      "id": "1196704494",
+      "name": "新黄浦金融大厦",
+      "bank": "west",
+      "ring": [
+        [
+          -231.19,
+          -84.98
+        ],
+        [
+          -170.19,
+          -98.72
+        ],
+        [
+          -164.18,
+          -73.75
+        ],
+        [
+          -156.22,
+          -75.75
+        ],
+        [
+          -152.27,
+          -60.11
+        ],
+        [
+          -218.86,
+          -42.18
+        ]
+      ],
+      "heightSource": "levels",
+      "center": [
+        -182.15166666666667,
+        -72.58166666666666
+      ],
+      "sceneCenter": [
+        194.70237474999684,
+        -380.01268333327226
+      ],
+      "nativeHeight": 59.2
+    }
+  ],
+  "source": {
+    "xinhuangpuDeveloper": "https://www.600638.com/index/fdc/info/id/802",
+    "xinhuangpuPhoto": "https://www.600638.com/uploads/20201230/33d0958c19621de4a3ca88e0c1b0a7c2.jpg",
+    "xinhuangpuPhotoSHA256": "4545fef8ed89adc6f9dd383def4c44f58a1c6f1d90f1cdaa91cec17411896275",
+    "xinhuangpuCommercialLevels": "https://www.officezj.com/m/loupanshow/2424.html",
+    "xinhuangpuBank": "https://www.citicbank.com/common/fwwd/",
+    "jialingRegister": "https://fgj.sh.gov.cn/yxlsjz/20210922/8f72fa07617c4828a25ef948cd1c5da7.html",
+    "jialingMunicipality": "https://www.shjsjtdw.cn/node2/n59/u1ai14656.html",
+    "jialingRestoration": "https://sghexport.shobserver.com/html/baijiahao/2024/06/06/1344014.html",
+    "jialing2020Restoration": "https://m.thepaper.cn/newsDetail_forward_9239369",
+    "jialingHistoricalDiscussion": "https://service.shanghai.gov.cn/sheninfo/specialdetail.aspx?Id=9085e4cc-fc63-43f6-b138-f08fe4787179",
+    "jialingRestorationPhoto": "https://sghimages.shobserver.com/img/catch/2024/06/06/6c210fea-9455-4659-9254-e122f1bf8fcc.jpg"
+  },
+  "uncertainty": [
+    "Exact source OSM footprints, no height survey.",
+    "Xinhuangpu developer photo foreground about eight visible levels, 15-floor brokerage count and 3.6m nominal floor height may reflect rear and upper mass; preserve native maximum 59.2m as provisional behind interpreted 38.5m street wall. Rear setback not verified.",
+    "2026 developer gallery is generic/mismatched; only the 2020 linked specific project hero is used.",
+    "Jialing restoration confirms north-low stepped 8/10/13 levels, not 16 levels; exact roof heights, tier cut positions and elevation dimensions need photogrammetric calibration.",
+    "No photo pixels, tenant signs, or branding embedded."
+  ],
+  "jialingPhotoObservation": "Actual 2024 restored north entrance: pale warm stone scored in rectangular blocks, 8 visible levels, narrow outer vertical window channels and three central projecting fins/casement channels, geometric frieze, stepped gray monumental portal and gray granite plinth. Photo viewed through search connector; original image binary direct fetch failed. No pixel reuse."
+}
