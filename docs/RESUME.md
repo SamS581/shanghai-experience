@@ -288,3 +288,37 @@ incremental archive and exact V46 dependencies, plus private V48 compiled
 runtime + lightmap and UV asset archive. Source/UV pins in
 reference/peace-upper-light-v1-pins.json. Regenerate with exact source and
 tools listed in ACT34-V48-PEACE-BAKE.md. No raw photos required.
+
+### V50–V52 physical architectural lighting candidates
+
+The root calibration branch remains an optional diagnostic, not a
+selected release. Restore the exact previous native V46/V47/V48 assets
+and V49 runtime, then extract the separately checksummed
+`Act34-V50-Peace-Linear-Runtime.zip`,
+`Act34-V51-Peace-Gain-Runtime.zip` and
+`Act34-V52-Peace-Warm-Runtime.zip` from the private Shanghai Experience
+compiled-build folder into the repository directory. The corresponding
+manifest files in the private checkpoint folder specify exact SHA-256,
+byte sizes and interior relative paths. Verify all hashes before using.
+The V50 raw-source archive contains actual V5 Cycles output and the
+source-native projection report; V48's previous raw archive and
+native source exporter are needed to reconstruct the complete source
+geometry, blocker triangle and UV cache if it is missing. Do not copy
+large binary assets into the Git repository history.
+
+Use Node and the repository's pinned dependency lock (Three r188,
+esbuild 0.28.2) and the existing verified local Chromium/SwiftShader
+headless route tests; no desktop hardware performance is inferred.
+Review V52 in a distinct output directory:
+
+```sh
+node --test tools/peace-upper-warm-native.test.mjs
+node_modules/.bin/esbuild act34-roam-v52-peace-warm.js --bundle --minify --format=esm --outfile=staged-dist/act34-roam-v52-peace-warm.js
+python tools/verify_act34_v52_peace_warm.py --out private-review/v52-peace-warm --station nanjingMid --fraction .78 --target-height 15 --restore --size 640 410
+```
+
+Source branches for terminal V3 full-scene native integration and
+crowd V21 directional HDR remain independent, optional and disabled
+by default. Use their exact source commits and private manifests,
+then run actual independent baseline/candidate/restore tests before
+merging. See their branch readmes and the current progress notes.
