@@ -1,0 +1,2391 @@
+{
+  "sourceReferences": {
+    "authority": "Sn\u00f8hetta, Shanghai Nanjing Road East Extension project, N13/N14 architect photographs (reference only)",
+    "page": "https://www.snohetta.com/projects/shanghai-nanjing-road-east-extension",
+    "N13SHA256": "501bfd9f942c122a6f08fadb9b3200932536cb6c23e1e0c9f10aab490aa5d55c",
+    "N14SHA256": "5d08988bf74759bf6ba4049f18b77bbee3bb7413f2593cce14f614e82c59f8d6",
+    "observed": "Dense layered pedestrian activity into the street, people grouped and pausing around shopfronts, generic cloth/shopping bags, backpacks, native phone/checking gestures. Many silhouettes dark against luminous architecture. No visitor images embedded; no exact population, identity, garment-person correspondence or survey claim."
+  },
+  "phone": [
+    {
+      "name": "mia_smart",
+      "sha": "feb11e10e814157d56370a88949b0a25bf8c6cb47be965285699962b683c999a",
+      "clipDuration": 41.13333511352539,
+      "sourceClip": "Phone",
+      "heldout": {
+        "handPen": 0.004480414763640787,
+        "bodyPen": 0,
+        "headPen": 0,
+        "nearFrames": 36,
+        "minContacts": 133,
+        "totalGrip": 5961,
+        "gripMiss": 0,
+        "frameCount": 36
+      },
+      "passed": true,
+      "center": [
+        0.007,
+        0.081,
+        0.013999999999999999
+      ],
+      "localFrame": [
+        0.04786602525758843,
+        0.16565309268594036,
+        0.9850221615249474,
+        0,
+        0.9979856861075983,
+        -0.04904369465005256,
+        -0.040248234659814086,
+        0,
+        0.041641806824447875,
+        0.984963835790277,
+        -0.16766704023884188,
+        0,
+        -2.220446049250313e-16,
+        0,
+        -1.1102230246251565e-16,
+        1
+      ],
+      "training": {
+        "handPen": 0.004396922919518704,
+        "bodyPen": 0,
+        "headPen": 0,
+        "nearFrames": 24,
+        "minContacts": 131,
+        "totalGrip": 3955,
+        "gripMiss": 0,
+        "frameCount": 24
+      },
+      "nonHandCross": {
+        "checks": 182918,
+        "intersections": 0,
+        "maxPerPose": 0,
+        "phasesWithCross": 0,
+        "byKind": {},
+        "examples": [],
+        "triangles": 280,
+        "phases": 36
+      }
+    },
+    {
+      "name": "noah_smart",
+      "sha": "835f2da50804417e81940065a10e2dbcecae26f1940ddbe62a993d9b632c5899",
+      "clipDuration": 31.866666793823242,
+      "sourceClip": "Phone",
+      "heldout": {
+        "handPen": 0.004494228028065826,
+        "bodyPen": 0,
+        "headPen": 0,
+        "nearFrames": 36,
+        "minContacts": 116,
+        "totalGrip": 4237,
+        "gripMiss": 0,
+        "frameCount": 36
+      },
+      "passed": false,
+      "center": [
+        -0.007,
+        0.081,
+        0.025999999999999995
+      ],
+      "localFrame": [
+        0.015038544058307908,
+        -0.008634310080516572,
+        0.9998490472378927,
+        0,
+        0.9996945679572768,
+        -0.0194896169348505,
+        -0.015204714806255064,
+        0,
+        0.019617465040609447,
+        0.9997715904045706,
+        0.008336674052680793,
+        0,
+        0,
+        -5.551115123125783e-17,
+        0,
+        1
+      ],
+      "training": {
+        "handPen": 0.004484486384159959,
+        "bodyPen": 0,
+        "headPen": 0,
+        "nearFrames": 24,
+        "minContacts": 116,
+        "totalGrip": 2831,
+        "gripMiss": 0,
+        "frameCount": 24
+      },
+      "nonHandCross": {
+        "checks": 106462,
+        "intersections": 18,
+        "maxPerPose": 18,
+        "phasesWithCross": 1,
+        "byKind": {
+          "phone": 18
+        },
+        "examples": [
+          {
+            "phase": 16,
+            "triangle": 59,
+            "kind": "phone",
+            "point": [
+              0.025405813207414522,
+              0.14460330243470537,
+              0.023479999999999994
+            ]
+          },
+          {
+            "phase": 16,
+            "triangle": 60,
+            "kind": "phone",
+            "point": [
+              0.025405813207414522,
+              0.14460330243470537,
+              0.023479999999999994
+            ]
+          },
+          {
+            "phase": 16,
+            "triangle": 61,
+            "kind": "phone",
+            "point": [
+              0.024690988894808183,
+              0.1457409388111524,
+              0.023479999999999994
+            ]
+          },
+          {
+            "phase": 16,
+            "triangle": 62,
+            "kind": "phone",
+            "point": [
+              0.024690988894808183,
+              0.1457409388111524,
+              0.023479999999999994
+            ]
+          },
+          {
+            "phase": 16,
+            "triangle": 63,
+            "kind": "phone",
+            "point": [
+              0.023740938811152405,
+              0.1466909888948082,
+              0.023479999999999994
+            ]
+          },
+          {
+            "phase": 16,
+            "triangle": 64,
+            "kind": "phone",
+            "point": [
+              0.023740938811152405,
+              0.1466909888948082,
+              0.023479999999999994
+            ]
+          },
+          {
+            "phase": 16,
+            "triangle": 65,
+            "kind": "phone",
+            "point": [
+              0.022603302434705354,
+              0.14740581320741453,
+              0.023479999999999994
+            ]
+          },
+          {
+            "phase": 16,
+            "triangle": 66,
+            "kind": "phone",
+            "point": [
+              0.022603302434705354,
+              0.14740581320741453,
+              0.023479999999999994
+            ]
+          },
+          {
+            "phase": 16,
+            "triangle": 67,
+            "kind": "phone",
+            "point": [
+              0.02133512560373789,
+              0.14784956747309097,
+              0.023479999999999994
+            ]
+          },
+          {
+            "phase": 16,
+            "triangle": 114,
+            "kind": "phone",
+            "point": [
+              0.025849567473090945,
+              0.1433351256037379,
+              0.028519999999999997
+            ]
+          },
+          {
+            "phase": 16,
+            "triangle": 115,
+            "kind": "phone",
+            "point": [
+              0.025405813207414522,
+              0.14460330243470537,
+              0.028519999999999997
+            ]
+          },
+          {
+            "phase": 16,
+            "triangle": 116,
+            "kind": "phone",
+            "point": [
+              0.025405813207414522,
+              0.14460330243470537,
+              0.028519999999999997
+            ]
+          }
+        ],
+        "triangles": 280,
+        "phases": 36
+      }
+    }
+  ],
+  "totes": [
+    {
+      "name": "hannah_casual_shirt",
+      "sha": "6e713e3c5e5b01345841d1b24bb433d0a22b28dab87fa406643d710bfb331cb3",
+      "sourceClip": "Walk",
+      "passed": true,
+      "side": "Right",
+      "offset": 0.1,
+      "development": [
+        {
+          "side": "Right",
+          "off": 0.1,
+          "contact": {
+            "frameCount": 16,
+            "framesContact": 16,
+            "maxGap": 0.003995602735699154,
+            "minClose": 12
+          },
+          "cross": {
+            "checks": 280,
+            "intersections": 0,
+            "maxPerPose": 0,
+            "phasesWithCross": 0,
+            "byKind": {},
+            "examples": [],
+            "triangles": 928,
+            "phases": 16
+          },
+          "score": -12.004397264300845
+        },
+        {
+          "side": "Left",
+          "off": 0.06,
+          "contact": {
+            "frameCount": 16,
+            "framesContact": 16,
+            "maxGap": 0.00410826160399033,
+            "minClose": 13
+          },
+          "cross": {
+            "checks": 0,
+            "intersections": 0,
+            "maxPerPose": 0,
+            "phasesWithCross": 0,
+            "byKind": {},
+            "examples": [],
+            "triangles": 928,
+            "phases": 16
+          },
+          "score": -11.89173839600967
+        },
+        {
+          "side": "Left",
+          "off": 0.08,
+          "contact": {
+            "frameCount": 16,
+            "framesContact": 16,
+            "maxGap": 0.0046743475676620985,
+            "minClose": 14
+          },
+          "cross": {
+            "checks": 0,
+            "intersections": 0,
+            "maxPerPose": 0,
+            "phasesWithCross": 0,
+            "byKind": {},
+            "examples": [],
+            "triangles": 928,
+            "phases": 16
+          },
+          "score": -11.3256524323379
+        },
+        {
+          "side": "Right",
+          "off": 0.08,
+          "contact": {
+            "frameCount": 16,
+            "framesContact": 16,
+            "maxGap": 0.004779090642144875,
+            "minClose": 12
+          },
+          "cross": {
+            "checks": 352,
+            "intersections": 0,
+            "maxPerPose": 0,
+            "phasesWithCross": 0,
+            "byKind": {},
+            "examples": [],
+            "triangles": 928,
+            "phases": 16
+          },
+          "score": -11.220909357855124
+        },
+        {
+          "side": "Left",
+          "off": 0.1,
+          "contact": {
+            "frameCount": 16,
+            "framesContact": 16,
+            "maxGap": 0.00497849645733883,
+            "minClose": 13
+          },
+          "cross": {
+            "checks": 0,
+            "intersections": 0,
+            "maxPerPose": 0,
+            "phasesWithCross": 0,
+            "byKind": {},
+            "examples": [],
+            "triangles": 928,
+            "phases": 16
+          },
+          "score": -11.02150354266117
+        },
+        {
+          "side": "Right",
+          "off": 0.06,
+          "contact": {
+            "frameCount": 16,
+            "framesContact": 16,
+            "maxGap": 0.00520836040718055,
+            "minClose": 11
+          },
+          "cross": {
+            "checks": 480,
+            "intersections": 0,
+            "maxPerPose": 0,
+            "phasesWithCross": 0,
+            "byKind": {},
+            "examples": [],
+            "triangles": 928,
+            "phases": 16
+          },
+          "score": -10.79163959281945
+        }
+      ],
+      "holdoutContact": {
+        "frameCount": 24,
+        "framesContact": 24,
+        "maxGap": 0.00427259172236205,
+        "minClose": 12
+      },
+      "holdoutCross": {
+        "checks": 355,
+        "intersections": 0,
+        "maxPerPose": 0,
+        "phasesWithCross": 0,
+        "byKind": {},
+        "examples": [],
+        "triangles": 928,
+        "phases": 24
+      }
+    },
+    {
+      "name": "andre_casual",
+      "sha": "3e1fc471399c5e6b0278979db98c234824c286bc5dadc8c3d780378e724788b3",
+      "sourceClip": "Walk",
+      "passed": true,
+      "side": "Right",
+      "offset": 0.06,
+      "development": [
+        {
+          "side": "Right",
+          "off": 0.06,
+          "contact": {
+            "frameCount": 16,
+            "framesContact": 16,
+            "maxGap": 0.003470847818602998,
+            "minClose": 20
+          },
+          "cross": {
+            "checks": 0,
+            "intersections": 0,
+            "maxPerPose": 0,
+            "phasesWithCross": 0,
+            "byKind": {},
+            "examples": [],
+            "triangles": 928,
+            "phases": 16
+          },
+          "score": -12.529152181397002
+        },
+        {
+          "side": "Left",
+          "off": 0.1,
+          "contact": {
+            "frameCount": 16,
+            "framesContact": 16,
+            "maxGap": 0.003489196850076542,
+            "minClose": 18
+          },
+          "cross": {
+            "checks": 0,
+            "intersections": 0,
+            "maxPerPose": 0,
+            "phasesWithCross": 0,
+            "byKind": {},
+            "examples": [],
+            "triangles": 928,
+            "phases": 16
+          },
+          "score": -12.510803149923458
+        },
+        {
+          "side": "Right",
+          "off": 0.08,
+          "contact": {
+            "frameCount": 16,
+            "framesContact": 16,
+            "maxGap": 0.003598100959236966,
+            "minClose": 21
+          },
+          "cross": {
+            "checks": 0,
+            "intersections": 0,
+            "maxPerPose": 0,
+            "phasesWithCross": 0,
+            "byKind": {},
+            "examples": [],
+            "triangles": 928,
+            "phases": 16
+          },
+          "score": -12.401899040763034
+        },
+        {
+          "side": "Right",
+          "off": 0.1,
+          "contact": {
+            "frameCount": 16,
+            "framesContact": 16,
+            "maxGap": 0.0037623770555261374,
+            "minClose": 20
+          },
+          "cross": {
+            "checks": 0,
+            "intersections": 0,
+            "maxPerPose": 0,
+            "phasesWithCross": 0,
+            "byKind": {},
+            "examples": [],
+            "triangles": 928,
+            "phases": 16
+          },
+          "score": -12.237622944473863
+        },
+        {
+          "side": "Left",
+          "off": 0.06,
+          "contact": {
+            "frameCount": 16,
+            "framesContact": 16,
+            "maxGap": 0.004052793707792786,
+            "minClose": 20
+          },
+          "cross": {
+            "checks": 0,
+            "intersections": 0,
+            "maxPerPose": 0,
+            "phasesWithCross": 0,
+            "byKind": {},
+            "examples": [],
+            "triangles": 928,
+            "phases": 16
+          },
+          "score": -11.947206292207213
+        },
+        {
+          "side": "Left",
+          "off": 0.08,
+          "contact": {
+            "frameCount": 16,
+            "framesContact": 16,
+            "maxGap": 0.004418057411727872,
+            "minClose": 18
+          },
+          "cross": {
+            "checks": 0,
+            "intersections": 0,
+            "maxPerPose": 0,
+            "phasesWithCross": 0,
+            "byKind": {},
+            "examples": [],
+            "triangles": 928,
+            "phases": 16
+          },
+          "score": -11.581942588272128
+        }
+      ],
+      "holdoutContact": {
+        "frameCount": 24,
+        "framesContact": 24,
+        "maxGap": 0.0039751270645859765,
+        "minClose": 20
+      },
+      "holdoutCross": {
+        "checks": 0,
+        "intersections": 0,
+        "maxPerPose": 0,
+        "phasesWithCross": 0,
+        "byKind": {},
+        "examples": [],
+        "triangles": 928,
+        "phases": 24
+      }
+    },
+    {
+      "name": "carlos_casual",
+      "sha": "0ca4e6c789263adf9056cadc9ac1337f5737fb2f13aeda894ffd25a44a08de0c",
+      "sourceClip": "Walk",
+      "passed": true,
+      "side": "Right",
+      "offset": 0.06,
+      "development": [
+        {
+          "side": "Right",
+          "off": 0.06,
+          "contact": {
+            "frameCount": 16,
+            "framesContact": 16,
+            "maxGap": 0.0034709165731074605,
+            "minClose": 20
+          },
+          "cross": {
+            "checks": 0,
+            "intersections": 0,
+            "maxPerPose": 0,
+            "phasesWithCross": 0,
+            "byKind": {},
+            "examples": [],
+            "triangles": 928,
+            "phases": 16
+          },
+          "score": -12.529083426892539
+        },
+        {
+          "side": "Left",
+          "off": 0.1,
+          "contact": {
+            "frameCount": 16,
+            "framesContact": 16,
+            "maxGap": 0.0034891579900433217,
+            "minClose": 18
+          },
+          "cross": {
+            "checks": 0,
+            "intersections": 0,
+            "maxPerPose": 0,
+            "phasesWithCross": 0,
+            "byKind": {},
+            "examples": [],
+            "triangles": 928,
+            "phases": 16
+          },
+          "score": -12.51084200995668
+        },
+        {
+          "side": "Right",
+          "off": 0.08,
+          "contact": {
+            "frameCount": 16,
+            "framesContact": 16,
+            "maxGap": 0.003598081695658331,
+            "minClose": 21
+          },
+          "cross": {
+            "checks": 0,
+            "intersections": 0,
+            "maxPerPose": 0,
+            "phasesWithCross": 0,
+            "byKind": {},
+            "examples": [],
+            "triangles": 928,
+            "phases": 16
+          },
+          "score": -12.40191830434167
+        },
+        {
+          "side": "Right",
+          "off": 0.1,
+          "contact": {
+            "frameCount": 16,
+            "framesContact": 16,
+            "maxGap": 0.0037626329846228317,
+            "minClose": 20
+          },
+          "cross": {
+            "checks": 0,
+            "intersections": 0,
+            "maxPerPose": 0,
+            "phasesWithCross": 0,
+            "byKind": {},
+            "examples": [],
+            "triangles": 928,
+            "phases": 16
+          },
+          "score": -12.237367015377169
+        },
+        {
+          "side": "Left",
+          "off": 0.06,
+          "contact": {
+            "frameCount": 16,
+            "framesContact": 16,
+            "maxGap": 0.004052621746348645,
+            "minClose": 20
+          },
+          "cross": {
+            "checks": 0,
+            "intersections": 0,
+            "maxPerPose": 0,
+            "phasesWithCross": 0,
+            "byKind": {},
+            "examples": [],
+            "triangles": 928,
+            "phases": 16
+          },
+          "score": -11.947378253651355
+        },
+        {
+          "side": "Left",
+          "off": 0.08,
+          "contact": {
+            "frameCount": 16,
+            "framesContact": 16,
+            "maxGap": 0.004418177624551951,
+            "minClose": 18
+          },
+          "cross": {
+            "checks": 0,
+            "intersections": 0,
+            "maxPerPose": 0,
+            "phasesWithCross": 0,
+            "byKind": {},
+            "examples": [],
+            "triangles": 928,
+            "phases": 16
+          },
+          "score": -11.581822375448048
+        }
+      ],
+      "holdoutContact": {
+        "frameCount": 24,
+        "framesContact": 24,
+        "maxGap": 0.00397495020616086,
+        "minClose": 20
+      },
+      "holdoutCross": {
+        "checks": 0,
+        "intersections": 0,
+        "maxPerPose": 0,
+        "phasesWithCross": 0,
+        "byKind": {},
+        "examples": [],
+        "triangles": 928,
+        "phases": 24
+      }
+    },
+    {
+      "name": "mei_casual",
+      "sha": "92eb5717b0dac4912cfb0d97f2ad78ceba55ecedd528fda7c7053fdbf2f64432",
+      "sourceClip": "Walk",
+      "passed": true,
+      "side": "Right",
+      "offset": 0.1,
+      "development": [
+        {
+          "side": "Right",
+          "off": 0.1,
+          "contact": {
+            "frameCount": 16,
+            "framesContact": 16,
+            "maxGap": 0.004103101730332911,
+            "minClose": 11
+          },
+          "cross": {
+            "checks": 1417,
+            "intersections": 0,
+            "maxPerPose": 0,
+            "phasesWithCross": 0,
+            "byKind": {},
+            "examples": [],
+            "triangles": 928,
+            "phases": 16
+          },
+          "score": -11.896898269667089
+        },
+        {
+          "side": "Left",
+          "off": 0.06,
+          "contact": {
+            "frameCount": 16,
+            "framesContact": 16,
+            "maxGap": 0.004109356106633001,
+            "minClose": 13
+          },
+          "cross": {
+            "checks": 52,
+            "intersections": 0,
+            "maxPerPose": 0,
+            "phasesWithCross": 0,
+            "byKind": {},
+            "examples": [],
+            "triangles": 928,
+            "phases": 16
+          },
+          "score": -11.890643893366999
+        },
+        {
+          "side": "Left",
+          "off": 0.08,
+          "contact": {
+            "frameCount": 16,
+            "framesContact": 16,
+            "maxGap": 0.004677400412086277,
+            "minClose": 14
+          },
+          "cross": {
+            "checks": 36,
+            "intersections": 0,
+            "maxPerPose": 0,
+            "phasesWithCross": 0,
+            "byKind": {},
+            "examples": [],
+            "triangles": 928,
+            "phases": 16
+          },
+          "score": -11.322599587913722
+        },
+        {
+          "side": "Right",
+          "off": 0.08,
+          "contact": {
+            "frameCount": 16,
+            "framesContact": 16,
+            "maxGap": 0.004769064226438521,
+            "minClose": 12
+          },
+          "cross": {
+            "checks": 1697,
+            "intersections": 0,
+            "maxPerPose": 0,
+            "phasesWithCross": 0,
+            "byKind": {},
+            "examples": [],
+            "triangles": 928,
+            "phases": 16
+          },
+          "score": -11.23093577356148
+        },
+        {
+          "side": "Right",
+          "off": 0.06,
+          "contact": {
+            "frameCount": 16,
+            "framesContact": 16,
+            "maxGap": 0.005196421977700852,
+            "minClose": 11
+          },
+          "cross": {
+            "checks": 2232,
+            "intersections": 0,
+            "maxPerPose": 0,
+            "phasesWithCross": 0,
+            "byKind": {},
+            "examples": [],
+            "triangles": 928,
+            "phases": 16
+          },
+          "score": -10.803578022299147
+        },
+        {
+          "side": "Left",
+          "off": 0.1,
+          "contact": {
+            "frameCount": 16,
+            "framesContact": 16,
+            "maxGap": 0.005226847351587651,
+            "minClose": 13
+          },
+          "cross": {
+            "checks": 28,
+            "intersections": 0,
+            "maxPerPose": 0,
+            "phasesWithCross": 0,
+            "byKind": {},
+            "examples": [],
+            "triangles": 928,
+            "phases": 16
+          },
+          "score": -10.77315264841235
+        }
+      ],
+      "holdoutContact": {
+        "frameCount": 24,
+        "framesContact": 24,
+        "maxGap": 0.004176670137897458,
+        "minClose": 12
+      },
+      "holdoutCross": {
+        "checks": 2352,
+        "intersections": 0,
+        "maxPerPose": 0,
+        "phasesWithCross": 0,
+        "byKind": {},
+        "examples": [],
+        "triangles": 928,
+        "phases": 24
+      }
+    },
+    {
+      "name": "olivia_smart",
+      "sha": "0965181fc3047fdf1dbdd5e5f866a1ebee729ebc4f07cb8244e3f698c7b92b07",
+      "sourceClip": "Walk",
+      "passed": true,
+      "side": "Right",
+      "offset": 0.1,
+      "development": [
+        {
+          "side": "Right",
+          "off": 0.1,
+          "contact": {
+            "frameCount": 16,
+            "framesContact": 16,
+            "maxGap": 0.003995532815408204,
+            "minClose": 12
+          },
+          "cross": {
+            "checks": 280,
+            "intersections": 0,
+            "maxPerPose": 0,
+            "phasesWithCross": 0,
+            "byKind": {},
+            "examples": [],
+            "triangles": 928,
+            "phases": 16
+          },
+          "score": -12.004467184591796
+        },
+        {
+          "side": "Left",
+          "off": 0.06,
+          "contact": {
+            "frameCount": 16,
+            "framesContact": 16,
+            "maxGap": 0.0041080577393458,
+            "minClose": 13
+          },
+          "cross": {
+            "checks": 34,
+            "intersections": 0,
+            "maxPerPose": 0,
+            "phasesWithCross": 0,
+            "byKind": {},
+            "examples": [],
+            "triangles": 928,
+            "phases": 16
+          },
+          "score": -11.8919422606542
+        },
+        {
+          "side": "Left",
+          "off": 0.08,
+          "contact": {
+            "frameCount": 16,
+            "framesContact": 16,
+            "maxGap": 0.0046741431769026075,
+            "minClose": 14
+          },
+          "cross": {
+            "checks": 26,
+            "intersections": 0,
+            "maxPerPose": 0,
+            "phasesWithCross": 0,
+            "byKind": {},
+            "examples": [],
+            "triangles": 928,
+            "phases": 16
+          },
+          "score": -11.325856823097393
+        },
+        {
+          "side": "Right",
+          "off": 0.08,
+          "contact": {
+            "frameCount": 16,
+            "framesContact": 16,
+            "maxGap": 0.0047791708732278565,
+            "minClose": 12
+          },
+          "cross": {
+            "checks": 354,
+            "intersections": 0,
+            "maxPerPose": 0,
+            "phasesWithCross": 0,
+            "byKind": {},
+            "examples": [],
+            "triangles": 928,
+            "phases": 16
+          },
+          "score": -11.220829126772143
+        },
+        {
+          "side": "Left",
+          "off": 0.1,
+          "contact": {
+            "frameCount": 16,
+            "framesContact": 16,
+            "maxGap": 0.0049785770054905885,
+            "minClose": 13
+          },
+          "cross": {
+            "checks": 21,
+            "intersections": 0,
+            "maxPerPose": 0,
+            "phasesWithCross": 0,
+            "byKind": {},
+            "examples": [],
+            "triangles": 928,
+            "phases": 16
+          },
+          "score": -11.021422994509411
+        },
+        {
+          "side": "Right",
+          "off": 0.06,
+          "contact": {
+            "frameCount": 16,
+            "framesContact": 16,
+            "maxGap": 0.005208339451527528,
+            "minClose": 11
+          },
+          "cross": {
+            "checks": 490,
+            "intersections": 0,
+            "maxPerPose": 0,
+            "phasesWithCross": 0,
+            "byKind": {},
+            "examples": [],
+            "triangles": 928,
+            "phases": 16
+          },
+          "score": -10.791660548472471
+        }
+      ],
+      "holdoutContact": {
+        "frameCount": 24,
+        "framesContact": 24,
+        "maxGap": 0.004272685700231744,
+        "minClose": 12
+      },
+      "holdoutCross": {
+        "checks": 411,
+        "intersections": 0,
+        "maxPerPose": 0,
+        "phasesWithCross": 0,
+        "byKind": {},
+        "examples": [],
+        "triangles": 928,
+        "phases": 24
+      }
+    },
+    {
+      "name": "noah_smart",
+      "sha": "835f2da50804417e81940065a10e2dbcecae26f1940ddbe62a993d9b632c5899",
+      "sourceClip": "Walk",
+      "passed": true,
+      "side": "Right",
+      "offset": 0.06,
+      "development": [
+        {
+          "side": "Right",
+          "off": 0.06,
+          "contact": {
+            "frameCount": 16,
+            "framesContact": 16,
+            "maxGap": 0.003471010890237482,
+            "minClose": 20
+          },
+          "cross": {
+            "checks": 0,
+            "intersections": 0,
+            "maxPerPose": 0,
+            "phasesWithCross": 0,
+            "byKind": {},
+            "examples": [],
+            "triangles": 928,
+            "phases": 16
+          },
+          "score": -12.528989109762518
+        },
+        {
+          "side": "Left",
+          "off": 0.1,
+          "contact": {
+            "frameCount": 16,
+            "framesContact": 16,
+            "maxGap": 0.003489450708422851,
+            "minClose": 18
+          },
+          "cross": {
+            "checks": 0,
+            "intersections": 0,
+            "maxPerPose": 0,
+            "phasesWithCross": 0,
+            "byKind": {},
+            "examples": [],
+            "triangles": 928,
+            "phases": 16
+          },
+          "score": -12.51054929157715
+        },
+        {
+          "side": "Right",
+          "off": 0.08,
+          "contact": {
+            "frameCount": 16,
+            "framesContact": 16,
+            "maxGap": 0.0035982776026723703,
+            "minClose": 21
+          },
+          "cross": {
+            "checks": 0,
+            "intersections": 0,
+            "maxPerPose": 0,
+            "phasesWithCross": 0,
+            "byKind": {},
+            "examples": [],
+            "triangles": 928,
+            "phases": 16
+          },
+          "score": -12.40172239732763
+        },
+        {
+          "side": "Right",
+          "off": 0.1,
+          "contact": {
+            "frameCount": 16,
+            "framesContact": 16,
+            "maxGap": 0.0037624797153621484,
+            "minClose": 20
+          },
+          "cross": {
+            "checks": 0,
+            "intersections": 0,
+            "maxPerPose": 0,
+            "phasesWithCross": 0,
+            "byKind": {},
+            "examples": [],
+            "triangles": 928,
+            "phases": 16
+          },
+          "score": -12.237520284637851
+        },
+        {
+          "side": "Left",
+          "off": 0.06,
+          "contact": {
+            "frameCount": 16,
+            "framesContact": 16,
+            "maxGap": 0.004052549425450706,
+            "minClose": 20
+          },
+          "cross": {
+            "checks": 0,
+            "intersections": 0,
+            "maxPerPose": 0,
+            "phasesWithCross": 0,
+            "byKind": {},
+            "examples": [],
+            "triangles": 928,
+            "phases": 16
+          },
+          "score": -11.947450574549293
+        },
+        {
+          "side": "Left",
+          "off": 0.08,
+          "contact": {
+            "frameCount": 16,
+            "framesContact": 16,
+            "maxGap": 0.0044180971851931015,
+            "minClose": 18
+          },
+          "cross": {
+            "checks": 0,
+            "intersections": 0,
+            "maxPerPose": 0,
+            "phasesWithCross": 0,
+            "byKind": {},
+            "examples": [],
+            "triangles": 928,
+            "phases": 16
+          },
+          "score": -11.581902814806899
+        }
+      ],
+      "holdoutContact": {
+        "frameCount": 24,
+        "framesContact": 24,
+        "maxGap": 0.003975102882264379,
+        "minClose": 20
+      },
+      "holdoutCross": {
+        "checks": 0,
+        "intersections": 0,
+        "maxPerPose": 0,
+        "phasesWithCross": 0,
+        "byKind": {},
+        "examples": [],
+        "triangles": 928,
+        "phases": 24
+      }
+    }
+  ],
+  "rejectedDaypacks": {
+    "reports": [
+      {
+        "name": "andre_casual",
+        "sha": "3e1fc471399c5e6b0278979db98c234824c286bc5dadc8c3d780378e724788b3",
+        "width": 0.312,
+        "height": 0.4212,
+        "dev": {
+          "tested": 80960,
+          "noHit": 0,
+          "contactMiss": 0,
+          "maxPen": 0,
+          "penCount": 0,
+          "maxContactPen": 0,
+          "p50ContactGap": 0.024120832674204895,
+          "p95ContactGap": 0.05975710119949737,
+          "p99ContactGap": 0.06767302467176703,
+          "contacts": 48144,
+          "extreme": null,
+          "vertices": 1700,
+          "triangles": 3360
+        },
+        "hold": {
+          "tested": 121440,
+          "noHit": 0,
+          "contactMiss": 0,
+          "maxPen": 0,
+          "penCount": 0,
+          "maxContactPen": 0,
+          "p50ContactGap": 0.02411838378306845,
+          "p95ContactGap": 0.05973493315679029,
+          "p99ContactGap": 0.06771030788502144,
+          "contacts": 72216,
+          "extreme": null,
+          "vertices": 1700,
+          "triangles": 3360
+        },
+        "devCross": {
+          "checks": 289943,
+          "intersections": 930,
+          "maxPerPose": 72,
+          "phasesWithCross": 16,
+          "byKind": {
+            "waist": 930
+          },
+          "examples": [
+            {
+              "phase": 0,
+              "triangle": 2208,
+              "kind": "waist",
+              "point": [
+                -0.23609062047812293,
+                -0.224,
+                -0.011683506824172104
+              ]
+            },
+            {
+              "phase": 0,
+              "triangle": 2209,
+              "kind": "waist",
+              "point": [
+                -0.24022219651109558,
+                -0.2301507575950825,
+                -0.012647913109803774
+              ]
+            },
+            {
+              "phase": 0,
+              "triangle": 2210,
+              "kind": "waist",
+              "point": [
+                -0.24022219651109558,
+                -0.2301507575950825,
+                -0.012647913109803774
+              ]
+            },
+            {
+              "phase": 0,
+              "triangle": 2211,
+              "kind": "waist",
+              "point": [
+                -0.2419335513379285,
+                -0.245,
+                -0.013047383272950273
+              ]
+            },
+            {
+              "phase": 0,
+              "triangle": 2212,
+              "kind": "waist",
+              "point": [
+                -0.2419335513379285,
+                -0.245,
+                -0.013047383272950273
+              ]
+            },
+            {
+              "phase": 0,
+              "triangle": 2213,
+              "kind": "waist",
+              "point": [
+                -0.24022219651109558,
+                -0.25984924240491747,
+                -0.012647913109803774
+              ]
+            },
+            {
+              "phase": 0,
+              "triangle": 2214,
+              "kind": "waist",
+              "point": [
+                -0.24022219651109558,
+                -0.25984924240491747,
+                -0.012647913109803774
+              ]
+            },
+            {
+              "phase": 0,
+              "triangle": 2215,
+              "kind": "waist",
+              "point": [
+                -0.23609062047812293,
+                -0.266,
+                -0.011683506824172104
+              ]
+            },
+            {
+              "phase": 0,
+              "triangle": 2216,
+              "kind": "waist",
+              "point": [
+                -0.23609062047812293,
+                -0.266,
+                -0.011683506824172104
+              ]
+            },
+            {
+              "phase": 0,
+              "triangle": 2217,
+              "kind": "waist",
+              "point": [
+                -0.23195904444515028,
+                -0.2598492424049175,
+                -0.010719100538540433
+              ]
+            },
+            {
+              "phase": 0,
+              "triangle": 2218,
+              "kind": "waist",
+              "point": [
+                -0.23195904444515028,
+                -0.2598492424049175,
+                -0.010719100538540433
+              ]
+            },
+            {
+              "phase": 0,
+              "triangle": 2219,
+              "kind": "waist",
+              "point": [
+                -0.23024768961831737,
+                -0.245,
+                -0.010319630375393934
+              ]
+            }
+          ],
+          "triangles": 3360,
+          "phases": 16
+        },
+        "holdCross": {
+          "checks": 433625,
+          "intersections": 1389,
+          "maxPerPose": 72,
+          "phasesWithCross": 24,
+          "byKind": {
+            "waist": 1389
+          },
+          "examples": [
+            {
+              "phase": 0,
+              "triangle": 2208,
+              "kind": "waist",
+              "point": [
+                -0.23609062047812293,
+                -0.224,
+                -0.011683506824172104
+              ]
+            },
+            {
+              "phase": 0,
+              "triangle": 2209,
+              "kind": "waist",
+              "point": [
+                -0.24022219651109558,
+                -0.2301507575950825,
+                -0.012647913109803774
+              ]
+            },
+            {
+              "phase": 0,
+              "triangle": 2210,
+              "kind": "waist",
+              "point": [
+                -0.24022219651109558,
+                -0.2301507575950825,
+                -0.012647913109803774
+              ]
+            },
+            {
+              "phase": 0,
+              "triangle": 2211,
+              "kind": "waist",
+              "point": [
+                -0.2419335513379285,
+                -0.245,
+                -0.013047383272950273
+              ]
+            },
+            {
+              "phase": 0,
+              "triangle": 2212,
+              "kind": "waist",
+              "point": [
+                -0.2419335513379285,
+                -0.245,
+                -0.013047383272950273
+              ]
+            },
+            {
+              "phase": 0,
+              "triangle": 2213,
+              "kind": "waist",
+              "point": [
+                -0.24022219651109558,
+                -0.25984924240491747,
+                -0.012647913109803774
+              ]
+            },
+            {
+              "phase": 0,
+              "triangle": 2214,
+              "kind": "waist",
+              "point": [
+                -0.24022219651109558,
+                -0.25984924240491747,
+                -0.012647913109803774
+              ]
+            },
+            {
+              "phase": 0,
+              "triangle": 2215,
+              "kind": "waist",
+              "point": [
+                -0.23609062047812293,
+                -0.266,
+                -0.011683506824172104
+              ]
+            },
+            {
+              "phase": 0,
+              "triangle": 2216,
+              "kind": "waist",
+              "point": [
+                -0.23609062047812293,
+                -0.266,
+                -0.011683506824172104
+              ]
+            },
+            {
+              "phase": 0,
+              "triangle": 2217,
+              "kind": "waist",
+              "point": [
+                -0.23195904444515028,
+                -0.2598492424049175,
+                -0.010719100538540433
+              ]
+            },
+            {
+              "phase": 0,
+              "triangle": 2218,
+              "kind": "waist",
+              "point": [
+                -0.23195904444515028,
+                -0.2598492424049175,
+                -0.010719100538540433
+              ]
+            },
+            {
+              "phase": 0,
+              "triangle": 2219,
+              "kind": "waist",
+              "point": [
+                -0.23024768961831737,
+                -0.245,
+                -0.010319630375393934
+              ]
+            }
+          ],
+          "triangles": 3360,
+          "phases": 24
+        },
+        "pass": false
+      },
+      {
+        "name": "hannah_casual_shirt",
+        "sha": "6e713e3c5e5b01345841d1b24bb433d0a22b28dab87fa406643d710bfb331cb3",
+        "width": 0.282,
+        "height": 0.3807,
+        "dev": {
+          "tested": 79907,
+          "noHit": 1053,
+          "contactMiss": 502,
+          "maxPen": 0,
+          "penCount": 0,
+          "maxContactPen": 0,
+          "p50ContactGap": 0.02796420026446994,
+          "p95ContactGap": 0.07052728868877774,
+          "p99ContactGap": 0.08807891299935922,
+          "contacts": 47642,
+          "extreme": null,
+          "vertices": 1700,
+          "triangles": 3360
+        },
+        "hold": {
+          "tested": 119861,
+          "noHit": 1579,
+          "contactMiss": 753,
+          "maxPen": 0,
+          "penCount": 0,
+          "maxContactPen": 0,
+          "p50ContactGap": 0.02795921096204778,
+          "p95ContactGap": 0.0704218091561673,
+          "p99ContactGap": 0.08806930559585593,
+          "contacts": 71463,
+          "extreme": null,
+          "vertices": 1700,
+          "triangles": 3360
+        },
+        "devCross": {
+          "checks": 489557,
+          "intersections": 988,
+          "maxPerPose": 77,
+          "phasesWithCross": 16,
+          "byKind": {
+            "upper": 22,
+            "waist": 966
+          },
+          "examples": [
+            {
+              "phase": 0,
+              "triangle": 1672,
+              "kind": "upper",
+              "point": [
+                -0.08756999999999998,
+                0.12912675814188435,
+                0.056076159958732594
+              ]
+            },
+            {
+              "phase": 0,
+              "triangle": 1673,
+              "kind": "upper",
+              "point": [
+                -0.09372075759508249,
+                0.11975616206399604,
+                0.0484228266031419
+              ]
+            },
+            {
+              "phase": 0,
+              "triangle": 2144,
+              "kind": "waist",
+              "point": [
+                -0.16693490823452686,
+                -0.224,
+                0.04235520559044277
+              ]
+            },
+            {
+              "phase": 0,
+              "triangle": 2145,
+              "kind": "waist",
+              "point": [
+                -0.16953142395433082,
+                -0.2301507575950825,
+                0.04362361127536846
+              ]
+            },
+            {
+              "phase": 0,
+              "triangle": 2146,
+              "kind": "waist",
+              "point": [
+                -0.16953142395433082,
+                -0.2301507575950825,
+                0.04362361127536846
+              ]
+            },
+            {
+              "phase": 0,
+              "triangle": 2147,
+              "kind": "waist",
+              "point": [
+                -0.1647707448436444,
+                -0.245,
+                0.04263572785233792
+              ]
+            },
+            {
+              "phase": 0,
+              "triangle": 2148,
+              "kind": "waist",
+              "point": [
+                -0.1647707448436444,
+                -0.245,
+                0.04263572785233792
+              ]
+            },
+            {
+              "phase": 0,
+              "triangle": 2149,
+              "kind": "waist",
+              "point": [
+                -0.16314064942748088,
+                -0.25984924240491747,
+                0.041979145268978224
+              ]
+            },
+            {
+              "phase": 0,
+              "triangle": 2150,
+              "kind": "waist",
+              "point": [
+                -0.16314064942748088,
+                -0.25984924240491747,
+                0.041979145268978224
+              ]
+            },
+            {
+              "phase": 0,
+              "triangle": 2151,
+              "kind": "waist",
+              "point": [
+                -0.15920525096581672,
+                -0.266,
+                0.04039401469141328
+              ]
+            },
+            {
+              "phase": 0,
+              "triangle": 2152,
+              "kind": "waist",
+              "point": [
+                -0.15920525096581672,
+                -0.266,
+                0.04039401469141328
+              ]
+            },
+            {
+              "phase": 0,
+              "triangle": 2153,
+              "kind": "waist",
+              "point": [
+                -0.1556718259255879,
+                -0.2598492424049175,
+                0.03890935525926218
+              ]
+            }
+          ],
+          "triangles": 3360,
+          "phases": 16
+        },
+        "holdCross": {
+          "checks": 735582,
+          "intersections": 1529,
+          "maxPerPose": 94,
+          "phasesWithCross": 24,
+          "byKind": {
+            "upper": 32,
+            "waist": 1495,
+            "back": 2
+          },
+          "examples": [
+            {
+              "phase": 0,
+              "triangle": 1672,
+              "kind": "upper",
+              "point": [
+                -0.08756999999999998,
+                0.12912675814188435,
+                0.056076159958732594
+              ]
+            },
+            {
+              "phase": 0,
+              "triangle": 1673,
+              "kind": "upper",
+              "point": [
+                -0.09372075759508249,
+                0.11975616206399604,
+                0.0484228266031419
+              ]
+            },
+            {
+              "phase": 0,
+              "triangle": 2112,
+              "kind": "waist",
+              "point": [
+                -0.14320813465310936,
+                -0.224,
+                0.0673854163654128
+              ]
+            },
+            {
+              "phase": 0,
+              "triangle": 2113,
+              "kind": "waist",
+              "point": [
+                -0.14490598600106658,
+                -0.2301507575950825,
+                0.07127351368932844
+              ]
+            },
+            {
+              "phase": 0,
+              "triangle": 2114,
+              "kind": "waist",
+              "point": [
+                -0.14490598600106658,
+                -0.2301507575950825,
+                0.07127351368932844
+              ]
+            },
+            {
+              "phase": 0,
+              "triangle": 2115,
+              "kind": "waist",
+              "point": [
+                -0.14560925905628389,
+                -0.245,
+                0.07288401633272082
+              ]
+            },
+            {
+              "phase": 0,
+              "triangle": 2116,
+              "kind": "waist",
+              "point": [
+                -0.14560925905628389,
+                -0.245,
+                0.07288401633272082
+              ]
+            },
+            {
+              "phase": 0,
+              "triangle": 2117,
+              "kind": "waist",
+              "point": [
+                -0.16413682689885029,
+                -0.25984924240491747,
+                0.08073240244755679
+              ]
+            },
+            {
+              "phase": 0,
+              "triangle": 2118,
+              "kind": "waist",
+              "point": [
+                -0.16413682689885029,
+                -0.25984924240491747,
+                0.08073240244755679
+              ]
+            },
+            {
+              "phase": 0,
+              "triangle": 2119,
+              "kind": "waist",
+              "point": [
+                -0.1571620208292586,
+                -0.266,
+                0.07395130336738402
+              ]
+            },
+            {
+              "phase": 0,
+              "triangle": 2120,
+              "kind": "waist",
+              "point": [
+                -0.1571620208292586,
+                -0.266,
+                0.07395130336738402
+              ]
+            },
+            {
+              "phase": 0,
+              "triangle": 2121,
+              "kind": "waist",
+              "point": [
+                -0.15702242926665513,
+                -0.2598492424049175,
+                0.07045780034455429
+              ]
+            }
+          ],
+          "triangles": 3360,
+          "phases": 24
+        },
+        "pass": false
+      },
+      {
+        "name": "carlos_casual",
+        "sha": "0ca4e6c789263adf9056cadc9ac1337f5737fb2f13aeda894ffd25a44a08de0c",
+        "width": 0.312,
+        "height": 0.4212,
+        "dev": {
+          "tested": 80952,
+          "noHit": 8,
+          "contactMiss": 0,
+          "maxPen": 0,
+          "penCount": 0,
+          "maxContactPen": 0,
+          "p50ContactGap": 0.02362379349516007,
+          "p95ContactGap": 0.05689620266204945,
+          "p99ContactGap": 0.06822485378013193,
+          "contacts": 48144,
+          "extreme": null,
+          "vertices": 1700,
+          "triangles": 3360
+        },
+        "hold": {
+          "tested": 121428,
+          "noHit": 12,
+          "contactMiss": 0,
+          "maxPen": 0,
+          "penCount": 0,
+          "maxContactPen": 0,
+          "p50ContactGap": 0.02362272000042294,
+          "p95ContactGap": 0.0568683351893938,
+          "p99ContactGap": 0.06810824212973324,
+          "contacts": 72216,
+          "extreme": null,
+          "vertices": 1700,
+          "triangles": 3360
+        },
+        "devCross": {
+          "checks": 243194,
+          "intersections": 685,
+          "maxPerPose": 72,
+          "phasesWithCross": 16,
+          "byKind": {
+            "waist": 679,
+            "back": 6
+          },
+          "examples": [
+            {
+              "phase": 0,
+              "triangle": 2208,
+              "kind": "waist",
+              "point": [
+                -0.20698319694360845,
+                -0.224,
+                -0.016138240893549084
+              ]
+            },
+            {
+              "phase": 0,
+              "triangle": 2209,
+              "kind": "waist",
+              "point": [
+                -0.2109250610129553,
+                -0.2301507575950825,
+                -0.017707223894984206
+              ]
+            },
+            {
+              "phase": 0,
+              "triangle": 2210,
+              "kind": "waist",
+              "point": [
+                -0.2109250610129553,
+                -0.2301507575950825,
+                -0.017707223894984206
+              ]
+            },
+            {
+              "phase": 0,
+              "triangle": 2211,
+              "kind": "waist",
+              "point": [
+                -0.21255783457150995,
+                -0.245,
+                -0.018357117933311483
+              ]
+            },
+            {
+              "phase": 0,
+              "triangle": 2212,
+              "kind": "waist",
+              "point": [
+                -0.21255783457150995,
+                -0.245,
+                -0.018357117933311483
+              ]
+            },
+            {
+              "phase": 0,
+              "triangle": 2213,
+              "kind": "waist",
+              "point": [
+                -0.2109250610129553,
+                -0.25984924240491747,
+                -0.01770722389498421
+              ]
+            },
+            {
+              "phase": 0,
+              "triangle": 2214,
+              "kind": "waist",
+              "point": [
+                -0.2109250610129553,
+                -0.25984924240491747,
+                -0.01770722389498421
+              ]
+            },
+            {
+              "phase": 0,
+              "triangle": 2215,
+              "kind": "waist",
+              "point": [
+                -0.20698319694360845,
+                -0.266,
+                -0.016138240893549084
+              ]
+            },
+            {
+              "phase": 0,
+              "triangle": 2216,
+              "kind": "waist",
+              "point": [
+                -0.20698319694360845,
+                -0.266,
+                -0.016138240893549084
+              ]
+            },
+            {
+              "phase": 0,
+              "triangle": 2217,
+              "kind": "waist",
+              "point": [
+                -0.2030413328742616,
+                -0.2598492424049175,
+                -0.014569257892113961
+              ]
+            },
+            {
+              "phase": 0,
+              "triangle": 2218,
+              "kind": "waist",
+              "point": [
+                -0.2030413328742616,
+                -0.2598492424049175,
+                -0.014569257892113961
+              ]
+            },
+            {
+              "phase": 0,
+              "triangle": 2219,
+              "kind": "waist",
+              "point": [
+                -0.20140855931570695,
+                -0.245,
+                -0.013919363853786684
+              ]
+            }
+          ],
+          "triangles": 3360,
+          "phases": 16
+        },
+        "holdCross": {
+          "checks": 364718,
+          "intersections": 1048,
+          "maxPerPose": 72,
+          "phasesWithCross": 24,
+          "byKind": {
+            "waist": 1037,
+            "back": 11
+          },
+          "examples": [
+            {
+              "phase": 0,
+              "triangle": 2208,
+              "kind": "waist",
+              "point": [
+                -0.20698319694360845,
+                -0.224,
+                -0.016138240893549084
+              ]
+            },
+            {
+              "phase": 0,
+              "triangle": 2209,
+              "kind": "waist",
+              "point": [
+                -0.2109250610129553,
+                -0.2301507575950825,
+                -0.017707223894984206
+              ]
+            },
+            {
+              "phase": 0,
+              "triangle": 2210,
+              "kind": "waist",
+              "point": [
+                -0.2109250610129553,
+                -0.2301507575950825,
+                -0.017707223894984206
+              ]
+            },
+            {
+              "phase": 0,
+              "triangle": 2211,
+              "kind": "waist",
+              "point": [
+                -0.21255783457150995,
+                -0.245,
+                -0.018357117933311483
+              ]
+            },
+            {
+              "phase": 0,
+              "triangle": 2223,
+              "kind": "waist",
+              "point": [
+                -0.20698319694360845,
+                -0.224,
+                -0.016138240893549084
+              ]
+            },
+            {
+              "phase": 0,
+              "triangle": 2226,
+              "kind": "waist",
+              "point": [
+                -0.20381376139891633,
+                -0.2301507575950825,
+                -0.03797622093678821
+              ]
+            },
+            {
+              "phase": 0,
+              "triangle": 2227,
+              "kind": "waist",
+              "point": [
+                -0.20541021212766192,
+                -0.245,
+                -0.038710834321675984
+              ]
+            },
+            {
+              "phase": 0,
+              "triangle": 2228,
+              "kind": "waist",
+              "point": [
+                -0.20541021212766192,
+                -0.245,
+                -0.038710834321675984
+              ]
+            },
+            {
+              "phase": 0,
+              "triangle": 2229,
+              "kind": "waist",
+              "point": [
+                -0.20381376139891633,
+                -0.25984924240491747,
+                -0.03797622093678821
+              ]
+            },
+            {
+              "phase": 0,
+              "triangle": 2230,
+              "kind": "waist",
+              "point": [
+                -0.20381376139891633,
+                -0.25984924240491747,
+                -0.03797622093678821
+              ]
+            },
+            {
+              "phase": 0,
+              "triangle": 2231,
+              "kind": "waist",
+              "point": [
+                -0.19995958839791833,
+                -0.266,
+                -0.03620270733989133
+              ]
+            },
+            {
+              "phase": 0,
+              "triangle": 2235,
+              "kind": "waist",
+              "point": [
+                -0.19450896466817474,
+                -0.245,
+                -0.03369458035810668
+              ]
+            }
+          ],
+          "triangles": 3360,
+          "phases": 24
+        },
+        "pass": false
+      },
+      {
+        "name": "mia_smart",
+        "sha": "feb11e10e814157d56370a88949b0a25bf8c6cb47be965285699962b683c999a",
+        "width": 0.282,
+        "height": 0.3807,
+        "dev": {
+          "tested": 80559,
+          "noHit": 401,
+          "contactMiss": 346,
+          "maxPen": 0,
+          "penCount": 0,
+          "maxContactPen": 0,
+          "p50ContactGap": 0.028281866209523415,
+          "p95ContactGap": 0.06748013640021411,
+          "p99ContactGap": 0.084683598084424,
+          "contacts": 47798,
+          "extreme": null,
+          "vertices": 1700,
+          "triangles": 3360
+        },
+        "hold": {
+          "tested": 120844,
+          "noHit": 596,
+          "contactMiss": 513,
+          "maxPen": 0,
+          "penCount": 0,
+          "maxContactPen": 0,
+          "p50ContactGap": 0.028308255453663972,
+          "p95ContactGap": 0.06752643445076112,
+          "p99ContactGap": 0.08460215386932589,
+          "contacts": 71703,
+          "extreme": null,
+          "vertices": 1700,
+          "triangles": 3360
+        },
+        "devCross": {
+          "checks": 565974,
+          "intersections": 1179,
+          "maxPerPose": 87,
+          "phasesWithCross": 16,
+          "byKind": {
+            "upper": 217,
+            "waist": 962
+          },
+          "examples": [
+            {
+              "phase": 0,
+              "triangle": 1575,
+              "kind": "upper",
+              "point": [
+                -0.08756999999999998,
+                0.1926224951093327,
+                -0.04303866785081763
+              ]
+            },
+            {
+              "phase": 0,
+              "triangle": 1576,
+              "kind": "upper",
+              "point": [
+                -0.08756999999999998,
+                0.1926224951093327,
+                -0.04303866785081763
+              ]
+            },
+            {
+              "phase": 0,
+              "triangle": 1577,
+              "kind": "upper",
+              "point": [
+                -0.09372075759508249,
+                0.1895398994390088,
+                -0.04285798626144024
+              ]
+            },
+            {
+              "phase": 0,
+              "triangle": 1590,
+              "kind": "upper",
+              "point": [
+                -0.09372075759508249,
+                0.19547905400139745,
+                -0.020181693223204074
+              ]
+            },
+            {
+              "phase": 0,
+              "triangle": 1591,
+              "kind": "upper",
+              "point": [
+                -0.08756999999999998,
+                0.23705900065118476,
+                -0.02699652958850391
+              ]
+            },
+            {
+              "phase": 0,
+              "triangle": 1592,
+              "kind": "upper",
+              "point": [
+                -0.08756999999999998,
+                0.23705900065118476,
+                -0.02699652958850391
+              ]
+            },
+            {
+              "phase": 0,
+              "triangle": 1720,
+              "kind": "upper",
+              "point": [
+                -0.08756999999999998,
+                0.09484685339128342,
+                0.08190361394275193
+              ]
+            },
+            {
+              "phase": 0,
+              "triangle": 1721,
+              "kind": "upper",
+              "point": [
+                -0.09372075759508249,
+                0.08655054184344294,
+                0.06970734897737546
+              ]
+            },
+            {
+              "phase": 0,
+              "triangle": 2144,
+              "kind": "waist",
+              "point": [
+                -0.16469040717566058,
+                -0.224,
+                0.04094711460154232
+              ]
+            },
+            {
+              "phase": 0,
+              "triangle": 2145,
+              "kind": "waist",
+              "point": [
+                -0.16738496446997328,
+                -0.2301507575950825,
+                0.04232304837483787
+              ]
+            },
+            {
+              "phase": 0,
+              "triangle": 2146,
+              "kind": "waist",
+              "point": [
+                -0.16738496446997328,
+                -0.2301507575950825,
+                0.04232304837483787
+              ]
+            },
+            {
+              "phase": 0,
+              "triangle": 2147,
+              "kind": "waist",
+              "point": [
+                -0.16270201415977903,
+                -0.245,
+                0.04141356195148037
+              ]
+            }
+          ],
+          "triangles": 3360,
+          "phases": 16
+        },
+        "holdCross": {
+          "checks": 849058,
+          "intersections": 1818,
+          "maxPerPose": 101,
+          "phasesWithCross": 24,
+          "byKind": {
+            "upper": 329,
+            "waist": 1489
+          },
+          "examples": [
+            {
+              "phase": 0,
+              "triangle": 1575,
+              "kind": "upper",
+              "point": [
+                -0.08756999999999998,
+                0.1926224951093327,
+                -0.04303866785081763
+              ]
+            },
+            {
+              "phase": 0,
+              "triangle": 1576,
+              "kind": "upper",
+              "point": [
+                -0.08756999999999998,
+                0.1926224951093327,
+                -0.04303866785081763
+              ]
+            },
+            {
+              "phase": 0,
+              "triangle": 1577,
+              "kind": "upper",
+              "point": [
+                -0.09372075759508249,
+                0.1895398994390088,
+                -0.04285798626144024
+              ]
+            },
+            {
+              "phase": 0,
+              "triangle": 1590,
+              "kind": "upper",
+              "point": [
+                -0.09372075759508249,
+                0.19547905400139745,
+                -0.020181693223204074
+              ]
+            },
+            {
+              "phase": 0,
+              "triangle": 1591,
+              "kind": "upper",
+              "point": [
+                -0.08756999999999998,
+                0.23705900065118476,
+                -0.02699652958850391
+              ]
+            },
+            {
+              "phase": 0,
+              "triangle": 1592,
+              "kind": "upper",
+              "point": [
+                -0.08756999999999998,
+                0.23705900065118476,
+                -0.02699652958850391
+              ]
+            },
+            {
+              "phase": 0,
+              "triangle": 1720,
+              "kind": "upper",
+              "point": [
+                -0.08756999999999998,
+                0.09484685339128342,
+                0.08190361394275193
+              ]
+            },
+            {
+              "phase": 0,
+              "triangle": 1721,
+              "kind": "upper",
+              "point": [
+                -0.09372075759508249,
+                0.08655054184344294,
+                0.06970734897737546
+              ]
+            },
+            {
+              "phase": 0,
+              "triangle": 2112,
+              "kind": "waist",
+              "point": [
+                -0.15380072005782883,
+                -0.224,
+                0.07134397229645324
+              ]
+            },
+            {
+              "phase": 0,
+              "triangle": 2113,
+              "kind": "waist",
+              "point": [
+                -0.1431089398401125,
+                -0.2301507575950825,
+                0.0697032249734168
+              ]
+            },
+            {
+              "phase": 0,
+              "triangle": 2114,
+              "kind": "waist",
+              "point": [
+                -0.1431089398401125,
+                -0.2301507575950825,
+                0.0697032249734168
+              ]
+            },
+            {
+              "phase": 0,
+              "triangle": 2115,
+              "kind": "waist",
+              "point": [
+                -0.14370738149925621,
+                -0.245,
+                0.07135555040600261
+              ]
+            }
+          ],
+          "triangles": 3360,
+          "phases": 24
+        },
+        "pass": false
+      }
+    ]
+  }
+}

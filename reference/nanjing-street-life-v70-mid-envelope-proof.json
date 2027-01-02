@@ -1,0 +1,90 @@
+{
+  "maxRadiusM": 0.7000482759713095,
+  "declaredRadiusM": 0.85,
+  "models": [
+    {
+      "name": "andre_casual",
+      "sha": "3e1fc471399c5e6b0278979db98c234824c286bc5dadc8c3d780378e724788b3",
+      "radiusM": 0.6886614936453797,
+      "sourceScaleConservative": 1.04,
+      "vertexChecks": 261312
+    },
+    {
+      "name": "mei_casual",
+      "sha": "92eb5717b0dac4912cfb0d97f2ad78ceba55ecedd528fda7c7053fdbf2f64432",
+      "radiusM": 0.5571527106562557,
+      "sourceScaleConservative": 1.04,
+      "vertexChecks": 400256
+    },
+    {
+      "name": "carlos_casual",
+      "sha": "0ca4e6c789263adf9056cadc9ac1337f5737fb2f13aeda894ffd25a44a08de0c",
+      "radiusM": 0.7000482759713095,
+      "sourceScaleConservative": 1.04,
+      "vertexChecks": 304960
+    },
+    {
+      "name": "hannah_casual_shirt",
+      "sha": "6e713e3c5e5b01345841d1b24bb433d0a22b28dab87fa406643d710bfb331cb3",
+      "radiusM": 0.5645937398483706,
+      "sourceScaleConservative": 1.04,
+      "vertexChecks": 345984
+    },
+    {
+      "name": "kenji_formal",
+      "sha": "fb9c57b0de834f3efb6345b73bff829edaf858fbd127c1d0622efc4c1a4a0607",
+      "radiusM": 0.6913237901284058,
+      "sourceScaleConservative": 1.04,
+      "vertexChecks": 302272
+    },
+    {
+      "name": "olivia_smart",
+      "sha": "0965181fc3047fdf1dbdd5e5f866a1ebee729ebc4f07cb8244e3f698c7b92b07",
+      "radiusM": 0.558226851809633,
+      "sourceScaleConservative": 1.04,
+      "vertexChecks": 420032
+    },
+    {
+      "name": "priya_casual",
+      "sha": "22a3c166b550eed57b85aa7ffca6d5ed74fc317803a5c54f809aced38493b4c9",
+      "radiusM": 0.5954126287242999,
+      "sourceScaleConservative": 1.04,
+      "vertexChecks": 345792
+    },
+    {
+      "name": "noah_smart",
+      "sha": "835f2da50804417e81940065a10e2dbcecae26f1940ddbe62a993d9b632c5899",
+      "radiusM": 0.6886615416946406,
+      "sourceScaleConservative": 1.04,
+      "vertexChecks": 294016
+    },
+    {
+      "name": "emma_casual",
+      "sha": "dbea565769cce376da1ba6e257dd415172caf389c8a6445d84453535c7ce35c3",
+      "radiusM": 0.5645930446090195,
+      "sourceScaleConservative": 1.04,
+      "vertexChecks": 357056
+    },
+    {
+      "name": "ryan_smart_formal",
+      "sha": "4b5d6cdaa3a89aca5b37eebe74555c95bf371eaf0082f2ed72fee45b21bf2252",
+      "radiusM": 0.6913237153240487,
+      "sourceScaleConservative": 1.04,
+      "vertexChecks": 317504
+    },
+    {
+      "name": "mia_smart",
+      "sha": "feb11e10e814157d56370a88949b0a25bf8c6cb47be965285699962b683c999a",
+      "radiusM": 0.5626703972717744,
+      "sourceScaleConservative": 1.04,
+      "vertexChecks": 357504
+    },
+    {
+      "name": "ethan_casual",
+      "sha": "dd2e4d74b0e72995c580b308db23dffb1d559b0090c684314660da2fcef1c5c0",
+      "radiusM": 0.6825709535991454,
+      "sourceScaleConservative": 1.04,
+      "vertexChecks": 309120
+    }
+  ]
+}

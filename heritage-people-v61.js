@@ -36,9 +36,9 @@ function contacts(group,count){
  const p1=new T.Vector3(),p2=new T.Vector3(),pos=new T.Vector3(),q=new T.Quaternion(),mat=new T.Matrix4();
  return {mesh,reset(){mesh.count=0;},write(a){const k=mesh.count++;pos.copy(a.root.position);pos.y+=.018;q.setFromAxisAngle(up,a.root.rotation.y).multiply(flatQ);mat.compose(pos,q,scale1);mesh.setMatrixAt(k,mat);for(let i=0;i<2;i++){const [f,t]=a.feet[i];f.getWorldPosition(p1);t.getWorldPosition(p2);p1.lerp(p2,.58);a.root.worldToLocal(p1);(i?right:left).setXYZ(k,p1.x,p1.z,T.MathUtils.clamp(1-Math.max(0,p1.y-.055)/.24,0,1));}},upload(){left.needsUpdate=true;right.needsUpdate=true;mesh.instanceMatrix.needsUpdate=true;},dispose(){g.dispose();m.dispose();mesh.dispose();}};
 }
-export function addFarStreetLifeV61(group,D,{sourceAsset,sourceVisibility,registerDependent,groundAt,toWorld,mappedMargin=null,farNativeCull=false,lodOwner=null,lodError=null,nearDensityV65=false}={}){
+export function addFarStreetLifeV61(group,D,{sourceAsset,sourceVisibility,registerDependent,groundAt,toWorld,mappedMargin=null,farNativeCull=false,lodOwner=null,lodError=null,nearDensityV65=false,nearHumanLookV70=false,midDensityV70=false}={}){
  if(!sourceAsset||!sourceVisibility||!registerDependent||!groundAt||!toWorld)throw Error('V61 requires exact near owner + native floor callbacks');
- const L=peopleV61Layout(D),plan=auditV61Layout(D,L,{groundAt:null,mappedMargin,nearDensityV65});if(!plan.valid)throw Error('V61 invalid mapped plan '+JSON.stringify(plan));
+ const L=peopleV61Layout(D,{midDensityV70}),plan=auditV61Layout(D,L,{groundAt:null,mappedMargin,nearDensityV65,nearHumanLookV70,midDensityV70});if(!plan.valid)throw Error('V61 invalid mapped plan '+JSON.stringify(plan));
  const actors=[],support=[],farGroup=new T.Group();farGroup.name='optional anonymous native Nanjing continuation V61';group.add(farGroup);
  let closed=false,visible=true,contact=null,unregister=null,stepMax=0;
  function dispose(){if(closed)return;closed=true;unregister?.();for(const a of actors){a.mixer.stopAllAction();a.mixer.uncacheRoot(a.model);const own=new Set();a.model.traverse(m=>{if(m.isSkinnedMesh&&!own.has(m.skeleton)){own.add(m.skeleton);m.skeleton.dispose();}});}contact?.dispose();lodOwner?.dispose();farGroup.clear();farGroup.removeFromParent();}
