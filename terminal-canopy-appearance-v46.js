@@ -3,6 +3,7 @@
  */
 import * as T from 'three';
 import {geomDigestBrowser} from './hotel-lod-replace.js';
+import {createTerminalFloorIrradiance} from './terminal-canopy-irradiance-v1.js';
 const PIN='7d947be316fffeb4e9d88257c05543cd63be4319';
 const GEO={
  led:{digest:'2357f8441f1a0de000ec45dd7c83e7ab47eef9466e3c31fd83c035956881d900',total:2172,first:1728},
@@ -44,7 +45,7 @@ function matchingTriangle(g,i,kind){
  if(kind==='metal')return a.every(([x,y,z])=>Math.abs(x)<=15.5001&&y>=3.2524&&y<=3.3276&&z>=-.2001&&z<=6.8001);
  return a.every(([x,y,z])=>y>=3.1419&&y<=3.1601&&[1.7,5.7].some(w=>Math.abs(z-w)<=.0731)&&Math.abs(x/3.4-Math.round(x/3.4))<=.0731/3.4);
 }
-export async function installF05WestCanopyReview(term,{sourcePin,graniteMaterial,graniteManifest}={}){
+export async function installF05WestCanopyReview(term,{sourcePin,graniteMaterial,graniteManifest,bakedAtlas=null}={}){
  if(sourcePin!==PIN||term?.root?.name!=='F05 contemporary lower-side berth terminal candidate'||term?.previous?.west?.name!=='west terminal architecture')throw Error('F05 exact source pin/terminal mismatch');
  const west=term.previous.west,mat=term.materials,records={};
  const mesh=(kind)=>west.children.filter(o=>o.isMesh&&(kind==='forecourt'?o.name==='sloping west forecourt':o.material===mat[kind]));
@@ -60,6 +61,7 @@ export async function installF05WestCanopyReview(term,{sourcePin,graniteMaterial
  const diffuser=records.led.prior.clone();diffuser.name='west F05 shallow matte diffuser (authored local photometry)';diffuser.color.setHex(0xe4e5e0);diffuser.emissive.setHex(0xffefd8);diffuser.emissiveIntensity=.58;diffuser.roughness=.50;diffuser.metalness=0;
  const soffit=records.metal.prior.clone();const maps=makeSoffitMaps();soffit.name='west F05 linear satin grey soffit (source-constrained authored PBR)';soffit.color.setHex(0xffffff);soffit.map=maps.color;soffit.normalMap=maps.normal;soffit.normalScale.set(.65,.65);soffit.bumpMap=null;soffit.roughnessMap=null;soffit.roughness=.66;soffit.metalness=.18;
  const forecourt=records.forecourt.prior.clone(),tiles=granite.map(sourceTexClone);forecourt.name='west F05 metric rough granite forecourt (CC0 proxy)';forecourt.color.setHex(0xffffff);forecourt.map=tiles[0];forecourt.normalMap=tiles[1];forecourt.roughnessMap=tiles[2];forecourt.normalScale.set(.50,.50);forecourt.bumpMap=null;forecourt.roughness=.88;forecourt.metalness=0;
+ const baked=bakedAtlas?await createTerminalFloorIrradiance(term,bakedAtlas,forecourt):null;
  const table=points.map(l=>{let s=new T.SpotLight(l.color,l.intensity,l.distance,T.MathUtils.degToRad(50),.35,l.decay);s.name='west F05 recessed downlight local spot';s.position.copy(l.position);s.target.name='west F05 local downward beam target';s.target.position.set(l.position.x,-.015,l.position.z);s.castShadow=false;return {old:l,spot:s,index:west.children.indexOf(l)};});
  let state='baseline',mode='dusk',disposed=false;
  function materialRange(kind,on,candidate){let r=records[kind];if(r.g!==r.o.geometry)throw Error('F05 external geometry mutation');if(on){r.g.clearGroups();r.g.addGroup(0,r.pin.first*3,0);r.g.addGroup(r.pin.first*3,(r.pin.total-r.pin.first)*3,1);r.o.material=[candidate,r.prior];}else{r.g.clearGroups();for(let x of r.groups)r.g.addGroup(x.start,x.count,x.materialIndex);r.o.material=r.prior;}}
@@ -69,9 +71,9 @@ export async function installF05WestCanopyReview(term,{sourcePin,graniteMaterial
   if(on){for(let t of table){west.remove(t.old);west.add(t.spot);restoreOrder(t.spot,t.index);west.add(t.spot.target);}}
   else {for(let t of table)west.remove(t.spot.target);for(let t of table){west.remove(t.spot);west.add(t.old);restoreOrder(t.old,t.index);}}
  }
- function setMode(next){if(!['day','dusk','night'].includes(next))throw Error('F05 invalid appearance mode');mode=next;diffuser.emissiveIntensity=mode==='day'?.08:mode==='dusk'?.58:.76;for(let t of table)t.spot.intensity=mode==='day'?2:12;}
- function setVariant(next){if(disposed||!['baseline','diffuser','canopy','full'].includes(next))throw Error('F05 invalid variant');let d=next!=='baseline',c=next==='canopy'||next==='full',f=next==='full';materialRange('led',d,diffuser);materialRange('metal',c,soffit);spots(c);records.forecourt.o.material=f?forecourt:records.forecourt.prior;state=next;west.updateMatrixWorld(true);return audit();}
- function audit(){return {sourcePin:PIN,state,mode,targets:Object.fromEntries(Object.entries(records).map(([k,r])=>[k,{triangles:r.pin.total,selected:r.pin.first,groups:r.g.groups.map(g=>({...g})),geometryIdentity:r.g===r.o.geometry,sourceMaterialPreserved:Array.isArray(r.o.material)?r.o.material[1]===r.prior:state==='full'&&k==='forecourt'?true:r.o.material===r.prior}])),activeOriginalPoints:table.filter(t=>t.old.parent===west).length,activeSpotlights:table.filter(t=>t.spot.parent===west).length,fixtureEmissive:diffuser.emissiveIntensity,spotIntensity:table[0].spot.intensity,spotHalfAngleDeg:50,soffit:{roughness:soffit.roughness,metalness:soffit.metalness,groovePitchM:maps.pitchM},granite:{sameImageSources:tiles.every((t,i)=>t.source===granite[i].source),repeat:tiles.map(t=>t.repeat.toArray()),roughness:forecourt.roughness},originalTextureUVUnchanged:true,geometryDrawTriangleCountUnchanged:true,globalExposureUnchanged:true};}
- function dispose(){if(disposed)return;setVariant('baseline');disposed=true;for(let x of [diffuser,soffit,forecourt])x.dispose();maps.color.dispose();maps.normal.dispose();tiles.forEach(x=>x.dispose());for(let t of table)t.spot.dispose();}
+ function setMode(next){if(!['day','dusk','night'].includes(next))throw Error('F05 invalid appearance mode');mode=next;diffuser.emissiveIntensity=mode==='day'?.08:mode==='dusk'?.58:.76;for(let t of table)t.spot.intensity=mode==='day'?2:12;baked?.setMode(next);}
+ function setVariant(next){if(disposed||!['baseline','diffuser','canopy','full','baked'].includes(next)||next==='baked'&&!baked)throw Error('F05 invalid variant');baked?.setEnabled(false);let d=next!=='baseline',c=['canopy','full','baked'].includes(next),f=next==='full'||next==='baked';materialRange('led',d,diffuser);materialRange('metal',c,soffit);spots(c&&next!=='baked');records.forecourt.o.material=f?forecourt:records.forecourt.prior;if(next==='baked')baked.setEnabled(true);state=next;west.updateMatrixWorld(true);return audit();}
+ function audit(){return {sourcePin:PIN,state,mode,targets:Object.fromEntries(Object.entries(records).map(([k,r])=>[k,{triangles:r.pin.total,selected:r.pin.first,groups:r.g.groups.map(g=>({...g})),geometryIdentity:r.g===r.o.geometry,sourceMaterialPreserved:Array.isArray(r.o.material)?r.o.material[1]===r.prior:(state==='full'||state==='baked')&&k==='forecourt'?true:r.o.material===r.prior}])),activeOriginalPoints:table.filter(t=>t.old.parent===west).length,activeSpotlights:table.filter(t=>t.spot.parent===west).length,fixtureEmissive:diffuser.emissiveIntensity,spotIntensity:table[0].spot.intensity,spotHalfAngleDeg:50,soffit:{roughness:soffit.roughness,metalness:soffit.metalness,groovePitchM:maps.pitchM},granite:{sameImageSources:tiles.every((t,i)=>t.source===granite[i].source),repeat:tiles.map(t=>t.repeat.toArray()),roughness:forecourt.roughness},originalTextureUVUnchanged:true,geometryDrawTriangleCountUnchanged:true,globalExposureUnchanged:true,baked:baked?.audit()??null};}
+ function dispose(){if(disposed)return;setVariant('baseline');disposed=true;baked?.dispose();for(let x of [diffuser,soffit,forecourt])x.dispose();maps.color.dispose();maps.normal.dispose();tiles.forEach(x=>x.dispose());for(let t of table)t.spot.dispose();}
  return {setVariant,setMode,audit,dispose};
 }
