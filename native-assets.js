@@ -50,9 +50,9 @@ function verifyArcade(model,bounce){
  bounce.channel=1;bounce.flipY=false;material.lightMap=bounce;material.lightMapIntensity=.45
  return {geometry,material,matrix:mesh.matrixWorld.clone(),maps,info:{spaces:maps.map(m=>m.colorSpace),formats:maps.map(m=>m.format),triangles:geometry.index.count/3,bays:0}}
 }
-export async function nativePocketStream(renderer,env,pipeline){
+export async function nativePocketStream(renderer,env,pipeline,metric=null){
  const path=new URL('./assets/pockets.json',location.href);const response=await fetch(path,{cache:'no-store',redirect:'error'});if(!response.ok)throw Error('Pocket manifest request failed')
- const manifest=await response.json(),loaders=getStaticLoaders(renderer),byPath=new Map(manifest.assets.map(a=>[a.path,a.sha256]));let mounted=null,serial=0
+ const manifest=await response.json(),loaders=getStaticLoaders(renderer),byPath=new Map(manifest.assets.map(a=>[a.path,a.sha256]));let mounted=null,metricMounted=null,serial=0
  const life={decoded:{glb:0,ktx2:0},disposed:{glb:0,ktx2:0},disposalEvents:{geometry:0,material:0,texture:0},ownedEvents:{geometry:0,material:0,texture:0}}
  const track=(obj,type)=>{life.ownedEvents[type]++;obj.addEventListener('dispose',()=>life.disposalEvents[type]++)}
  const stream=createPocketStream(manifest,{
@@ -75,10 +75,16 @@ export async function nativePocketStream(renderer,env,pipeline){
    }
    // This pilot replaces only non-colliding decorative spandrels; the
    // existing floor, controller and full shared legacy silhouette remain.
-   return {arcade,ready:{decodeUpload:true,collision:true,route:true,visibleContinuity:true}}
+   let city=null
+   if(metric&&['bund','ferry','lujiazui'].some(id=>bundles.includes(id))&&byPath.has('assets/models/metric-heroes.glb')){
+    const context=handles.get(byPath.get('assets/models/metric-context.glb'))?.value,heroes=handles.get(byPath.get('assets/models/metric-heroes.glb'))?.value
+    if(!context||!heroes)throw Error('Incomplete metric shared horizon')
+    city=metricMounted?.context===context&&metricMounted?.heroes===heroes?metricMounted:{context,heroes}
+   }
+   return {arcade,city,ready:{decodeUpload:true,collision:true,route:true,visibleContinuity:true}}
   },
-  commitVisible(staged){if(staged.arcade===mounted)return;const old=mounted;if(old)env.unmountArcade(pipeline);try{if(staged.arcade)env.mountArcade(staged.arcade,pipeline);mounted=staged.arcade}catch(e){env.unmountArcade(pipeline);if(old)env.mountArcade(old,pipeline);throw e}},
+  commitVisible(staged){if(metric&&staged.city!==metricMounted){metric.mount(staged.city,pipeline);metricMounted=staged.city}if(staged.arcade===mounted)return;const old=mounted;if(old)env.unmountArcade(pipeline);try{if(staged.arcade)env.mountArcade(staged.arcade,pipeline);mounted=staged.arcade}catch(e){env.unmountArcade(pipeline);if(old)env.mountArcade(old,pipeline);throw e}},
   async disposeScene(){} // asset leases own the actual GLTF/KTX resources
  })
- return {update:stream.update,wait:stream.wait,snapshot:()=>({...stream.snapshot(),slot:env.arcadeStatus(),generation:mounted?.serial??null,lifecycle:JSON.parse(JSON.stringify(life)),rendererMemory:{...renderer.info.memory}}),async close(){if(mounted)env.unmountArcade(pipeline);mounted=null;await stream.close()}}
+ return {update:stream.update,wait:stream.wait,snapshot:()=>({...stream.snapshot(),slot:env.arcadeStatus(),generation:mounted?.serial??null,lifecycle:JSON.parse(JSON.stringify(life)),rendererMemory:{...renderer.info.memory}}),async close(){if(mounted)env.unmountArcade(pipeline);mounted=null;if(metricMounted){metric.mount(null,pipeline);metricMounted=null}await stream.close()}}
 }

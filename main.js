@@ -1,3 +1,4 @@
+import {createMetricCity} from './metric-city.js'
 import {loadArcade,nativePocketStream} from './native-assets.js'
 import {sharedLight} from './shared-light.js'
 import {instrument,sights,support} from './review-meter.js'
@@ -26,6 +27,7 @@ function resize(){renderer.setPixelRatio(Math.min(1.5,devicePixelRatio));rendere
 window.onresize=resize;resize();cam.layers.enable(1)
 const arcade=__ARCADE__?await loadArcade(renderer):null
 const env=world(scene,arcade,__PHYSICAL__,__STREAM_ARCADE__),sun=new T.DirectionalLight(0xffdb9f,3),sky=new T.HemisphereLight(0xe4efff,0xae8773,1.58)
+const metric=__METRIC_CITY__?createMetricCity(scene,env):null
 scene.add(sky,sun,sun.target);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048)
 Object.assign(sun.shadow.camera,{left:-36,right:36,top:36,bottom:-36,near:.1,far:170})
 sun.shadow.normalBias=.045;sun.shadow.bias=-.00015
@@ -45,7 +47,7 @@ if(__PHYSICAL__){
  scene.remove(dome,sky,sun,sun.target)
  pipeline=await sharedLight(renderer,scene,cam,env)
  pipeline.resize()
- streaming=await nativePocketStream(renderer,env,pipeline)
+ streaming=await nativePocketStream(renderer,env,pipeline,metric)
  window.addEventListener('pagehide',e=>{if(!e.persisted){void streaming.close().finally(()=>{arcade?.dispose();pipeline.dispose()})}})
 }
 const p={s:0,x:0,boat:0,lift:0}
@@ -207,17 +209,19 @@ function draw(now){
  const sway=.045*Math.sin(t*1.7)*Math.sin(Math.PI*p.boat/82)
  env.deck.position.y=sway
  cam.position.set(p.x,height(p.s,p.lift)+1.65+sway,-p.s+env.deck.position.z)
+ if(metric?.position())cam.position.set(...metric.position())
  cam.rotation.set(pitch,yaw,0,'YXZ')
  let light=$('dial').selectedIndex?$('dial').selectedIndex-1+($('dial').selectedIndex===4?1:0):clamp(p.s/140,0,2)+clamp((p.s-340)/150)+clamp(p.boat/82*.7+(p.s-505)/90,0,1)
  let j=Math.floor(light)
  scene.background.copy(palette[j]).lerp(palette[Math.min(4,j+1)],light-j)
  dome.position.copy(cam.position);dome.material.uniforms.zenith.value.set(0x589ad0).lerp(new T.Color(0x02071b),clamp(light/3))
  env.update(p.s,t,p.boat,$("dial").selectedIndex)
+ metric?.update(t)
  scene.fog.color.copy(scene.background);scene.fog.density=.012-.01135*ease((p.s-285)/80)
  sky.intensity=1.68-.98*clamp(light/2);sun.intensity=3.1-2.95*clamp(light/2)
  sun.position.copy(cam.position).add(new T.Vector3(40,42-7*light,28));sun.target.position.copy(cam.position)
  env.eaves.emissive.set(0xff9a32);env.eaves.emissiveIntensity=2*ease((p.s-138)/5)
- thread();if(started)sound(dt,d,i)
+ thread();if(metric?.position())ribbon.visible=false;if(started)sound(dt,d,i)
  if(meter){renderer.info.reset();meter().begin()}
  if(pipeline)pipeline.render(light,dt)
  else renderer.render(scene,cam)
@@ -226,10 +230,11 @@ function draw(now){
 }
 if(location.search.includes('review'))window.review={manual:true,
  pose:(i,s,offset,a,b,dial)=>{
-  goto(i);Object.assign(p,{s,x:center(s)+offset,boat:i===3?41:p.boat})
+  metric?.setReview(null);goto(i);Object.assign(p,{s,x:center(s)+offset,boat:i===3?41:p.boat})
   yaw=a;pitch=b;$('dial').selectedIndex=dial
  },
- metrics:()=>({...stats,lighting:pipeline?.metrics(),arcade:env.arcade?.info,streaming:streaming?.snapshot(),position:cam.position.toArray(),eye:support(scene,cam),
+ metricPose:(i,e,s,y,a,b,dial)=>{if(!metric)throw Error("Not metric development build");goto(i);metric.setReview({e,s,y});yaw=a;pitch=b;$("dial").selectedIndex=dial},
+ metrics:()=>({...stats,metricCity:metric?.stats(),lighting:pipeline?.metrics(),arcade:env.arcade?.info,streaming:streaming?.snapshot(),position:cam.position.toArray(),eye:support(scene,cam),
   resolution:[canvas.width,canvas.height],mood:$('dial').selectedOptions[0].text,
   landmarks:act(p.s)===2?sights(cam,canvas,env.tops):[],
   transfer:[...performance.getEntriesByType('navigation'),...performance.getEntriesByType('resource')]

@@ -32,3 +32,12 @@ No claim of a finished or lifelike five-act experience.
 
 Read [Review 05A](REVIEW-05A.md) for precise limitations, then the current
 phase review. Use [Resume](RESUME.md) for reconstruction.
+
+### 2027-01-02 · Phase 2, checkpoint 06A (development only)
+The shared physical phase landed in main after hosted verification. Actual
+metric city integration is underway on `dot/phase2-metric-city`: four reused
+native Pudong heroes, exact river polygons, 509 registered context footprints,
+and shared asset ownership in the existing primary app. See `docs/REVIEW-06A.md`.
+This is not a finished traversal nor the Phase 2 release gate. The realistic
+master-art workflow is prioritized over premature polygon/texture reduction;
+all release budgets and visual acceptance remain required.
