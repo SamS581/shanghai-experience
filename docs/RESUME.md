@@ -480,3 +480,23 @@ visual approval remain open. No source photos or private asset IDs in
 Git. Rebuild each root entry after recovery with pinned local esbuild
 (`--bundle --minify --format=esm --outfile=staged-dist/<same>.js`).
 Use matching tools/verify_act34_v70..v72 diagnostics for actual pairs.
+
+## V73–V75 optional source continuation (Jan 2)
+
+Continue the preceding exact V72 restore chain. V72 actual direct
+Palace transom proof is independently preserved in private proofs.
+V73 native props/mid-level layout root source uses the existing
+pinned actor models and index resources without additional GLBs:
+`Act34-V73-Human-Activity-Runtime.zip`, source bundle SHA256
+3f12cc33c8b619943540f036f18f1d66532382b21e757069cf247c26d2cdb482.
+V74 exact east Peace lower reflection root source:
+`Act34-V74-Peace-Local-Probe-Runtime.zip`, SHA256
+78e3b8077cf9c66bcd06bebf965a679e0c3a3b9441a4a9ae9a099e6c2a7926fa.
+V75 lower Palace display visual correction:
+`Act34-V75-Palace-Display-Runtime.zip`, SHA256
+b3e2a19ba189d7abd3f833b35f776fa304d01f4a442198329b448fcd86dac856.
+Runtime archive/relative target file hashes in private
+`Act34-V73-V75-Runtime-Manifests.json`. Refer to root ACT34 version
+docs and matching test harnesses. All options separately reversible;
+reserve main production promotion for a separately validated
+slice, including actual representative translations and moods.

@@ -1046,3 +1046,16 @@ source shading retained and one 128px HDR cube/PMREM only upon
 explicit capture, no live extra pass. Root native shader/geometry/
 ray/mock restoration test reproduced. Actual HDR/browser quality
 remains unverified, optional.
+
+**V75 source physical Palace storefront reveal:** diagnosed the
+generic backing which conceals otherwise-existing real-depth store
+displays. Source-exact two-triangle clipping and lower interior
+light/material correction, no touching actual glass or upper facade.
+Five native tests pass (117 lower translated/normal rays); actual
+root A/B pending.
+
+V72 actual full source dusk A/B and restoration passed: visible
+amber transom detail behind native grille, MAE 1.0625/255; +10,800
+submitted triangles/14 calls including existing reflection passes.
+This exposed the persistently blocked lower retail display, leading
+to V75. The eye-height direct view still exceeds triangle/draw budget.
