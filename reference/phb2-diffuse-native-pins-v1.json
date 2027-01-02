@@ -1,0 +1,93 @@
+{
+  "sourcePHB2Commit": "fbdde1e8388d9dc9a49caaba11918d7d96b0fe5b",
+  "sourceModuleSHA256": "f1969cf5d24fe7af91aa1a2b615e43d0bfd00707f988fd0e8e4c7d6c84956b87",
+  "sourceDerivativeSHA256": "d5466da71c7806fd1b67a18afca8c7e97a0af8d658eed7b8502dedb0351fa31a",
+  "sourceNativeRoleAuditSHA256": "1cc87b0e4b9a915ddca0ff0c20ddbb6ce5eb5fe6c11768380fc446cfb55c16a2",
+  "sourcePhysicalSceneJSONSHA256": "290c3ddb0252717389adb338a8ad302c852b96d2dd13a5c4d528bcddd9becef1",
+  "sourceAtlasReportSHA256": "5718f7afb878265eeab1be504940ecb3bd3e12f0e01d18d0f234594f5e28973b",
+  "status": "native UV only, no lightmap texture/result, no runtime binding",
+  "targets": [
+    {
+      "role": "clay",
+      "nativeExpandedCornerCount": 191580,
+      "nativeTriangles": 63860,
+      "nativeSourceAttrs": {
+        "position": "6a48a3c70cbfc6cf3cbe52b44cd0dcafd0e92218ba4f787d1a9d4bb961a313f7",
+        "normal": "8b355a7b5a4cf7facca83f132e898a805bf977dd1c84d80e2b9a10b3939282af",
+        "uv": "56ebb2c72811fae23c30bd03fcef7a1fff11c31b2c23935e0c7130546bdcbec8",
+        "uv1": "56ebb2c72811fae23c30bd03fcef7a1fff11c31b2c23935e0c7130546bdcbec8"
+      },
+      "packedTransformedPositionSHA256": "96e617a406d11d7d8255a16a56309d505e02fd909b39ac80c8034c481d7fb0a2",
+      "packedTransformedNormalSHA256": "3447178130ff9c994eb4aac9715bc75e5ecc06623acb8080c303336ea7980219",
+      "freshUVFile": "clay-phb2LightUV.f32",
+      "freshUVBytes": 1532640,
+      "freshUVSHA256": "57d7d68fe6af6647194a62e00569b9b84cf3007101736432d90a8360974da3da",
+      "fullAtlasWH": [
+        4096,
+        4096
+      ],
+      "previewAtlasWH": [
+        2048,
+        2048
+      ],
+      "nativeOldUV2Absent": true,
+      "exactSourceCornerMapping": true,
+      "texturePin": "pending actual bake and visual selection"
+    },
+    {
+      "role": "ceramic",
+      "nativeExpandedCornerCount": 216,
+      "nativeTriangles": 72,
+      "nativeSourceAttrs": {
+        "position": "aaf3950290acc797e974d5b41520d5d9d2a006406e58fc95b7fb0f8ab773d6c7",
+        "normal": "036afbdf72015fee9dcc7684d288bbe3e23802f71066710859fc67f534b13e0d",
+        "uv": "597384b6abe1142bd6fdd3d5d747227a4c3d3463ef8e5894f2fda7ef674e1eee",
+        "uv1": "597384b6abe1142bd6fdd3d5d747227a4c3d3463ef8e5894f2fda7ef674e1eee",
+        "uv3": "5a601595037f85e4cf100d5bf9c0e44dd9d17caa827cd1d429a7120af8f2b4d6"
+      },
+      "packedTransformedPositionSHA256": "2924af79be32ef6d178129354f6a9c07b7592fcee76bf276f3083dbd3fec76c1",
+      "packedTransformedNormalSHA256": "7cc1eff261d6e3d48985d274a2fa4069e27210f20fccb1678d4f0e8b6dff68af",
+      "freshUVFile": "ceramic-phb2LightUV.f32",
+      "freshUVBytes": 1728,
+      "freshUVSHA256": "054c6ad28d6ab3e5b7849d5905ab438ca5f0362dcfa831984ebc836022d6a188",
+      "fullAtlasWH": [
+        1024,
+        1024
+      ],
+      "previewAtlasWH": [
+        512,
+        512
+      ],
+      "nativeOldUV2Absent": true,
+      "exactSourceCornerMapping": true,
+      "texturePin": "pending actual bake and visual selection"
+    },
+    {
+      "role": "frame",
+      "nativeExpandedCornerCount": 4320,
+      "nativeTriangles": 1440,
+      "nativeSourceAttrs": {
+        "position": "0b167a027fc0d413006462a60e66ed4d14bec7330b6f4b38794ffee06864e4b1",
+        "normal": "2c948e8ea4e37e5987956c741d2852bf82e7281524e79f5e8ac62800ababfe85",
+        "uv": "50b53ced8aeb275f92cd676226fd6fc2a51bad7dd068a93758de837aa8d27ee9",
+        "uv1": "50b53ced8aeb275f92cd676226fd6fc2a51bad7dd068a93758de837aa8d27ee9"
+      },
+      "packedTransformedPositionSHA256": "13835504e6bc0bacdeb2ff68d969594d5410899ff814b84254c16dbd63d233dd",
+      "packedTransformedNormalSHA256": "46c643f88476bfdb0786f837428fda610f5924efbcab06b899426bffe11a2db5",
+      "freshUVFile": "frame-phb2LightUV.f32",
+      "freshUVBytes": 34560,
+      "freshUVSHA256": "60751592a653577a493d4b51ba5d3ff59e42451699050b1177f272ca9cf67c28",
+      "fullAtlasWH": [
+        1024,
+        1024
+      ],
+      "previewAtlasWH": [
+        512,
+        512
+      ],
+      "nativeOldUV2Absent": true,
+      "exactSourceCornerMapping": true,
+      "texturePin": "pending actual bake and visual selection"
+    }
+  ]
+}
