@@ -20,7 +20,7 @@ export async function createMetricCity(scene,env){
  const pierRing=metricWestRoute.pierRingEN;const ring=pierRing[0][0]===pierRing.at(-1)[0]&&pierRing[0][1]===pierRing.at(-1)[1]?pierRing.slice(0,-1):pierRing
  const pier=positionMappedPlane(new T.Mesh(buildMappedPlane([[ring]]),new T.MeshStandardMaterial({color:0x777572,roughness:.83})),.004)
  pier.name='Mapped Jinling pier support (inferred datum; no boarding geometry yet)';pier.receiveShadow=true;root.add(pier)
- const supportMeshes=new Set([ground,pier]),supportRay=new T.Raycaster(new T.Vector3(),new T.Vector3(0,-1,0),0,4)
+ const supportMeshes=new Set([ground,pier]),portFloorMeshes=new Set(),nativeSillMeshes=new Set(),portFloorRay=new T.Raycaster(new T.Vector3(),new T.Vector3(0,-1,0),0,.8),supportRay=new T.Raycaster(new T.Vector3(),new T.Vector3(0,-1,0),0,4)
  function floorAt(x,z){supportRay.ray.origin.set(x,3,z);for(const mesh of supportMeshes)mesh.updateWorldMatrix(true,false);const hit=supportRay.intersectObjects([...supportMeshes],false)[0];return hit?.point.y??null}
  function setWalkPosition(world){ferryReview=null;terminalReview=null;if(handles?.some(h=>h.key==='terminals'))positionDocked(0);else positionFerry(0);const floor=floorAt(world[0],world[2]);if(floor===null)return false;active=true;review={world:[world[0],floor+1.65,world[2]],walking:true};return true}
 
@@ -37,10 +37,19 @@ export async function createMetricCity(scene,env){
  positionFerry(0)
  function setDock(bank){for(const node of terminalNodes){const u=node.userData;node.visible=u.terminalState==='plate-open'?u.terminalBank===bank:u.terminalBank!==bank}for(const node of gateNodes){node.visible=node.userData.ferryGateSide!==(bank==='west'?1:bank==='east'?-1:0)}}
  function positionDocked(progress,elapsed=null){const pose=dockedCrossing(progress),moving=elapsed!==null&&progress>0&&progress<1,bob=moving?.026*Math.sin(elapsed*.7):0,roll=moving?.006*Math.sin(elapsed*.63):0;ferryRoot.position.set(pose.world[0],pose.world[1]+bob,pose.world[2]);ferryRoot.rotation.set(0,pose.yaw,roll,'YXZ');ferryRoot.updateMatrixWorld(true);setDock(pose.dock);return pose}
+ function actualPortEye(world,state){
+  // Native plates overlap the vessel floor at the real modeled transfer lip.
+  // Follow the highest *tagged physical support*, not the nominal route Y or
+  // an arbitrary object hit at eye level. 0.35m down-probe covers a step/lip.
+  const nominal=world[1]-1.65;portFloorRay.ray.origin.set(world[0],nominal+.35,world[2]);
+  const dock=state.elapsed===0?'west':state.elapsed>=82?'east':null;const nearOpenSill=!!dock&&(state.stage==='lower'?(Math.abs(state.x)>4.4&&Math.abs(state.z)<.83):(state.stage==='west'?state.arc>=terminalJourneySource.routes.west.at(-1).arc-1:state.arc<=1));
+  const visible=[...portFloorMeshes,...(nearOpenSill?nativeSillMeshes:[])].filter(obj=>{for(let p=obj;p&&p!==root;p=p.parent)if(!p.visible)return false;return true});for(const m of visible)m.updateWorldMatrix(true,false);
+  const hit=portFloorRay.intersectObjects(visible,false)[0];return hit&&Math.abs(hit.point.y-nominal)<=.10?{world:[world[0],hit.point.y+1.65,world[2]],floorDelta:hit.point.y-nominal,floorMesh:hit.object.name}:{world,floorDelta:0,floorMesh:null}
+ }
  function setPortPosition(state){
   const pose=portPose(state);ferryReview=null;terminalReview={stage:state.stage,arc:state.arc,elapsed:state.elapsed,dock:pose.ship.dock,riding:state.riding};positionDocked(state.elapsed/82,state.riding?state.elapsed:null);active=true;
   const world=state.stage==='lower'?ferryRoot.localToWorld(new T.Vector3(state.x,-2.72+1.65,state.z)).toArray():pose.world
-  review={world,port:true};return review
+  const support=actualPortEye(world,state);review={world:support.world,port:true};terminalReview.floorDelta=support.floorDelta;terminalReview.floorMesh=support.floorMesh;return review
  }
  function setFerryReview(progress,x,z,elapsed=null){terminalReview=null;setDock(null);upperEye(progress,x,z);ferryReview={progress,x,z,elapsed};positionFerry(progress,elapsed);active=true;const eye=ferryRoot.localToWorld(new T.Vector3(x,1.65,z));review={world:eye.toArray(),ferry:true};return review}
  const lanterns=lanternSource.positionsEUpS.map(p=>({p,world:toWorld(p[0],p[2],p[1])}));
@@ -66,7 +75,7 @@ export async function createMetricCity(scene,env){
   if(handles===next||handles&&next&&handles.length===next.length&&handles.every((h,i)=>h.key===next[i].key&&h.model===next[i].model))return
   const desired=next??[]
   for(const entry of handles??[])if(!desired.some(h=>h.model===entry.model)){
-   entry.model.scene.traverse(obj=>{terminalNodes=terminalNodes.filter(n=>n!==obj);gateNodes=gateNodes.filter(n=>n!==obj);if(obj.isMesh){neon.delete(obj.material);lanternMaterials.delete(obj.material);westEmission.delete(obj.material);terminalEmitters.delete(obj.material);supportMeshes.delete(obj)}pipeline.unregister(obj)});(entry.key==='ferry'?ferryRoot:modelRoot).remove(entry.model.scene)
+   entry.model.scene.traverse(obj=>{terminalNodes=terminalNodes.filter(n=>n!==obj);gateNodes=gateNodes.filter(n=>n!==obj);if(obj.isMesh){neon.delete(obj.material);lanternMaterials.delete(obj.material);westEmission.delete(obj.material);terminalEmitters.delete(obj.material);supportMeshes.delete(obj);portFloorMeshes.delete(obj);nativeSillMeshes.delete(obj)}pipeline.unregister(obj)});(entry.key==='ferry'?ferryRoot:modelRoot).remove(entry.model.scene)
   }
   for(const entry of desired)if(!handles?.some(h=>h.model===entry.model)){
    const {key,model}=entry;
@@ -76,6 +85,7 @@ export async function createMetricCity(scene,env){
     obj.castShadow=(key==='west-promenade'||key==='west-heritage'||key==='ferry'||key==='terminals')&&!obj.material.transparent;obj.receiveShadow=true
     const m=obj.material
     if(key==='west-promenade'&&(/granite paving|mapped Zhongshan roadway/i.test(m.name)))supportMeshes.add(obj)
+    if(key==='terminals'||key==='ferry'){for(let p=obj;p&&p!==model.scene;p=p.parent){if(key==='ferry'&&/^F04.white$/i.test(p.name))nativeSillMeshes.add(obj);if(key==='terminals'?p.userData.terminalFloor:/F04.lower.native.floor|F04.upper.native.floor/i.test(p.name))portFloorMeshes.add(obj)}}
     // Bloom only true mapped emissive sources, not opaque glass/stone.
     if(m.name.startsWith('NEON |')){
      const {dayIntensity,duskIntensity,nightIntensity}=m.userData

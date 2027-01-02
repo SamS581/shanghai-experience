@@ -1,0 +1,21 @@
+{
+  "sourceGLB": "08220a4b8e937840bc7cfc1b0a236a6a0b7740410d8cdf879f39390c71e6c215",
+  "sourceMesh": "F04 white",
+  "localPoint": [
+    -4.8,
+    0
+  ],
+  "actualSurfaceLocalY": -2.6599998474121094,
+  "underlyingDeckLocalY": -2.72,
+  "differenceM": 0.0600001525878906,
+  "samplesAtZ0": {
+    "x-5.1": -2.72,
+    "x-4.95": -2.72,
+    "x-4.8": -2.6599998474121094,
+    "x-4.65": -2.72,
+    "x-4.5": -2.72,
+    "x+4.8": -2.72
+  },
+  "note": "Actual static GLB triangle intersection and integrated browser ray. Source vessel narrow port-side raised white threshold/trim, NOT native terminal plate overlap. Only sample this support when at an open gate in the modeled seam region. No claim real sill height surveyed.",
+  "sourceExplanation": "F04 lower sideWall door opening bottom is lowerY + 1.15 \u2212 2.18/2 = \u22122.66m, 60mm above \u22122.72m floor; source wall extrusion .07m. Exact authored existing sill, not overlap with terminal plate."
+}

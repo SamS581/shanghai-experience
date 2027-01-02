@@ -65,3 +65,22 @@ source-map hull samples; `tools/verify_metric_port_journey.py` exercises the
 actual primary controller and real native asset floor/state/lighting in the
 browser. Actual integrated verification is pending; do not claim phase exit
 or release before it passes and images are inspected.
+
+### Integrated seam audit and correction
+
+Nine actual primary browser frames passed independently at 1.65m eye height:
+west gate approach, actual gate handoff, sloped gangway, native plate, exact
+lower-deck boarding, safe cabin, departure with both plates/doors closed,
+midcrossing and actual time advancement. The first east-open gate audit
+then found a real existing source sill: at local x−4.8,z0, a downward ray
+hit F04 white Y−2.660, not the nominal lower floor Y−2.720. Source code
+confirms the modeled sidewall opening bottom `lowerY+1.15−2.18/2=−2.66`;
+this is an authored 6cm doorway threshold, NOT terminal collision overlap.
+No surveyed sill thickness claim. The actual eye height was 1.59m over
+that physical sill. Root now samples explicitly tagged native terminal and
+ferry walkable source surfaces and the existing sill **only within the
+open doorway seam region**, following the true local support (+.06m at
+that specific point) without changing the model or globally lifting the
+camera. Any larger deviation than 0.1m remains a failure, not silently
+accepted. East-only actual rerun pending; preserve earlier west/crossing
+proof and the failing East ray as evidence.
