@@ -1,0 +1,226 @@
+{
+  "sourcePhysicalPackedSHA256": "30e870f598a453e28fdc53c1d10a5610647c3b971b2017f4a9dec807d6ccd29e",
+  "sourceActualEXRSHA256": "701fabd6cce8149b2fe11e2f483b116e1aaa55f611e9c1b02b3e13455148e972",
+  "sourceGeometryCommit": "b6d930a722180d7dc63e192fc979f346eb3577ec",
+  "sourceChartReports": {
+    "charts": {
+      "sha256": "cb294f3f81597fe2ad3b6b32f99e04f5d9dc9dc7f750f471d378af349a62e4b9",
+      "meshes": [
+        {
+          "role": "clay",
+          "sourceMesh": 116,
+          "nativeTriangleCount": 63860,
+          "exactNativeUVSHA256": "57d7d68fe6af6647194a62e00569b9b84cf3007101736432d90a8360974da3da",
+          "nativeFaceChartFile": "clay-native-face-chart.u16",
+          "nativeFaceChartSHA256": "d1f44919c09506b97b34f64a100d69d98222794bb5c476d06cbae0555a84f169",
+          "charts": 3670,
+          "tiers": [
+            {
+              "tier": "preview",
+              "atlasSize": [
+                2048,
+                2048
+              ],
+              "chartOwnerSHA256": "1109e5661dcd650595c902282bd4086bd02c25733d4f87db135693deff0c7a5c",
+              "chartOwnerFile": "clay-preview-chart-owners.npz",
+              "bytes": 246425,
+              "strictInteriorPixels": 831892,
+              "chartsWithAnyInterior": 3459,
+              "smallNoBoundingPixelTriangles": 12394,
+              "paddingRadiusPixels": 2,
+              "unambiguousPaddingPixels": 749946,
+              "ambiguousPaddingPixels": 0,
+              "unobservedPixels": 2612466,
+              "crossOrIntraChartOverlapPixels": 0
+            }
+          ],
+          "seconds": 15.378007805999914
+        },
+        {
+          "role": "ceramic",
+          "sourceMesh": 117,
+          "nativeTriangleCount": 72,
+          "exactNativeUVSHA256": "054c6ad28d6ab3e5b7849d5905ab438ca5f0362dcfa831984ebc836022d6a188",
+          "nativeFaceChartFile": "ceramic-native-face-chart.u16",
+          "nativeFaceChartSHA256": "515c80fed07a97a01413dc44d6b319afe734df89b803162aa29dd5a382c2a685",
+          "charts": 36,
+          "tiers": [
+            {
+              "tier": "preview",
+              "atlasSize": [
+                512,
+                512
+              ],
+              "chartOwnerSHA256": "48f6959713d334ae89e708ceffa74dc16a217eb5c44b3fa9c7e762745c8e4781",
+              "chartOwnerFile": "ceramic-preview-chart-owners.npz",
+              "bytes": 3476,
+              "strictInteriorPixels": 38378,
+              "chartsWithAnyInterior": 36,
+              "smallNoBoundingPixelTriangles": 0,
+              "paddingRadiusPixels": 2,
+              "unambiguousPaddingPixels": 22591,
+              "ambiguousPaddingPixels": 0,
+              "unobservedPixels": 201175,
+              "crossOrIntraChartOverlapPixels": 0
+            }
+          ],
+          "seconds": 0.0820512199999257
+        },
+        {
+          "role": "frame",
+          "sourceMesh": 118,
+          "nativeTriangleCount": 1440,
+          "exactNativeUVSHA256": "60751592a653577a493d4b51ba5d3ff59e42451699050b1177f272ca9cf67c28",
+          "nativeFaceChartFile": "frame-native-face-chart.u16",
+          "nativeFaceChartSHA256": "2391658092c90be182972a32c3188af363d0be7de4c4eeb25012c2e17ba04bde",
+          "charts": 120,
+          "tiers": [
+            {
+              "tier": "preview",
+              "atlasSize": [
+                512,
+                512
+              ],
+              "chartOwnerSHA256": "68883dabbe7948f2b9ec151fb0faf3781d144ea561a7ea57f0446896a27aa7df",
+              "chartOwnerFile": "frame-preview-chart-owners.npz",
+              "bytes": 8911,
+              "strictInteriorPixels": 33945,
+              "chartsWithAnyInterior": 120,
+              "smallNoBoundingPixelTriangles": 124,
+              "paddingRadiusPixels": 2,
+              "unambiguousPaddingPixels": 24015,
+              "ambiguousPaddingPixels": 0,
+              "unobservedPixels": 204184,
+              "crossOrIntraChartOverlapPixels": 0
+            }
+          ],
+          "seconds": 0.1876523340000631
+        }
+      ]
+    },
+    "charts-full": {
+      "sha256": "7e9a0214cbc87995f6e083ab474592d25242cf2f9108e1f056049ea10b59a119",
+      "meshes": [
+        {
+          "role": "ceramic",
+          "sourceMesh": 117,
+          "nativeTriangleCount": 72,
+          "exactNativeUVSHA256": "054c6ad28d6ab3e5b7849d5905ab438ca5f0362dcfa831984ebc836022d6a188",
+          "nativeFaceChartFile": "ceramic-native-face-chart.u16",
+          "nativeFaceChartSHA256": "515c80fed07a97a01413dc44d6b319afe734df89b803162aa29dd5a382c2a685",
+          "charts": 36,
+          "tiers": [
+            {
+              "tier": "full",
+              "atlasSize": [
+                1024,
+                1024
+              ],
+              "chartOwnerSHA256": "431ec81dc5cc32aa8610d2f57e3e982501a6d543734bdde7568a7cd292bd0589",
+              "chartOwnerFile": "ceramic-full-chart-owners.npz",
+              "bytes": 8976,
+              "strictInteriorPixels": 136718,
+              "chartsWithAnyInterior": 36,
+              "smallNoBoundingPixelTriangles": 0,
+              "paddingRadiusPixels": 4,
+              "unambiguousPaddingPixels": 90653,
+              "ambiguousPaddingPixels": 0,
+              "unobservedPixels": 821205,
+              "crossOrIntraChartOverlapPixels": 0
+            }
+          ],
+          "seconds": 0.3118532830000049
+        },
+        {
+          "role": "frame",
+          "sourceMesh": 118,
+          "nativeTriangleCount": 1440,
+          "exactNativeUVSHA256": "60751592a653577a493d4b51ba5d3ff59e42451699050b1177f272ca9cf67c28",
+          "nativeFaceChartFile": "frame-native-face-chart.u16",
+          "nativeFaceChartSHA256": "2391658092c90be182972a32c3188af363d0be7de4c4eeb25012c2e17ba04bde",
+          "charts": 120,
+          "tiers": [
+            {
+              "tier": "full",
+              "atlasSize": [
+                1024,
+                1024
+              ],
+              "chartOwnerSHA256": "7e379cea9df56a09c30d4011582025e7258dd8349b56e02929cfa61b781f6124",
+              "chartOwnerFile": "frame-full-chart-owners.npz",
+              "bytes": 22074,
+              "strictInteriorPixels": 127018,
+              "chartsWithAnyInterior": 120,
+              "smallNoBoundingPixelTriangles": 0,
+              "paddingRadiusPixels": 4,
+              "unambiguousPaddingPixels": 95341,
+              "ambiguousPaddingPixels": 0,
+              "unobservedPixels": 826217,
+              "crossOrIntraChartOverlapPixels": 0
+            }
+          ],
+          "seconds": 0.6575625159999845
+        }
+      ]
+    }
+  },
+  "previewAggregates": {
+    "frame": {
+      "sha256": "4a748a1658b4a909b01cd0d7f5c4ac9cb84c28312746eedebcac78c14207e2b8",
+      "sameChartAndAlphaCoverage": 1.0,
+      "ratioOfSums": 0.7432448895304828,
+      "fixedViewTile16": {
+        "tiles": 38,
+        "minRoleSamples": 8,
+        "minActualYSum": 0.001,
+        "ratioPercentiles": [
+          0.05463336326770997,
+          0.3049253475985172,
+          1.8501671884625022,
+          4.559421957340573,
+          11.070431087353613
+        ],
+        "fractionAbove2": 0.07894736842105263
+      },
+      "notSelected": true
+    },
+    "ceramic": {
+      "sha256": "9dc42160c0f1a05795edaa51500d9d055ec084ad2690a99ad0964c95762acc77",
+      "sameChartAndAlphaCoverage": 1.0,
+      "ratioOfSums": 0.8858400000885799,
+      "fixedViewTile16": {
+        "tiles": 11,
+        "minRoleSamples": 8,
+        "minActualYSum": 0.001,
+        "ratioPercentiles": [
+          0.7008080834311692,
+          0.9639205429277585,
+          1.1448917466463497,
+          1.3488801916148607,
+          1.5528686365833715
+        ],
+        "fractionAbove2": 0.0
+      },
+      "notSelected": true
+    },
+    "clay": {
+      "sha256": "db1a223ec0c65a89253375fa60b645b8a9852d5a72a9f2ebd2370bf99d79f809",
+      "sameChartAndAlphaCoverage": 0.9949498934743155,
+      "ratioOfSums": 0.9566593009564083,
+      "fixedViewTile16": {
+        "tiles": 107,
+        "minRoleSamples": 8,
+        "minActualYSum": 0.001,
+        "ratioPercentiles": [
+          0.6506683401576495,
+          0.8760134404491792,
+          1.1724694650954837,
+          1.2949563678582907,
+          1.9929376604819486
+        ],
+        "fractionAbove2": 0.0
+      },
+      "notSelected": true
+    }
+  }
+}
