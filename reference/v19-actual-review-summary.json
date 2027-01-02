@@ -1,0 +1,128 @@
+{
+  "rootV47Commit": "3ffb0e51ab454dd49b555e1236f499b963edd7a8",
+  "crowdV19SourceCommit": "1fc09fc466dd6a2376605aa5e5b646b401f7150a",
+  "rootEntrySHA256": "4d2734731a019af8af6fca92b675368351003d2e4d532df3e73cdb7aec5627ae",
+  "adapterCompiledSHA256": "d40895637ff76d07eae7f701593045de80b971dab010bccbed818ab395a06c94",
+  "browser": "Chromium 158.0.8127.0 / ANGLE SwiftShader software",
+  "scope": "full scene; all native groups retained",
+  "station": "nanjingMid",
+  "nativePathTangentBearingDeg": 78.69318554309797,
+  "cameraBearingDeg": 80,
+  "cameraElevationDeg": 4,
+  "eyeHeightM": 1.65,
+  "verticalFOVDeg": 51,
+  "width": 640,
+  "height": 410,
+  "mode": "dusk",
+  "sourceTimeS": 0,
+  "sourceModelsVerified": 12,
+  "nativeCrowdSupportSamples": 1333,
+  "nativePoseSamples": 48,
+  "sourceActualFootClearanceM": [
+    0.004453240350226206,
+    0.007320855304787988
+  ],
+  "nativeConnectorChecks": 3672,
+  "nativeTerminalChecks": 1641,
+  "nativeNanjingChecks": 162,
+  "baselineRestoreParity": {
+    "exact": true,
+    "meanAbsoluteChannel255": 0.0,
+    "pixelsMaxChannelAbove8": 0,
+    "maxChannel": 0
+  },
+  "candidateDifference": {
+    "exact": false,
+    "meanAbsoluteChannel255": 0.9115599593495934,
+    "pixelsMaxChannelAbove8": 5590,
+    "maxChannel": 142
+  },
+  "submitted": [
+    {
+      "triangles": 4564815,
+      "calls": 922,
+      "camera": [
+        130.61234430444492,
+        1.5380000039935093,
+        -324.55379429515926
+      ],
+      "eyeHeight": 1.65,
+      "worldEN": [
+        -118.06163622111475,
+        -128.04055570477962,
+        1.5380000039935093
+      ],
+      "name": "baseline",
+      "visibleActors": 0,
+      "softwareDrawSubmissionWallS": 185.213560765
+    },
+    {
+      "triangles": 4855737,
+      "calls": 1057,
+      "camera": [
+        130.61234430444492,
+        1.5380000039935093,
+        -324.55379429515926
+      ],
+      "eyeHeight": 1.65,
+      "worldEN": [
+        -118.06163622111475,
+        -128.04055570477962,
+        1.5380000039935093
+      ],
+      "name": "crowd",
+      "visibleActors": 12,
+      "softwareDrawSubmissionWallS": 7.411535277999974
+    },
+    {
+      "triangles": 4564815,
+      "calls": 922,
+      "camera": [
+        130.61234430444492,
+        1.5380000039935093,
+        -324.55379429515926
+      ],
+      "eyeHeight": 1.65,
+      "worldEN": [
+        -118.06163622111475,
+        -128.04055570477962,
+        1.5380000039935093
+      ],
+      "name": "baselineRepeat",
+      "visibleActors": 0,
+      "softwareDrawSubmissionWallS": 0.18147820900003353
+    }
+  ],
+  "extraSubmittedTriangles": 290922,
+  "extraSubmittedDraws": 135,
+  "sourceAssetTransportBytes": 35106856,
+  "sharedResourceInventoryEstimateBytes": 1117061083,
+  "errors": [],
+  "failed": [],
+  "external": [],
+  "visualReview": "Improved human scale and companion composition. Near pair grounded plausibly, recognizable anatomical silhouettes, no crude placeholders. Source clothing/skin visually dark and flat, underlying facade and lighting still synthetic, far street sparse; photorealism not reached. Additional render passes and cold assets exceed product budget; optional feature retained, no default promotion. No claims of actual visitor identity, survey density, hardware FPS, or measured VRAM. One full matched view only, no translated view within exclusive render window.",
+  "frames": [
+    {
+      "file": "baseline.png",
+      "bytes": 358211,
+      "sha256": "435b3f9a45d5034fc072fdea507b13e38954153965848624920fcca1afa983e5"
+    },
+    {
+      "file": "baselineRepeat.png",
+      "bytes": 358211,
+      "sha256": "435b3f9a45d5034fc072fdea507b13e38954153965848624920fcca1afa983e5"
+    },
+    {
+      "file": "comparison.png",
+      "bytes": 256350,
+      "sha256": "e008c96009a68ddf699e1e1701492833b8c3bcb5c26130e7c78fcb166d8218df"
+    },
+    {
+      "file": "crowd.png",
+      "bytes": 362328,
+      "sha256": "e7b462a221b5cbb557aabaf1b6d0e855818cbbb6588a443d475595e2aa649515"
+    }
+  ],
+  "fullReportSHA256": "4c67071608fb944b1420b82bb8450a2970396ebe356dd218b4060e853ad0a83e",
+  "defaultSelected": false
+}
