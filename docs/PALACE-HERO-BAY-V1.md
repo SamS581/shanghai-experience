@@ -160,3 +160,31 @@ prior source V85 gain18 and active PCF1. Prepare once explicitly
 PCF1 changes. New materials intentionally unbaked so daytime
 geometry or physically traced prototype first, not an unfair
 dusk comparison. Do not select defaults.
+
+## Packed physical benchmark build (build-only)
+
+Exact patched source scene constructed in Blender 4.3.2 in 8.85s.
+The actual source build audit and original PCF1 physical rig audit
+match all 306 area fixture records exactly (position, aim, width,
+relative energy and spread). Actual reopened scene verifies those
+area lights' positions, mesh widths, relative energy and aiming
+directions; 316 lights total including 10 native street sources.
+The PHB1 scene has 117 meshes, 848,867 triangles and 3 new physical
+meshes totaling 5,384 triangles; all three have no UV2/lightmap.
+Independent reopen verifies 45 packed source images, zero unpacked,
+same exact Mid195 camera, and prior actual physical benchmark
+settings (640×410, 32spp, two CPU threads, no integrated denoise,
+6 max bounces, source relative sky 2.222 and AgX EV+2.4 display
+hypothesis, original physical fixture scale13.32). No rendering
+performed. These are scene/build checks, not photorealism.
+
+Standalone packed artifact `Palace-PHB1-Cycles-Mid195.blend`,
+41,508,886 B, SHA256
+1a944bcc36856556827c0f17d3a4b95cda803fac0d27874c997b916929035ee5.
+Private source and packed scene kept separately for deterministic
+recovery. Recreate exact ready settings after source build:
+```bash
+blender -b /tmp/PHB-Cycles-build/Palace-Cycles-Lookdev-V1.blend --threads 1 --python tools/prepare_phb1_packed_scene_v1.py -- --baseline-report /private/PCF-Cycles-build/cycles-build-report.json --hero-report /tmp/PHB-Cycles-build/cycles-build-report.json --out /tmp/PHB-Cycles-build
+# Actual render only with explicit CPU review slot. The packed file
+# defaults to multilayer EXR, no previous V85 or integrated denoise.
+```
