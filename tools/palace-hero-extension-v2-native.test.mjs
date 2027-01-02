@@ -48,5 +48,10 @@ test('actual native aperture rays clear across ten regular bays; special geometr
  const special=[35.07247494,38.08374804,53.14011355,57.39132263];let preserved=0,maxDelta=0;for(const x of special.flatMap(x=>[x-.6,x,x+.6]))for(const y of [8,10.35,12.5,14.6,17]){const u=hit(all,x,y),v=hit(allNew,x,y);assert.equal(!!u,!!v);if(u&&v){const d=Math.abs(u.depth-v.depth);maxDelta=Math.max(maxDelta,d);assert(d<.00015);}preserved++;}
  for(const x of ex.internalRegularPierAxes){const u=hit(all,x+.08,8),v=hit(allNew,x+.08,8);assert(u&&v&&u.depth-v.depth>.15);}
  for(const [a,b] of PHB2_DESIGN.runs){const x=(a+b)/2;const old=hit(all,x,10.8),nu=hit(allNew,x,10.8);assert(nu&&nu.depth>.25);}
- console.log({apertureCount,preserved,maxDelta});});
+ let endpointMax=0,endpoints=0,joinMax=0;
+ for(const [a,b] of PHB2_DESIGN.runs)for(const edge of [a,b])for(const q of ex.clipOldBands){const y=(q.exactBounds[0][1]+q.exactBounds[1][1])/2,x=edge+(edge===a?.0005:-.0005),u=hit(all,x,y),v=hit(allNew,x,y);if(u&&v){endpointMax=Math.max(endpointMax,Math.abs(u.depth-v.depth));endpoints++;}}
+ assert(endpoints>=30&&endpointMax<.002);
+ for(const x of ex.internalRegularPierAxes)for(const y of [10.65,14.9]){const u=hit(allNew,x-.004,y),v=hit(allNew,x+.004,y);assert(u&&v);joinMax=Math.max(joinMax,Math.abs(u.depth-v.depth));}
+ assert(joinMax<.002);console.log({apertureCount,preserved,maxDelta,endpoints,endpointMax,joinMax});});
 test('exact off and dispose restores original source geometry and UVs',()=>{api.setEnabled(true);assert(api.hero.visible&&api.selected.every(q=>q.replacement.visible&&!q.original.visible));api.setEnabled(false);assert(!api.hero.visible&&api.selected.every(q=>!q.replacement.visible&&q.original.visible===q.originalVisible));api.dispose();assert.equal(group.children.length,orig.length);for(let i=0;i<targets.length;i++){assert.equal(targets[i].geometry,geometry[i]);for(const [k,v,h] of states[i]){assert.equal(targets[i].geometry.attributes[k],v);assert.equal(hash(v.array),h)}}bind.dispose();});
+
