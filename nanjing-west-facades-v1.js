@@ -52,6 +52,10 @@ function mineralTextures(){
   a.magFilter=T.LinearFilter;a.minFilter=T.LinearMipmapLinearFilter;a.generateMipmaps=true;a.needsUpdate=true;return a;};
  return {map:tex(d,T.SRGBColorSpace),normalMap:tex(n,T.NoColorSpace),roughnessMap:tex(r,T.NoColorSpace)};
 }
+function applyMetricUV(g){
+ const a=g.attributes.uv,p=g.attributes.position,q=g.attributes.normal;
+ for(let i=0;i<a.count;i++){const ax=Math.abs(q.getX(i)),ay=Math.abs(q.getY(i)),u=ax>.8?p.getZ(i):p.getX(i),v=ay>.8?p.getZ(i):p.getY(i);a.setXY(i,u/1.53,v/1.53);}
+}
 function makeMat(color,roughness,metalness=0,extra={}){return new T.MeshStandardMaterial({color,roughness,metalness,...extra});}
 function insetRing(plan,amount){
  // A modest centroid-relative setback instead of claiming surveyed roof plan.
@@ -63,9 +67,12 @@ function roofGeometry(ring,y,height=.16){
  return g;
 }
 
-export function addNanjingWestFacades(scene,{terrainPlan=null,enabled=true}={}){
+export function addNanjingWestFacades(scene,{terrainPlan=null,enabled=true,mineralMaps=null}={}){
+  // Existing scanned PBR materials may be supplied by caller. Preserve the
+ // same physically scaled UVs; never mutate or dispose caller textures.
+ if(mineralMaps&&['map','normalMap','roughnessMap'].some(k=>!mineralMaps[k]?.isTexture))throw Error('NWF1 mineralMaps requires three existing native textures');
  const group=new T.Group();group.name='NWF1 source-conditioned Nanjing No.98/100';group.visible=enabled;scene.add(group);
- const textures=mineralTextures(),{map}=textures,mat={
+ const ownsTextures=!mineralMaps,textures=mineralMaps||mineralTextures(),{map}=textures,mat={
   huiluo:makeMat(0xd0cec2,.85,0,{map}),huTrim:makeMat(0xe4ded0,.76,0,{map}),
   huInset:makeMat(0xb8b4a8,.88,0,{map}),huPier:makeMat(0xe4ded0,.76,0,{map,emissive:0xffc47a,emissiveIntensity:0}),huRear:makeMat(0xb5b0a5,.88,0,{map}),
   hotel:makeMat(0xb8a38b,.82,0,{map}),htTrim:makeMat(0xcebaa0,.76,0,{map}),
@@ -116,10 +123,7 @@ export function addNanjingWestFacades(scene,{terrainPlan=null,enabled=true}={}){
     const g=new T.BoxGeometry(w,h,d);
     // Physically scaled UVs for all mineral surfaces; independent of bay width.
     g.translate(x,y,z);
-    if(mat[k].map){const a=g.attributes.uv,p=g.attributes.position,q=g.attributes.normal;for(let i=0;i<a.count;i++){
-      const ax=Math.abs(q.getX(i)),ay=Math.abs(q.getY(i)),u=ax>.8?p.getZ(i):p.getX(i),v=ay>.8?p.getZ(i):p.getY(i);
-      a.setXY(i,u/1.53,v/1.53);
-    }}
+    if(mat[k].map)applyMetricUV(g);
     if(k===pier){const pp=g.attributes.position,wash=new Float32Array(pp.count);for(let i=0;i<pp.count;i++){const yy=pp.getY(i);wash[i]=.10+.90*Math.exp(-Math.max(0,yy-base)/9.5);}g.setAttribute('nwfWash',new T.BufferAttribute(wash,1));}
     g.applyMatrix4(M);add(k,g);
    };
@@ -238,7 +242,7 @@ export function addNanjingWestFacades(scene,{terrainPlan=null,enabled=true}={}){
   // Body roof (no invented mechanical penthouses); No.98 visibly has a
   // recessed upper pair of storeys and taller central accent. Setbacks
   // interpreted, not measured. Huiluo roof retains mapped height.
-  add('roof',roofGeometry(source.ring,grade+(hotel?top:height-.48),.17));
+  const bodyRoof=roofGeometry(source.ring,grade+(hotel?top:height-.48),.17);applyMetricUV(bodyRoof);add('roof',bodyRoof);
   if(hotel){
    const ring=insetRing(plan,1.3),t=height-top;
    // Recessed upper walls; individual relief is aligned to each mapped edge.
@@ -248,7 +252,7 @@ export function addNanjingWestFacades(scene,{terrainPlan=null,enabled=true}={}){
     if(N.dot(mid.clone().sub(center))<0)N.negate();
     const d=new T.Vector3(N.z,0,-N.x),o=(D.dot(d)>0?a:b).clone();o.y=grade;
     const M=new T.Matrix4().makeBasis(d,new T.Vector3(0,1,0),N).setPosition(o),L=a.distanceTo(b);
-    const B=(k,x,y,z,w,h,depth)=>{if(w<=.001||h<=.001)return;const g=new T.BoxGeometry(w,h,depth);g.translate(x,y,z);g.applyMatrix4(M);add(k,g)};
+    const B=(k,x,y,z,w,h,depth)=>{if(w<=.001||h<=.001)return;const g=new T.BoxGeometry(w,h,depth);g.translate(x,y,z);if(mat[k].map)applyMetricUV(g);g.applyMatrix4(M);add(k,g)};
     const active=e.elevationEdges.includes(i),n=Math.max(1,Math.round(L/3.5)),p=L/n,roofLine=height-.30,start=top+.32;
     if(!active)B('htRear',L*.5,(roofLine+start)*.5,-.15,L,roofLine-start,.30);
     else for(let j=0;j<n;j++){
@@ -266,7 +270,7 @@ export function addNanjingWestFacades(scene,{terrainPlan=null,enabled=true}={}){
     B(trim,L*.5,roofLine+.04,.07,L,.19,.28);
     B(trim,L*.5,start+.04,.10,L,.15,.32);
    }
-   add('roof',roofGeometry(ring,grade+height-.20,.20));
+   const upperRoof=roofGeometry(ring,grade+height-.20,.20);applyMetricUV(upperRoof);add('roof',upperRoof);
   }
   const building=new T.Group();building.name=hotel?'No.98 Gonglian / hotel north frontage':'No.100 Huiluo Whiteaway Laidlaw north frontage';building.userData={osmId:e.id,source:e.source,status:'optional source interpretation, not survey'};
   let triangles=0;
@@ -280,5 +284,5 @@ export function addNanjingWestFacades(scene,{terrainPlan=null,enabled=true}={}){
    mat.litWarm.emissiveIntensity=.33*k;mat.litCold.emissiveIntensity=.19*k;
    mat.huPier.emissiveIntensity=.22*k;mat.htPier.emissiveIntensity=.18*k;mat.shopBlue.emissiveIntensity=.58*k;mat.shopWarm.emissiveIntensity=.42*k;mat.fan.emissiveIntensity=.32*k;
  }
- return {group,stats,setMode,setEnabled(value){group.visible=!!value},dispose(){scene.remove(group);owned.forEach(g=>g.dispose());Object.values(mat).forEach(m=>m.dispose());Object.values(textures).forEach(t=>t.dispose())}};
+ return {group,stats,setMode,setEnabled(value){group.visible=!!value},dispose(){scene.remove(group);owned.forEach(g=>g.dispose());Object.values(mat).forEach(m=>m.dispose());if(ownsTextures)Object.values(textures).forEach(t=>t.dispose())}};
 }

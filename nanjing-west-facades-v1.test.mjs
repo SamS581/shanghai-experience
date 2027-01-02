@@ -75,3 +75,21 @@ test('slender piers and independent real solid masonry aperture separation; boun
  }
  v.dispose();
 });
+test('caller-supplied real mineral PBR maps remain unmutated and owned by caller, geometry UVs exact',()=>{
+ const s1=new T.Scene(),s2=new T.Scene(),v1=addNanjingWestFacades(s1);
+ const mineralMaps={map:new T.Texture(),normalMap:new T.Texture(),roughnessMap:new T.Texture()};
+ const before=Object.values(mineralMaps).map(m=>[m.uuid,m.version,m.wrapS,m.wrapT,m.repeat.toArray(),m.colorSpace]);
+ let disposed=0;for(const m of Object.values(mineralMaps))m.addEventListener('dispose',()=>disposed++);
+ assert.throws(()=>addNanjingWestFacades(s2,{mineralMaps:{map:mineralMaps.map}}));
+ assert.equal(s2.children.length,0);
+ const v2=addNanjingWestFacades(s2,{mineralMaps});
+ for(const b of v1.group.children){
+  const bb=v2.group.children.find(x=>x.userData.osmId===b.userData.osmId);
+  for(const a of b.children){const c=bb.children.find(x=>x.name===a.name);assert.deepEqual(a.geometry.attributes.position.array,c.geometry.attributes.position.array);
+   assert.deepEqual(a.geometry.attributes.uv.array,c.geometry.attributes.uv.array);
+   if(a.material.map){assert.equal(c.material.map,mineralMaps.map);assert.equal(c.material.normalMap,mineralMaps.normalMap);assert.equal(c.material.roughnessMap,mineralMaps.roughnessMap);}
+  }
+ }
+ v2.dispose();assert.equal(disposed,0);assert.deepEqual(Object.values(mineralMaps).map(m=>[m.uuid,m.version,m.wrapS,m.wrapT,m.repeat.toArray(),m.colorSpace]),before);
+ v1.dispose();Object.values(mineralMaps).forEach(m=>m.dispose());
+});

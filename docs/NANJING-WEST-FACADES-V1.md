@@ -61,3 +61,16 @@ attribute checks, reversible visibility and bounded illumination modes.
 Actual browser and full street scene visual selection remain outstanding.
 The separate optional Blender CPU isolated geometry proof is a material
 preview, not a loaded web scene, not measured photorealism.
+
+### Optional existing scan PBR override
+Caller can pass an existing licensed physical mineral scan:
+`addNanjingWestFacades(scene,{terrainPlan,mineralMaps:{map,normalMap,roughnessMap}})`.
+All three must be native Three textures in matching metric scale and suitable
+color space; their sampling/UV transform and lifecycle remain caller-owned.
+The native facade uses a 1.53m UV repeat at source wall scale, and supplies
+only the material color/normal-strength/roughness factors; caller can adapt
+texture repeat for the known scan physical tile dimensions. The default is
+the original synthetic mineral tile. Upper tier and roof UVs now use the same
+metric mapping as the main masonry. Fifth native test passes exact position
+and UV array equality between the two map sets, rejection of partial override
+before scene mutation, and no caller texture mutation/disposal.
