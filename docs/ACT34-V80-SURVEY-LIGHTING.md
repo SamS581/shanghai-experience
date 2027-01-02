@@ -1,0 +1,38 @@
+# Engineering-geometry Palace illumination, V80 source preparation
+
+V76 corrects the Palace's structural datum heights, bay rhythm and
+entrance position. Older V2 lighting atlas cannot be reused, because
+its source triangle/UV hashes no longer match. This work re-prepares
+the physically simulated illumination on the corrected *native*
+receivers from 93,136 triangles (279,408 native corners) and 71,864
+nearby source occluder triangles. New source export is exact position,
+normal, UV0 and UV1 hashed per mesh. No photo pixels enter the bake.
+
+xatlas 0.0.11, resolution target 1536, padding 3, generated a
+2758 x 2762 atlas with 19,198 charts and 89.71% utilization.
+All 93,136 nondegenerate faces retain UV area even after normalized
+uint16 quantization (maximum coordinate error 7.65e-6).
+The original source geometry remains unmodified. Native shader tests
+passed 2/2: corrupted UV or old geometry identifier fail closed,
+three exact mesh hashes are required, geometry/normal/UV0/UV1
+remain exact, and optional source light gain/enable are reversible.
+The new vertical wash begins at the engineering 6.10m structural band
+rather than the old 5.25m approximation.
+
+The new physically simulated fixture rig uses corrected 6.10, 10.35,
+14.60, 18.85, 23.10, 28.28m levels and revised broader lobes, warm
+color and neutral occluding surfaces, based on the observed continuous
+building wash. These are authored relative light values, not surveyed
+actual fixtures/wattage or photometrically calibrated. CPU Cycles
+24-sample diffuse direct/indirect bake is underway. No actual rendered
+appearance or runtime selection is claimed yet. Private source export,
+independent atlas and proof were saved for recovery.
+
+Reproduce from repository and restored source:
+```sh
+node tools/export_palace_survey_lightmap_v80.mjs private-review/v80-survey-bake
+python -m pip install xatlas==0.0.11
+python tools/unwrap_peace_lightmap_v1.py private-review/v80-survey-bake --resolution 1536 --padding 3
+node --test tools/palace-survey-light-v80-native.test.mjs
+blender -b --threads 3 --python tools/blender_palace_survey_irradiance_v80.py -- private-review/v80-survey-bake 24
+```

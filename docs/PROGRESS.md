@@ -1121,3 +1121,10 @@ but a cool-blue gray cast contradicts the source pale warm off-white.
 Candidate not selected. Both 1,236,993 triangles/138 draws; no browser
 errors/failed/external requests. Private matched comparison and report.
 Next source-relative color correction before full-scene lighting review.
+
+V80 engineering Palace new illumination source prep: 93,136 exact
+receiver triangles with 71,864 source blockers; all UV charts retain
+their area through normalized uint16, native 2/2 exact/hash/shader
+tests passed. Physically simulated broad wash follows corrected
+structural levels; 24-sample CPU Cycles bake ongoing. Source and
+recovery pack archived; no rendered realism claim or default change.
