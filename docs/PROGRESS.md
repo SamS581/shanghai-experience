@@ -1160,3 +1160,10 @@ projection indicated ~4.8× fresh visible body pixels, not photorealism.
 V83 new exact engineering baked light compiled into optional
 review, V79 metric source and PCW1 hooks compose; old native V2
 source remains separate. Actual dusk visual comparison queued.
+
+V84 source-supported ferry central museum and pale upper ring
+integrated separately (default OFF), native F04/F06 exact source
+and F05 movement injection 9/9 root tests pass. Both together
++1,556 native triangles and 29 draw meshes; actual browser/eye
+views and boarding tests pending. Real twin aft stairs still
+unresolved; no new invented stair layout.
