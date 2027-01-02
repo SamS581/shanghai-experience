@@ -1,0 +1,277 @@
+{
+  "scope": "native source projection from exterior, source occluders and same first hit, no photograph or rendered perspective",
+  "resolution": [
+    768,
+    288
+  ],
+  "nativeSourceTriangles": 79736,
+  "occluderTriangles": 60453,
+  "visibleSourceSurfacePixels": 162561,
+  "sameFlatMaterialAdjacentPairs": 139565,
+  "trials": [
+    {
+      "rig": "palace-linear-v1",
+      "bakeSeconds": 417.60173974900044,
+      "bands": [
+        {
+          "heightM": [
+            5.25,
+            9.75
+          ],
+          "surfacePixels": 28327,
+          "adjacentPairs": 25612,
+          "redQuantilesP10P50P90P95": [
+            0.0,
+            0.007153014594407133,
+            0.03243935241544461,
+            0.04780168464628591
+          ],
+          "positiveCoverage": 0.8485190807356938,
+          "normalizedNeighborDeltaP50P90P95": [
+            0.6216948098718618,
+            3.046749501773314,
+            4.303955129250046
+          ],
+          "absoluteNeighborDeltaP90": 0.021793443651687176
+        },
+        {
+          "heightM": [
+            9.75,
+            14.33
+          ],
+          "surfacePixels": 29065,
+          "adjacentPairs": 26574,
+          "redQuantilesP10P50P90P95": [
+            0.0,
+            0.005856479167635117,
+            0.033499536297821646,
+            0.052395736862624095
+          ],
+          "positiveCoverage": 0.8284534663684844,
+          "normalizedNeighborDeltaP50P90P95": [
+            0.705033772640711,
+            3.6850955668128895,
+            5.329986806943399
+          ],
+          "absoluteNeighborDeltaP90": 0.02158168541778421
+        },
+        {
+          "heightM": [
+            14.33,
+            18.91
+          ],
+          "surfacePixels": 30001,
+          "adjacentPairs": 27562,
+          "redQuantilesP10P50P90P95": [
+            1.239195563790164e-05,
+            0.008085938862714713,
+            0.037185637927581686,
+            0.05870735075678013
+          ],
+          "positiveCoverage": 0.8793040231992267,
+          "normalizedNeighborDeltaP50P90P95": [
+            0.5411173973054104,
+            2.4037785304000163,
+            3.367242405151316
+          ],
+          "absoluteNeighborDeltaP90": 0.019436806236320756
+        },
+        {
+          "heightM": [
+            18.91,
+            23.49
+          ],
+          "surfacePixels": 31740,
+          "adjacentPairs": 28193,
+          "redQuantilesP10P50P90P95": [
+            3.130835771539196e-08,
+            0.008263970701813547,
+            0.03170219755975472,
+            0.0461968707235695
+          ],
+          "positiveCoverage": 0.8795841209829868,
+          "normalizedNeighborDeltaP50P90P95": [
+            0.5636400758652329,
+            2.4356282218644787,
+            3.4045428163007356
+          ],
+          "absoluteNeighborDeltaP90": 0.020127960265998276
+        },
+        {
+          "heightM": [
+            23.49,
+            28.1
+          ],
+          "surfacePixels": 30349,
+          "adjacentPairs": 26686,
+          "redQuantilesP10P50P90P95": [
+            0.0,
+            0.006237116943137999,
+            0.030713137030648548,
+            0.04588536908682139
+          ],
+          "positiveCoverage": 0.8450690302810636,
+          "normalizedNeighborDeltaP50P90P95": [
+            0.6445377517222435,
+            3.2792121317597287,
+            4.654542683872503
+          ],
+          "absoluteNeighborDeltaP90": 0.02045282954714228
+        },
+        {
+          "heightM": [
+            28.1,
+            31.3
+          ],
+          "surfacePixels": 5413,
+          "adjacentPairs": 4938,
+          "redQuantilesP10P50P90P95": [
+            0.0,
+            0.0415611301330758,
+            0.12770857768928653,
+            0.1523214975232528
+          ],
+          "positiveCoverage": 0.8311472381304268,
+          "normalizedNeighborDeltaP50P90P95": [
+            0.31669093550811794,
+            1.6880197201564342,
+            2.3057625116312734
+          ],
+          "absoluteNeighborDeltaP90": 0.07015600725661976
+        }
+      ]
+    },
+    {
+      "rig": "palace-linear-v1-surface-denoised",
+      "bakeSeconds": 417.60173974900044,
+      "bands": [
+        {
+          "heightM": [
+            5.25,
+            9.75
+          ],
+          "surfacePixels": 28327,
+          "adjacentPairs": 25612,
+          "redQuantilesP10P50P90P95": [
+            0.001013048171112866,
+            0.00859481515602642,
+            0.025347754446315898,
+            0.031848994090523844
+          ],
+          "positiveCoverage": 0.9879267130299714,
+          "normalizedNeighborDeltaP50P90P95": [
+            0.053018695202858096,
+            0.2527291917248601,
+            0.38679982280858444
+          ],
+          "absoluteNeighborDeltaP90": 0.0021721606874071345
+        },
+        {
+          "heightM": [
+            9.75,
+            14.33
+          ],
+          "surfacePixels": 29065,
+          "adjacentPairs": 26574,
+          "redQuantilesP10P50P90P95": [
+            0.000837794958022353,
+            0.008067858023283803,
+            0.02540104456525021,
+            0.037188769185454267
+          ],
+          "positiveCoverage": 0.9831412351625667,
+          "normalizedNeighborDeltaP50P90P95": [
+            0.056281398898274465,
+            0.2807587554232233,
+            0.430920634301733
+          ],
+          "absoluteNeighborDeltaP90": 0.002265121777548427
+        },
+        {
+          "heightM": [
+            14.33,
+            18.91
+          ],
+          "surfacePixels": 30001,
+          "adjacentPairs": 27562,
+          "redQuantilesP10P50P90P95": [
+            0.0014169684083535018,
+            0.00917795697870502,
+            0.027234245439194282,
+            0.06233024902371653
+          ],
+          "positiveCoverage": 0.9943001899936669,
+          "normalizedNeighborDeltaP50P90P95": [
+            0.05122357967385772,
+            0.2404411060653616,
+            0.3546501885531074
+          ],
+          "absoluteNeighborDeltaP90": 0.0022067581273801395
+        },
+        {
+          "heightM": [
+            18.91,
+            23.49
+          ],
+          "surfacePixels": 31740,
+          "adjacentPairs": 28193,
+          "redQuantilesP10P50P90P95": [
+            0.001564818118382525,
+            0.009403028856580783,
+            0.025061819504823096,
+            0.030228271645641524
+          ],
+          "positiveCoverage": 0.9930371770636421,
+          "normalizedNeighborDeltaP50P90P95": [
+            0.052726968057223635,
+            0.233748874617357,
+            0.34762661699071934
+          ],
+          "absoluteNeighborDeltaP90": 0.0021979474132202913
+        },
+        {
+          "heightM": [
+            23.49,
+            28.1
+          ],
+          "surfacePixels": 30349,
+          "adjacentPairs": 26686,
+          "redQuantilesP10P50P90P95": [
+            0.0008692347469393888,
+            0.007947208367264993,
+            0.02421038197818822,
+            0.02955709368399775
+          ],
+          "positiveCoverage": 0.9854360934462421,
+          "normalizedNeighborDeltaP50P90P95": [
+            0.059084527376259244,
+            0.27321878961588575,
+            0.403567992178395
+          ],
+          "absoluteNeighborDeltaP90": 0.002171326650929381
+        },
+        {
+          "heightM": [
+            28.1,
+            31.3
+          ],
+          "surfacePixels": 5413,
+          "adjacentPairs": 4938,
+          "redQuantilesP10P50P90P95": [
+            0.00021924633330331603,
+            0.06727278664130376,
+            0.11202012508111352,
+            0.1190885359553249
+          ],
+          "positiveCoverage": 0.9085534823572881,
+          "normalizedNeighborDeltaP50P90P95": [
+            0.01958321109579366,
+            0.11530441697037895,
+            0.14498542501491624
+          ],
+          "absoluteNeighborDeltaP90": 0.007756849441648228
+        }
+      ]
+    }
+  ]
+}

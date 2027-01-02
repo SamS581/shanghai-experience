@@ -49,7 +49,7 @@ mask=im[:,:,3]>.5
 enc=np.rint(np.sqrt(np.clip(im[:,:,:3]/scale,0,1))*255).astype('u1');enc[~mask]=0
 rgba=np.concatenate([enc,mask[:,:,None].astype('u1')*255],axis=2)
 # PIL file rows top-down; Three TextureLoader flipsY true, Blender raw bottom-up.
-Image.fromarray(rgba[::-1,:,:],'RGBA').save(out/'palace-upper-irradiance.webp',lossless=True,method=6)
+Image.fromarray(rgba[::-1,:,:],'RGBA').save(out/'palace-upper-irradiance.webp',lossless=True,method=6,exact=True)
 # Validate decoded file equals exact encoded bytes and quantify linear errors.
 backRGBA=np.array(Image.open(out/'palace-upper-irradiance.webp').convert('RGBA'))[::-1,:,:];assert np.array_equal(backRGBA,rgba);back=backRGBA[:,:,:3]
 dec=(back.astype('f4')/255.)**2*scale

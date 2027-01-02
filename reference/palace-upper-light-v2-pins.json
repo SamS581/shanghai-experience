@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "width": 2656,
+  "height": 2656,
+  "texture": "palace-upper-irradiance.webp",
+  "sha256": "73c87b0187eaf6a8c9d1e453118cc9396ff17150f60e89cbdb5c2dd27b780e88",
+  "textureBytes": 1891640,
+  "uv": "palace-upper-light-uv.u16",
+  "uvSHA256": "545e4caa88ef7f6d880b31b0ffc2d330e1b3497010829ca15cb7feb958170dc5",
+  "uvBytes": 956832,
+  "decodeScale": 0.5,
+  "sourceRGBScale": [
+    1.0,
+    1.0,
+    1.0
+  ],
+  "gain": 36.0,
+  "legacyMix": 0.1,
+  "validityAlpha": "raw Blender defined texel mask; exact lossless RGBA, zero alpha retains source wash",
+  "target": [
+    {
+      "i": 20,
+      "key": "hn1-wash-palace-0.70;palace-source-v39-cream",
+      "vertices": 32028,
+      "start": 0,
+      "sourcePositionSHA256": "0c6eb37f4441cdea45fb97cf6c3aeab008033740df59f7e323741d46da5e6d98",
+      "sourceNormalSHA256": "0dc5ae003255b2e5cb6a515a54d37efad3be6b7f792f882fce1321fb149087f4",
+      "sourceUVSHA256": "464a3064432b676430b34fd8e283afb991c8c8224c1f1503c9dc2b7fdfd6697e",
+      "sourceUV1SHA256": "a28c9eef8830b88cbf33e5b0246322b1f70c1699e98860b9e6d1ada16a5c6dfb"
+    },
+    {
+      "i": 25,
+      "key": "hn1-wash-palace-0.95;palace-source-v39-red",
+      "vertices": 59460,
+      "start": 32028,
+      "sourcePositionSHA256": "3fa26e980b879294011ab5961ce6447cc3f8e56fac1836f3d62e952af18d3a09",
+      "sourceNormalSHA256": "8b58219c8f0795a8effc76ad11622e0351d9f8ef9d6d3c14dd923cddda8ab1cb",
+      "sourceUVSHA256": "a2aadbd6cd9e8700228e1c12865263a6c086f22e15fe44182fa7f7f6568f40e9",
+      "sourceUV1SHA256": "a2aadbd6cd9e8700228e1c12865263a6c086f22e15fe44182fa7f7f6568f40e9"
+    },
+    {
+      "i": 26,
+      "key": "hn1-wash-palace-1.12;palace-source-v39-trim",
+      "vertices": 147720,
+      "start": 91488,
+      "sourcePositionSHA256": "d0a8dd14ea87202457d8a92ad82b7d3c0c7ca08b37dcda76113bf4c3ec3d00c1",
+      "sourceNormalSHA256": "f8a9f8c038a7460322813ba036f071f751beeb71dc051969091fd856ea00b200",
+      "sourceUVSHA256": "6a9a211a76e8c03781bd50cd6cc74a1d03ca855f9849555355dd2b26b7aeb8a3",
+      "sourceUV1SHA256": "6a9a211a76e8c03781bd50cd6cc74a1d03ca855f9849555355dd2b26b7aeb8a3"
+    }
+  ],
+  "limits": "Source-derived native Palace cream/red/trim masonry; lower trim source light preserved, authored physically baked lamp rig with normalization gain in Three scene units; no pose-dependent imagery; no new light geometry; actual visual selection pending."
+}
