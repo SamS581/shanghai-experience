@@ -34,7 +34,7 @@ export function canyonIncidentV1(weights,gain=1.40){
 function texture(bytes,w,h){const t=new T.DataTexture(bytes,w,h,T.RGBAFormat,T.UnsignedByteType);t.colorSpace=T.NoColorSpace;t.minFilter=t.magFilter=T.LinearFilter;t.wrapS=t.wrapT=T.ClampToEdgeWrapping;t.generateMipmaps=false;t.needsUpdate=true;return t;}
 const GLSL=`
 uniform sampler2D ucfField,ucfPath;
-uniform float ucfOn,ucfGain,ucfReplace;
+uniform float ucfOn,ucfGain,ucfReplace,ucfFloorAmount;
 uniform vec3 ucfClassRadiance[4];
 varying vec3 ucfWorld,ucfWorldNormal;
 vec4 ucfPathAt(float u){return texture2D(ucfPath,vec2(u,.5));}
@@ -50,7 +50,8 @@ float ucfMask(){
  // Avoid illuminating façades facing away from the mapped street.
  float streetFacing=smoothstep(-.15,.45,N.z*sign(lat));
  float surface=max(smoothstep(.15,.80,N.y),streetFacing);
- return lateral*ends*height*surface;
+ // Source N13 paving is blue-gray; avoid imposing warm wall radiance on the proven planar paving.
+ return lateral*ends*height*surface*mix(1.,ucfFloorAmount,smoothstep(.35,.85,N.y));
 }
 vec4 ucfAt(float u,float l,float h,float a){float row=(a*${F(HS.length)}+h)*3.+l;return texture2D(ucfField,vec2(u,(row+.5)/${F(H)}));}
 vec4 ucfAxis(float u,float l,float y,float a){
@@ -79,13 +80,13 @@ function patch(sh,uniforms){
  const chunk=once(once(oldBegin,after,after+'\nfloat weightUCF=ucfOn>.5?ucfMask()*ucfReplace:0.;\nif(weightUCF>0.)irradiance+=ucfIncident()*weightUCF;'),line,line.replace(';',' * (1.-weightUCF);'));
  sh.fragmentShader=once(sh.fragmentShader,'#include <lights_fragment_begin>',chunk);
 }
-export function attachStreetCanyonLightV1({scene,roots,enabled=false,mode='dusk',gain=1.40,replace=.65}={}){
- if(!scene?.isScene||!roots?.length||!modes.has(mode)||!Number.isFinite(gain)||gain<0||gain>2.5||!Number.isFinite(replace)||replace<0||replace>1)throw Error('UCF1 invalid source/runtime');
+export function attachStreetCanyonLightV1({scene,roots,enabled=false,mode='dusk',gain=1.40,replace=.65,floorAmount=1}={}){
+ if(!scene?.isScene||!roots?.length||!modes.has(mode)||!Number.isFinite(gain)||gain<0||gain>2.5||!Number.isFinite(replace)||replace<0||replace>1||!Number.isFinite(floorAmount)||floorAmount<0||floorAmount>1)throw Error('UCF1 invalid source/runtime');
  const selected=new Set(),mats=new Set();
  for(const root of roots.filter(Boolean))root.traverse(o=>{if(o.isMesh&&!o.isInstancedMesh&&!o.isSkinnedMesh&&!o.isBatchedMesh){selected.add(o);for(const m of [].concat(o.material??[]))if(m?.isMeshStandardMaterial&&!m.transparent&&m.opacity>=.99&&!m.alphaTest&&!m.transmission&&m.metalness<.40&&!m.lightMap&&!m.envMap&&!m.userData?.sourceBaked)mats.add(m);}});
  // Never alter a source material identity shared with an unrelated root.
  scene.traverse(o=>{if(o.isMesh&&!selected.has(o))for(const m of [].concat(o.material??[]))mats.delete(m);});
- const records=[],fieldTexture=texture(data,W,H),pathTexture=texture(meta,W,1),state={value:0},gainU={value:gain},replaceU={value:replace},uniforms={ucfField:{value:fieldTexture},ucfPath:{value:pathTexture},ucfOn:state,ucfGain:gainU,ucfReplace:replaceU,ucfClassRadiance:{value:classRadiance}};
+ const records=[],fieldTexture=texture(data,W,H),pathTexture=texture(meta,W,1),state={value:0},gainU={value:gain},replaceU={value:replace},floorU={value:floorAmount},uniforms={ucfField:{value:fieldTexture},ucfPath:{value:pathTexture},ucfOn:state,ucfGain:gainU,ucfReplace:replaceU,ucfFloorAmount:floorU,ucfClassRadiance:{value:classRadiance}};
  // Prior native lightmap, glass, reflection, V45 IBL, or custom shaders
  // replacing the native direct-light chunk are outside this review.
  for(const m of mats){const old=m.onBeforeCompile,key=m.customProgramCacheKey,sh={fragmentShader:T.ShaderLib.standard.fragmentShader,vertexShader:T.ShaderLib.standard.vertexShader,uniforms:{}};
@@ -95,7 +96,7 @@ export function attachStreetCanyonLightV1({scene,roots,enabled=false,mode='dusk'
  if(!records.length){fieldTexture.dispose();pathTexture.dispose();throw Error('UCF1 no compatible local opaque materials');}
  for(const t of records){t.m.onBeforeCompile=function(sh,r){t.old.call(this,sh,r);if(sh.uniforms.v30HemiRetain)throw Error('UCF1 V45 IBL mutually exclusive');patch(sh,uniforms);};t.m.customProgramCacheKey=function(){return t.key.call(this)+':street-canyon-light-v1';};t.m.needsUpdate=true;}
  let live=!!enabled,which=mode,disposed=false;function sync(){if(disposed)throw Error('UCF1 disposed');state.value=live&&which==='dusk'&&gainU.value>0&&replaceU.value>0?1:0;}
- function audit(){return {enabled:live,active:state.value===1,mode:which,gain:gainU.value,replacedLegacyHemiFraction:replaceU.value,sourceMaterials:records.length,selectedMeshes:selected.size,fieldProbes:field.probeCount,buildingEnvelopes:field.buildingEnvelopeCount,textureBytes:data.length+meta.length,globalEnvironmentPreserved:true,drawCallsAdded:0,source:'Mapped low-frequency geometric view factors and N13 encoded source color class normalization; authored gain, not calibrated HDR or exact radiosity'};}
+ function audit(){return {enabled:live,active:state.value===1,mode:which,gain:gainU.value,replacedLegacyHemiFraction:replaceU.value,floorAmount:floorU.value,sourceMaterials:records.length,selectedMeshes:selected.size,fieldProbes:field.probeCount,buildingEnvelopes:field.buildingEnvelopeCount,textureBytes:data.length+meta.length,globalEnvironmentPreserved:true,drawCallsAdded:0,source:'Mapped low-frequency geometric view factors and N13 encoded source color class normalization; authored gain, not calibrated HDR or exact radiosity'};}
  sync();
- return {audit,setEnabled(v){live=!!v;sync();return audit();},setMode(v){if(!modes.has(v))throw Error('UCF1 mode');which=v;sync();return audit();},setGain(v){if(!Number.isFinite(v)||v<0||v>2.5)throw Error('UCF1 gain');gainU.value=v;sync();return audit();},setReplace(v){if(!Number.isFinite(v)||v<0||v>1)throw Error('UCF1 replace');replaceU.value=v;sync();return audit();},dispose(){if(disposed)return;state.value=0;for(const t of records){t.m.onBeforeCompile=t.old;t.m.customProgramCacheKey=t.key;t.m.needsUpdate=true;}fieldTexture.dispose();pathTexture.dispose();disposed=true;}};
+ return {audit,setEnabled(v){live=!!v;sync();return audit();},setMode(v){if(!modes.has(v))throw Error('UCF1 mode');which=v;sync();return audit();},setGain(v){if(!Number.isFinite(v)||v<0||v>2.5)throw Error('UCF1 gain');gainU.value=v;sync();return audit();},setFloorAmount(v){if(!Number.isFinite(v)||v<0||v>1)throw Error('UCF1 floor amount');floorU.value=v;return audit();},setReplace(v){if(!Number.isFinite(v)||v<0||v>1)throw Error('UCF1 replace');replaceU.value=v;sync();return audit();},dispose(){if(disposed)return;state.value=0;for(const t of records){t.m.onBeforeCompile=t.old;t.m.customProgramCacheKey=t.key;t.m.needsUpdate=true;}fieldTexture.dispose();pathTexture.dispose();disposed=true;}};
 }

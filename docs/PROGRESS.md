@@ -1205,3 +1205,13 @@ Peace bays integrated optional; native test and actual visual pending.
 Private consolidated core + pedestrian partition manifests verified,
 all four chunks owner-only SHA verified; exact recovery now needs
 four downloads, not twelve incrementals.
+
+Actual V86 UCF source local 3-frame pass, same draw/triangle count
+and exact restore; walls brighter but pavement turns pink versus
+source, reject blanket trial. V88 wall-only candidate preserves
+upward-facing native paving and uses lower gain. Actual isolated
+MakeHuman/native motion candidate 8/8 rendered without errors,
+but higher resource use and less convincing generic logo outfits/
+hair than existing Rocketbox, not selected. Source rights and
+native archive retained; seek materially better human appearance.
+V87 integrated Peace actual root native 6/6 passed; visual pending.

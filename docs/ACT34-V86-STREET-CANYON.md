@@ -32,3 +32,14 @@ native shader-string regression. Source and field coefficients
 unchanged; rerun actual native matched west-local scope, then
 full scene if qualified. Consolidated recovery snapshot covers
 pre-fix V86; overlay this exact source and recompile if restored.
+
+## Actual source shader corrected local gate
+Actual native 1.65m Mid260 pitch4 dusk, matched west-local
+heritage/ground/real planar receiver (not distant city). OFF/ON/OFF
+1,578,537 triangles/395 draws all; mean RGB difference8.9725,
+73,874 pixels above8; restore byte-identical and no browser
+errors/failed/external requests. Mapped field does brighten dark
+frontage, but over-warms the entire physical pavement (salmon-pink
+where N13 source paving appears blue-gray). **Do not select**
+the all-opaque default trial; V88 limits upward-facing source
+surface treatment while preserving existing wet stone.
