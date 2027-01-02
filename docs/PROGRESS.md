@@ -1267,3 +1267,11 @@ still synthetic; 1.75–7.63M aggregate triangles and 450–1486 calls
 exceed architecture budget. Source-bound lighting, cabin/glass,
 human realism and exact reflection work reduction prioritized.
 See ACT34-V89-INTEGRATED-QUALITY.md and verified private proof.
+
+V90 HSRD one source-native stationary adult actual six-frame 3m/8m
+west-local integrated dusk review passed. Existing moving/standing
+cohort snapshots and disabled frames exact; no requests/errors.
+The scan is visibly more natural than synthetic people but static,
+optional only. Full-scene attempt stopped before first frame due to
+software cost; no claim full integration or real-world measured visitors.
+See ACT34-V90-HSRD-ACTUAL.md and private actual proof.
