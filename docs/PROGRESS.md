@@ -732,3 +732,11 @@ two already pinned physical wash textures at fixed gain96 and
 unchanged material identity/camera/exposure, supports translated
 native route and exterior façade poses, exact restore. Two native
 tests pass; actual translated scene and visual selection pending.
+
+V52 actual matched full scene passed: warm source spectrum gives
+amber instead of yellow stone, fixed geometry/draws and exact restored
+baseline. Under the same native projected mask, linear green/red
+.656→.426 and blue/red .216→.140 versus V51. Promising, but cutoff,
+grain, dark glazing and other synthetic scene details remain; not selected.
+V53 same-render translated A/B underway; higher-sample physical bake
+started with source geometry unchanged to test visible noise.
