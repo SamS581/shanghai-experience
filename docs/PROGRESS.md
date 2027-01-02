@@ -720,3 +720,9 @@ calibration, translated full-frame and reflection views. Do not select
 prematurely. Glass native HDR/depth synthetic GPU microcheck passed;
 actual source capture pending. Terminal V3 full-scene native adapter
 passed route/clearance and reversible geometry checks, actual pending.
+
+V52 optional spectrum-corrected warm wash candidate uses the exact V5
+physical bake at gain96 with lower green/blue contribution based on
+source relative dusk color. Native UV and source pins, quantized
+companding, resident gain and reversal checks pass. No global scene
+exposure or albedo changed. Actual visual selection pending.

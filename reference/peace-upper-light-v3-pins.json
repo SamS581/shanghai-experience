@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "width": 2016,
+  "height": 2012,
+  "texture": "peace-upper-irradiance.webp",
+  "sha256": "5e4be8a184211d636ec44395244d912ea36852d04e138fc344edc94cdcc498b5",
+  "textureBytes": 1613910,
+  "uv": "peace-upper-light-uv.u16",
+  "uvSHA256": "189aaa5bb7139640d82241735c4c7f2f7863ca5f05a07a017ccafe829afd1056",
+  "uvBytes": 304992,
+  "decodeScale": 0.25,
+  "sourceRGBScale": [
+    1.0,
+    0.6,
+    0.24
+  ],
+  "gain": 96.0,
+  "legacyMix": 0.8,
+  "target": [
+    {
+      "i": 79,
+      "key": "hn1-wash-peace-0.70",
+      "vertices": 11448,
+      "start": 0,
+      "sourcePositionSHA256": "db77b380076c8027272dab10ec4440227d7507c539964d66bfa62a6ae92314a8",
+      "sourceNormalSHA256": "06aeaa8db609e4da17c8dbde52d68085cbf50b3628ab45ba6efc90365c0d62ba",
+      "sourceUVSHA256": "3771d1487595c2e51cf5e39696c62cb1a2f1802eb23e2b9434d2e977239bc180",
+      "sourceUV1SHA256": "3771d1487595c2e51cf5e39696c62cb1a2f1802eb23e2b9434d2e977239bc180"
+    },
+    {
+      "i": 83,
+      "key": "hn1-wash-peace-0.84",
+      "vertices": 26064,
+      "start": 11448,
+      "sourcePositionSHA256": "702e4736d2f7d72ad72a519ba6b96cbc5ce820db092749501223462772d672e1",
+      "sourceNormalSHA256": "43eeba2eeefe612d5a991e1b30034aa5518ed582b4e6031d6960040b4963bd0e",
+      "sourceUVSHA256": "8593f60235c82019b3a584eb16990bafdb3b5276629e7bb75ca824bee704064e",
+      "sourceUV1SHA256": "8593f60235c82019b3a584eb16990bafdb3b5276629e7bb75ca824bee704064e"
+    },
+    {
+      "i": 87,
+      "key": "hn1-wash-peace-0.45",
+      "vertices": 15552,
+      "start": 37512,
+      "sourcePositionSHA256": "e69c526dadd77c304e088ef343c6f5e54eb85c44d74a305808c5c171e521dc4b",
+      "sourceNormalSHA256": "8a7057f45ef8f7394f7a88de6b8e48efd6b8f0a84bd5ff7b215ca07c6c2f5f97",
+      "sourceUVSHA256": "ff512bf1abf9ef0e9dd5682076b5b9e0ad771ea70e4346e4e63c44b2f44bface",
+      "sourceUV1SHA256": "ff512bf1abf9ef0e9dd5682076b5b9e0ad771ea70e4346e4e63c44b2f44bface"
+    },
+    {
+      "i": 88,
+      "key": "hn1-wash-peace-0.52",
+      "vertices": 23184,
+      "start": 53064,
+      "sourcePositionSHA256": "983b50ecc74a93f28a24166aae1d0de2f73d02cb7afe7f12127cbbe682e5470e",
+      "sourceNormalSHA256": "df499661b29802d51d9658ef2001576cfb139ad9b99e15ac9cde25a19ce4043d",
+      "sourceUVSHA256": "aca80254d2e138da4c07fdc9e92760a0d08ada309f5370b09d3baea490b0a40b",
+      "sourceUV1SHA256": "aca80254d2e138da4c07fdc9e92760a0d08ada309f5370b09d3baea490b0a40b"
+    }
+  ],
+  "limits": "Source-derived native upper Peace masonry, authored physically baked lamp rig with normalization gain in Three scene units; no pose-dependent imagery; no new light geometry; actual visual selection pending."
+}
