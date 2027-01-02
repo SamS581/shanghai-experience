@@ -1101,3 +1101,11 @@ optional exact paver integration and explicit tiers. Independent
 source depth proof removes ~1.085M submitted triangles over the
 three CPU subset passes, no actual parity/hardware claim yet.
 Both compile and remain separately optional; actual browser gates pending.
+
+V76 actual full-native matched day geometry proof passed (same staged
+skyline proxy; 1.65m) with the visibly corrected portal and arched
+west shop rhythm. V79 addresses actual observed flat cream surface
+and incorrect red ground trim: exact newly mapped native cream
+PBR pin, 35,620 metric edges max relative .00882%, no degenerate
+triangles; source maps/shader/geometry exact restore tested. Actual
+V79 visual proof pending. Next continuous source quality gate.

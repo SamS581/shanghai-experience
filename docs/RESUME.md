@@ -527,3 +527,12 @@ prepare after source display selection and before installing original
 outer range wrapper, compare verified actual framebuffer parity
 before promotion. Source-only V77/V78 compiled runtime archives and
 SHA file manifests in Drive. No default changes.
+
+V79 corrected V76 metric cream source alternative:
+act34-roam-v79-palace-survey-material.html, with flags
+palaceSurvey=v76&palaceBrick=review&palaceSurveyCream=review.
+Older exact V39/V2 bake still incompatible with changed engineering
+geometry; actual source CC0 brick assets use prior manifest pins,
+new metric source pin in reference/palace-survey-v76-cream-pins.json.
+Use V79 actual matched material comparison and original engineering
+geometry proof. No source photo pixels or default changes.

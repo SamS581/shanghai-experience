@@ -62,3 +62,16 @@ vertices). These are native geometry proofs, not photorealistic
 renders. Next compare actual walking-height translated source views,
 day & dusk, and re-bake/validate lighting on the new geometry before
 selection. Source visual inspection still required. 
+
+## Actual daylight browser proof
+Fresh full native scene with same staged skyline proxy on both pages,
+NanjingMid 195° bearing, 12° pitch, 480×308, exactly 1.65m eye. The
+new shape shows the central projected canopy moved into the proper
+three-arch group, and western arch rhythm replacing rectangular
+storefronts. Native 6,986,641 triangles/967 calls vs candidate
+7,069,564/967; difference intentional (MAE30.0786/255,85,083 pixels
+>8); exact camera pose and zero browser errors/failed/external
+requests. The source engineering candidate remains materially
+synthetic and requires a separately exact re-pinned cream PBR
+material/aligned arch trim, new lighting bake and whole-route
+performance work. Do not equate this with photorealism.

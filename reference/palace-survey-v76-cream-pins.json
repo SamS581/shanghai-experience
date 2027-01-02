@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "profile": "V76 engineering source exact current warped native cream",
+  "oldSourceByteExact": true,
+  "target": [
+    {
+      "key": "hn1-wash-palace-0.70;palace-source-v39-cream",
+      "vertices": 35628,
+      "sourcePositionSHA256": "413b9900d2afb48fad3dc92ec50d3385f070621c3e3c872a0b392462abc75eda",
+      "sourceNormalSHA256": "2dd6f4d5610b9277f2a35bcff62e2e66567e2e34ea4078abad98295566e0da02",
+      "sourceUVSHA256": "9f3687a4dbfdc6adb7e0693b3367681bb2929c8e11f31f93a7c586f1739e053a",
+      "sourceUV1SHA256": "986473aff10b4e42a1da2970c8152e438cc9d71763b9ff54850a044abd66ffe5"
+    }
+  ],
+  "metricUV": {
+    "checkedEdges": 35620,
+    "maxRelative": 0.00008822232024707777,
+    "degenerate": 0
+  },
+  "limits": "Pin generated from actual common native source scene including Customs13 and shared terrain grade. Same CC0 licensed material files and physical period, no photograph projection."
+}

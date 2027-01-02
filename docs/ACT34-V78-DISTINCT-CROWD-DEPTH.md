@@ -38,3 +38,8 @@ Use actual paired views, exact all-pixel parity before selection.
 
 Independent source proof files and owner-only source/tier bundles
 have exact SHA-256 manifests. No private IDs or large GLB in Git.
+
+Actual first near native boot: ten additional source rigs loaded
+and source floor proof passed (16,165,432 B loaded including source
+motion packs, 82,886 native body triangles); existing source V73
+human/mid flags unchanged. Actual paired images still pending.

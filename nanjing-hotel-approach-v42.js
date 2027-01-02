@@ -469,7 +469,7 @@ export function createNanjingHotelApproachV42({m,box,append,material,worldEN,ban
  function palace(f,h,grade){
   const plan=palaceSurveyV76?palaceSurveyPlanV76(f.L):hotelFacadePlan('palace',f.L);for(let [mat,role,k] of [[palaceCream,.70,'cream'],[palaceRed,.95,'red'],[palaceTrim,1.12,'trim'],[palaceBase,.33,'base']]){installWash(mat,f,grade,'palace',role);if(palaceControl)installPalaceSourceLight(mat,f,grade,k,role,palaceControl,plan);}
   cutWall(f,palaceBase,.02,5.25,plan.ground,.65,true);for(let o of plan.ground){
-   if(palaceSurveyV76&&o.westArch)glassWindow(f,o,{depth:.52,arched:true,warm:true,trim:palaceBase,glazing:palaceWindowGlass});
+   if(palaceSurveyV76&&o.shape==='arch')glassWindow(f,o,{depth:o.westArch?.52:.60,arched:true,warm:!!o.westArch,trim:palaceBase,glazing:palaceWindowGlass});
    else display(f,o,{palace:true});
   }
   // Banded cornices, timber/metal shop mullions and vaulted middle entry
