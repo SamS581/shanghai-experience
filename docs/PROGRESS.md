@@ -772,3 +772,10 @@ Codex Palace P1 independent Blender authored retail bay completed:
 translated actual eye-height images verified. Pipeline accepted for
 reuse; selective exact-root integration and less repetitive materials
 remain in progress on its independent branch. Main unchanged.
+
+V55 optional source-exact reflective receiver footprint culling restored
+from independent prior V44 branch and integrated into V54; all 10
+native clipping/shader/source-preserving tests pass. Candidate-first
+actual pixel parity and actual draw savings required. Intended to
+make representative wide view tests efficient without sacrificing
+visual data; not selected.
