@@ -14,11 +14,45 @@ export function section(group,glass){
  milk=surface(0xffefd3,.39,.08,1.85),steel=surface(0xd1d6d6,.22,.8,.24),
  ink=surface(0x213843,.51,.09,.31),walnut=surface(0x694634,.55,.03,.34),
  velvet=surface(0x8a7263,.83,0,.53)
+ // Case-only finite line lights in local metres. Store each opening's
+ // center on its vertices so merged batches share one shader.
+ const modeGain={value:1}
+ function caseLight(m){
+  m.customProgramCacheKey=()=> 'P3-local-line'
+  m.onBeforeCompile=s=>{
+   s.uniforms.p3Gain=modeGain
+   s.vertexShader='attribute float bayCenter; varying vec3 caseLocal; varying vec3 caseNormal;\n'+s.vertexShader.replace('#include <begin_vertex>',`#include <begin_vertex>
+    caseLocal=position-vec3(bayCenter,0.,0.); caseNormal=normal;
+    if(bayCenter>32.)caseLocal.z+=4.;`)
+   s.fragmentShader='varying vec3 caseLocal; varying vec3 caseNormal; uniform float p3Gain;\n'+s.fragmentShader.replace('#include <lights_fragment_end>',`#include <lights_fragment_end>
+    vec3 p=caseLocal;
+    bool entry=p.z>1.;
+    if(entry)p.z-=4.;
+    float x=entry?abs(p.x):p.x;
+    float cx=entry?(x<1.18?.59:1.715):clamp(floor(x/1.08+.5),-1.,1.)*1.08;
+    vec3 n=normalize(caseNormal);
+    if(entry&&p.x<0.)n.x=-n.x;
+    float lightSum=0.;
+    for(int k=0;k<7;k++){
+      vec3 L=vec3(cx+.13*(float(k)-3.)-x,(entry?2.52:2.477)-p.y,(entry?-.427:-.635)-p.z);
+      float q=dot(L,L);
+      vec3 d=L*inversesqrt(q+.00001);
+      lightSum+=max(-d.y,0.)*(.16+.84*max(dot(n,d),0.))/(q+.105);
+    }
+    float edge=1.-.44*smoothstep(.396,.538,abs(x-cx));
+    float contact=smoothstep(.0,.18,p.y-(entry?.49:.81));
+    float lift=(entry?.53:1.)*edge*(.48+.52*contact);
+    totalEmissiveRadiance*=.19*lift;
+    reflectedLight.directDiffuse+=diffuseColor.rgb*vec3(1.,.791,.557)*p3Gain*lift*lightSum*.132;
+   `)
+  }
+ }
  let base=0
  function add(m,g,x,y,z,a=0){
   if(!batches.has(m))batches.set(m,[])
   const q=g.index?g.toNonIndexed():g
   q.rotateZ(a).translate(base+x,y,z)
+  q.setAttribute("bayCenter",new T.BufferAttribute(new Float32Array(q.attributes.position.count).fill(base),1))
   batches.get(m).push(q)
  }
  const box=(m,x,y,z,w,h,d,r=0)=>add(m,r?new RoundedBoxGeometry(w,h,d,1,r):new T.BoxGeometry(w,h,d),x,y,z)
@@ -92,10 +126,11 @@ export function section(group,glass){
   }
  }
  for(const [m,gs] of batches){
+  if(m!==glass&&m!==milk)caseLight(m)
   const mesh=new T.Mesh(mergeGeometries(gs),m)
   mesh.name='Palace section'
   group.add(mesh)
   for(const g of gs)g.dispose()
  }
- return {mode(mode){for(const [m,g] of lit)m.emissiveIntensity=g*(mode==='day'?.39:1)}}
+ return {mode(mode){modeGain.value=mode==="day"?.48:1;for(const [m,g] of lit)m.emissiveIntensity=g*(mode==='day'?.39:1)}}
 }
