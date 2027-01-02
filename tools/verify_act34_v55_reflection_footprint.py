@@ -13,6 +13,7 @@ ap.add_argument('--out',type=Path,required=True)
 ap.add_argument('--station',choices=['nanjingMid','nanjingStart','terminalWest','ferryEast'],default='nanjingMid')
 ap.add_argument('--mode',choices=['day','dusk','night'],default='dusk')
 ap.add_argument('--candidate-only',action='store_true')
+ap.add_argument('--after-bake',action='store_true',help='Only after exact prior reference or same-page parity, use V54 source light for a wide scene diagnostic')
 ap.add_argument('--look',type=float,nargs=2)
 ap.add_argument('--range',action='store_true')
 ap.add_argument('--reference',type=Path)
@@ -78,6 +79,18 @@ try:
     out['exactRestoration']=out['frames'][2]['difference']['exact']
     out['actualPairQualified']=out['frames'][1]['difference']['exact'] and out['exactRestoration']
    save()
+   if a.after_bake:
+    earlier=out['frames'][0].get('earlierReferenceDifference',{}).get('exact',False)
+    if out.get('actualPairQualified',False) or earlier:
+     out['afterBakePairBasis']='actual same-page exact' if out.get('actualPairQualified',False) else 'earlier exact matched native PNG (weaker than same-page)'
+     for variant in ['warm','restore']:
+      row=p.evaluate('''([s,m,look,on])=>{const A=act34Review;A.setReflectionFootprint(true);A.setPeaceGain(96);A.setPeaceBake(on);A.resetExactRange();A.resetReflectionFootprint();const view=A.select(s,m,.35,look);return {view,footprint:A.reflectionFootprintAudit(),bake:A.peaceBakeAudit()}}''',[a.station,a.mode,look,variant=='warm'])
+      img=a.out/f'after-bake-{variant}.png';img.write_bytes(base64.b64decode(p.evaluate("document.querySelector('canvas').toDataURL('image/png').split(',')[1]")))
+      row['variant']=variant;row['difference']=image_stats(a.out/'frame-0.png',img)
+      out.setdefault('afterBakeFrames',[]).append(row);save();print('V55 AFTER BAKE',variant,row['difference'],flush=True)
+     out['afterBakeRestored']=out['afterBakeFrames'][-1]['difference']['exact']
+     save()
+    else:out['afterBakeSkipped']='candidate not exact; no visual comparison on disqualified optimization';save()
   finally:save();p.close()
   b.close()
 finally:s.shutdown();save()

@@ -37,3 +37,9 @@ node --test reflection-test-native.mjs
 node_modules/.bin/esbuild act34-roam-v55-reflection-footprint.js --bundle --minify --format=esm --outfile=staged-dist/act34-roam-v55-reflection-footprint.js
 python tools/verify_act34_v55_reflection_footprint.py --out private-review/v55-footprint-mid --station nanjingMid --reference private-review/v53-peace-spectrum/midRoute-off.png --size 640 410
 ```
+
+The actual review harness can optionally test V54 warm light in the
+same browser after pixel-identical prior reference or same-page
+candidate parity. If the optimization changes pixels, the optional
+warm-wide test is skipped, rather than combining a disqualified
+optimization with a visual comparison. Use `--after-bake`.

@@ -779,3 +779,8 @@ native clipping/shader/source-preserving tests pass. Candidate-first
 actual pixel parity and actual draw savings required. Intended to
 make representative wide view tests efficient without sacrificing
 visual data; not selected.
+
+V54 actual matched close browser proof passed, stable source amber and
+reduced visible masonry neighbor variation by ~10.6% mean (same
+geometry/material/camera; 128 vs64 samples). Retain as best optional
+physical wash, not a default scene or whole-city realism claim.
