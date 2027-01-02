@@ -18,3 +18,16 @@ upper probes. Optional `palaceDisplay=review`; toggle exact baseline
 restoration, leave V72 transoms as a separate review. Compare full
 actual OFF/ON/OFF at walking height with transoms fixed ON. Current
 root compiles and no main/default change. Actual visual gate pending.
+
+## Actual source scene quality gate
+Full native NanjingMid, heading195°, pitch4°, 480×308 dusk, eye
+height1.65m, source-shaped V72 transoms kept ON. V75 actual OFF
+7,187,160 triangles/1,024 calls; ON 7,189,602/1,051 (existing render
+passes included). PNG MAE 8.67568/255, 20,629 pixels >8, strongest
+in the lower aperture illumination and corresponding wet pavement
+reflections. OFF restore byte-identical. No browser errors,
+failed/external requests. Actual picture now reveals white and
+warm gold cases previously hidden behind opaque backing; a clear
+local visual improvement, though interior detail and overall street
+realism remain synthetic. Preferred optional at this source view;
+not production default, no measured lighting claim or FPS claim.

@@ -1059,3 +1059,11 @@ amber transom detail behind native grille, MAE 1.0625/255; +10,800
 submitted triangles/14 calls including existing reflection passes.
 This exposed the persistently blocked lower retail display, leading
 to V75. The eye-height direct view still exceeds triangle/draw budget.
+
+**V75 actual physical display correction qualified:** exact full
+native OFF→ON→OFF PNG restoration. Existing display geometry and
+new glass-bounded illumination become visible, and the light now
+reflects in wet stone; visible meaningful improvement over almost
+black recesses. +2,442 triangles and 27 calls across actual passes,
+no errors or external/failed requests. Still needs translated
+views, day/night, material refinement and hardware budget work.
