@@ -745,3 +745,9 @@ V53 wide full-scene native browser captured off and V51 neutral at
 Nanjing Mid (4,564,815 triangles/922 draws fixed); timeout before
 warm/restore and translated poses. Partial actual proof only, no
 selection. Source detail and crowd/ground fidelity remain poor.
+
+V54 actual 128-sample source-native physical wash bake complete.
+Same area fixture geometry and exposure, irradiance mean stable
+within .0565%; neighbor P90 reduced in all height bands. Source
+material untouched; warm optional runtime repack and actual visual
+comparison needed before selection.
