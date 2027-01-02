@@ -22,3 +22,6 @@ node --check heritage-people-v61.js
 node --check act34-roam-v61-street-life.js
 ```
 The private source archive is already stored under source scenes/assets with the previous V18/V19 checkpoint manifest. This checkpoint reuses it byte-for-byte; source binary stays out of GitHub. Reference JSON reports store only source hashes and CPU diagnostics, no private Drive identifiers. 
+
+## V62 inland native support follow-up
+The actual current inland context candidate (source and plan SHA pins in `reference/nanjing-street-life-v61-inland-floor-proof.json`) was passed to the native proof on the root's independent workspace. All 5,121 unique route/support positions are on the new continuation paving only, at -0.112 m; zero asphalt or backing-land hits. All 71 independent Three native rays match exact triangle interpolation, with zero sampled .30 m route floor discontinuities; updated mapped footprints pass. This is native verification of the **optional V62 candidate**, not final scenery selection. Re-run with `node scripts/v61-inland-floor-proof.mjs /path/to/rehydrated-v62 heritage-v18-compact-merged /tmp/v61-inland-floor.json`. Keep far crowd hidden when the inland paving is not visible.
