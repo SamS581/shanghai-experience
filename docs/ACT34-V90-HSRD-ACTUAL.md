@@ -39,9 +39,36 @@ and the figure fits the existing eye height. The street still looks synthetic,
 with featureless dark glazing in nearby buildings. Favor one source-bound
 stationary adult for further integrated evaluation only, not a default release.
 The V91 independent walking-source rights/quality gate found no suitable
-redistributable motion scan. No copyrighted or non-redistributable mesh used.
+redistributable motion scan. No unlicensed or non-redistributable mesh used.
 
 Private verified actual proof `Dusk-to-Neon-V90-stationary-source-actual-proof.zip`
 SHA256 `700537a8248bd7df880beb7922c751f713caf3a725511ff744200f14ea349fcf`,
 comparison JPEG and checksum manifest stored in private Drive. Optional BC7
 actual decode and matched render parity remain a separate gate.
+
+## Native 4K BC7 exact-context pilot
+Second actual six-frame browser review uses the same one-person source B
+native geometry, same dusk time, exact matched paver/crowd scope and 3m/8m
+cameras. Renderer confirmed actual RGBA_BPTC_Format 36492, sRGB (not a
+fallback). All native unchanged crowd snapshots, source-vs-BC7 disabled
+frames and within-codec disabled restore frames exactly match. The initial
+post-render driver assertion erroneously compared argparse default tuple to
+JSON list; corrected to `list(a.size)` and recomputed the predeclared
+parity thresholds from the actual saved PNGs, no rerender or relaxed gate.
+
+| Distance | Visible scan pixels | Whole RGB MAE | Scan MAE | p95 max channel | >8 fraction |
+|---|---:|---:|---:|---:|---:|
+| 3m | 10,922 | .03790 | .51291 | 3 | .0641% |
+| 8m | 1,815 | .00811 | .65491 | 4 | 0% |
+
+Both pass; visually the paired images preserve the human's captured
+clothing and body shape nearly identically. Original canonical PNG remains
+available; optional native-resolution BC7 can be preferred **for this verified
+stationary source B in this scope** where actual decoder support is proven.
+No claim about other person A's actual decoder parity, hardware measured
+VRAM, animation, or full scene. The separately measured nominal texture
+payload for both native 4K source assets could drop by ~75% with BC7, but
+this is a format-derived estimate, not GPU memory measurement. Archive
+`Dusk-to-Neon-V90-stationary-BC7-actual-proof.zip` SHA256
+`24065f6a3212ffdb5268191f8bda09e10eca0a8d241a6d9e26c6d0df3c5b6b79`;
+owner-only comparison and manifest verified in Drive.

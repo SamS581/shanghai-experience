@@ -1275,3 +1275,10 @@ The scan is visibly more natural than synthetic people but static,
 optional only. Full-scene attempt stopped before first frame due to
 software cost; no claim full integration or real-world measured visitors.
 See ACT34-V90-HSRD-ACTUAL.md and private actual proof.
+
+V90 stationary B source and native-resolution BC7 passed actual scoped
+3m/8m matched renderer parity. Actual BC7 sRGB format confirmed, source
+and codec disabled/render restores exact; scan region MAE .513/.655 and
+p95 max-channel 3/4. The screenshot pair visually preserves detail.
+Retain canonical PNG; optional BC7 for verified B only. Not a hardware
+VRAM measurement or walking-human claim; additional actual gates remain.

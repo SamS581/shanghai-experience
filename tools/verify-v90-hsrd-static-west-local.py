@@ -55,7 +55,7 @@ def main():
      w,h=row[0].size;sheet=Image.new('RGB',(w*2,h+30),'#171b20');sheet.paste(row[0],(0,30));sheet.paste(row[1],(w,30));pen=ImageDraw.Draw(sheet);pen.text((6,7),'Existing native crowd | stationary scan disabled',fill='white');pen.text((w+6,7),'Same crowd + source-native stationary scan',fill='white');sheet.save(a.out/(tag+'-comparison.jpg'),quality=96,subsampling=0)
    if a.compare_to:
     assert a.codec=='bc7'
-    old=json.loads((a.compare_to/'report.json').read_text());assert old['codec']=='source' and old['mode']==a.mode and old['size']==a.size
+    old=json.loads((a.compare_to/'report.json').read_text());assert old['codec']=='source' and old['mode']==a.mode and old['size']==list(a.size)
     parity=[]
     for alias in aliases:
      for distance in a.distance:
