@@ -1300,3 +1300,12 @@ triples pass; exact restores and no errors/failed/external requests.
 Very small shaft visibility improvement (MAE .166/.381), but synthetic
 bright cornice bands remain. No selection. Source/material correction
 underway; see ACT34-DVB1-ACTUAL.md and verified private proofs.
+
+PRP1 actual primary/aux camera audit repaired; west-local matched Mid
+dusk triples pass with exact restore and no errors. Actual native
+opposite-building reflection is faintly visible, same geometry and
+draw counts; strict moved-camera fallback retained. No promotion.
+See ACT34-PRP1-ACTUAL.md. Source-pinned V90 optional one-boot environment
+review lab composes PRP1, DVB1, FCV1 and R2 without changing production
+entry; deterministic pin/tamper tests and ESM compilation pass,
+actual joint verification pending. See ACT34-V90-ENVIRONMENT-LAB.md.
