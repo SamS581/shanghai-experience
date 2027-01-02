@@ -1,0 +1,171 @@
+{
+  "sourceLicense": {
+    "upstream": {
+      "filename": "upstream-license.md",
+      "bytes": 1066,
+      "sha256": "17474e386e0b9e1a700cc3d06b2b0882a2c376d9c6b49c7f8274409b8f8d2352"
+    },
+    "release": {
+      "filename": "v74-native-assets/LICENSE-ROCKETBOX.md",
+      "bytes": 1066,
+      "sha256": "9ffb0f829a6cf76078e8ac6f93e2a40dc818a4427410fa9751657bdade6e0523"
+    },
+    "normalizedWordsIdentical": true,
+    "converter": {
+      "filename": "LICENSE",
+      "bytes": 1070,
+      "sha256": "5d7e8299f1815672b173d74b78bee2798a5a6d4ea553a873c786590b3268b43c"
+    }
+  },
+  "oldV70BodyIDs": [
+    "Female_Adult_01",
+    "Female_Adult_03",
+    "Female_Adult_05",
+    "Female_Adult_08",
+    "Female_Adult_15",
+    "Female_Adult_17",
+    "Male_Adult_01",
+    "Male_Adult_02",
+    "Male_Adult_06",
+    "Male_Adult_08",
+    "Male_Adult_12",
+    "Business_Male_02"
+  ],
+  "models": 24,
+  "sourceBodyHeightsM": [
+    1.7225709852471924,
+    1.8685751870238783
+  ],
+  "nativeTriangles": 186552,
+  "nativeBodyDraws": 65,
+  "nativePoses": 13824,
+  "maxNativeRadiusM": 0.7310689477884605,
+  "heldOutFootHeightM": [
+    0.005803823537312186,
+    0.0062683144077136125
+  ],
+  "textureCount": 163,
+  "texturePixels": 166199296,
+  "estimatedRGBA8MipBytes": 886396245,
+  "textureAlphaModes": {
+    "OPAQUE": 48,
+    "BLEND": 17
+  },
+  "floor": {
+    "layout": {
+      "valid": true,
+      "failureCount": 0,
+      "failures": [],
+      "population": 24,
+      "stationary": 10,
+      "walkers": 14,
+      "bodySamples": 49808,
+      "floorSamples": 49808,
+      "temporalChecks": 4090452,
+      "minGuideM": 8.831456776411555,
+      "minPoleM": 9.529559276272968,
+      "minMappedRingM": 0.8164374878293119,
+      "minOldPathM": 2.04852131648941,
+      "minNewPairM": 2.00000012927545,
+      "minOldPairM": 2.0491480126926347,
+      "minForward": 0.9903261095414058,
+      "maxRingStepM": 0,
+      "maxRouteStepM": 0,
+      "reviewDurationS": 1200,
+      "limits": "Representative authored animation/density. No track/identity correspondence to N13/N14; user path unchanged. Near group anchors remain outside guide corridor."
+    },
+    "approachTriangles": 5760,
+    "inlandTriangles": 476,
+    "supportSamples": 52853,
+    "actualRays": 445,
+    "hitObjects": {
+      "Nanjing East Extension continuous directional stone candidate": 170,
+      "Visual continuation of native paver surface": 52683
+    },
+    "maxYDiff": 1.7763568394002505e-15,
+    "minY": -0.1119999960064888,
+    "maxY": -0.1119999960064888,
+    "limits": "Actual paver mesh transformed triangle interpolation compared with independent native Raycaster; no backing terrain or asphalt accepted."
+  },
+  "exactNativeRuntime": {
+    "poses": 384,
+    "vertices": 1886960,
+    "baseAttributeValues": 2446616,
+    "removedNeutralTargets": 2412,
+    "maxPosedVertexDiffM": 0,
+    "maxSphereViolationM": -0.005977820158404104,
+    "maxGaitTimeInverseErrorS": 7.105427357601002e-15,
+    "runtime": {
+      "valid": true,
+      "failureCount": 0,
+      "failures": [],
+      "population": 24,
+      "stationary": 10,
+      "walkers": 14,
+      "bodySamples": 5632,
+      "floorSamples": 0,
+      "temporalChecks": 205332,
+      "minGuideM": 8.832366673503293,
+      "minPoleM": 9.529559276272968,
+      "minMappedRingM": 1,
+      "minOldPathM": 2.050000000111188,
+      "minNewPairM": 2.0000144686677364,
+      "minOldPairM": 2.0500685674498946,
+      "minForward": 0.9908196861588267,
+      "maxRingStepM": 0,
+      "maxRouteStepM": 0,
+      "reviewDurationS": 60,
+      "limits": "Representative authored animation/density. No track/identity correspondence to N13/N14; user path unchanged. Near group anchors remain outside guide corridor. Distinct original source medium mesh/textures, no recolor. Actual browser alpha, lighting, reflection, source density, and hardware performance unverified.",
+      "enabled": true,
+      "sourceModelCount": 24,
+      "cohort": "all",
+      "neutralMorphTracksRemoved": 2412,
+      "loadedBytes": 30676480,
+      "nativeTriangles": 186552,
+      "nativeBodyDraws": 65,
+      "visibleActors": 24,
+      "visibleTriangles": 186552,
+      "visibleBodyDraws": 65,
+      "culledSkinBounds": 65,
+      "nativeContactDraws": 1,
+      "maxNativeFloorStepM": 0,
+      "sourceNativeSkinning": true,
+      "sourceMorphsNeutral": true,
+      "distinctSourceRigs": true,
+      "nativeMotionDistanceInversion": true,
+      "updates": 61,
+      "phaseCheck": 24,
+      "teleports": 0,
+      "disposedRoot": true
+    },
+    "limits": "Original source and parser-only neutral morph strip binary tail byte-identical; exact CPU vertex and all base attribute/index equality, independent held poses and native skin sphere containment; injected CPU loader removes image declarations only. Floor callbacks use previously independently verified exact paver height; full native floor proof separate. No browser."
+  },
+  "privateProofPins": [
+    {
+      "filename": "v74-native-proof.json",
+      "bytes": 399287,
+      "sha256": "ce81b756389a9e2fedd92324cf71ecfbb96fb5b175fec3a0d399de12cd04827a"
+    },
+    {
+      "filename": "v74-floor-proof.json",
+      "bytes": 1254,
+      "sha256": "c8f9c5fb4e832534de91f85e4f4c70cc3574643480b1aab487ab8d78915fa8be"
+    },
+    {
+      "filename": "v74-runtime-proof.json",
+      "bytes": 7189,
+      "sha256": "434d6d89c7349f40dad996b4a351e316d91818b12d77c07ea6d0d4816227f62e"
+    },
+    {
+      "filename": "v74-texture-proof.json",
+      "bytes": 63475,
+      "sha256": "19c85b65526886bad2cfe320fab687532b5d9a0fb78f26403b538ef90588d2a1"
+    },
+    {
+      "filename": "adults-source-wardrobe.jpg",
+      "bytes": 85932,
+      "sha256": "c8149b2ea6eb3f7378071515401c650432c08aa3507142b9fbff48c4489fd8f8"
+    }
+  ],
+  "limits": "CPU native skin and floor proof, source release preview reference only. Actual integrated browser visual, native alpha blend, motion/shadow/reflection and hardware performance not validated. No claim measured crowd density or identity."
+}
