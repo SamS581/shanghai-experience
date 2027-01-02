@@ -112,3 +112,25 @@ requires same eye 1.65m, source geometry counts, source material and
 V85 status with exact off restoration and no console/request errors.
 No actual browser execution by task. New material still requires visual
 review; a sparse photo-relative numeric result cannot certify realism.
+
+## Supplemental native material-visibility projection
+
+Sparse eye-height source-native first-hit rays at the exact V89 rendered
+start78 and mid195 cameras, including local opaque native occluders,
+estimate 26,289 and 52,576 affected pre-street-prop-occlusion pixels
+respectively (approximately 10% and 20% of the 640x410 frame). The pale
+strip itself is estimated at 424 and 526 weight-equivalent pixels. This
+independently checks that the proposed broad ceramic/trim allocation is
+not confined to an invisible part of the asset and prioritizes mid195
+for the actual A/B. It is not a renderer, includes no reflected regions,
+omits nonheritage occluders, and predicts neither color nor visual gain.
+The script `tools/audit_palace_ceramic_fascia_v1_projection.py` reproduces
+the projection from the SHA-checked native export, actual V89 frame and
+its camera report. Private proof archive includes the exact native
+export and the two role masks for deterministic replay.
+
+Existing owner-private overlay and native proof archives:
+- `Dusk-to-Neon-PCF1-source-runtime-overlay.zip`, SHA256
+  e647fb4891898a20a4ebf16f3506e2367305393c5a9b20c7fa790f495d74a83f
+- `Dusk-to-Neon-PCF1-native-material-proof.zip`, SHA256
+  a2146d44dbc051c0cd4855e3c1075021de9569e0c7763bc33453782ae9eaff35
