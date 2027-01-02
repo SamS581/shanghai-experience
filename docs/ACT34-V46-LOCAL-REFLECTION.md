@@ -42,3 +42,11 @@ not stronger arbitrary reflection strength. Retain the original HDR
 fallback and leave V46/V47 root and production unchanged. No hardware FPS
 or complete photorealistic claim. Actual images/cropped comparison/
 difference and report privately archived in Drive.
+
+Correction: the 236.638753° actual diagnostic heading was preserved exactly
+in all three frames, but the original CPU accepted-ray heading label used
+atan2(-dx,-dz). The native V46 drawPose convention is (-sin az,+cos az), so
+atan2(-dx,+dz) is the correct projected ray heading. The fixed actual pose,
+restoration parity, localized glazing change and visual rejection remain
+valid. Do not call the old image a verified Peace-pane target. The CPU
+report source is corrected for any future ray-based camera selection.

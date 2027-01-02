@@ -1,0 +1,74 @@
+{
+  "schema": 1,
+  "threeRevision": 188,
+  "sourceRoot": "b6bed0521bf5c1bd2d662c67da7180b3652d135d",
+  "sourceProbePlan": [
+    {
+      "kind": "peace",
+      "actualOppositeSamples": 15,
+      "actualRange": [
+        52.44705255505782,
+        101.3522011212234
+      ],
+      "selected": [
+        {
+          "x": 96,
+          "anchor": [
+            128.69058756265892,
+            3.1,
+            -316.22599799171195
+          ],
+          "coverage": 8,
+          "sourceSpan": [
+            76,
+            116
+          ],
+          "clearanceM": 0.22
+        },
+        {
+          "x": 72,
+          "anchor": [
+            152.20041645423086,
+            3.1,
+            -321.0517565319841
+          ],
+          "coverage": 7,
+          "sourceSpan": [
+            52,
+            92
+          ],
+          "clearanceM": 0.22
+        }
+      ],
+      "matchedUnique": 13
+    },
+    {
+      "kind": "palace",
+      "actualOppositeSamples": 12,
+      "actualRange": [
+        11.56335058765859,
+        57.50888320784069
+      ],
+      "selected": [
+        {
+          "x": 40,
+          "anchor": [
+            137.6742995086328,
+            3.1,
+            -341.16086176947147
+          ],
+          "coverage": 9,
+          "sourceSpan": [
+            20,
+            60
+          ],
+          "clearanceM": 0.22
+        }
+      ],
+      "matchedUnique": 9
+    }
+  ],
+  "nativePriorAccepted": 56,
+  "nativeActualOppositeHits": 27,
+  "limits": "Native geometric anchor test only. Predicted opposite depths must match first actual opaque hit within .45m; selected anchor ray must match mesh and point within .10m, source bounded \u00b120m. Does not establish all visible pixels, actual material response, probe color, overlap, translated view fidelity, performance or shader parity."
+}
