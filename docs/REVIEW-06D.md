@@ -49,8 +49,22 @@ with the exact previous F03 terminal source JSON from
 verify preview length, exact 82-second independent advancement, source-safe
 local walking bounds, click aim and guide centering. 44 Node tests passed.
 The static `--metric-city` primary app builds with the six exact asset pins.
-Actual translated upper-deck and primary input proof remains required in
-`python -m tools.verify_metric_ferry`. The initial browser install in the
-fresh cloud had no real Chromium executable behind its system wrapper;
-restore a writable Playwright browser path, then run that proof. Do not
-claim integrated visual acceptance until actual browser images pass.
+Actual translated upper-deck and primary input proof **passed** in recovered
+Chromium 143 (software WebGL2). Three 1280×720 actual geographic deck views,
+actual primary terminal-preview entry, moving deck with supported WASD and
+bounded off-berth endpoint. All six source views had 1.65m eye support
+(max deviation 0.000029m), same six-model shared lease, no legacy nodes,
+no console/WebGL errors and zero untagged emissive violations. Measured
+peak 1,040 draws, 4,859,059 triangles, estimated resident allocation 751.05MiB;
+no hardware timing/production budget claim. Static 44 Node tests passed.
+
+Visual critique: native deck geometry, side rails, seats, cabin frames and
+true geographic parallax are visible. The portable material surfaces and
+lights remain synthetic/clinical; cabin lighting is dim at night and window
+response lacks the earlier custom physical glass shader. Some horizon areas
+remain empty. This is a working native crossing preview, NOT photorealism,
+real berth, surveyed staircase or completed continuous boarding. Root will
+consolidate exact prior source terminal geometry and modeled route before
+selecting the wider journey. Chromium restored via the pinned public
+`@sparticuz/chromium@143.0.4` package, because Playwright CDN was unavailable;
+no workaround of a blocked host or data permissions.

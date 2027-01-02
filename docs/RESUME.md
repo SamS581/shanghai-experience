@@ -81,3 +81,13 @@ python -m tools.verify_metric_city
 python -m tools.verify_metric_walk
 python -m tools.verify_metric_ferry
 ```
+
+If the Playwright CDN is unavailable, the tested Linux software renderer
+can be provisioned from the pinned public npm distribution instead:
+```bash
+mkdir -p /tmp/dusk-chromium; cd /tmp/dusk-chromium
+npm_config_cache=/tmp/shanghai-npm-cache npm install @sparticuz/chromium@143.0.4 --no-audit --no-fund
+node -e "require('@sparticuz/chromium').executablePath().then(console.log)"
+export CHROME=/tmp/chromium
+# return to the repository before running the browser proof
+```
