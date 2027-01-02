@@ -1,0 +1,384 @@
+{
+  "schema": 1,
+  "nativeSourceSceneSha256": "290c3ddb0252717389adb338a8ad302c852b96d2dd13a5c4d528bcddd9becef1",
+  "sourceOpaqueTriCount": 846670,
+  "sourceFarEnvelopeTriCount": 1104,
+  "sourceReceiverIds": {
+    "palace": [
+      19,
+      20,
+      25,
+      26,
+      116,
+      117
+    ],
+    "peace": [
+      48,
+      53,
+      64,
+      78,
+      79,
+      83,
+      87,
+      88
+    ]
+  },
+  "sampleCount": 737280,
+  "valid": 434034,
+  "skyTest": {
+    "sampleCount": 300,
+    "reliableCount": 271,
+    "mean": 0.03961885176378138,
+    "p50": 0.02812500000000001,
+    "p90": 0.08958333333333333,
+    "p95": 0.10625000000000001,
+    "max": 0.20937499999999998
+  },
+  "stats": [
+    {
+      "name": "palace",
+      "yaw": 0,
+      "pitch": 0,
+      "valid": 38939,
+      "scanned": 73728,
+      "sourceHits": 64140,
+      "rejectedMaterial": 23170,
+      "rejectedDepth": 1370,
+      "rejectedNormal": 661,
+      "sourceIds": {
+        "19": 5244,
+        "20": 18222,
+        "25": 4071,
+        "26": 4663,
+        "116": 5546,
+        "117": 1193
+      },
+      "sunStrong": 1688,
+      "skyStrong": 34747,
+      "skyMean": 0.18268511572996213,
+      "sunMean": 0.18829665202838633
+    },
+    {
+      "name": "palace",
+      "yaw": -35,
+      "pitch": 0,
+      "valid": 41078,
+      "scanned": 73728,
+      "sourceHits": 64127,
+      "rejectedMaterial": 20185,
+      "rejectedDepth": 1813,
+      "rejectedNormal": 1051,
+      "sourceIds": {
+        "19": 5935,
+        "20": 17159,
+        "25": 6038,
+        "26": 4984,
+        "116": 5796,
+        "117": 1166
+      },
+      "sunStrong": 711,
+      "skyStrong": 37082,
+      "skyMean": 0.18836164381252493,
+      "sunMean": 0.3146777674992291
+    },
+    {
+      "name": "palace",
+      "yaw": 35,
+      "pitch": 0,
+      "valid": 41573,
+      "scanned": 73728,
+      "sourceHits": 64320,
+      "rejectedMaterial": 20159,
+      "rejectedDepth": 1488,
+      "rejectedNormal": 1100,
+      "sourceIds": {
+        "19": 6023,
+        "20": 17267,
+        "25": 6372,
+        "26": 5098,
+        "116": 5644,
+        "117": 1169
+      },
+      "sunStrong": 8079,
+      "skyStrong": 37389,
+      "skyMean": 0.17707989928725326,
+      "sunMean": 0.13747424209623227
+    },
+    {
+      "name": "palace",
+      "yaw": 0,
+      "pitch": -30,
+      "valid": 39732,
+      "scanned": 73728,
+      "sourceHits": 66188,
+      "rejectedMaterial": 24839,
+      "rejectedDepth": 1346,
+      "rejectedNormal": 271,
+      "sourceIds": {
+        "19": 4100,
+        "20": 14593,
+        "25": 4076,
+        "26": 9335,
+        "116": 6612,
+        "117": 1016
+      },
+      "sunStrong": 1329,
+      "skyStrong": 29470,
+      "skyMean": 0.29993316407962317,
+      "sunMean": 0.3461596865666636
+    },
+    {
+      "name": "palace",
+      "yaw": 0,
+      "pitch": 30,
+      "valid": 40028,
+      "scanned": 73728,
+      "sourceHits": 67842,
+      "rejectedMaterial": 25829,
+      "rejectedDepth": 1356,
+      "rejectedNormal": 629,
+      "sourceIds": {
+        "19": 4769,
+        "20": 15429,
+        "25": 3909,
+        "26": 8921,
+        "116": 5805,
+        "117": 1195
+      },
+      "sunStrong": 8394,
+      "skyStrong": 39052,
+      "skyMean": 0.22203775395196737,
+      "sunMean": 0.15772667466107057
+    },
+    {
+      "name": "peace",
+      "yaw": 0,
+      "pitch": 0,
+      "valid": 44375,
+      "scanned": 73728,
+      "sourceHits": 68514,
+      "rejectedMaterial": 23783,
+      "rejectedDepth": 356,
+      "rejectedNormal": 0,
+      "sourceIds": {
+        "48": 1535,
+        "53": 3048,
+        "64": 652,
+        "79": 25179,
+        "83": 4907,
+        "87": 3128,
+        "88": 5926
+      },
+      "sunStrong": 10,
+      "skyStrong": 43094,
+      "skyMean": 0.6759201910858786,
+      "sunMean": 0.999774647887324
+    },
+    {
+      "name": "peace",
+      "yaw": -35,
+      "pitch": 0,
+      "valid": 48506,
+      "scanned": 73728,
+      "sourceHits": 68270,
+      "rejectedMaterial": 19405,
+      "rejectedDepth": 354,
+      "rejectedNormal": 5,
+      "sourceIds": {
+        "48": 1575,
+        "53": 3363,
+        "64": 1020,
+        "79": 28912,
+        "83": 6312,
+        "87": 2311,
+        "88": 5013
+      },
+      "sunStrong": 8632,
+      "skyStrong": 46358,
+      "skyMean": 0.6307373428854954,
+      "sunMean": 0.8220426339009607
+    },
+    {
+      "name": "peace",
+      "yaw": 35,
+      "pitch": 0,
+      "valid": 48644,
+      "scanned": 73728,
+      "sourceHits": 68372,
+      "rejectedMaterial": 19366,
+      "rejectedDepth": 357,
+      "rejectedNormal": 5,
+      "sourceIds": {
+        "48": 1576,
+        "53": 3292,
+        "64": 1087,
+        "79": 27309,
+        "83": 7674,
+        "87": 2614,
+        "88": 5092
+      },
+      "sunStrong": 2,
+      "skyStrong": 46129,
+      "skyMean": 0.6378718849715523,
+      "sunMean": 0.9999383274401776
+    },
+    {
+      "name": "peace",
+      "yaw": 0,
+      "pitch": -30,
+      "valid": 45801,
+      "scanned": 73728,
+      "sourceHits": 70292,
+      "rejectedMaterial": 24137,
+      "rejectedDepth": 344,
+      "rejectedNormal": 10,
+      "sourceIds": {
+        "48": 1763,
+        "53": 2600,
+        "64": 767,
+        "78": 137,
+        "79": 24884,
+        "83": 6093,
+        "87": 3597,
+        "88": 5960
+      },
+      "sunStrong": 5,
+      "skyStrong": 41069,
+      "skyMean": 0.7081800761972831,
+      "sunMean": 0.9998253313246436
+    },
+    {
+      "name": "peace",
+      "yaw": 0,
+      "pitch": 30,
+      "valid": 45358,
+      "scanned": 73728,
+      "sourceHits": 71722,
+      "rejectedMaterial": 25927,
+      "rejectedDepth": 435,
+      "rejectedNormal": 2,
+      "sourceIds": {
+        "48": 1920,
+        "53": 2619,
+        "64": 904,
+        "78": 148,
+        "79": 24931,
+        "83": 6130,
+        "87": 2917,
+        "88": 5789
+      },
+      "sunStrong": 3792,
+      "skyStrong": 44317,
+      "skyMean": 0.6676933112789863,
+      "sunMean": 0.9244455222893425
+    }
+  ],
+  "sun": {
+    "azimuth": 260,
+    "elevation": 16,
+    "offsets": [
+      [
+        0,
+        0
+      ],
+      [
+        0.25,
+        0
+      ],
+      [
+        -0.25,
+        0
+      ],
+      [
+        0,
+        0.25
+      ],
+      [
+        0,
+        -0.25
+      ]
+    ],
+    "sunFacingMin": 0.025,
+    "sunConfidenceFade": [
+      0.025,
+      0.075
+    ],
+    "rayOffsetsM": [
+      0.008,
+      0.024
+    ],
+    "minimumBlockerM": 0.035
+  },
+  "sky": {
+    "sampleCount": 32,
+    "validationCount": 128,
+    "cacheCellM": 0.12,
+    "cacheComputed": 243737,
+    "cacheReused": 190297,
+    "cacheRule": "same source mesh, 0.12m position voxel and quantized native/interpolated normal; direct not cached; exact texel geometry independently pinned",
+    "rayOffsetM": 0.018,
+    "minimumBlockerM": 0.035,
+    "maxDistanceM": 240
+  },
+  "limits": "Exact scoped native opaque PHB2 triangles; source map far massing outside original +/-120m source clip only, no duplicate near massing. Opaque mineral explicit receiver IDs only; glass/sign/frame/interior excluded. Front+four oblique first hit supports street-facing visible relief only. Native nearest depth/normal pin mandatory; unsupported texels fall back exact source. No true sky HDR or radiosity, no image generation or performance claim.",
+  "nativeProof": {
+    "nativePoints": 300,
+    "maxDepthNormalPinnedLookupError": 1.2789769243681803e-13,
+    "active": false,
+    "mode": "day",
+    "requestedDirect": false,
+    "requestedSky": false,
+    "direct": false,
+    "sky": false,
+    "sourceReceivers": [
+      19,
+      20,
+      25,
+      26,
+      116,
+      117,
+      48,
+      53,
+      64,
+      78,
+      79,
+      83,
+      87,
+      88
+    ],
+    "sourceTriangles": 231056,
+    "sourceGeometryRestored": true,
+    "sourceCallbackRestored": true,
+    "atlasBytes": 5898240,
+    "newGeometryTriangles": 0,
+    "newRenderPasses": 0,
+    "sourceOpaqueOnly": true,
+    "limits": "Native exact scoped PHB2/PCF selected mineral receiver depth/normal/material pinned local atlas, approximate far massing, no transparent/glossy/emissive or dusk/night transport. Upper sky diffuse term only; bounded unresolved diffuse wall bounce, no global gain.",
+    "shaderCallbacksCompared": 14,
+    "exactNonDayOriginal": true,
+    "changedSourceGeometry": false
+  },
+  "actualBrowserQualified": false,
+  "visualSelected": false,
+  "atlas": {
+    "width": 1920,
+    "height": 384,
+    "tileWidth": 384,
+    "tileHeight": 192,
+    "depthRange": [
+      -1.6,
+      1.4
+    ],
+    "geometry": {
+      "name": "geometry.rgba8",
+      "bytes": 2949120,
+      "sha256": "de378d9d4f880285913b2d965262a7f0b42b4c402fc668cb4bed3208097a1bd9"
+    },
+    "transport": {
+      "name": "transport.rgba8",
+      "bytes": 2949120,
+      "sha256": "382995fee3cdf8fcac48e4e68fe69f18c9361458bd638602d3e4e2d7f8f4e11c"
+    },
+    "encoding": "geometry RG big-endian uint16 depth, zero invalid, BA octahedral interpolated source normal; transport R=sun visibility, G=cosine upper sky visibility, B=source receiver mesh ID, A=two confidence nibbles (sun high, sky low). All linear scalar RGBA8 nearest, no MIPs. Open-sky confidences bounded, neutral fallback for uncovered/unreliable geometry."
+  }
+}

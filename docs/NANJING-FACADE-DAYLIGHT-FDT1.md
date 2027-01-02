@@ -1,0 +1,35 @@
+# FDT1 — local source-derived architectural daylight transport (optional)
+
+## Reason
+
+The native selected PHB2 Palace and Peace façade materials show little shadow and excessive flat daylight, despite actual recessed surfaces and eaves. The source day directional sun is azimuth 260°, elevation 16°, with no directional shadow map in this path. This makes some otherwise physically detailed source solids unnaturally uniformly illuminated. The preceding diagnostic sampled native opaque source relief and found substantially restricted upper hemisphere visibility at Palace. NPM1 actual paving comparisons independently demonstrated the importance of physically bounded source-geometry visibility on the same street. FDT1 is a separate, reversible architecture candidate; no production defaults are changed.
+
+## Source and model
+
+- Input is the source PCF native export with the PHB2 exact new native geometry patch. Source scene SHA-256 `290c3ddb0252717389adb338a8ad302c852b96d2dd13a5c4d528bcddd9becef1`; 846,670 opaque source triangles. A further 54 mapped building envelopes (1,104 triangles) are used **only** when entirely outside the original ±120m source clip, avoiding duplicate near self-occlusion on approximated distant shapes.
+- The receiver set consists of 14 uniquely pinned native, opaque, nonemissive Palace/Peace mineral surface material owners (231,056 native triangles). Excluded: all glazing/transmission, emissive signs, frames, interiors, polished metallic surfaces. No source geometry, UV, map, bake, collision, reflection probe or source roughness is replaced.
+- Five front/oblique orthographic source views per façade estimate first-hit surface depth, exact interpolated geometric normal, sunlight disk visibility (5 rays, dual offset 8/24mm), and cosine-weighted upper hemisphere sky visibility (32 QMC rays, 128-ray sparse verification). Grazing sunlight, <35mm near-blockers, inconsistent dual offsets, unsuitable source receiver material and occluded/depth-mismatched surfaces abstain. A bounded 0.12m cache is keyed to the same receiver and quantized native/interpolated normal; direct ray result and depth/normal pin remain exact per sample. Approximate visibility, not surveyed or physically measured light. Native geometry is a reconstruction, not ground truth. The PC1 source runtime insets a few shadow-core vertices relative to the physical export, so the occluder approximation is explicitly not exact whole-runtime geometry.
+- 384×192 each view, 1920×384 packed textures. Geometry RG depth quantized in [-1.6,+1.4] m, BA octahedral interpolated source normal; transport RG visibility, B exact receiver ID, A two confidence nibbles. No normal or material intensity changes. Independent direct and sky switches. Each pixel samples at most two best angle maps, four nearest taps each; accepts exact source owner ID, compatible depth and normal, local tangent plane consistency, fades unsupported taps to original light. These maps are decimeter-scale visibility fields, not fabricated submillimeter stone detail.
+- Apply direct attenuation only to the selected source directional sun (world direction pin), and only when native shadow maps are absent. Hemisphere **sky** diffuse term attenuated by source visibility while the hemisphere ground-color component remains original. A 28% floor for unresolved reflected sky/wall bounce avoids a falsely black canyon: bounded illustrative transfer, not full global illumination. Ambient lights, probes, source point/spot lights, and glossy indirect response remain native. Since real weather and source BRDF are not fully calibrated, stronger shadows require visual selection.
+- Day mode only. Dusk/night install no alternate callback, not even a mathematically identity shader. Switching day→non-day restores original material callbacks/cache keys by identity; off and disposal do likewise. No new render pass or draw calls. Candidate only.
+
+## Recovery
+
+Rehydrate the exact original native Scene PCF and PHB2 delta from the owner-private manifests (as documented in the previous source geometry/physical lookdev checkpoints). Recreate the merged export using `tools/prepare_phb2_cycles_export_v1.py`, or unpack delta, symlink unchanged PCF asset and geometry buffers into merged export. Install Three 0.188.0 and three-mesh-bvh 0.9.9 in a local environment; run:
+
+```sh
+node tools/build_nanjing_facade_daylight_v1.mjs /path/to/merged-native-export /path/to/exact-runtime /path/to/output 384 192
+python tools/make_fdt1_pins.py /path/to/output /path/to/native-pin-discovery.json reference/nanjing-facade-daylight-v1-pins.json
+FDT1_ASSET_DIR=/path/to/output node tools/verify_nanjing_facade_daylight_v1.mjs
+python tools/nanjing-facade-daylight-v1-adapter.py --root /path/to/exact-runtime --out /path/to/overlay
+```
+
+The native verifier uses the reconstructed actual source hierarchy and must be run from its runtime working directory with the source private asset paths available. Its deterministic higher-count validation inputs are generated by the atlas builder. Adapter consumes exact PHB2 candidate source SHA `d5466da71c7806fd1b67a18afca8c7e97a0af8d658eed7b8502dedb0351fa31a`, not the original main runtime. The user-private overlay archive contains the compiled derivative and two checksummed raw RGBA8 atlases. Do not copy heavy payloads to GitHub. Private artifact manifest is kept in Drive.
+
+## Actual visual gate pending
+
+The native source test verifies material ownership, CPU matching, uniform switches and exact callbacks. It does **not** substitute for actual GLSL compiler/render evidence or photorealistic selection. Root-exclusive harness `tools/verify_act34_v89_facade_daylight.py` selects same PHB2+PCF source, base Peace aperture ownership, fixed eye-height 1.65m, source west-local Palace (195°,4°) and Peace (287°,14°). It compares OFF / direct / sky / joint / restore, requires unchanged camera, triangles and calls and exact OFF restore, and non-day neutral frames. Choose direct/sky independently by eye; if either introduces dark splotches or unrealistic local occlusion from reconstruction gaps, reject rather than overfit. Full route, all moods and real GPU performance remain unverified.
+
+## Native proof result
+
+434,034 of 737,280 source atlas texels pin a supported native receiver. Across the ten views, mean Palace upper-sky visibility ranges .177–.300 and Peace .631–.708. 300 held-out same-source scalar/coordinate checks agree with the exact nearest texel to 1.28e-13. The 271 reliable higher-count sky directions have mean visibility deviation .0396, p90 .0896, p95 .1063, max .2094. All 14 source receiver callbacks retain source geometry and texture ownership, direct/sky controls independently install and restore, and non-day modes use the exact original native callback. The two uncompressed raw visibility assets total 5,898,240 bytes (not VRAM measurement). Source diagnostic atlas visualization shows visibility factors, not rendered building quality. Actual browser shader/readback and visual selection are pending.

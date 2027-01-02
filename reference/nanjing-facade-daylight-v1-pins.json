@@ -1,0 +1,786 @@
+{
+  "schema": 1,
+  "nativeSourceSceneSha256": "290c3ddb0252717389adb338a8ad302c852b96d2dd13a5c4d528bcddd9becef1",
+  "sourceFrame": {
+    "origin": [
+      130.61234430444492,
+      0,
+      -324.55379429515926
+    ],
+    "A": [
+      98.48070808333019,
+      0,
+      -333.13434999993893
+    ],
+    "U": [
+      0.9757343266413874,
+      0,
+      -0.21895781286283952
+    ],
+    "N": [
+      0.21895781286283952,
+      0,
+      0.9757343266413874
+    ],
+    "grade": 0,
+    "L": 69.9678161728662,
+    "conversion": "Three x,y,z -> Blender x,-z,y; subtract local horizontal camera origin"
+  },
+  "atlas": {
+    "width": 1920,
+    "height": 384,
+    "tileWidth": 384,
+    "tileHeight": 192,
+    "depthRange": [
+      -1.6,
+      1.4
+    ],
+    "geometry": {
+      "name": "geometry.rgba8",
+      "bytes": 2949120,
+      "sha256": "de378d9d4f880285913b2d965262a7f0b42b4c402fc668cb4bed3208097a1bd9"
+    },
+    "transport": {
+      "name": "transport.rgba8",
+      "bytes": 2949120,
+      "sha256": "382995fee3cdf8fcac48e4e68fe69f18c9361458bd638602d3e4e2d7f8f4e11c"
+    },
+    "encoding": "geometry RG big-endian uint16 depth, zero invalid, BA octahedral interpolated source normal; transport R=sun visibility, G=cosine upper sky visibility, B=source receiver mesh ID, A=two confidence nibbles (sun high, sky low). All linear scalar RGBA8 nearest, no MIPs. Open-sky confidences bounded, neutral fallback for uncovered/unreliable geometry."
+  },
+  "views": [
+    {
+      "face": 0,
+      "name": "palace",
+      "view": 0,
+      "yaw": 0,
+      "pitch": 0,
+      "A": [
+        -32.13163622111473,
+        8.58055570477967,
+        0
+      ],
+      "D": [
+        0.21895781286283958,
+        -0.9757343266413876,
+        0
+      ],
+      "I": [
+        0.9757343266413874,
+        0.21895781286283952,
+        0
+      ],
+      "J": [
+        0,
+        0,
+        1
+      ],
+      "N": [
+        0.21895781286283952,
+        -0.9757343266413874,
+        0
+      ],
+      "U": [
+        0.9757343266413874,
+        0.21895781286283952,
+        0
+      ],
+      "uRange": [
+        -1.5,
+        71.4678161728662
+      ],
+      "vRange": [
+        -0.85,
+        32.45
+      ],
+      "pixelSizeM": [
+        0.19002035461683905,
+        0.17343750000000002
+      ],
+      "atlasOrigin": [
+        0,
+        0
+      ]
+    },
+    {
+      "face": 0,
+      "name": "palace",
+      "view": 1,
+      "yaw": -35,
+      "pitch": 0,
+      "A": [
+        -32.13163622111473,
+        8.58055570477967,
+        0
+      ],
+      "D": [
+        -0.38029847788071314,
+        -0.9248638103643223,
+        0
+      ],
+      "I": [
+        0.9248638103643221,
+        -0.380298477880713,
+        0
+      ],
+      "J": [
+        0,
+        0,
+        1
+      ],
+      "N": [
+        0.21895781286283952,
+        -0.9757343266413874,
+        0
+      ],
+      "U": [
+        0.9757343266413874,
+        0.21895781286283952,
+        0
+      ],
+      "uRange": [
+        -1.5,
+        58.81427965243972
+      ],
+      "vRange": [
+        -0.85,
+        32.45
+      ],
+      "pixelSizeM": [
+        0.1570684365948951,
+        0.17343750000000002
+      ],
+      "atlasOrigin": [
+        384,
+        0
+      ]
+    },
+    {
+      "face": 0,
+      "name": "palace",
+      "view": 2,
+      "yaw": 35,
+      "pitch": 0,
+      "A": [
+        -32.13163622111473,
+        8.58055570477967,
+        0
+      ],
+      "D": [
+        0.7390179579199961,
+        -0.6736857263381487,
+        0
+      ],
+      "I": [
+        0.6736857263381486,
+        0.739017957919996,
+        0
+      ],
+      "J": [
+        0,
+        0,
+        1
+      ],
+      "N": [
+        0.21895781286283952,
+        -0.9757343266413874,
+        0
+      ],
+      "U": [
+        0.9757343266413874,
+        0.21895781286283952,
+        0
+      ],
+      "uRange": [
+        -1.5,
+        58.81427965243972
+      ],
+      "vRange": [
+        -0.85,
+        32.45
+      ],
+      "pixelSizeM": [
+        0.1570684365948951,
+        0.17343750000000002
+      ],
+      "atlasOrigin": [
+        768,
+        0
+      ]
+    },
+    {
+      "face": 0,
+      "name": "palace",
+      "view": 3,
+      "yaw": 0,
+      "pitch": -30,
+      "A": [
+        -32.13163622111473,
+        8.58055570477967,
+        0
+      ],
+      "D": [
+        0.18962302829629818,
+        -0.8450107142159449,
+        -0.49999999999999994
+      ],
+      "I": [
+        0.9757343266413874,
+        0.21895781286283952,
+        0
+      ],
+      "J": [
+        0.10947890643141975,
+        -0.48786716332069363,
+        0.8660254037844387
+      ],
+      "N": [
+        0.21895781286283952,
+        -0.9757343266413874,
+        0
+      ],
+      "U": [
+        0.9757343266413874,
+        0.21895781286283952,
+        0
+      ],
+      "uRange": [
+        -1.5,
+        71.4678161728662
+      ],
+      "vRange": [
+        -0.8566987298107781,
+        28.223101489399042
+      ],
+      "pixelSizeM": [
+        0.19002035461683905,
+        0.15145729280838446
+      ],
+      "atlasOrigin": [
+        1152,
+        0
+      ]
+    },
+    {
+      "face": 0,
+      "name": "palace",
+      "view": 4,
+      "yaw": 0,
+      "pitch": 30,
+      "A": [
+        -32.13163622111473,
+        8.58055570477967,
+        0
+      ],
+      "D": [
+        0.18962302829629818,
+        -0.8450107142159449,
+        0.49999999999999994
+      ],
+      "I": [
+        0.9757343266413874,
+        0.21895781286283952,
+        0
+      ],
+      "J": [
+        -0.10947890643141975,
+        0.48786716332069363,
+        0.8660254037844387
+      ],
+      "N": [
+        0.21895781286283952,
+        -0.9757343266413874,
+        0
+      ],
+      "U": [
+        0.9757343266413874,
+        0.21895781286283952,
+        0
+      ],
+      "uRange": [
+        -1.5,
+        71.4678161728662
+      ],
+      "vRange": [
+        -0.8566987298107781,
+        28.223101489399042
+      ],
+      "pixelSizeM": [
+        0.19002035461683905,
+        0.15145729280838446
+      ],
+      "atlasOrigin": [
+        1536,
+        0
+      ]
+    },
+    {
+      "face": 1,
+      "name": "peace",
+      "view": 0,
+      "yaw": 0,
+      "pitch": 0,
+      "A": [
+        92.26836377888526,
+        10.240555704779638,
+        0
+      ],
+      "D": [
+        -0.20107327251133963,
+        0.9795762038154974,
+        0
+      ],
+      "I": [
+        -0.9795762038154971,
+        -0.20107327251133958,
+        0
+      ],
+      "J": [
+        0,
+        0,
+        1
+      ],
+      "N": [
+        -0.20107327251133958,
+        0.9795762038154971,
+        0
+      ],
+      "U": [
+        -0.9795762038154971,
+        -0.20107327251133958,
+        0
+      ],
+      "uRange": [
+        -1.5,
+        134.884211959287
+      ],
+      "vRange": [
+        -0.85,
+        42.9
+      ],
+      "pixelSizeM": [
+        0.35516721864397655,
+        0.22786458333333334
+      ],
+      "atlasOrigin": [
+        0,
+        192
+      ]
+    },
+    {
+      "face": 1,
+      "name": "peace",
+      "view": 1,
+      "yaw": -35,
+      "pitch": 0,
+      "A": [
+        92.26836377888526,
+        10.240555704779638,
+        0
+      ],
+      "D": [
+        0.3971522458892376,
+        0.9177527409848117,
+        0
+      ],
+      "I": [
+        -0.9177527409848115,
+        0.3971522458892375,
+        0
+      ],
+      "J": [
+        0,
+        0,
+        1
+      ],
+      "N": [
+        -0.20107327251133958,
+        0.9795762038154971,
+        0
+      ],
+      "U": [
+        -0.9795762038154971,
+        -0.20107327251133958,
+        0
+      ],
+      "uRange": [
+        -1.5,
+        110.76194990232614
+      ],
+      "vRange": [
+        -0.85,
+        42.9
+      ],
+      "pixelSizeM": [
+        0.292348827870641,
+        0.22786458333333334
+      ],
+      "atlasOrigin": [
+        384,
+        192
+      ]
+    },
+    {
+      "face": 1,
+      "name": "peace",
+      "view": 2,
+      "yaw": 35,
+      "pitch": 0,
+      "A": [
+        92.26836377888526,
+        10.240555704779638,
+        0
+      ],
+      "D": [
+        -0.7265714103483203,
+        0.6870909587998177,
+        0
+      ],
+      "I": [
+        -0.6870909587998176,
+        -0.7265714103483202,
+        0
+      ],
+      "J": [
+        0,
+        0,
+        1
+      ],
+      "N": [
+        -0.20107327251133958,
+        0.9795762038154971,
+        0
+      ],
+      "U": [
+        -0.9795762038154971,
+        -0.20107327251133958,
+        0
+      ],
+      "uRange": [
+        -1.5,
+        110.76194990232614
+      ],
+      "vRange": [
+        -0.85,
+        42.9
+      ],
+      "pixelSizeM": [
+        0.292348827870641,
+        0.22786458333333334
+      ],
+      "atlasOrigin": [
+        768,
+        192
+      ]
+    },
+    {
+      "face": 1,
+      "name": "peace",
+      "view": 3,
+      "yaw": 0,
+      "pitch": -30,
+      "A": [
+        92.26836377888526,
+        10.240555704779638,
+        0
+      ],
+      "D": [
+        -0.17413456201689134,
+        0.8483378774469436,
+        -0.49999999999999994
+      ],
+      "I": [
+        -0.9795762038154971,
+        -0.20107327251133958,
+        0
+      ],
+      "J": [
+        -0.10053663625566978,
+        0.4897881019077485,
+        0.8660254037844387
+      ],
+      "N": [
+        -0.20107327251133958,
+        0.9795762038154971,
+        0
+      ],
+      "U": [
+        -0.9795762038154971,
+        -0.20107327251133958,
+        0
+      ],
+      "uRange": [
+        -1.5,
+        134.884211959287
+      ],
+      "vRange": [
+        -0.8566987298107781,
+        37.27306695894642
+      ],
+      "pixelSizeM": [
+        0.35516721864397655,
+        0.19859252962894378
+      ],
+      "atlasOrigin": [
+        1152,
+        192
+      ]
+    },
+    {
+      "face": 1,
+      "name": "peace",
+      "view": 4,
+      "yaw": 0,
+      "pitch": 30,
+      "A": [
+        92.26836377888526,
+        10.240555704779638,
+        0
+      ],
+      "D": [
+        -0.17413456201689134,
+        0.8483378774469436,
+        0.49999999999999994
+      ],
+      "I": [
+        -0.9795762038154971,
+        -0.20107327251133958,
+        0
+      ],
+      "J": [
+        0.10053663625566978,
+        -0.4897881019077485,
+        0.8660254037844387
+      ],
+      "N": [
+        -0.20107327251133958,
+        0.9795762038154971,
+        0
+      ],
+      "U": [
+        -0.9795762038154971,
+        -0.20107327251133958,
+        0
+      ],
+      "uRange": [
+        -1.5,
+        134.884211959287
+      ],
+      "vRange": [
+        -0.8566987298107781,
+        37.27306695894642
+      ],
+      "pixelSizeM": [
+        0.35516721864397655,
+        0.19859252962894378
+      ],
+      "atlasOrigin": [
+        1536,
+        192
+      ]
+    }
+  ],
+  "sourceReceiverIds": {
+    "palace": [
+      19,
+      20,
+      25,
+      26,
+      116,
+      117
+    ],
+    "peace": [
+      48,
+      53,
+      64,
+      78,
+      79,
+      83,
+      87,
+      88
+    ]
+  },
+  "sourceReceivers": [
+    {
+      "id": 19,
+      "name": "heritage",
+      "triangles": 24904,
+      "positionSha256": "4a174b4d4159597796b14496792dacaaea0057ab313c17db9e178230b7ca37df",
+      "normalSha256": "b7296d286bc2ec7379f8fd73c478ccd54740ceb73b5109bf077b803683dd06b1",
+      "materialType": "MeshStandardMaterial",
+      "sourceKey": "hn1-wash-palace-0.33;palace-source-v39-base",
+      "roughness": 0.83,
+      "metalness": 0,
+      "sourceMapChannel": 0,
+      "normalMode": "normalize"
+    },
+    {
+      "id": 20,
+      "name": "heritage",
+      "triangles": 11876,
+      "positionSha256": "9b156546b9d623ab1d14feeb24aa504a166a96ee687ea3f50287c6e5218c5d18",
+      "normalSha256": "aaf0240f0be2af10f0a6afc1e223760c0a270cbfb04cdd876de444917ba05220",
+      "materialType": "MeshStandardMaterial",
+      "sourceKey": "hn1-wash-palace-0.70;palace-source-v39-cream:palace-v80-survey-baked-irradiance:palace-brick-v1:survey-cream-v79:palace-survey-cream-warm-pcw1:pcf1-ceramic",
+      "roughness": 1,
+      "metalness": 0,
+      "sourceMapChannel": 3,
+      "normalMode": "normalize"
+    },
+    {
+      "id": 25,
+      "name": "heritage",
+      "triangles": 14116,
+      "positionSha256": "1afc37586da4be2285bbd90c4284a7ba9774452bbd5af01428d657170a3783b9",
+      "normalSha256": "bb5356709ca4330f75668104284344f0592703441b94cf1c8f6083cd51ab52c9",
+      "materialType": "MeshStandardMaterial",
+      "sourceKey": "hn1-wash-palace-0.95;palace-source-v39-red:palace-v80-survey-baked-irradiance",
+      "roughness": 0.78,
+      "metalness": 0,
+      "sourceMapChannel": 0,
+      "normalMode": "raw-direct"
+    },
+    {
+      "id": 26,
+      "name": "heritage",
+      "triangles": 25616,
+      "positionSha256": "a1e351463792a33c83487d4f3e98c5cb4dd5e8cbffe512f0698be7f711263200",
+      "normalSha256": "0a097b90b223b7bf7ccd1140cecb449b8f2cf80eb71b0e656c951b69fb33bb10",
+      "materialType": "MeshStandardMaterial",
+      "sourceKey": "hn1-wash-palace-1.12;palace-source-v39-trim:palace-v80-survey-baked-irradiance:pcf1-fascia",
+      "roughness": 0.75,
+      "metalness": 0,
+      "sourceMapChannel": 0,
+      "normalMode": "raw-direct"
+    },
+    {
+      "id": 116,
+      "name": "PHB2 clay",
+      "triangles": 63860,
+      "positionSha256": "96e617a406d11d7d8255a16a56309d505e02fd909b39ac80c8034c481d7fb0a2",
+      "normalSha256": "3447178130ff9c994eb4aac9715bc75e5ecc06623acb8080c303336ea7980219",
+      "materialType": "MeshStandardMaterial",
+      "sourceKey": "PHB2-clay",
+      "roughness": 0.75,
+      "metalness": 0,
+      "sourceMapChannel": 0,
+      "normalMode": "raw-direct"
+    },
+    {
+      "id": 117,
+      "name": "PHB2 ceramic",
+      "triangles": 72,
+      "positionSha256": "2924af79be32ef6d178129354f6a9c07b7592fcee76bf276f3083dbd3fec76c1",
+      "normalSha256": "7cc1eff261d6e3d48985d274a2fa4069e27210f20fccb1678d4f0e8b6dff68af",
+      "materialType": "MeshStandardMaterial",
+      "sourceKey": "PHB2-ceramic",
+      "roughness": 1,
+      "metalness": 0,
+      "sourceMapChannel": 3,
+      "normalMode": "normalize"
+    },
+    {
+      "id": 48,
+      "name": "heritage",
+      "triangles": 10296,
+      "positionSha256": "3a2b85f45558b6bbe62e78446a99e542b99015495d33b6b9be580eb86e4ffb94",
+      "normalSha256": "2cda64fa63c15589764ddbbf2a583fbd62ae0305caa04f97c01eebbc2b1ee6b8",
+      "materialType": "MeshStandardMaterial",
+      "sourceKey": "hn1-wash-peace-1.00",
+      "roughness": 0.74,
+      "metalness": 0,
+      "sourceMapChannel": 0,
+      "normalMode": "normalize"
+    },
+    {
+      "id": 53,
+      "name": "heritage",
+      "triangles": 49020,
+      "positionSha256": "8ab6251f6443d1865f2316868a6dbd8b2296578c8a4ec140079498ca89cb600e",
+      "normalSha256": "2f87b98ec11eb6633f4c9b99ae42eccb5ae1adf2767213557e69b2b5baa6dfe7",
+      "materialType": "MeshStandardMaterial",
+      "sourceKey": "hn1-wash-peace-0.67-hr2-macro-v1",
+      "roughness": 0.82,
+      "metalness": 0,
+      "sourceMapChannel": 0,
+      "normalMode": "normalize"
+    },
+    {
+      "id": 64,
+      "name": "heritage",
+      "triangles": 4512,
+      "positionSha256": "7a79e649e0b211350a11df0763d15a7d0733cb0ae94bc36ddc0c500f594cf701",
+      "normalSha256": "6b625d36986070635c4d476ddb4c3a45bcf05adf14059ef2e48f9f5f120c0bf2",
+      "materialType": "MeshStandardMaterial",
+      "sourceKey": "hn1-wash-peace-0.67-hr2-macro-v1",
+      "roughness": 0.81,
+      "metalness": 0,
+      "sourceMapChannel": 0,
+      "normalMode": "normalize"
+    },
+    {
+      "id": 78,
+      "name": "heritage",
+      "triangles": 1368,
+      "positionSha256": "2378a57071a84c04842dd9a50fb18ef9dae129dba5456d6ee19752897a0b9238",
+      "normalSha256": "7dc077e8cbc81d9249dce03fc0963fff1625ef8861360e8d2a46b8d506f1d451",
+      "materialType": "MeshStandardMaterial",
+      "sourceKey": "hn1-wash-peace-0.72",
+      "roughness": 0.75,
+      "metalness": 0,
+      "sourceMapChannel": 0,
+      "normalMode": "normalize"
+    },
+    {
+      "id": 79,
+      "name": "heritage",
+      "triangles": 3816,
+      "positionSha256": "15039f57124abde58421b1040de1323a4b10441e316bbab05e54dc24d681f6c3",
+      "normalSha256": "e3df47ad9b0f75a4d8a75e8c6d695be80d721d368e88fa46e849c1b53b5325b0",
+      "materialType": "MeshStandardMaterial",
+      "sourceKey": "hn1-wash-peace-0.70",
+      "roughness": 0.79,
+      "metalness": 0,
+      "sourceMapChannel": 0,
+      "normalMode": "normalize"
+    },
+    {
+      "id": 83,
+      "name": "heritage",
+      "triangles": 8688,
+      "positionSha256": "81672bc47f08ad39846a20e250a8bf4bf9340b5c060c42ac0e57b7443883c0f7",
+      "normalSha256": "1a4921780c7f276af16f12da653224c6fd97aff450aab6ba2af9891fa8147a98",
+      "materialType": "MeshStandardMaterial",
+      "sourceKey": "hn1-wash-peace-0.84",
+      "roughness": 0.77,
+      "metalness": 0,
+      "sourceMapChannel": 0,
+      "normalMode": "normalize"
+    },
+    {
+      "id": 87,
+      "name": "heritage",
+      "triangles": 5184,
+      "positionSha256": "646d75dd69b868faf6eefd565222ca66f875f40a819a819048600c7975ef975c",
+      "normalSha256": "dd9cc0253d7aa58ebe7ad594c46e3ef1b722480eac5f3bdcd2d87a0f774d837b",
+      "materialType": "MeshStandardMaterial",
+      "sourceKey": "hn1-wash-peace-0.45",
+      "roughness": 0.85,
+      "metalness": 0,
+      "sourceMapChannel": 0,
+      "normalMode": "normalize"
+    },
+    {
+      "id": 88,
+      "name": "heritage",
+      "triangles": 7728,
+      "positionSha256": "0257c819201fe34d73c422f054b6669723a21cf6f1f0ab59a178a7b65541fb36",
+      "normalSha256": "d60aa2b89d016c97cf1b3b9db7fc23b5bb9e992a78523638454e145343b4aab4",
+      "materialType": "MeshStandardMaterial",
+      "sourceKey": "hn1-wash-peace-0.52",
+      "roughness": 0.84,
+      "metalness": 0,
+      "sourceMapChannel": 0,
+      "normalMode": "normalize"
+    }
+  ]
+}
