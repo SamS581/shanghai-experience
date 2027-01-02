@@ -31,3 +31,16 @@ actual native geometry/sky/lights and case detail while excluding
 unrelated roots to avoid software full-city cold-render stalls.
 The original independent all-source driver is unchanged. The actual
 comparison and exact proof manifest are privately archived.
+
+## West-facing lower-gain actual review
+
+Same Mid source station, eye and pitch, heading 225°, gain .7,
+640×410 dusk. Three matched actual frames: 1,000,178 /99 →
+1,001,081 /103 → 1,000,178 /99. MAE.4340/255, 2,345 pixels >8,
+exact restore, zero browser/failed/external requests. Warm physical
+returns and visible interior edges at the western openings read as
+more than flat colored panes. The corrected distant arch remains
+small at this heading; exact native translated ray evidence is
+stronger for geometric occlusion. Do not equate lighting gain or
+scope-based differences to photographic accuracy. Actual west
+comparison and manifest privately verified. Optional only.

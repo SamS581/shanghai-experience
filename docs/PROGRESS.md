@@ -1387,3 +1387,12 @@ apertures; central dark spaces retained, the Omega display brightness
 needs lower-gain/other heading test. No production selection.
 See ACT34-V94-PALACE-LOWER-ACTUAL.md. Source-specific structural
 and physical material reconstruction remains the quality priority.
+
+V94 Palace lower west-facing source Mid225 at gain .7 actual heritage
+triplet 1,000,178/99→1,001,081/103, MAE.434,2,345px>8, exact restore,
+zero errors/failed/external. Visible real warm inner case surfaces
+ahead of native backing; lower gain restrained, still source-limited.
+See ACT34-V94-PALACE-LOWER-ACTUAL.md. Peace relief V94 first actual
+runtime refused exact V76 base batch count changed by Palace
+engineering geometry; corrected V94b selected source variant tested
+native/minified4/4 with upper bake and PRV86, actual proof underway.
