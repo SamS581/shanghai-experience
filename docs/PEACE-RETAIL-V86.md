@@ -23,3 +23,14 @@ Run `PRV86_REPORT=private-review/peace-retail-v86/native-report.json node --test
 Six native tests passed: 11 exact source index views retain 41,882 triangles and remove 3,648 replaced triangles; 138 unrelated native meshes preserve identity and attribute hashes; the replacement adds 11,190 triangles in nine draws (net +7,542 triangles). 33 real Three ray probes verify plinth, glazing, upper partitions, curtain variation and recessed backing. 55 native first-hit comparisons outside the targeted bays match, including surrounding stone and unrelated architecture. Disabled restoration, mood changes, malformed-pin rejection, and the independent Palace V76 candidate were exercised. Source, candidate and verification reports are archived privately; this repo contains no reference photo pixels.
 
 No native geometry test proves photorealism. Require actual eye-height dusk A/B and translated views, including the Mid260 pitch4 intermediate view, at the same camera, exposure, surrounding geometry and route. The third bay is not visible in that one intermediate view, so also use an independent walking-angle view. Inspect material color, mullion scale, glazing depth/reflection, curtain variation and silhouette. Do not select by numerical pass alone; leave current default unchanged until visual comparison.
+
+### Bundled runtime source-pin compatibility
+
+The first actual V87 boot rejected color 877965 because the staged esbuild-minified Three.js default `onBeforeCompile(){}` has a different function-string spelling from unbundled Three.js. Three's default cache-key implementation returns that string directly. For built-in shader pins, verify exact identity against both the current Three Material prototype's default callback and cache-key method; do not normalize arbitrary callback strings. For the native HR2 custom glass, retain the exact explicit source key. All color/emissive/count/topology, ordered target positions/FNV and envelope checks are unchanged.
+
+The exact native source and hooks are tested in the minified ESM build as well as native source:
+```sh
+./node_modules/.bin/esbuild peace-retail-v86.test.mjs --bundle --platform=node --format=esm --minify --outfile=peace-retail-v86-minified-test.mjs
+PRV86_REPORT=private-review/peace-retail-v86/native-minified-report.json node --test peace-retail-v86-minified-test.mjs
+```
+A counterfeit empty callback and explicit cache key returning the formerly pinned literal are rejected.

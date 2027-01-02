@@ -39,10 +39,19 @@ function disposeView(g){for(const k of Object.keys(g.attributes))g.deleteAttribu
 function fnvLocal(h,v){
  for(const x of v){const n=Math.round(x*1000);for(let k=0;k<4;k++)h=Math.imul(h^((n>>>(8*k))&255),16777619)>>>0;}return h;
 }
+// Source-built Three.js default hooks are semantically identical in the
+// unminified and esbuild-minified runtime, but default cacheKey() returns
+// onBeforeCompile.toString() and thus has different literal spelling.
+// Require exact built-in function identity, not a permissive string match.
+function matchesPinnedShader(m,r) {
+ if(r.key==='onBeforeCompile( /* shaderobject, renderer */ ) {}')
+  return m.onBeforeCompile===T.Material.prototype.onBeforeCompile&&m.customProgramCacheKey===T.Material.prototype.customProgramCacheKey;
+ return m.customProgramCacheKey()===r.key;
+}
 function meshPins(group,F) {
  const all=group.children.filter(o=>o.isMesh&&!Array.isArray(o.material)),records=[];
  for(const r of pin.sourceNativePins){
-  const found=all.filter(o=>o.material?.userData?.hn1Material===true&&o.material.color?.getHexString()===r.color&&o.material.emissive?.getHexString()===r.emissive&&o.material.customProgramCacheKey()===r.key&&o.geometry?.attributes.position?.count===r.count&&(!r.tag||o.material.userData.heritageMaterial===r.tag));
+  const found=all.filter(o=>o.material?.userData?.hn1Material===true&&o.material.color?.getHexString()===r.color&&o.material.emissive?.getHexString()===r.emissive&&matchesPinnedShader(o.material,r)&&o.geometry?.attributes.position?.count===r.count&&(!r.tag||o.material.userData.heritageMaterial===r.tag));
   if(found.length!==1)throw Error('PRV86 native material pin missing or partition already owned: '+r.color);
   const mesh=found[0],source=mesh.geometry,p=source.attributes.position;
   if(source.index||source.groups.length||source.drawRange.start!==0||source.drawRange.count!==Infinity||Object.keys(source.morphAttributes).length||p.count%3||mesh.position.lengthSq()>1e-10||mesh.quaternion.angleTo(new T.Quaternion())>1e-7||mesh.scale.distanceTo(new T.Vector3(1,1,1))>1e-7)throw Error('PRV86 unexpected native source topology '+r.color);

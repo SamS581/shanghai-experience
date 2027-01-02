@@ -9,7 +9,7 @@ function unchanged(s){assert.equal(s.o.geometry,s.g);assert.equal(s.o.material,s
 const {scene,group}=setup();const ss=sourceSnapshot(group),sourceAudit=JSON.stringify(group.userData.nanjingHotelAudit),patch=preparePeaceRetailV86({heritageGroup:group,parent:scene,worldEN});const F=patch.plan,ray=new T.Raycaster(),V=(x,y,z)=>F.A.clone().addScaledVector(F.U,x).add(new T.Vector3(0,y,0)).addScaledVector(F.N,z);
 const sourceGlass=ss.find(s=>s.m.userData.hr2Glass)?.m;
 let report={schema:1,native:{}},ranges=[];
-const matchPin=s=>pin.sourceNativePins.find(p=>p.color===s.m.color?.getHexString()&&p.emissive===s.m.emissive?.getHexString()&&p.count===s.g.attributes.position.count&&p.key===s.m.customProgramCacheKey());
+const matchPin=s=>pin.sourceNativePins.find(p=>p.color===s.m.color?.getHexString()&&p.emissive===s.m.emissive?.getHexString()&&p.count===s.g.attributes.position.count&&(p.key==='onBeforeCompile( /* shaderobject, renderer */ ) {}'?s.m.onBeforeCompile===T.Material.prototype.onBeforeCompile&&s.m.customProgramCacheKey===T.Material.prototype.customProgramCacheKey:p.key===s.m.customProgramCacheKey()));
 const capture=(x,y)=>{scene.updateMatrixWorld(true);ray.set(V(x,y,10),F.N.clone().negate());return ray.intersectObjects([group,patch.group],true).filter(h=>{for(let o=h.object;o;o=o.parent)if(!o.visible)return false;return true;}).map(h=>({x:h.point.x,depth:F.local(h.point)[2],name:h.object.name||h.object.material?.name||h.object.material?.userData?.heritageMaterial||h.object.material?.color?.getHexString(),material:h.object.material}));};
 test('PRV86 disabled preserves identical original source objects and route audit',()=>{assert.equal(patch.group.visible,false);assert.equal(group.children.length,ss.length);ss.forEach(unchanged);assert.equal(JSON.stringify(group.userData.nanjingHotelAudit),sourceAudit);});
 test('exact 11 source interval views, retained vertex order and all unrelated source geometry unchanged',()=>{const a=patch.setEnabled(true);assert.equal(a.removedSourceTriangles,3648);assert.equal(a.ownedSourceDraws,11);assert.equal(a.sourceGlassShared,true);assert.equal(a.exactSourceVertexBuffersShared,true);let n=0,ret=0;
@@ -32,6 +32,12 @@ test('route-facing native rays outside targeted bays remain exactly restored acr
 });
 test('malformed interval material or ownership is rejected without source changes',()=>{
  const s=ss.find(s=>matchPin(s));const original=s.o.material;const wrong=original.clone();wrong.color.setHex(0x000000);s.o.material=wrong;assert.throws(()=>preparePeaceRetailV86({heritageGroup:group,parent:group,worldEN}),/native material pin/);s.o.material=original;ss.forEach(unchanged);
+ // A custom empty hook or cache key returning the exact old pin text must
+ // never masquerade as the native default.
+ const hook=original.onBeforeCompile, key=original.customProgramCacheKey;
+ original.onBeforeCompile=function(){};original.customProgramCacheKey=()=> 'onBeforeCompile( /* shaderobject, renderer */ ) {}';
+ assert.throws(()=>preparePeaceRetailV86({heritageGroup:group,parent:group,worldEN}),/native material pin/);
+ original.onBeforeCompile=hook;original.customProgramCacheKey=key;ss.forEach(unchanged);
  patch.dispose();ss.forEach(unchanged);assert.equal(scene.getObjectByName('PRV86 Peace source three-bay retail'),undefined);
 });
 test('optional engineering Palace survey does not alter exact Peace partition',()=>{const s=setup(true),r=preparePeaceRetailV86({heritageGroup:s.group,parent:s.scene,worldEN,enabled:true});assert.equal(r.audit().removedSourceTriangles,3648);r.dispose();report.engineeredPalaceCompatible=true;});
