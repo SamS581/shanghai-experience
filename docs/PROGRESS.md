@@ -1449,3 +1449,17 @@ scope passed, each +23,844 triangles/+3 draws; exact restores and zero
 errors/failed/external requests. More coherent relief but new trim is too dark
 and unbaked; physical-lookdev/fresh diffuse bake needed. See
 ACT34-PHB2-ACTUAL-DAY.md. No production default.
+
+Shanghai Tower T1 world-height/double-skin dusk material actual native east
+scope at two translated shore positions and closer ferryEast, 9 frames with
+all exact restores, unchanged triangle/draw counts and no browser errors.
+Noisy inverted old shader replaced by coherent glass/level structure; still
+too dark and flat. Source photo color-ratio diagnostic suggests localized
+lighting/material calibration rather than global gain. No default. See
+ACT34-TOWER-T1-ACTUAL-DUSK.md.
+
+V97 source-pinned optional native full river/skyline lab composes T1 with
+the V95 museum and foliage candidates; deterministic generator/tamper
+test passes. Compiled separate derivative, actual full native reveal
+A/B underway, no promotion or full visual claim. See
+ACT34-V97-RIVER-TOWER-LAB.md.
