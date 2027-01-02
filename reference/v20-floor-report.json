@@ -1,0 +1,42 @@
+{
+  "layout": {
+    "valid": true,
+    "failures": [],
+    "failureCount": 0,
+    "actors": 8,
+    "walkers": 8,
+    "bodySamples": 1616,
+    "floorProbes": 1616,
+    "minGuideM": 10.299999999999999,
+    "minPoleM": 8.600011500774908,
+    "minPairM": 1.6000002898441181,
+    "minMappedM": 2.7578375165308677,
+    "maxFloorStepM": 0,
+    "loopLengthsM": [
+      90.74911638091973
+    ],
+    "limits": "Authored repeated west-edge route and short source gait with measured geometry support; not actual density or trajectory. No crowd hidden at tier threshold.",
+    "minFarNearM": 1.3300096406431074,
+    "minFarFarM": 1.6000002898441181,
+    "minForward": 0.9870322972770466,
+    "reviewDurationS": 1200,
+    "sourceModels": 4,
+    "farEnterM": 26,
+    "nearReturnM": 22
+  },
+  "nativeFloorTriangles": 5760,
+  "supportCount": 8282,
+  "actualRayCount": 124,
+  "minY": -0.1119999960064888,
+  "maxY": -0.1119999960064888,
+  "maxYDiff": 0,
+  "sourceEnvelopeTests": {
+    "minSeparation": 0.5132221902119476,
+    "collisionCount": 0,
+    "collisionExamples": [],
+    "minPoleEnvelope": 8.254318674540123,
+    "minGuideEnvelope": 9.806289080296038,
+    "bodyEnvelopeSamples": 6464
+  },
+  "limits": "Uses exact native V47 paving and prior source V19 body envelopes; added V20 source-conditioned envelopes from GPU palette CPU interpolation proof. Tests all additional near/far combinations through 20 minutes. No hardware rendering."
+}

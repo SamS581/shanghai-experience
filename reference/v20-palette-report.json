@@ -1,0 +1,137 @@
+{
+  "records": [
+    {
+      "name": "andre_casual",
+      "sha": "3e1fc471399c5e6b0278979db98c234824c286bc5dadc8c3d780378e724788b3",
+      "frames": 36,
+      "bones": 80,
+      "sourceCycleS": 1.2000000476837158,
+      "sourceSpeedMps": 1.0106097256895015,
+      "nativeDraws": 2,
+      "vertices": 4083,
+      "tris": 6722,
+      "paletteBytes": 184320,
+      "vertexVAT12Bytes": 1763856,
+      "poseVertexComparisons": 587952,
+      "maxPositionErrorM": 0.009164391793741762,
+      "rmsPositionErrorM": 0.00039450333872876047,
+      "nativeLoopWrapM": 0.010805791014503565,
+      "minNormalDot": 0.9999183730374237,
+      "soleRangeM": [
+        0.005999996697842276,
+        0.009257434358009672
+      ],
+      "maxLocalMatrixChange": 0,
+      "horizontalEnvelopeM": [
+        -0.3060345881343506,
+        0.3009880590487295,
+        -0.3719934568491618,
+        0.6585072014767548
+      ],
+      "worldHeightRangeM": [
+        -0.01700230444934923,
+        1.8035268614324724
+      ]
+    },
+    {
+      "name": "mei_casual",
+      "sha": "92eb5717b0dac4912cfb0d97f2ad78ceba55ecedd528fda7c7053fdbf2f64432",
+      "frames": 36,
+      "bones": 80,
+      "sourceCycleS": 1.2000000476837158,
+      "sourceSpeedMps": 1.21207868210162,
+      "nativeDraws": 3,
+      "vertices": 6254,
+      "tris": 9208,
+      "paletteBytes": 184320,
+      "vertexVAT12Bytes": 2701728,
+      "poseVertexComparisons": 900576,
+      "maxPositionErrorM": 0.006778986918837914,
+      "rmsPositionErrorM": 0.0005129441641421893,
+      "nativeLoopWrapM": 0.008047737591137197,
+      "minNormalDot": 0.999787553301299,
+      "soleRangeM": [
+        0.005999996523698746,
+        0.0086729026681162
+      ],
+      "maxLocalMatrixChange": 0,
+      "horizontalEnvelopeM": [
+        -0.24420483160234951,
+        0.2769628269680535,
+        -0.5245441793291821,
+        0.5357576653266481
+      ],
+      "worldHeightRangeM": [
+        -0.0019592973361339827,
+        1.7478710832553437
+      ]
+    },
+    {
+      "name": "olivia_smart",
+      "sha": "0965181fc3047fdf1dbdd5e5f866a1ebee729ebc4f07cb8244e3f698c7b92b07",
+      "frames": 36,
+      "bones": 80,
+      "sourceCycleS": 1.2000000476837158,
+      "sourceSpeedMps": 1.21207868210162,
+      "nativeDraws": 3,
+      "vertices": 6563,
+      "tris": 9832,
+      "paletteBytes": 184320,
+      "vertexVAT12Bytes": 2835216,
+      "poseVertexComparisons": 945072,
+      "maxPositionErrorM": 0.00699040146789723,
+      "rmsPositionErrorM": 0.0005003099965011411,
+      "nativeLoopWrapM": 0.00829906223519781,
+      "minNormalDot": 0.9997897445253068,
+      "soleRangeM": [
+        0.005999997894476755,
+        0.006821579581259724
+      ],
+      "maxLocalMatrixChange": 0,
+      "horizontalEnvelopeM": [
+        -0.24920542604654827,
+        0.2780459562456359,
+        -0.5326134168761961,
+        0.5355589153424996
+      ],
+      "worldHeightRangeM": [
+        -0.0025529750813757038,
+        1.7474108827037262
+      ]
+    },
+    {
+      "name": "noah_smart",
+      "sha": "835f2da50804417e81940065a10e2dbcecae26f1940ddbe62a993d9b632c5899",
+      "frames": 36,
+      "bones": 80,
+      "sourceCycleS": 1.2000000476837158,
+      "sourceSpeedMps": 1.0106097256895015,
+      "nativeDraws": 3,
+      "vertices": 4594,
+      "tris": 7312,
+      "paletteBytes": 184320,
+      "vertexVAT12Bytes": 1984608,
+      "poseVertexComparisons": 661536,
+      "maxPositionErrorM": 0.00916441732481624,
+      "rmsPositionErrorM": 0.0003651040163862281,
+      "nativeLoopWrapM": 0.010805818498989742,
+      "minNormalDot": 0.9999181519443987,
+      "soleRangeM": [
+        0.0059999989042625115,
+        0.009062462076719546
+      ],
+      "maxLocalMatrixChange": 0,
+      "horizontalEnvelopeM": [
+        -0.3106107086926253,
+        0.3027325478394385,
+        -0.37287576718733556,
+        0.6585072626042252
+      ],
+      "worldHeightRangeM": [
+        -0.02278930511265552,
+        1.8209269547829245
+      ]
+    }
+  ],
+  "limits": "Native source GLB verified by hash; diagnostic parse strips images only. GPU palette shader not executed. Errors are CPU matrix interpolation against actual source native skinning, all vertices at 144 off-grid sample phases and 1/7 normals."
+}

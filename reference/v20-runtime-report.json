@@ -1,0 +1,25 @@
+{
+  "requests": 12,
+  "parses": 12,
+  "addedRequests": 0,
+  "sourceNativeNearDraws": 22,
+  "batchFarDraws": 11,
+  "bothContactDraws": 1,
+  "nearNativeSoleSamples": 49,
+  "nearNativeSoleRangeM": [
+    0.005344222970376927,
+    0.007659120647638767
+  ],
+  "maxActorPoseErrorM": 0,
+  "maxFloat32InstanceMatrixError": 0.000014476394539997273,
+  "maxFrameAttributeError": 0.000001765023846189706,
+  "farThresholds": [
+    26,
+    22
+  ],
+  "tierSwitchHysteresis": true,
+  "sharedOriginalVertexBufferIdentity": true,
+  "borrowedSourcePreservedOnFarDispose": true,
+  "dependentDisposesBeforeSource": true,
+  "limits": "Actual verified source bytes parsed without images in diagnostic copy; actual CPU runtime, regular skin animation and Three instance buffers. Shader string injection checks only, no browser/GPU compile or visual parity."
+}
