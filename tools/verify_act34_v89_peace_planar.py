@@ -58,7 +58,8 @@ try:
      row.update({'variant':name,'softwareWallSeconds':time.monotonic()-begin});assert abs(row['view']['eyeHeight']-1.65)<.002 and row['retail']['review']['enabled']
      assert row['scope']['westSourcePresent'] and row['scope']['oppositePalaceGeometry'] and row['scope']['actualPaving']
      if name=='on':
-      assert row['planar']['review']['active'] and row['planar']['review']['reflectionUsedLastDraw'],row['planar']
+      here['onBeforeAssertions']=row;save()
+      assert row['planar']['review']['active'] and row['planar']['review']['reflectionUsedLastDraw'] and row['planar']['review']['primaryFrame']['primaryMatched']>0,row['planar']
      if name=='restore':assert row['planar']['review']['sourceMaterialRestored']
      img=a.out/(key+'-'+name+'.png');img.write_bytes(base64.b64decode(p.evaluate("document.querySelector('canvas').toDataURL('image/png').split(',')[1]")))
      row['sha256']=hashlib.sha256(img.read_bytes()).hexdigest()

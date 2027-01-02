@@ -5,7 +5,7 @@
 import * as T from 'three';
 const modes=new Set(['day','dusk','night']),one=new T.Vector3(1,1,1);
 const bias=new T.Matrix4().set(.5,0,0,.5,0,.5,0,.5,0,0,.5,.5,0,0,0,1);
-const closeMatrix=(a,b)=>a.elements.every((x,i)=>Math.abs(x-b.elements[i])<=1e-7);
+const matrixDifference=(a,b)=>Math.max(...a.elements.map((x,i)=>Math.abs(x-b.elements[i])));
 function verifyPane(retail){
  if(!retail?.audit||!retail.group?.isGroup||!retail.plan?.N?.isVector3||retail.audit().newDraws!==9)throw Error('PRP1 exact three-bay candidate required');
  const found=retail.group.children.filter(m=>m.name==='PRV86 exact shared native HR2 glazing');
@@ -92,19 +92,31 @@ export function preparePeaceRetailPlanarV1({retail,renderer,scene,hidden=[],maxP
   }
   ${fragmentAnchor}`);
  };mat.customProgramCacheKey=()=> 'prp1-hr2b-native-coplanar-hdr-same-pose';
- let mode='dusk',active=false,disposed=false,cached=null,captures=0,error=null,busy=false,lastUsed=false;
+ let mode='dusk',active=false,disposed=false,cached=null,captures=0,error=null,busy=false,lastUsed=false,primaryCamera=null;
+ const freshFrame=()=>({primaryDraws:0,primaryMatched:0,auxiliaryDraws:0,auxiliaryMatched:0,lastPrimaryWorldMaxDifference:null,lastPrimaryProjectionMaxDifference:null,lastAuxiliaryWorldMaxDifference:null,lastAuxiliaryProjectionMaxDifference:null});
+ let frame=freshFrame();
+ function beginPrimaryFrame(camera){if(!camera?.isPerspectiveCamera||disposed)throw Error('PRP1 exact primary review camera required');primaryCamera=camera;frame=freshFrame();lastUsed=false;u.prpValid.value=0;}
+
  function assertOwned(){if(mesh.geometry!==geom||mesh.material!==(active?mat:source)||mesh.onBeforeRender!==(active?onBefore:oldBeforeRender))throw Error('PRP1 candidate ownership changed');}
  function onBefore(r,s,c,g,m,group){
   oldBeforeRender.call(mesh,r,s,c,g,m,group);
-  u.prpValid.value=0;lastUsed=false;
+  u.prpValid.value=0;
+  // The actual main glass may render before the transparent wet mirror.
+  // Recursive mirror callbacks must never overwrite the primary camera audit.
+  // Every draw still independently gets the exact pose validity uniform.
+  const primary=c===(primaryCamera??cached?.sourceCamera);
+  if(primary){frame.primaryDraws++;lastUsed=false;}else frame.auxiliaryDraws++;
   if(!cached||mode!==cached.mode||!retail.audit().enabled)return;
   c.updateWorldMatrix(true,false);
-  if(closeMatrix(c.matrixWorld,cached.world)&&closeMatrix(c.projectionMatrix,cached.projection)){u.prpValid.value=1;lastUsed=true;}
+  const dw=matrixDifference(c.matrixWorld,cached.world),dp=matrixDifference(c.projectionMatrix,cached.projection),match=dw<=1e-7&&dp<=1e-7;
+  if(primary){frame.lastPrimaryWorldMaxDifference=dw;frame.lastPrimaryProjectionMaxDifference=dp;lastUsed=match;if(match)frame.primaryMatched++;}
+  else{frame.lastAuxiliaryWorldMaxDifference=dw;frame.lastAuxiliaryProjectionMaxDifference=dp;if(match)frame.auxiliaryMatched++;}
+  if(match)u.prpValid.value=1;
   if(mat.envMap!==source.envMap){mat.envMap=source.envMap;mat.needsUpdate=true;}
  }
  function toggle(on){
   if(disposed)throw Error('PRP1 disposed');assertOwned();on=!!on;if(on&&(!retail.audit().enabled||!cached||cached.mode!==mode||error))throw Error('PRP1 valid native capture/current mood/retail required');
-  mesh.material=on?mat:source;mesh.onBeforeRender=on?onBefore:oldBeforeRender;active=on;u.prpValid.value=0;lastUsed=false;return audit();
+  mesh.material=on?mat:source;mesh.onBeforeRender=on?onBefore:oldBeforeRender;active=on;u.prpValid.value=0;lastUsed=false;frame=freshFrame();primaryCamera=null;return audit();
  }
  function capture(camera,which=mode){
   if(disposed||busy||!modes.has(which)||which!==mode||!retail.audit().enabled)throw Error('PRP1 active source retail and current mood required');assertOwned();
@@ -115,12 +127,12 @@ export function preparePeaceRetailPlanarV1({retail,renderer,scene,hidden=[],maxP
    target=new T.WebGLRenderTarget(w,h,{type:T.HalfFloatType,colorSpace:T.LinearSRGBColorSpace,depthBuffer:true,stencilBuffer:false,samples:0});
    withPeaceRetailReflectionCapture(renderer,scene,mesh,hidden,()=>captureRender(renderer,scene,pair.camera,target));
    if(renderer.getContext?.().isContextLost?.())throw Error('PRP1 device lost during capture');
-   cached={target,world:camera.matrixWorld.clone(),projection:camera.projectionMatrix.clone(),mode,w,h,fullW,fullH,crop,fallback,distance:pair.distance};target=null;
+   cached={target,sourceCamera:camera,world:camera.matrixWorld.clone(),projection:camera.projectionMatrix.clone(),mode,w,h,fullW,fullH,crop,fallback,distance:pair.distance};target=null;
    u.prpColor.value=cached.target.texture;u.prpMirrorFromView.value.copy(matrix);error=null;captures++;prior?.target.dispose();
    return {ok:true,...audit()};
   }catch(e){target?.dispose();cached=null;prior?.target.dispose();error=String(e);if(active)toggle(false);return {ok:false,error};}finally{busy=false;}
  }
  function setMode(v){if(!modes.has(v)||disposed)throw Error('PRP1 invalid mode');assertOwned();if(v!==mode){if(active)toggle(false);cached?.target.dispose();cached=null;u.prpColor.value=null;mode=v;error=null;}return audit();}
- function audit(){return {active,mode,captures,error,cached:cached?{mode:cached.mode,width:cached.w,height:cached.h,fullWidth:cached.fullW,fullHeight:cached.fullH,viewportCrop:cached.crop,cropFallback:cached.fallback,cameraDistanceM:cached.distance}:null,reflectionUsedLastDraw:lastUsed,retailEnabled:retail.audit().enabled,sourceGeometryUnchanged:mesh.geometry===geom,sourceMaterialRestored:!active&&mesh.material===source,sourcePaneVertexCounts:byBay,planeWorld:point.toArray(),normalWorld:N.toArray(),targetPlaneLocalDepthM:-.56,energy:'original HR2 F and absorption unchanged; only actual reflected linear HDR radiance replaces generic IBL in exact pose; no additive gain',liveExtraPass:false,stalePoseFallback:true};}
- return {capture,setMode,setEnabled:toggle,audit,dispose(){if(disposed)return;toggle(false);cached?.target.dispose();cached=null;u.prpColor.value=null;mat.dispose();disposed=true;}};
+ function audit(){return {active,mode,captures,error,cached:cached?{mode:cached.mode,width:cached.w,height:cached.h,fullWidth:cached.fullW,fullHeight:cached.fullH,viewportCrop:cached.crop,cropFallback:cached.fallback,cameraDistanceM:cached.distance}:null,reflectionUsedLastDraw:lastUsed,primaryFrame:{...frame},retailEnabled:retail.audit().enabled,sourceGeometryUnchanged:mesh.geometry===geom,sourceMaterialRestored:!active&&mesh.material===source,sourcePaneVertexCounts:byBay,planeWorld:point.toArray(),normalWorld:N.toArray(),targetPlaneLocalDepthM:-.56,energy:'original HR2 F and absorption unchanged; only actual reflected linear HDR radiance replaces generic IBL in exact pose; no additive gain',liveExtraPass:false,stalePoseFallback:true};}
+ return {capture,setMode,setEnabled:toggle,beginPrimaryFrame,audit,dispose(){if(disposed)return;toggle(false);cached?.target.dispose();cached=null;u.prpColor.value=null;mat.dispose();disposed=true;}};
 }

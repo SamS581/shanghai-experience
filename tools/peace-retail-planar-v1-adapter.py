@@ -17,7 +17,7 @@ def once(old,new):
  s=s.replace(old,new,1)
 s="import {preparePeaceRetailPlanarV1} from './peace-retail-planar-v1.js';\nlet peacePlanar=null,peacePlanarError=null,peacePlanarScope=null;\n"+s
 once('function drawWithProbe(...args){streetCanyon?.setMode(args[5]);','function drawWithProbe(...args){peacePlanar?.setMode(args[5]);streetCanyon?.setMode(args[5]);')
-once('let out=R.drawPose(...args);','applyPeacePlanarScope();let out=R.drawPose(...args);')
+once('let out=R.drawPose(...args);','applyPeacePlanarScope();peacePlanar?.beginPrimaryFrame(R.camera);let out=R.drawPose(...args);')
 before="window.act34BootTrace.push('review exposed');window.act34Review={"
 scope_module=r'''
 // Optional exact source west-local scene: full native heritage/Palace,

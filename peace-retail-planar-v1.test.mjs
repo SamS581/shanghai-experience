@@ -73,9 +73,15 @@ test('exact source geometry and reflection-only cloned material, bounded offscre
  for(const token of ['float hr2F=.075+.925*pow(1.-hr2NoV,5.);','float hr2Abs=(1.-hr2F)*(.09+.07*(1.-hr2NoV));','float hr2Alpha=clamp(hr2F+hr2Abs,.06,.98);','outgoingLight=(hr2Reflection*hr2F+vec3(.018,.022,.021)*hr2Abs)/hr2Alpha;','diffuseColor.a=hr2Alpha;'])assert.ok(shader.fragmentShader.includes(token)&&baseline.fragmentShader.includes(token));
  assert.ok(shader.fragmentShader.includes('hr2Reflection=texture2D(prpColor,prpUV).rgb'));
  assert.equal(shader.uniforms.prpColor.value,current.texture);
- glazing.onBeforeRender(r,scene,camera,geom,glazing.material,null);assert.equal(shader.uniforms.prpValid.value,1);
- glazing.onBeforeRender(r,scene,cameraAt(74.01,12),geom,glazing.material,null);assert.equal(shader.uniforms.prpValid.value,0);assert.equal(p.audit().reflectionUsedLastDraw,false);
- glazing.onBeforeRender(r,scene,camera,geom,glazing.material,null);assert.equal(shader.uniforms.prpValid.value,1);
+ p.beginPrimaryFrame(camera);glazing.onBeforeRender(r,scene,camera,geom,glazing.material,null);assert.equal(shader.uniforms.prpValid.value,1);
+ // A later auxiliary mirror render uses its own stale fallback without
+ // overwriting the actual primary camera's successful draw evidence.
+ glazing.onBeforeRender(r,scene,cameraAt(74.01,12),geom,glazing.material,null);assert.equal(shader.uniforms.prpValid.value,0);assert.equal(p.audit().reflectionUsedLastDraw,true);
+ assert.equal(p.audit().primaryFrame.primaryMatched,1);assert.equal(p.audit().primaryFrame.auxiliaryDraws,1);assert.equal(p.audit().primaryFrame.auxiliaryMatched,0);
+ const old=camera.position.clone();camera.position.addScaledVector(N,.01);camera.updateMatrixWorld(true);
+ p.beginPrimaryFrame(camera);glazing.onBeforeRender(r,scene,camera,geom,glazing.material,null);assert.equal(shader.uniforms.prpValid.value,0);assert.equal(p.audit().reflectionUsedLastDraw,false);assert.equal(p.audit().primaryFrame.primaryDraws,1);assert.equal(p.audit().primaryFrame.primaryMatched,0);assert.ok(p.audit().primaryFrame.lastPrimaryWorldMaxDifference>.001);
+ camera.position.copy(old);camera.updateMatrixWorld(true);p.beginPrimaryFrame(camera);
+ glazing.onBeforeRender(r,scene,camera,geom,glazing.material,null);assert.equal(shader.uniforms.prpValid.value,1);assert.equal(p.audit().reflectionUsedLastDraw,true);
  assert.equal(draws,1);native.capture=p.audit();p.setEnabled(false);assert.equal(glazing.onBeforeRender,oldBefore);sourceExact(); 
 });
 test('native exact restore on mood change, malformed pose, capture failure, recursion guard, and candidate disposal',()=>{
