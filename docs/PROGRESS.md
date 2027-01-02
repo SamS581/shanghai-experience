@@ -1342,3 +1342,15 @@ V93 selected-V56 lab fixes NSF1 exact shader registration lazily
 after native source modes; preserves ownership and opt-in gates.
 2/2 native composition tests/compile pass, actual review pending.
 See ACT34-V93-SELECTED-V56-LAB.md.
+
+Exact source-native Cycles Mid195 1.65m physically based local street
+lookdev completed: 847,383 triangles, 316 fixtures/lights, 640×410 raw
+32 spp CPU2; bracketed sky-exposure +2.4 EV, no claim of calibrated
+photometry. Official standalone OIDN 2.4.0 independently verified and
+applied twice to raw linear EXR (color-only and approximate native
+feature guides); all repeated display frames exact. Ray-traced shadows
+and less uniform warm trim improve the look, but actual geometry and
+blank lower interiors remain recognizably synthetic. Major source-backed
+ornament/bay and actual shop-depth reconstruction next, then physical
+lighting bakes, not more arbitrary lamp/exposure tuning. No production
+selection. See ACT34-CYCLES-OIDN-REVIEW.md and private actual proofs.
