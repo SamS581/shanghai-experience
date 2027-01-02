@@ -1,0 +1,32 @@
+{
+  "glbSHA256": "e03208946e140b4e1f41f18f5c5d6c8685efbc91d34d674e341aaa49e4108699",
+  "blendSHA256": "28bcbc3c36d50e5ca4095716194af3c935a99d6cc15d656dda98ab7b14c32181",
+  "blendBytes": 71970218,
+  "nativeMeshes": 246,
+  "triangles": 1552068,
+  "nativeGLBTriangles": 1552693,
+  "duplicateIndexedFacesRemovedByBlender": 624,
+  "degenerateRepeatedIndexFacesRemovedByBlender": 1,
+  "boundsENU": [
+    [
+      -292.34710693359375,
+      -240.45411682128906,
+      -0.20000000298023224
+    ],
+    [
+      -37.03308868408203,
+      215.26513671875,
+      79.14826202392578
+    ]
+  ],
+  "maxAxisBoundsErrorM": 0.0,
+  "materials": 235,
+  "images": 35,
+  "unpackedImages": [],
+  "nativeCameras": [
+    "Palace source eye height",
+    "Peace source eye height"
+  ],
+  "actualVisualRender": false,
+  "limits": "Verified import and Blender master only. Root integrated browser proof is separate."
+}

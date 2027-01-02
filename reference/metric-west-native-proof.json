@@ -1,0 +1,1419 @@
+{
+  "schema": 1,
+  "filename": "metric-west-heritage.glb",
+  "glbSHA256": "e03208946e140b4e1f41f18f5c5d6c8685efbc91d34d674e341aaa49e4108699",
+  "glbBytes": 123523436,
+  "metricContextSHA256": "7108579c822dfaae563ceaf00be4c35eb3a9caa2b5c92ade494c14ee6c6b161c",
+  "sourceNativeSHA256": "8ad004090ffcf2759d2ee91b99912162b5e19f91b148170404cd5b5be92077ea",
+  "worldAxis": "absolute E/up/S; Blender E/N/up; ground datum zero",
+  "rootProxySuppressIDs": [
+    "177995050",
+    "177998982",
+    "177998986",
+    "178405872",
+    "178405874",
+    "178405875",
+    "178407318",
+    "178407325",
+    "1196704496",
+    "1196704497",
+    "1196704498",
+    "1196676110",
+    "380339984",
+    "1196704494",
+    "1196704492"
+  ],
+  "remainingRootWestProxyIDs": [
+    "10726438",
+    "1156865542",
+    "1156865543",
+    "1156865544",
+    "1196704493",
+    "1196704499",
+    "1196709515",
+    "1197047251",
+    "1197047252",
+    "1197047253",
+    "1197047254",
+    "1197047255",
+    "1197047256",
+    "1197047257",
+    "1197047258",
+    "1197047259",
+    "1197047260",
+    "1197606023",
+    "1197612259",
+    "1197612260",
+    "1197674361",
+    "1197685190",
+    "1197685191",
+    "1197685192",
+    "1197725294",
+    "1197725295",
+    "1197725297",
+    "1197725298",
+    "1197725299",
+    "1197725300",
+    "1198532835",
+    "1198533063",
+    "1198539445",
+    "1198550837",
+    "1198550838",
+    "1198554860",
+    "1198554861",
+    "1198554862",
+    "1198554863",
+    "1198559398",
+    "1198559399",
+    "1198563493",
+    "1198563494",
+    "1198563495",
+    "1198568463",
+    "1198568464",
+    "1198568465",
+    "1198568466",
+    "1198568467",
+    "1198568468",
+    "1198569400",
+    "1198569401",
+    "1198569402",
+    "1287050296",
+    "1287050297",
+    "1287050298",
+    "1287050299",
+    "1287050300",
+    "1287050301",
+    "1343630535",
+    "1392297566",
+    "160033736",
+    "177930855",
+    "177930861",
+    "177930863",
+    "177931019",
+    "177993356",
+    "177998983",
+    "177998984",
+    "177998988",
+    "177998989",
+    "178406075",
+    "178407323",
+    "178407326",
+    "178407328",
+    "178407330",
+    "178407333",
+    "178408810",
+    "178408816",
+    "178408820",
+    "178408821",
+    "178408827",
+    "178410323",
+    "178410324",
+    "178410325",
+    "228035331",
+    "250067019",
+    "292818816",
+    "297827876",
+    "297827877",
+    "297827878",
+    "297827879",
+    "300480894",
+    "303314584",
+    "303314587",
+    "325227693",
+    "369237839",
+    "369238001",
+    "378107081",
+    "378107083",
+    "378107084",
+    "378107089",
+    "378107093",
+    "378107098",
+    "378107106",
+    "378107108",
+    "378107111",
+    "378107114",
+    "378107117",
+    "378107123",
+    "378107126",
+    "378107127",
+    "378107129",
+    "378107146",
+    "378107163",
+    "378107164",
+    "378107167",
+    "378107171",
+    "378107179",
+    "378107180",
+    "378107185",
+    "378107186",
+    "378107192",
+    "378107197",
+    "378107214",
+    "378107220",
+    "378107226",
+    "378107234",
+    "378107235",
+    "378107238",
+    "378107241",
+    "378107247",
+    "378107253",
+    "380339822",
+    "380339829",
+    "380339830",
+    "380339832",
+    "380339837",
+    "380339841",
+    "380339843",
+    "380339844",
+    "380339845",
+    "380339846",
+    "380339849",
+    "380339857",
+    "380339863",
+    "380339869",
+    "380339870",
+    "380339871",
+    "380339874",
+    "380339881",
+    "380339893",
+    "380339903",
+    "380339909",
+    "380339914",
+    "380339924",
+    "380339927",
+    "380339930",
+    "380339931",
+    "380339944",
+    "380339946",
+    "380339953",
+    "380339956",
+    "380339958",
+    "380339961",
+    "380339962",
+    "380339969",
+    "380339970",
+    "380339972",
+    "380339973",
+    "380339974",
+    "380339977",
+    "380339983",
+    "380339987",
+    "380339988",
+    "380340001",
+    "380340010",
+    "380340012",
+    "380340015",
+    "380340017",
+    "380340023",
+    "380340024",
+    "380340030",
+    "389701788",
+    "389701798",
+    "389701804",
+    "389701810",
+    "389701816",
+    "389701870",
+    "389701874",
+    "389701879",
+    "389701893",
+    "389701896",
+    "389701903",
+    "389701905",
+    "389701910",
+    "389701919",
+    "389701920",
+    "389701925",
+    "389701934",
+    "389701935",
+    "389701946",
+    "389701948",
+    "389701951",
+    "389701954",
+    "389701964",
+    "389701966",
+    "389701973",
+    "389701974",
+    "389701987",
+    "389701990",
+    "389701999",
+    "389702008",
+    "389702014",
+    "389702015",
+    "389702018",
+    "389702027",
+    "389702034",
+    "389702039",
+    "389702049",
+    "389702055",
+    "389702059",
+    "389702061",
+    "389702074",
+    "389702086",
+    "389702090",
+    "389702092",
+    "389702097",
+    "389702099",
+    "408450629",
+    "408450646",
+    "408450647",
+    "408450660",
+    "408450669",
+    "408450670",
+    "408450682",
+    "408450696",
+    "408450711",
+    "408450715",
+    "408450723",
+    "408450728",
+    "408450735",
+    "408450738",
+    "408450748",
+    "408450761",
+    "408450767",
+    "408450768",
+    "408450780",
+    "408450792",
+    "408450803",
+    "408450805",
+    "428179902",
+    "428179903",
+    "428179909",
+    "428179910",
+    "428179912",
+    "428179913",
+    "428179914",
+    "428179917",
+    "428179918",
+    "428179922",
+    "428186469",
+    "428202603",
+    "428202604",
+    "428202607",
+    "439877626",
+    "439877627",
+    "439877628",
+    "439877629",
+    "439877630",
+    "439877631",
+    "439877632",
+    "440730276",
+    "446933492",
+    "446933494",
+    "446933495",
+    "446933496",
+    "446933499",
+    "446933501",
+    "446933502",
+    "446933503",
+    "446933506",
+    "446933508",
+    "446933509",
+    "446933511",
+    "446933513",
+    "446933514",
+    "446933517",
+    "446933520",
+    "446933524",
+    "446933526",
+    "446933528",
+    "446933530",
+    "446933533",
+    "446933537",
+    "446933545",
+    "446934320",
+    "446934321",
+    "446934322",
+    "446934324",
+    "446934325",
+    "446934326",
+    "446934327",
+    "446934329",
+    "446934330",
+    "446934331",
+    "446934332",
+    "446934333",
+    "446934334",
+    "446934336",
+    "446934337",
+    "446934341",
+    "446934342",
+    "446934343",
+    "446934347",
+    "446934348",
+    "446934350",
+    "446934351",
+    "446934352",
+    "446934355",
+    "446934356",
+    "446934357",
+    "446934360",
+    "446934361",
+    "446934363",
+    "446934364",
+    "446934367",
+    "446934368",
+    "446934369",
+    "446934375",
+    "446934376",
+    "446966513",
+    "446966514",
+    "447017703",
+    "447017704",
+    "447021392",
+    "447021394",
+    "447024801",
+    "479413171",
+    "493784117",
+    "493784118",
+    "494081643",
+    "494958428",
+    "495105528",
+    "495105529",
+    "495105530",
+    "495105937",
+    "520214802",
+    "694630312",
+    "694630313",
+    "694630314",
+    "694630319",
+    "694630324",
+    "694630326",
+    "702173485",
+    "702173489",
+    "702173490",
+    "702173491",
+    "702173892",
+    "83133885",
+    "858807441",
+    "858807442",
+    "858807443",
+    "858807444",
+    "858807445"
+  ],
+  "sourceBuildingGrades": [
+    {
+      "id": "177995050",
+      "ring": [
+        [
+          -90.47,
+          -214.87
+        ],
+        [
+          -93.86,
+          -187.02
+        ],
+        [
+          -73.89,
+          -184.6
+        ],
+        [
+          -70.5,
+          -212.45
+        ]
+      ],
+      "sourceGrade": 0,
+      "exportGrade": 0
+    },
+    {
+      "id": "177998982",
+      "ring": [
+        [
+          -161.14,
+          -102.74
+        ],
+        [
+          -168,
+          -101.19
+        ],
+        [
+          -167.59,
+          -99.28
+        ],
+        [
+          -164.93,
+          -87.36
+        ],
+        [
+          -158.38,
+          -88.8
+        ],
+        [
+          -157.64,
+          -86
+        ],
+        [
+          -151.76,
+          -87.32
+        ],
+        [
+          -150.72,
+          -84.11
+        ],
+        [
+          -148.51,
+          -81.93
+        ],
+        [
+          -145.23,
+          -80.94
+        ],
+        [
+          -141.78,
+          -81.19
+        ],
+        [
+          -139.08,
+          -82.39
+        ],
+        [
+          -136.41,
+          -84.88
+        ],
+        [
+          -135.33,
+          -87.94
+        ],
+        [
+          -135.8,
+          -90.68
+        ],
+        [
+          -115.77,
+          -95.22
+        ],
+        [
+          -79.38,
+          -103.28
+        ],
+        [
+          -79.67,
+          -115.31
+        ],
+        [
+          -78.93,
+          -116.43
+        ],
+        [
+          -78.76,
+          -117.6
+        ],
+        [
+          -79.25,
+          -119.29
+        ],
+        [
+          -80.02,
+          -120.56
+        ],
+        [
+          -81.3,
+          -121.64
+        ],
+        [
+          -82.72,
+          -121.98
+        ],
+        [
+          -84.38,
+          -121.79
+        ],
+        [
+          -85.31,
+          -121.24
+        ],
+        [
+          -85.94,
+          -120.35
+        ],
+        [
+          -85.93,
+          -119.46
+        ],
+        [
+          -154.2,
+          -104.14
+        ],
+        [
+          -155.15,
+          -105.08
+        ],
+        [
+          -156.29,
+          -105.7
+        ],
+        [
+          -157.68,
+          -105.99
+        ],
+        [
+          -159.22,
+          -105.51
+        ],
+        [
+          -160.38,
+          -104.69
+        ],
+        [
+          -161.05,
+          -103.67
+        ]
+      ],
+      "sourceGrade": 0,
+      "exportGrade": 0
+    },
+    {
+      "id": "177998986",
+      "ring": [
+        [
+          -208.42,
+          -150.27
+        ],
+        [
+          -205.28,
+          -137.18
+        ],
+        [
+          -209.66,
+          -136.04
+        ],
+        [
+          -215.11,
+          -134.62
+        ],
+        [
+          -210.33,
+          -117.8
+        ],
+        [
+          -79.67,
+          -144.62
+        ],
+        [
+          -77.22,
+          -148.43
+        ],
+        [
+          -77.58,
+          -168.22
+        ],
+        [
+          -83.51,
+          -173.63
+        ],
+        [
+          -226.57,
+          -191.07
+        ],
+        [
+          -219.72,
+          -176.26
+        ]
+      ],
+      "sourceGrade": 0,
+      "exportGrade": 0
+    },
+    {
+      "id": "178405872",
+      "ring": [
+        [
+          -113.61,
+          80.32
+        ],
+        [
+          -109.77,
+          95.22
+        ],
+        [
+          -79.37,
+          87.64
+        ],
+        [
+          -70.9,
+          86.06
+        ],
+        [
+          -71.44,
+          81.9
+        ],
+        [
+          -53.61,
+          79.82
+        ],
+        [
+          -56.8,
+          56.91
+        ],
+        [
+          -81.34,
+          59.46
+        ],
+        [
+          -81,
+          63.9
+        ],
+        [
+          -80.8,
+          65.46
+        ],
+        [
+          -77.52,
+          64.24
+        ],
+        [
+          -74.62,
+          64.42
+        ],
+        [
+          -73.53,
+          70.33
+        ],
+        [
+          -80.92,
+          71.36
+        ]
+      ],
+      "sourceGrade": -1.268775829697812,
+      "exportGrade": 0
+    },
+    {
+      "id": "178405874",
+      "ring": [
+        [
+          -102.98,
+          42.13
+        ],
+        [
+          -112.77,
+          5.36
+        ],
+        [
+          -126.03,
+          9.11
+        ],
+        [
+          -109.13,
+          63.21
+        ],
+        [
+          -78.89,
+          55.9
+        ],
+        [
+          -78.47,
+          57.75
+        ],
+        [
+          -58.19,
+          54.52
+        ],
+        [
+          -61.53,
+          31.66
+        ]
+      ],
+      "sourceGrade": -1.4041504807010823,
+      "exportGrade": 0
+    },
+    {
+      "id": "178405875",
+      "ring": [
+        [
+          -109.53,
+          2.37
+        ],
+        [
+          -100.27,
+          35.9
+        ],
+        [
+          -62.41,
+          26.36
+        ],
+        [
+          -68.22,
+          -7.78
+        ]
+      ],
+      "sourceGrade": -1.4067145814969706,
+      "exportGrade": 0
+    },
+    {
+      "id": "178407318",
+      "ring": [
+        [
+          -79.81,
+          103.81
+        ],
+        [
+          -79.15,
+          109.5
+        ],
+        [
+          -76.51,
+          132.52
+        ],
+        [
+          -75.66,
+          139.98
+        ],
+        [
+          -69.49,
+          139.27
+        ],
+        [
+          -58.26,
+          137.98
+        ],
+        [
+          -52.41,
+          137.32
+        ],
+        [
+          -53.27,
+          129.81
+        ],
+        [
+          -55.99,
+          106.14
+        ],
+        [
+          -56.56,
+          101.15
+        ],
+        [
+          -63.62,
+          101.96
+        ],
+        [
+          -74.24,
+          103.18
+        ]
+      ],
+      "sourceGrade": 0,
+      "exportGrade": 0
+    },
+    {
+      "id": "178407325",
+      "ring": [
+        [
+          -111.61,
+          156.38
+        ],
+        [
+          -97.32,
+          229.22
+        ],
+        [
+          -93.76,
+          228.91
+        ],
+        [
+          -92.72,
+          239.66
+        ],
+        [
+          -70.15,
+          236.1
+        ],
+        [
+          -70.33,
+          238
+        ],
+        [
+          -60.87,
+          236.81
+        ],
+        [
+          -60.36,
+          234.32
+        ],
+        [
+          -37.83,
+          232.2
+        ],
+        [
+          -48.17,
+          149.61
+        ],
+        [
+          -51.28,
+          146.44
+        ],
+        [
+          -68.99,
+          148.49
+        ],
+        [
+          -68.54,
+          150.42
+        ]
+      ],
+      "sourceGrade": -3.821002873837631,
+      "exportGrade": 0
+    },
+    {
+      "id": "1196704496",
+      "ring": [
+        [
+          -118.95,
+          -23.56
+        ],
+        [
+          -113.16,
+          -6.08
+        ],
+        [
+          -67.2,
+          -19.72
+        ],
+        [
+          -70.42,
+          -37.39
+        ]
+      ],
+      "sourceGrade": -1.4165786374584224,
+      "exportGrade": 0
+    },
+    {
+      "id": "1196704497",
+      "ring": [
+        [
+          -124.97,
+          -43.51
+        ],
+        [
+          -119.33,
+          -27.91
+        ],
+        [
+          -70.73,
+          -42.11
+        ],
+        [
+          -74.09,
+          -59.16
+        ]
+      ],
+      "sourceGrade": -0.18349557072621697,
+      "exportGrade": 0
+    },
+    {
+      "id": "1196704498",
+      "ring": [
+        [
+          -136.25,
+          -76.87
+        ],
+        [
+          -127.08,
+          -49.43
+        ],
+        [
+          -76.33,
+          -64.26
+        ],
+        [
+          -78.71,
+          -94.09
+        ],
+        [
+          -88.93,
+          -92.82
+        ],
+        [
+          -88.67,
+          -90.52
+        ]
+      ],
+      "sourceGrade": 0,
+      "exportGrade": 0
+    },
+    {
+      "id": "1196676110",
+      "ring": [
+        [
+          -257.76,
+          -129.95
+        ],
+        [
+          -212.66,
+          -147.95
+        ],
+        [
+          -209.66,
+          -136.04
+        ],
+        [
+          -215.11,
+          -134.62
+        ],
+        [
+          -210.33,
+          -117.8
+        ],
+        [
+          -219.06,
+          -116
+        ],
+        [
+          -250.46,
+          -109.56
+        ]
+      ],
+      "sourceGrade": 0,
+      "exportGrade": 0
+    },
+    {
+      "id": "380339984",
+      "ring": [
+        [
+          -292.05,
+          -130.47
+        ],
+        [
+          -273.31,
+          -137.77
+        ],
+        [
+          -262.6,
+          -141.84
+        ],
+        [
+          -257.76,
+          -129.95
+        ],
+        [
+          -250.46,
+          -109.56
+        ],
+        [
+          -248.53,
+          -103.62
+        ],
+        [
+          -271.5,
+          -94.99
+        ],
+        [
+          -278.15,
+          -96.93
+        ]
+      ],
+      "sourceGrade": 0,
+      "exportGrade": 0
+    },
+    {
+      "id": "1196704494",
+      "ring": [
+        [
+          -231.19,
+          -84.98
+        ],
+        [
+          -170.19,
+          -98.72
+        ],
+        [
+          -164.18,
+          -73.75
+        ],
+        [
+          -156.22,
+          -75.75
+        ],
+        [
+          -152.27,
+          -60.11
+        ],
+        [
+          -218.86,
+          -42.18
+        ]
+      ],
+      "sourceGrade": 0,
+      "exportGrade": 0
+    },
+    {
+      "id": "1196704492",
+      "ring": [
+        [
+          -234.53,
+          -63.79
+        ],
+        [
+          -226.77,
+          -38.82
+        ],
+        [
+          -243.08,
+          -33.97
+        ],
+        [
+          -244.69,
+          -38.14
+        ],
+        [
+          -260.49,
+          -77.13
+        ],
+        [
+          -243.4,
+          -81.49
+        ],
+        [
+          -237.46,
+          -62.94
+        ]
+      ],
+      "sourceGrade": 0,
+      "exportGrade": 0
+    }
+  ],
+  "nativeTriangles": 1552693,
+  "nativeMeshes": 246,
+  "materials": 235,
+  "nativeVertices": 4633791,
+  "deduplicatedVertices": 2553132,
+  "normalUnitMaxError": 5.960464477539063e-08,
+  "boundsEUpS": [
+    [
+      -292.34710693359375,
+      -0.20000000298023224,
+      -215.26513671875
+    ],
+    [
+      -37.03308868408203,
+      79.14826202392578,
+      240.45411682128906
+    ]
+  ],
+  "rightsClearTextureSourcePins": [
+    {
+      "sourcePath": "private-assets/heritage-v7/texture/granite_tile_04_neutral.webp",
+      "sourceSHA256": "b908466a5628c1a915e0c57318d2201a097025088bd89e289b34ded53ea92810",
+      "packedSHA256": "bd931c349ebe76b830689fe1e7d7276c7da7503185818d08fb6914c30d02aff2",
+      "bytes": 296574
+    },
+    {
+      "sourcePath": "private-assets/heritage-v7/texture/granite_tile_04_roughness.webp",
+      "sourceSHA256": "bc4c8817218b04bc8aa001ef02e73adf4e748b86da12ebfbafbcb352e96e6a0d",
+      "packedSHA256": "f7aa8adfe75b5ab4c95c47333cb66a9cc40167c0b182243985521d4420664024",
+      "bytes": 251471
+    },
+    {
+      "sourcePath": "private-assets/heritage-v7/texture/granite_tile_04_normal.webp",
+      "sourceSHA256": "72ad536324e3cbfad722463d56dab696beb033faa73cd9254f6deff896be3395",
+      "packedSHA256": "6b489c6adf19280abb555b181461d0488187e3cd4d2537467eb0a31347ecdddc",
+      "bytes": 86783
+    },
+    {
+      "sourcePath": "private-assets/heritage-v7/texture/sandstone_blocks_04_neutral.webp",
+      "sourceSHA256": "fd8a86fd41221163f7ce54ad38db2b2ff4b0a27cc14cb65d5936f68dbc34cb2a",
+      "packedSHA256": "6dbf10625a438ad412775276e36d8b760a2b8b08c47741d58604ae314aad6590",
+      "bytes": 275604
+    },
+    {
+      "sourcePath": "private-assets/heritage-v7/texture/sandstone_blocks_04_roughness.webp",
+      "sourceSHA256": "bf99f23bcd5b9fbf448eef05e0e32f59591a0d7c76380099b5d0988236541cb8",
+      "packedSHA256": "43f40f1b73370b6de1e209a771e6a5cc47b2d1cb85511ee78ae820f12afad837",
+      "bytes": 227635
+    },
+    {
+      "sourcePath": "private-assets/heritage-v7/texture/sandstone_blocks_04_normal.webp",
+      "sourceSHA256": "3fceb861eeda963dbc4ecd2a4bd6d363f3193ac0581e53854ceca9cae92d4a4c",
+      "packedSHA256": "068ff3a461a955f8907cdc808f9c76272dc5a1819404041ae1d3c5d29472dc1b",
+      "bytes": 317026
+    },
+    {
+      "sourcePath": "private-assets/heritage-v7/texture/red_brick_color.webp",
+      "sourceSHA256": "57b463fe1bf7c706e372773a7b7bf3e1fb2195c7760611dd413f8fe813ed91c0",
+      "packedSHA256": "f54fb8181334a825a682c7e6fa6c021511c5b99e8428eb786e71cfe3fadbfce7",
+      "bytes": 1821454
+    },
+    {
+      "sourcePath": "private-assets/heritage-v7/texture/red_brick_roughness.webp",
+      "sourceSHA256": "9962d04366edbfe64559d3498490a48bc5b3cbd98fd82ceabb957529d50cb8a7",
+      "packedSHA256": "cd281ed4608186916a11882e42293f9dd4a1597d60917c4e9f74e995f9f2adef",
+      "bytes": 124695
+    },
+    {
+      "sourcePath": "private-assets/heritage-v7/texture/red_brick_normal.webp",
+      "sourceSHA256": "14bc89388fb7ea7a04b02930c3c7b35275c494db1691d6e89758b2070d8b7082",
+      "packedSHA256": "c485ddd0b74fe595f71eb167a47c3aa03fbfbf626efc99825ba1bfad6fa30af5",
+      "bytes": 2011557
+    },
+    {
+      "sourcePath": "private-assets/heritage-v7/texture/cream_brick_color.webp",
+      "sourceSHA256": "9801d6937cdc8ae8eaebc1b0eff618088da9560494029bffeb6a4401547b61b5",
+      "packedSHA256": "a639ea2c199f6cfa46de4c746b0df1927cc9c07243ddba59d0549f00f3400078",
+      "bytes": 138073
+    },
+    {
+      "sourcePath": "hr2-materials/hr2-granite-color.png",
+      "sourceSHA256": "5a952f4eabfa743f11bcfec1a1a9216cd8179334f1695b5ec7988a19a1fea827",
+      "packedSHA256": "b8c5d40250369bf16c522d0ec24dca402ed87499a4f5f23ce9647f6c0fc2a543",
+      "bytes": 491950
+    },
+    {
+      "sourcePath": "hr2-materials/hr2-granite-roughness.png",
+      "sourceSHA256": "74818a8a27a992108d9c244e5125b9d768aca4c1b52fec70adb49394c50f0fc2",
+      "packedSHA256": "8448591e31b9224ef8018a2267ee86d9873c01356be5cd316eb309e480026f23",
+      "bytes": 222264
+    },
+    {
+      "sourcePath": "hr2-materials/hr2-granite-normal.png",
+      "sourceSHA256": "0213c463446a5b7af333d5c32d2f55a9a195a8a65c16175de5dee057fa8d9b07",
+      "packedSHA256": "fc493eef07bce016ba3639bc0eca39a2a66a3b9ba32415883abc9916731613c6",
+      "bytes": 47728
+    },
+    {
+      "sourcePath": "palace-ceramic-fascia-v1-assets/pcf1-ceramic-color.webp",
+      "sourceSHA256": "49ddbfccab60161fce44252f890d229f8c5b9ae1c427a96843212098023f62ad",
+      "packedSHA256": "f7af180db72184be7bfdbc2603b3308dfaade739467575dab667607242209b07",
+      "bytes": 1018631
+    },
+    {
+      "sourcePath": "palace-ceramic-fascia-v1-assets/pcf1-ceramic-roughness.webp",
+      "sourceSHA256": "16506f1a37e7b27241438e673ad0335a37f2bb36355adb3492bd539cd5dc85e2",
+      "packedSHA256": "9117bcd9b8044e973521b0d29697c95550d7d196730b20a2aaac89bdc7d0c6f9",
+      "bytes": 58289
+    },
+    {
+      "sourcePath": "palace-ceramic-fascia-v1-assets/pcf1-ceramic-normal.webp",
+      "sourceSHA256": "a61da3ead231fa385f1c8602dfc7453f65526d3aebc417ac2d343e89523dcd5b",
+      "packedSHA256": "88d14da9b2b4267d3bffbcb3b043f240ee8a80f885414603f58de0413971d065",
+      "bytes": 791466
+    },
+    {
+      "sourcePath": "bank12-stone/stone.webp",
+      "sourceSHA256": "2dd896d106b4108cd1be043df1713f70c08b7738974d8ff0886cb91572233154",
+      "packedSHA256": "8ac124de5e3c700396a26d7ddc9c0713f3311dc998239a0608c23dc9a6687d51",
+      "bytes": 7805985
+    },
+    {
+      "sourcePath": "bank12-stone/rough.webp",
+      "sourceSHA256": "b2fcf905ec343378f697589f56109dd6d6eb636a28ce6ba3885bc98233cdd7aa",
+      "packedSHA256": "da98d4199acece94ae5109a77cef7c4b93e9c79b174f305d22c6ef0a5c1c7d37",
+      "bytes": 3838862
+    },
+    {
+      "sourcePath": "bank12-stone/normal.webp",
+      "sourceSHA256": "9979b02b4c2d0149d1a98c4f4c9d73ce139689abf5b42aace56e181f9fd8b172",
+      "packedSHA256": "6c5fca14f7cf2af506886e1805d5b7b81dff47a2d0deeabab7bb9f1fad16f22c",
+      "bytes": 5205406
+    },
+    {
+      "sourcePath": "private-assets/heritage-v7/texture/street-seat-Rough.webp",
+      "sourceSHA256": "c0fe0744bbc1656940c0b47d36c9f33482ab3109b09f6c1093f0cf1ec6dbf8d5",
+      "packedSHA256": "df10b4867a34a33ce6e19d612eb448f3a9cc86a4243f176277c6387a7859aab2",
+      "bytes": 127294
+    },
+    {
+      "sourcePath": "private-assets/heritage-v7/texture/street-seat-nor_gl.webp",
+      "sourceSHA256": "8b04b615d975410ec816c416d644370dba989eaf77fec6554b2d6bb727a73f63",
+      "packedSHA256": "7b3a38dc56139fde521df67ddcd1af5e90dcc17734330b69fd2fc1d7089f01a5",
+      "bytes": 172993
+    },
+    {
+      "sourcePath": "private-assets/heritage-v7/texture/hsbc-stone-v3.webp",
+      "sourceSHA256": "f2d621f72440647ec26325f222f9bc0a10a8e161f8233fc053802c4a03ace80d",
+      "packedSHA256": "6b64effd8fe915030b8467322951dc5fb97e925c1f693438a57bc4d0a5e286a3",
+      "bytes": 276072
+    },
+    {
+      "sourcePath": "private-assets/heritage-v7/texture/hsbc-stone-v3-roughness.webp",
+      "sourceSHA256": "c7bcb8f0faef11aaecd20e321de567479a031f8a5bdaa037ddca00ac0e0302d3",
+      "packedSHA256": "26ed8538e9a5b2cc29ff00b53b98656b603b5e7d8a2017212aa3360edcdde72a",
+      "bytes": 22844
+    },
+    {
+      "sourcePath": "private-assets/heritage-v7/texture/hsbc-stone-v3-normal.webp",
+      "sourceSHA256": "148f93d8d9f2f0e973d2af5cb60f6eb7c23143a8128ab152e9ca69c617e8fbf8",
+      "packedSHA256": "a099ef9cea4af237819e7c426ebcfd23d8cd584ff788513391d76747deb97e55",
+      "bytes": 37674
+    },
+    {
+      "sourcePath": "private-assets/heritage-v7/texture/customs-stone-v3.webp",
+      "sourceSHA256": "7010300db9181b99ec0c1c85e097c838b29bb025a09e932f41c027beee39f500",
+      "packedSHA256": "d87f72dd239caaf26ddec71c8f18cc1b44a6ab7f17dce4247e2466383bfebdc4",
+      "bytes": 260413
+    },
+    {
+      "sourcePath": "private-assets/heritage-v7/texture/customs-stone-v3-roughness.webp",
+      "sourceSHA256": "c7bcb8f0faef11aaecd20e321de567479a031f8a5bdaa037ddca00ac0e0302d3",
+      "packedSHA256": "26ed8538e9a5b2cc29ff00b53b98656b603b5e7d8a2017212aa3360edcdde72a",
+      "bytes": 22844
+    },
+    {
+      "sourcePath": "private-assets/heritage-v7/texture/customs-stone-v3-normal.webp",
+      "sourceSHA256": "148f93d8d9f2f0e973d2af5cb60f6eb7c23143a8128ab152e9ca69c617e8fbf8",
+      "packedSHA256": "a099ef9cea4af237819e7c426ebcfd23d8cd584ff788513391d76747deb97e55",
+      "bytes": 37674
+    },
+    {
+      "sourcePath": "heritage-v10-assets/cmb-hanzi.png",
+      "sourceSHA256": "dfde6b0efbbb5c9ed2e2d8ff3e3a21d30fbdc1a535bf0c70bb69fe0f836a7563",
+      "packedSHA256": "f224fca302678fba8ac3b959bcb7743210df008f0de388eecce12446339cf244",
+      "bytes": 13091
+    },
+    {
+      "sourcePath": "heritage-v10-assets/cmb-english.png",
+      "sourceSHA256": "de762045073a9c4e661bdf639515603f7634828723ee8ef0658317bc497ffcdd",
+      "packedSHA256": "ecef9d0e9dea96ac47d8b7bb2fed26bbce24ed3906ae1a7ce6d1d8ba8e57ae01",
+      "bytes": 5722
+    },
+    {
+      "sourcePath": "heritage-v10-assets/aia-hanzi.png",
+      "sourceSHA256": "a4c60063f0027c016621f451bce4cd017cc7a643c99993975bbe7a57782fc223",
+      "packedSHA256": "e061ff9400cb179c57491658289b08869cc977530ad65ed41ed399a3b28e7b84",
+      "bytes": 10953
+    },
+    {
+      "sourcePath": "palace-v37-assets/clay.webp",
+      "sourceSHA256": "eaf42ef5990952af6bfc481db48f68969f39a8a7056353c6cdb856d8f48cbf2f",
+      "packedSHA256": "09925a5429c0064556c59fd74b357a06627ea242a95e62c6db8e0c057cd018f3",
+      "bytes": 16896
+    },
+    {
+      "sourcePath": "palace-v37-assets/roughness.webp",
+      "sourceSHA256": "00ced5e6ccd4ce20f7a2b63be93e3ea8e34cca0a5aab65a1d3f66da6d042c701",
+      "packedSHA256": "45958bbf88e4eab2e5354906a86e4f9fde42b0eb92e04031e40c2676fcb4a559",
+      "bytes": 1024
+    },
+    {
+      "sourcePath": "palace-v37-assets/normal.webp",
+      "sourceSHA256": "e12c4c8535ae35047224e1df1a3b743b74fd77bce26c45a6dfb911f0264bc7be",
+      "packedSHA256": "b64dc18b84c42e85e6d7a603445544588da1b430369ddc20248641f40bf4a735",
+      "bytes": 17358
+    },
+    {
+      "sourcePath": "private-assets/no61-retail/bank-name.png",
+      "sourceSHA256": "e891209ec54f3221529ea799de54e9a0339201f90b466155be72cd431ece171f",
+      "packedSHA256": "8eb7ec777437c19d0214b882c0c0d0a34df40fc281d2ef5b9bdcee6f65af7026",
+      "bytes": 12983
+    },
+    {
+      "sourcePath": "private-assets/no61-retail/bank-name.png",
+      "sourceSHA256": "e891209ec54f3221529ea799de54e9a0339201f90b466155be72cd431ece171f",
+      "packedSHA256": "8eb7ec777437c19d0214b882c0c0d0a34df40fc281d2ef5b9bdcee6f65af7026",
+      "bytes": 12983
+    }
+  ],
+  "excludedTextureSlots": [
+    {
+      "mesh": 1,
+      "slot": "map",
+      "sourceBasename": "bank-stone-native.webp",
+      "reason": "uncertain/photographic site asset; not embedded"
+    },
+    {
+      "mesh": 12,
+      "slot": "map",
+      "sourceBasename": "bank-bronze-native.webp",
+      "reason": "uncertain/photographic site asset; not embedded"
+    },
+    {
+      "mesh": 14,
+      "slot": "map",
+      "sourceBasename": "bank-sign-native.webp",
+      "reason": "uncertain/photographic site asset; not embedded"
+    },
+    {
+      "mesh": 46,
+      "slot": "map",
+      "sourceBasename": "peace-stone-native.webp",
+      "reason": "uncertain/photographic site asset; not embedded"
+    },
+    {
+      "mesh": 49,
+      "slot": "map",
+      "sourceBasename": "peace-stone-native.webp",
+      "reason": "uncertain/photographic site asset; not embedded"
+    },
+    {
+      "mesh": 50,
+      "slot": "map",
+      "sourceBasename": "peace-panel-native.webp",
+      "reason": "uncertain/photographic site asset; not embedded"
+    },
+    {
+      "mesh": 87,
+      "slot": "map",
+      "sourceBasename": "peace-crest-native.webp",
+      "reason": "uncertain/photographic site asset; not embedded"
+    },
+    {
+      "mesh": 88,
+      "slot": "map",
+      "sourceBasename": "communications-wall-v3.webp",
+      "reason": "uncertain/photographic site asset; not embedded"
+    },
+    {
+      "mesh": 102,
+      "slot": "map",
+      "sourceBasename": "frontage-taiwan-v7.webp",
+      "reason": "uncertain/photographic site asset; not embedded"
+    },
+    {
+      "mesh": 104,
+      "slot": "map",
+      "sourceBasename": "frontage-taiwan-v7.webp",
+      "reason": "uncertain/photographic site asset; not embedded"
+    },
+    {
+      "mesh": 111,
+      "slot": "map",
+      "sourceBasename": "russo-cream-v3.webp",
+      "reason": "uncertain/photographic site asset; not embedded"
+    },
+    {
+      "mesh": 113,
+      "slot": "map",
+      "sourceBasename": "customs-bronze-v3.webp",
+      "reason": "uncertain/photographic site asset; not embedded"
+    },
+    {
+      "mesh": 118,
+      "slot": "map",
+      "sourceBasename": "customs-frieze-v3.webp",
+      "reason": "uncertain/photographic site asset; not embedded"
+    },
+    {
+      "mesh": 132,
+      "slot": "map",
+      "sourceBasename": "frontage-taiwan-v7.webp",
+      "reason": "uncertain/photographic site asset; not embedded"
+    },
+    {
+      "mesh": 139,
+      "slot": "map",
+      "sourceBasename": "frontage-nia-v7.webp",
+      "reason": "uncertain/photographic site asset; not embedded"
+    },
+    {
+      "mesh": 142,
+      "slot": "map",
+      "sourceBasename": "frontage-bund18-v7.webp",
+      "reason": "uncertain/photographic site asset; not embedded"
+    },
+    {
+      "mesh": 165,
+      "slot": "map",
+      "sourceBasename": "peace-stone-native.webp",
+      "reason": "uncertain/photographic site asset; not embedded"
+    },
+    {
+      "mesh": 165,
+      "slot": "UV uv1",
+      "sourceBasename": "granite_tile_04_roughness.webp",
+      "reason": "source has no UV channel; reproduce Three default constant-zero attribute"
+    },
+    {
+      "mesh": 165,
+      "slot": "UV uv1",
+      "sourceBasename": "granite_tile_04_normal.webp",
+      "reason": "source has no UV channel; reproduce Three default constant-zero attribute"
+    }
+  ],
+  "limitations": "No warped site-photo assets, nonredistributable source textures or custom analytic/baked site lighting. Source mesh geometry preserved with rigid building datum normalization. Authored dusk-mode emissive scalar PBR and original glazing opacity preserved. No hardware FPS claim."
+}
