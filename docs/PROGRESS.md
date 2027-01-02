@@ -989,3 +989,12 @@ unchanged. Next integrate optional continuation into the single
 V35/V56 planar target geometry, never project non-coplanar slopes
 or secondary asphalt. Actual A/B/restore, visibility and seam checks
 required; no additional framebuffer or navigation change.
+
+**V69 actual matched fresh-root baseline:** same west-eye dusk camera
+and scene with 4 nearby people (full native far rigs) versus 8 nearby
+people (10 source index LODs). Actual total 3,211,635/993→3,205,109/1,042;
+logical far body 96,962→60,806, 6,526 fewer total submitted triangles
+but +49 calls, so not a universal performance improvement. More
+human scale; still far short of the lived-in source street. Optional
+candidate only, not pixel parity because authored initial positions
+intentionally differ. Both actual fresh views passed.

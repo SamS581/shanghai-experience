@@ -52,3 +52,25 @@ materials and lighting synthetic, and draw budget far from release.
 This is a candidate single frame only, not matched fresh-boot A/B:
 next capture identical native layout baseline (same root, camera,
 viewport and mode). No default or visual selection.
+
+## Matched fresh-root native and candidate frames
+
+Actual independent fresh native baseline at exactly the same camera as
+candidate (NanjingMid, heading260/pitch4, 1.65m, 480×308 dusk, same
+source V67 geometry, V66 sky, V64 terminus and V68 inland LOD states).
+Native baseline: 4 near visible, 0 far LOD actors, 96,962 far body
+triangles, 3,211,635 full submissions /993 calls. Candidate: 8 near
+visible, 10 far LOD actors, 60,806 far body triangles, 3,205,109
+full submissions /1,042 calls. Thus close-visible occupancy doubles
+with 6,526 fewer total submitted triangles but 49 extra render calls
+because more native near rigs are visible. This is measured in this
+actual native software view only, not hardware FPS. Frame differences
+are deliberate due to changed authored initial positions: MAE 0.54333/255,
+1,887 pixels >8; no framebuffer parity claim. Both actual native
+single views qualified, both fresh boot native audits qualified; no
+errors, failed or external requests. The integrated street visually
+feels more occupied, but the distance crowd remains sparse and source
+actors look like rendered models rather than lifelike people. Preserve
+as preferred optional look-development layout and separately validate
+walking motion, reflected actors and actual target hardware before
+any general default or release claim.
