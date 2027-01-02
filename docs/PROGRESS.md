@@ -1173,3 +1173,8 @@ models, 3.531M/1167→3.577M/1182 submissions. Clearly more visible
 close figures, though game-like lighting, material and character
 quality remain. No errors/failed/external requests. Full matched
 proof privately archived. V83 actual new engineering light next.
+
+V83 actual engineering illumination at gain36 rendered both
+same-source native frames cleanly but failed visual gate due
+severe Monte Carlo noise/bright speckle. Not selected. Source-
+space geometry-aware denoise in progress, then gain/visual review.

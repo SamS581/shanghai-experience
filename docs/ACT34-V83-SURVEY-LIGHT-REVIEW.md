@@ -15,3 +15,17 @@ gain, not measured lumens. Use actual pair
 Both pages use same exact metric material and warm PCW1;
 only actual engineering source bake toggles. No visual improvement
 or frozen production choice before actual inspection.
+
+## Actual scoped dusk result
+Two fresh roots with engineering source, exact metric masonry and
+PCW1 both ON. Matched local heritage/sky lighting (not full scene),
+Mid195, pitch4, 1.65m eye, 480×308 dusk, same staged proxy.
+Both 1,237,006 triangles /151 draws. MAE9.6769/255, 35,056 pixels
+over8; no browser errors, failed or external requests. The raw
+24-sample Cycles light has conspicuous Monte Carlo noise and uneven
+bright patches at normalized gain36, so **do not select it**.
+Compare a source-world-aware filter respecting native material,
+normal, relief, UV chart ownership and alpha, then retest with
+appropriate gain. This is actual baked illumination noise, not
+photographic texture grain, and should not be mistaken for detail.
+Raw and actual framebuffer proof privately archived.
