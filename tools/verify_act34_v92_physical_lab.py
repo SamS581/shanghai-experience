@@ -9,10 +9,11 @@ import numpy as np
 ap=argparse.ArgumentParser()
 ap.add_argument('--out',type=Path,required=True);ap.add_argument('--views',nargs='+',choices=['reveal','mid','start','ferryEast'],default=['reveal','mid'])
 ap.add_argument('--size',type=int,nargs=2,default=(480,308));ap.add_argument('--mode',choices=['day','dusk','night'],default='dusk');ap.add_argument('--joint-only',action='store_true',help='Only off/joint/restore (individual component evidence still pending)')
+ap.add_argument('--east-local',action='store_true',help='Omit expensive west roots during east views; no full-scene reflection claim')
 a=ap.parse_args();a.out.mkdir(parents=True,exist_ok=True)
 QUERY='frontage=v10&blueglass=1&stalecontext=1&connector=f03b&terminals=f02&vessel=f04&waterfront=v3&puresky=overcast&waterv4=1&probe=0&southerncontext=f03c&venttower=v4&ferryappearance=f06&wetstone=1&mall=v5&adjacent=v6&darkmedia=v7&riverwing=v81&rivertraffic=f08&nanjing=v1&lightrow=v40&wake=f09v2&bank12=1&wash12=1&customs13=1&infiniteSky=1&bootonly=1&rail=v28&hotel=hr2b&palace=v39&upper=hr3&retail=v41&corner=pc1&canopy=v16&water=f10v2&contextbatch=v1&paving=v35&nanjingreflect=v35&textureshare=v1&skylineLOD=2048&wiretextures=v1&rangeCull=v1&bankChunks=v1&hdrStream=v1&peaceBake=review&lighting45=review&finish56=review&inland=review&westFacades=review&westTerminus=review&westTerminusLOD=review&southFacades=review&westDuskSky=review&jialing=review&no61Retail=review&inlandLOD=review&continuationReflect=review&palaceSurvey=v76&palaceBrick=review&palaceSurveyCream=review&surveyWarm=review&palaceSurveyBake=review&palaceSurveyDenoise=review&peaceRetail=review&ferryMuseum=review&ferryRing=review&ferryUpholstery=review&ferrySkylight=review&bankFoliage=review&palaceCeramicFascia=review&stoneFinish=review&mapMirror=review&ferryCabin=review&ferryPhysical=review'
 views={'reveal':('reveal',[95,6],'east'),'ferryEast':('ferryEast',[80,5],'east'),'mid':('nanjingMid',[195,4],'west'),'start':('nanjingStart',[78,4],'west')}
-report={'scope':'all source geometry for east; explicit west-local for start/mid, optional crowd disabled; no full route or hardware claim','size':a.size,'mode':a.mode,'requestedViews':a.views,'frames':[],'errors':[],'failed':[],'external':[],'visualSelected':False,'jointOnly':a.joint_only}
+report={'scope':'all source geometry for east; explicit west-local for start/mid, optional crowd disabled; no full route or hardware claim','size':a.size,'mode':a.mode,'requestedViews':a.views,'frames':[],'errors':[],'failed':[],'external':[],'visualSelected':False,'jointOnly':a.joint_only,'eastLocal':a.east_local}
 def save():
  t=a.out/'report.tmp';t.write_text(json.dumps(report,indent=2));os.replace(t,a.out/'report.json')
 class Quiet(http.server.SimpleHTTPRequestHandler):
@@ -34,10 +35,14 @@ try:
    assert not report['errors'] and not report['failed'] and not report['external'];report['nativeQualified']=True;save();print('V92 environment lab native qualified',flush=True)
    page.evaluate('m=>act34Review.prepareAppearanceMode(m)',a.mode)
    report['prep']=page.evaluate('''()=>{const A=act34Review;A.setFinish56(true);A.setPalaceGain(18);A.setPalaceBake(true);A.setPalaceBrick(true);A.setSurveyCream(true);A.setSurveyWarmCompensation(.5);A.setSurveyWarm(true);A.setPeaceGain(96);A.setPeaceBake(true);A.setNorthFront(true);A.setSouthFront(true);A.setTerminusContext(true);A.setInland(true);A.setTerminusLOD('far');A.setWestDuskSky(true);A.setJialing(true);A.setNo61Retail(true);A.setInlandLOD(true);A.setContinuationReflection(true);A.setPeaceRetail(true);A.setFerryMuseum(true);A.setFerryRing(true);A.setFerryUpholstery(true);A.setFerrySkylight(true);return {pcf:A.pcf1Audit(),stone:A.stoneFinishAudit(),bank:A.bankFoliageV91Audit()}}''');save()
-   assert page.evaluate('act34Review.prepareSkyline()')
+   if any(views[x][2]=='east' for x in a.views):assert page.evaluate('act34Review.prepareSkyline()')
+   else:report['skylineProxyHeld']=True;save()
    report['map']=page.evaluate('act34Review.prepareMapMirrorReview()');assert report['map']['materialRestore'];save()
    for v in a.views:
     station,look,side=views[v];page.evaluate('on=>act34Review.setStoneScope(on)',side=='west');report['scopeCurrent']=side
+    if a.east_local and side=='east':
+     report['eastScope']=page.evaluate('''()=>{const S=pudongReview.scene;const names=['heritage-geometry','heritage-ground-prototype','source-bounded near-field physical plants','source-informed central axis lighting row','mapped-edge provisional river rail','source mapped inland Nanjing context reviewed','wet-ground-actual-mirrored-view'];window.__physicalEastHidden=S.children.filter(x=>names.includes(x.name)).map(x=>[x,x.visible]);for(const [x] of window.__physicalEastHidden)x.visible=false;return window.__physicalEastHidden.map(([x,v])=>({name:x.name,original:v}));}''')
+     assert any(x['name']=='heritage-geometry' for x in report['eastScope']);save()
     variants=[('off',False,False)]+([] if a.joint_only else [('first',True,False),('second',False,True)])+[('joint',True,True),('restore',False,False)]
     base=None
     for name,one,two in variants:
@@ -48,7 +53,10 @@ try:
       if one:assert row['bank']['review']['visibleNearTrees']==0 and row['bank']['review']['farCrownTriangles']==7728
      else:assert row['pcf']['review']['enabled']==one and row['stone']['review']['active']==two and row['scope']['sourceWest']
      f=a.out/f'{v}-{name}.png';f.write_bytes(base64.b64decode(page.evaluate("document.querySelector('canvas').toDataURL('image/png').split(',')[1]")))
-     row.update({'name':v,'variant':name,'scope':side,'softwareWallSeconds':time.monotonic()-start,'sha256':hashlib.sha256(f.read_bytes()).hexdigest()})
+     if a.east_local and side=='east':
+      row['eastScopeActual']=page.evaluate('''()=>window.__physicalEastHidden.map(([x])=>({name:x.name,visible:x.visible}))''')
+      assert not any(x['visible'] for x in row['eastScopeActual']),'East-local scope was altered by native draw'
+     row.update({'name':v,'variant':name,'scope':('east-local' if a.east_local and side=='east' else side),'softwareWallSeconds':time.monotonic()-start,'sha256':hashlib.sha256(f.read_bytes()).hexdigest()})
      pix=np.asarray(Image.open(f).convert('RGB')).astype(np.int16)
      if name=='off':base=pix
      else:
@@ -57,6 +65,7 @@ try:
      assert not report['errors'] and not report['failed'] and not report['external']
      if name=='restore':assert row['difference']['exact'],'Original lab restore failed'
     w,h=a.size;im=Image.new('RGB',(2*w,h+35),'#181c24');im.paste(Image.open(a.out/f'{v}-off.png'),(0,35));im.paste(Image.open(a.out/f'{v}-joint.png'),(w,35));d=ImageDraw.Draw(im);d.text((8,8),'Native source review baseline',fill='white');d.text((w+8,8),'Joint optional environment candidates',fill='white');im.save(a.out/f'{v}-comparison.jpg',quality=95)
+    if a.east_local and side=='east':page.evaluate('''()=>{for(const [x,v] of window.__physicalEastHidden)x.visible=v;delete window.__physicalEastHidden}''')
    report['runningVariant']=None;report['actualQualified']=True;save()
   finally:page.close()
   b.close()

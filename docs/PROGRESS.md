@@ -1322,3 +1322,13 @@ All independent native gates passed, 2/2 deterministic/tamper lab tests
 and compile passed. Actual co-enabled quality proof underway. User
 priority: buildings/physical scenery first, no detailed actors/vehicles.
 See ACT34-V92-PHYSICAL-LAB.md. No production entry or defaults changed.
+
+PCF1 actual Mid195 facade-only dusk triplet passed (1,259,378 triangles,
+152 calls unchanged, MAE1.9695, 29,613px>8, exact restore). Ceramic and
+terracotta read somewhat cleaner, but intense orange bands/dark glass
+remain far from lifelike. Optional only. V92 full reveal baseline
+stopped before readback, and joint west NSF1 guard rejected exact native
+Finish56 shader ownership change. Repair NSF1 registration to selected
+V56 source rather than loosening its gate; no joint quality claim.
+A source-native Cycles lookdev comparison is next to diagnose
+geometry/material vs browser lighting. See ACT34-PCF1-ACTUAL.md.
