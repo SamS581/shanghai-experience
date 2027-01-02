@@ -20,7 +20,9 @@ export function makeSkinBounds(mesh){
   // Conservatively allow floating skin-weight summation discrepancy before
   // inverse bind. Include both world-origin scalings of current union.
   const a=world.min.clone(),z=world.max.clone();for(const s of [minSum,maxSum,1]){world.expandByPoint(a.clone().multiplyScalar(s));world.expandByPoint(z.clone().multiplyScalar(s));}
-  local.copy(world).applyMatrix4(mesh.bindMatrixInverse).expandByScalar(.002);
+  const inv=mesh.bindMatrixInverse.elements,weightError=Math.max(Math.abs(minSum-1),Math.abs(maxSum-1));
+  const gpuTranslationPad=weightError*Math.max(Math.abs(inv[12]),Math.abs(inv[13]),Math.abs(inv[14]));
+  local.copy(world).applyMatrix4(mesh.bindMatrixInverse).expandByScalar(.002+gpuTranslationPad);
   local.getBoundingSphere(sphere);if(!mesh.boundingSphere)mesh.boundingSphere=new T.Sphere();mesh.boundingSphere.copy(sphere);return sphere;
  }};
 }

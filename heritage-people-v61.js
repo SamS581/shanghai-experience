@@ -61,8 +61,9 @@ export function addFarStreetLifeV61(group,D,{sourceAsset,sourceVisibility,regist
     a.root.visible=visible&&inRange&&!a.suppressed;
     // Native skinned gait, exact motion phase; far samples run no slower than
     // 30Hz. Preserve absolute time across visibility changes and repeat loops.
-    if(a.root.visible&&(t<a.lastTick||t-a.lastTick>=1/30||!a.current?.visible)){a.mixer.setTime(time);a.model.position.y=-sampledFloor(a.curve.curve,time,a.clip.duration)*a.scale+.006;a.lastTick=t;}
-    a.root.updateMatrixWorld(true);if(a.root.visible){for(const b of a.skinBounds)b.update();contact.write(a);}
+    const poseChanged=a.root.visible&&(t<a.lastTick||t-a.lastTick>=1/30||!a.current?.visible);
+    if(poseChanged){a.mixer.setTime(time);a.model.position.y=-sampledFloor(a.curve.curve,time,a.clip.duration)*a.scale+.006;a.lastTick=t;}
+    a.root.updateMatrixWorld(true);if(a.root.visible){if(poseChanged)for(const b of a.skinBounds)b.update();contact.write(a);}
     a.current={id:a.id,model:a.sourceModel,e:p.e,s:p.s,y,yaw:p.yaw,visible:a.root.visible,suppressed:a.suppressed,inRange,distanceM:distance,sourceSpeedMps:a.sourceSpeed,clipTime:((time%a.clip.duration)+a.clip.duration)%a.clip.duration,heightM:height};
    }contact.upload();}
   function audit(){return {...plan,enabled:!closed,closed,maxNativeStepM:stepMax,nativeFloorSupportSamples:support.reduce((n,a)=>n+a.n,0),borrowedSourceModels:new Set(actors.map(a=>a.sourceModel)).size,additionalSourceFetches:0,maximumAdditionalBodyDraws:actors.reduce((n,a)=>n+a.draws,0),maximumAdditionalTriangles:actors.reduce((n,a)=>n+a.triangles,0),visibleAdditionalBodyDraws:actors.filter(a=>a.root.visible).reduce((n,a)=>n+a.draws,0),visibleAdditionalTriangles:actors.filter(a=>a.root.visible).reduce((n,a)=>n+a.triangles,0),contactDraws:1,visibleContacts:contact?.mesh.count??0,sameSourceSuppressed:actors.filter(a=>a.suppressed).length,sourceNativeSkinning:true,farNativeCull,culledSkinnedMeshes:actors.reduce((n,a)=>n+a.skinBounds.length,0),looping:true,visible,limits:plan.limits+' Borrowed exact source materials/geometries; shared native skinning, no shader skin approximation, no added source fetches. Contact shade follows posed source foot/toe over actual floor; direct camera suppression has angular hysteresis, reflection and visual continuity unverified.'};}
