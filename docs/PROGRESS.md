@@ -692,3 +692,9 @@ the pedestrians add human scale but look subdued and synthetic.
 Terminal V3 independent scoped correction removes clipping native sill
 from the source-based kiosk, with exact restored browser frames; still
 requires whole-scene selection. Neither is the root visual default.
+
+V49 actual full scene matched browser off/on/off passed. SMAA adds
+three screen draws only and exactly restores prior frame; 976 pixels
+changed >8 channel levels, MAE .1047/255. Minor edge smoothing visible
+in magnified crops, not a decisive photorealism improvement. Keep it
+optional while physical environment work continues.
