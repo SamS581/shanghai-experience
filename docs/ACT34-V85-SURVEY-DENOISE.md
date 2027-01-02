@@ -19,3 +19,15 @@ retains original V80 raw option when denoise not set. Actual
 same-source proof: tools/verify_act34_v85_survey_denoised.py
 --hero-local --proxy --mode dusk --gain 18. No visual or default
 claim until comparison inspected.
+
+## Actual scoped visual gate
+On restored exact source two fresh native roots at Mid195 pitch4,
+1.65m eye, 480×308 dusk, same V79+PCW1 material. Both 1,237,006
+triangles/151 draws, mean RGB difference5.6097,32,204 pixels over8,
+no browser errors, failed or external requests. The gain18 native
+source-space filter eliminates the extreme V83 speckle and produces
+more coherent warm bands and less saturated orange surfaces than the
+legacy wash. The building is still visibly stylized with dark bare
+windows; prefer this corrected lighting direction only for a
+follow-up integrated context review. Not a photoreal release claim.
+Private actual pair + report archived.

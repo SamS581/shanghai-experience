@@ -1195,3 +1195,13 @@ as optional after selected native geometry/material controls.
 actual matched visual comparison pending. Cloud reset recovered
 all exact V57–V85 runtime and actor assets; new partitioned backup
 avoids repeated incremental downloads.
+
+V85 actual denoised light eliminates severe prior raw-speckle and
+shows coherent more natural warm bands, both exact same source
+geometry, no browser errors. Still stylized. V86 first actual
+shader compile exposed negative-coordinate subtraction; syntax
+fixed + native regression, rerun actual. V87 three source-supported
+Peace bays integrated optional; native test and actual visual pending.
+Private consolidated core + pedestrian partition manifests verified,
+all four chunks owner-only SHA verified; exact recovery now needs
+four downloads, not twelve incrementals.

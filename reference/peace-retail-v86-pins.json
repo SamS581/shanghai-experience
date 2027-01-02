@@ -1,0 +1,424 @@
+{
+  "schema": 2,
+  "base": "45ce2dcb611e01a128719883a815292cd9e60244",
+  "sourceV82FactorySHA256": "8915be8b1d7b182989a4a89e84096a2014bb29f0e8fba367e4a4215b1d87b355",
+  "source": "https://imagepphcloud.thepaper.cn/pph/image/286/658/822.jpg",
+  "photoContext": "https://m.thepaper.cn/newsDetail_forward_26000920",
+  "independentModernPhoto": "https://youimg1.c-ctrip.com/target/0100x1200083ebo4j2081.jpg",
+  "independentTwilight": "https://www.snohetta.com/projects/shanghai-nanjing-road-east-extension",
+  "previewWH": [
+    800,
+    533
+  ],
+  "portalPlaneControlPx": [
+    [
+      264.0,
+      306.0
+    ],
+    [
+      665.0,
+      238.0
+    ],
+    [
+      665.0,
+      444.0
+    ],
+    [
+      264.0,
+      418.0
+    ]
+  ],
+  "nativeConditionalControlM": [
+    [
+      64.3544445,
+      6.66
+    ],
+    [
+      88.9686445,
+      6.66
+    ],
+    [
+      88.9686445,
+      0.18
+    ],
+    [
+      64.3544445,
+      0.18
+    ]
+  ],
+  "conditionalH": [
+    [
+      0.010625320835921947,
+      6.956603715122179e-15,
+      -0.04333485172337496
+    ],
+    [
+      0.000177154883031247,
+      -0.00248292028295102,
+      0.9988164300335856
+    ],
+    [
+      8.981962785838041e-05,
+      8.478418447672211e-17,
+      0.01920228980254134
+    ]
+  ],
+  "windowLandmarks": [
+    {
+      "bay": "bay9",
+      "pixelsXY": [
+        [
+          320,
+          297
+        ],
+        [
+          320,
+          329
+        ],
+        [
+          320,
+          353
+        ],
+        [
+          320,
+          411
+        ],
+        [
+          320,
+          424
+        ]
+      ],
+      "approxNativeXY": [
+        [
+          70.01351280356971,
+          6.634300063775556
+        ],
+        [
+          70.01351280357039,
+          4.977106186224319
+        ],
+        [
+          70.01351280357092,
+          3.734210778061012
+        ],
+        [
+          70.01351280357214,
+          0.7305468750001292
+        ],
+        [
+          70.01351280357241,
+          0.05731186224518861
+        ]
+      ],
+      "landmarks": [
+        "top",
+        "upperGlassBottom",
+        "lowerGlassTop",
+        "lowerGlassBottom",
+        "footing"
+      ]
+    },
+    {
+      "bay": "bay10",
+      "pixelsXY": [
+        [
+          407,
+          286
+        ],
+        [
+          407,
+          319
+        ],
+        [
+          407,
+          351
+        ],
+        [
+          407,
+          416
+        ],
+        [
+          407,
+          430
+        ]
+      ],
+      "approxNativeXY": [
+        [
+          76.78007262489197,
+          6.470776981869193
+        ],
+        [
+          76.78007262489226,
+          5.001300339308091
+        ],
+        [
+          76.78007262489248,
+          3.576353291976251
+        ],
+        [
+          76.78007262489301,
+          0.6819296020838768
+        ],
+        [
+          76.78007262489314,
+          0.05851526887636402
+        ]
+      ],
+      "landmarks": [
+        "top",
+        "upperGlassBottom",
+        "lowerGlassTop",
+        "lowerGlassBottom",
+        "footing"
+      ]
+    },
+    {
+      "bay": "bay11",
+      "pixelsXY": [
+        [
+          520,
+          269
+        ],
+        [
+          520,
+          309
+        ],
+        [
+          520,
+          350
+        ],
+        [
+          520,
+          419
+        ],
+        [
+          520,
+          435
+        ]
+      ],
+      "approxNativeXY": [
+        [
+          83.17337356518185,
+          6.418465553235716
+        ],
+        [
+          83.17337356518179,
+          4.911576200417166
+        ],
+        [
+          83.17337356518173,
+          3.367014613778311
+        ],
+        [
+          83.17337356518165,
+          0.7676304801669516
+        ],
+        [
+          83.1733735651816,
+          0.16487473903974453
+        ]
+      ],
+      "landmarks": [
+        "top",
+        "upperGlassBottom",
+        "lowerGlassTop",
+        "lowerGlassBottom",
+        "footing"
+      ]
+    }
+  ],
+  "selection": {
+    "nativeBays": [
+      9,
+      10,
+      11
+    ],
+    "side": "between central and east entrances",
+    "directExactRootView": "nanjingMid, heading260 pitch4 eye1.65",
+    "visibleSampleRays": [
+      40,
+      32,
+      0
+    ],
+    "outerGlassFirstHits": [
+      7,
+      14,
+      0
+    ]
+  },
+  "sourceNativePins": [
+    {
+      "color": "877965",
+      "emissive": "ffcd93",
+      "key": "onBeforeCompile( /* shaderobject, renderer */ ) {}",
+      "count": 2052,
+      "triStart": 324,
+      "triEndExclusive": 432,
+      "countByBay": [
+        36,
+        36,
+        36
+      ],
+      "targetLocalMillimeterFNV1a": "60f12251"
+    },
+    {
+      "color": "49453f",
+      "emissive": "000000",
+      "key": "onBeforeCompile( /* shaderobject, renderer */ ) {}",
+      "count": 900,
+      "triStart": 156,
+      "triEndExclusive": 192,
+      "countByBay": [
+        12,
+        12,
+        12
+      ],
+      "targetLocalMillimeterFNV1a": "8bd8e439"
+    },
+    {
+      "color": "514132",
+      "emissive": "b78654",
+      "key": "onBeforeCompile( /* shaderobject, renderer */ ) {}",
+      "count": 3276,
+      "triStart": 552,
+      "triEndExclusive": 696,
+      "countByBay": [
+        48,
+        48,
+        48
+      ],
+      "targetLocalMillimeterFNV1a": "04bf94ed"
+    },
+    {
+      "color": "b9b2a1",
+      "emissive": "c2a575",
+      "key": "onBeforeCompile( /* shaderobject, renderer */ ) {}",
+      "count": 12492,
+      "triStart": 1944,
+      "triEndExclusive": 2292,
+      "countByBay": [
+        0,
+        0,
+        348
+      ],
+      "targetLocalMillimeterFNV1a": "487be195"
+    },
+    {
+      "color": "8e8a7f",
+      "emissive": "000000",
+      "key": "onBeforeCompile( /* shaderobject, renderer */ ) {}",
+      "count": 19980,
+      "triStart": 3360,
+      "triEndExclusive": 4320,
+      "countByBay": [
+        0,
+        480,
+        480
+      ],
+      "targetLocalMillimeterFNV1a": "2c65b9dd"
+    },
+    {
+      "color": "ffedc4",
+      "emissive": "ffcc88",
+      "key": "onBeforeCompile( /* shaderobject, renderer */ ) {}",
+      "count": 2268,
+      "triStart": 372,
+      "triEndExclusive": 480,
+      "countByBay": [
+        36,
+        36,
+        36
+      ],
+      "targetLocalMillimeterFNV1a": "64466641"
+    },
+    {
+      "tag": "peaceGlassHR2",
+      "color": "bac7c7",
+      "emissive": "000000",
+      "key": "hr2b-explicit-reflect-transmit",
+      "count": 3570,
+      "triStart": 107,
+      "triEndExclusive": 119,
+      "countByBay": [
+        4,
+        4,
+        4
+      ],
+      "targetLocalMillimeterFNV1a": "d4e9a160"
+    },
+    {
+      "color": "30332e",
+      "emissive": "000000",
+      "key": "onBeforeCompile( /* shaderobject, renderer */ ) {}",
+      "count": 75648,
+      "triStart": 15208,
+      "triEndExclusive": 15892,
+      "countByBay": [
+        228,
+        228,
+        228
+      ],
+      "targetLocalMillimeterFNV1a": "34952398"
+    },
+    {
+      "color": "746047",
+      "emissive": "000000",
+      "key": "onBeforeCompile( /* shaderobject, renderer */ ) {}",
+      "count": 10824,
+      "triStart": 1976,
+      "triEndExclusive": 2372,
+      "countByBay": [
+        132,
+        132,
+        132
+      ],
+      "targetLocalMillimeterFNV1a": "539d5b23"
+    },
+    {
+      "color": "6d6457",
+      "emissive": "000000",
+      "key": "onBeforeCompile( /* shaderobject, renderer */ ) {}",
+      "count": 684,
+      "triStart": 108,
+      "triEndExclusive": 144,
+      "countByBay": [
+        12,
+        12,
+        12
+      ],
+      "targetLocalMillimeterFNV1a": "47a822a9"
+    },
+    {
+      "color": "d2cfc0",
+      "emissive": "000000",
+      "key": "onBeforeCompile( /* shaderobject, renderer */ ) {}",
+      "count": 4896,
+      "triStart": 816,
+      "triEndExclusive": 1632,
+      "countByBay": [
+        408,
+        408,
+        0
+      ],
+      "targetLocalMillimeterFNV1a": "7efad223"
+    }
+  ],
+  "limits": "Manually read restoration reference image registered to existing mapped portal centers and authored portal height. Not surveyed camera or dimensions, partial canopy/vehicle obstruction, estimated \u00b15px read. Keep walls, trims, portals, native floor and route outside bay. Candidate has not been implemented; do not infer new geometry from pins without exact per-vertex bounds validation. Contemporary adjacent first bay has white curtains, second/third clear reflecting opposite city; lower dark stone plinth ~.7m instead of .34m. Source louvre is authentic but actual framed two-part panel and transom subdivisions differ. No embedded source pixels.",
+  "candidateCalibration": {
+    "heightPolicy": "Three registered source levels are noisy under approximate camera; preserve common horizontal level instead of introducing fictitious sloped storefront sill lines. Native upper trim top6.60 retained, common upper glass 4.96 to6.53, lower glass .73 to3.56. Median/mean conditional reads; no surveyed measurements.",
+    "glass": [
+      0.73,
+      3.56,
+      4.96,
+      6.53
+    ],
+    "outwardLimitM": 0.11,
+    "depthLimitM": -2.62,
+    "curtains": [
+      "mostly closed lower sheers",
+      "clear central portion + side sheers",
+      "clear central portion + small side sheers"
+    ],
+    "louvre": "Two vertically stacked framed sections, upper broad dark framed smooth panel; lower visibly close horizontal louvres framed and interrupted at central division. Source not exact count; physical authored .080 spacing."
+  }
+}

@@ -39,7 +39,7 @@ uniform vec3 ucfClassRadiance[4];
 varying vec3 ucfWorld,ucfWorldNormal;
 vec4 ucfPathAt(float u){return texture2D(ucfPath,vec2(u,.5));}
 vec3 ucfENY(){return vec3(${F(bundFrame.frame.anchorEN[0])}-ucfWorld.x,ucfWorld.y,${F(bundFrame.frame.anchorEN[1]-320)}-ucfWorld.z);}
-float ucfU(float e){return (clamp((e-${F(field.eMin)})/(${F(field.eMax-field.eMin)}),0.,1.)*${F(W-1)}+.5)/${F(W)};}
+float ucfU(float e){return (clamp((e-(${F(field.eMin)}))/(${F(field.eMax-field.eMin)}),0.,1.)*${F(W-1)}+.5)/${F(W)};}
 vec3 ucfPathDecode(float u){vec4 p=ucfPathAt(u)*255.;return vec3((p.x*256.+p.y)/65535.*200.-160.,p.z/255.*16.,p.w/255.*16.);}
 float ucfMask(){
  vec3 p=ucfENY();float u=ucfU(p.x);vec3 c=ucfPathDecode(u);float lat=p.z-c.x,nLimit=lat<0.?c.y:c.z;
@@ -55,7 +55,7 @@ float ucfMask(){
 vec4 ucfAt(float u,float l,float h,float a){float row=(a*${F(HS.length)}+h)*3.+l;return texture2D(ucfField,vec2(u,(row+.5)/${F(H)}));}
 vec4 ucfAxis(float u,float l,float y,float a){
  float h=0.,t=0.;
- ${HS.slice(0,-1).map((v,i)=>`if(y>=${F(v)}){h=${F(i)};t=clamp((y-${F(v)})/${F(HS[i+1]-v)},0.,1.);}`).join('\n')}
+ ${HS.slice(0,-1).map((v,i)=>`if(y>=${F(v)}){h=${F(i)};t=clamp((y-(${F(v)}))/${F(HS[i+1]-v)},0.,1.);}`).join('\n')}
  return mix(ucfAt(u,l,h,a),ucfAt(u,l,h+1.,a),t);
 }
 vec3 ucfIncident(){
