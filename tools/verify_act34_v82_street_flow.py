@@ -29,7 +29,9 @@ try:
     assert n['distinct']['error'] is None and n['distinct']['review']['sourceModelCount']==({'near':18,'far':14,'all':32} if candidate else {'near':10,'far':14,'all':24})[a.cohort] and n['distinct']['distinctFlow']==candidate
     assert n['old']['near']['nearHumanLookV70'] and n['old']['far']['midDensityV70'];assert not n['nanjing']['fail'] and not n['connector']['failed'] and not n['terminal']['failed']
     assert not out['errors'] and not out['failed'] and not out['external'];out['nativeQualified']=True;save()
-    if not a.proxy:assert p.evaluate('act34Review.prepareSkyline()')
+    if a.scope=='west-local':
+     out['scopeNote']='source native west-local heritage, exact continuation/paving, existing and additional actors, light/sky and planar receiver; excludes far city';out['visibility']=p.evaluate("""()=>{const R=pudongReview;const names=['heritage-geometry','heritage-ground-prototype','source-bounded near-field physical plants','source-informed central axis lighting row','mapped-edge provisional river rail','infinite world-direction sky background','wet-ground-actual-mirrored-view','source mapped inland Nanjing context reviewed','optional V61 Nanjing native street life','optional V74 distinct native pedestrians','optional V79 native street flow'];return R.scene.children.map(o=>{const keep=o.isLight||names.includes(o.name)||(o.isMesh&&o.material?.uniforms?.pureSkyTexture);if(!keep)o.visible=false;return {name:o.name,keep:!!keep};});}""");save()
+    elif not a.proxy:assert p.evaluate('act34Review.prepareSkyline()')
     p.evaluate('mode=>act34Review.prepareAppearanceMode(mode)',a.mode)
     for name,on in [('candidate' if candidate else 'old',True)]:
      out['runningVariant']=name;save();begin=time.monotonic()

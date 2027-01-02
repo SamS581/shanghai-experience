@@ -1156,3 +1156,7 @@ New V82 expanded street flow integrated as optional exact source
 cohort, 56 total figures incl 44 distinct underlying identities.
 Actual scene density comparison underway; native silhouette
 projection indicated ~4.8× fresh visible body pixels, not photorealism.
+
+V83 new exact engineering baked light compiled into optional
+review, V79 metric source and PCW1 hooks compose; old native V2
+source remains separate. Actual dusk visual comparison queued.
