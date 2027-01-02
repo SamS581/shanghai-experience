@@ -1,0 +1,1074 @@
+{
+  "schema": 1,
+  "version": "PGL1",
+  "target": "Palace Hotel north elevation source map edge 27 (177998982) / exact V42, Palace V39 and upper V2 bake, optional cream PBR V1",
+  "sourceProject": "https://www.snohetta.com/projects/shanghai-nanjing-road-east-extension",
+  "photos": {
+    "N14": {
+      "url": "https://snohetta.b-cdn.net/uploads/oa/shanghai-nanjing-road-east-extension/2019236_HK_N14_webimageland.jpg",
+      "sha256": "5d08988bf74759bf6ba4049f18b77bbee3bb7413f2593cce14f614e82c59f8d6",
+      "bytes": 713107
+    },
+    "N11": {
+      "url": "https://snohetta.b-cdn.net/uploads/oa/shanghai-nanjing-road-east-extension/2019236_HK_N11_webimageport.jpg",
+      "sha256": "63e7c1806ff71d1f41bcd062dbe3cb956bab6f74f0f7f9a2bb22492ea55985ad",
+      "bytes": 682672
+    }
+  },
+  "engineeringSecondary": {
+    "page": "https://m.shhorse.com/Mobile/MArticles/wwjzjgdxal_1_page2.html",
+    "northElevation": "https://m.shhorse.com/Mobile/UploadFiles/FCK/2018-03/6365802437042246874902535.jpg_280.jpg",
+    "scope": "Parent independently registers actual structural elevation; this optional light response keeps exact current model bands; structural floor levels not assumed identical to cornice/fixture levels."
+  },
+  "sourceBakeTextureSha": "73c87b0187eaf6a8c9d1e453118cc9396ff17150f60e89cbdb5c2dd27b780e88",
+  "sourceUVBytesSha": "545e4caa88ef7f6d880b31b0ffc2d330e1b3497010829ca15cb7feb958170dc5",
+  "sourceTargets": [
+    {
+      "i": 20,
+      "key": "hn1-wash-palace-0.70;palace-source-v39-cream",
+      "vertices": 32028,
+      "start": 0,
+      "sourcePositionSHA256": "0c6eb37f4441cdea45fb97cf6c3aeab008033740df59f7e323741d46da5e6d98",
+      "sourceNormalSHA256": "0dc5ae003255b2e5cb6a515a54d37efad3be6b7f792f882fce1321fb149087f4",
+      "sourceUVSHA256": "464a3064432b676430b34fd8e283afb991c8c8224c1f1503c9dc2b7fdfd6697e",
+      "sourceUV1SHA256": "a28c9eef8830b88cbf33e5b0246322b1f70c1699e98860b9e6d1ada16a5c6dfb"
+    },
+    {
+      "i": 25,
+      "key": "hn1-wash-palace-0.95;palace-source-v39-red",
+      "vertices": 59460,
+      "start": 32028,
+      "sourcePositionSHA256": "3fa26e980b879294011ab5961ce6447cc3f8e56fac1836f3d62e952af18d3a09",
+      "sourceNormalSHA256": "8b58219c8f0795a8effc76ad11622e0351d9f8ef9d6d3c14dd923cddda8ab1cb",
+      "sourceUVSHA256": "a2aadbd6cd9e8700228e1c12865263a6c086f22e15fe44182fa7f7f6568f40e9",
+      "sourceUV1SHA256": "a2aadbd6cd9e8700228e1c12865263a6c086f22e15fe44182fa7f7f6568f40e9"
+    },
+    {
+      "i": 26,
+      "key": "hn1-wash-palace-1.12;palace-source-v39-trim",
+      "vertices": 147720,
+      "start": 91488,
+      "sourcePositionSHA256": "d0a8dd14ea87202457d8a92ad82b7d3c0c7ca08b37dcda76113bf4c3ec3d00c1",
+      "sourceNormalSHA256": "f8a9f8c038a7460322813ba036f071f751beeb71dc051969091fd856ea00b200",
+      "sourceUVSHA256": "6a9a211a76e8c03781bd50cd6cc74a1d03ca855f9849555355dd2b26b7aeb8a3",
+      "sourceUV1SHA256": "6a9a211a76e8c03781bd50cd6cc74a1d03ca855f9849555355dd2b26b7aeb8a3"
+    }
+  ],
+  "glass": {
+    "key": "palace-v37-fresnel",
+    "vertices": 4680,
+    "attributes": {
+      "position": "c447da6d27108e8af6ff18469ad2d68aa22ffd2ddcbd4b440145b3b33ca7010a",
+      "uv": "0b04b5f1fe41e017e6c1399036b6a38c248e4d0562ae72896785d0938303addb",
+      "normal": "c8b652aaf8735e28743836f28e1498877a15403e5a615eade5e974df7eda8bcd"
+    }
+  },
+  "currentFaceLengthM": 69.9678161728662,
+  "bandsM": [
+    5.25,
+    9.75,
+    14.33,
+    18.91,
+    23.49,
+    28.1
+  ],
+  "sourcePhotoReadouts": [
+    {
+      "kind": "cream-mid-field",
+      "photoXYXY": [
+        781,
+        668,
+        799,
+        689
+      ],
+      "medianSRGB": [
+        153.5,
+        119.0,
+        116.0
+      ],
+      "medianLinearRGB": [
+        0.3208,
+        0.1845,
+        0.1746
+      ],
+      "encodedY15": 0.1734,
+      "encodedY50": 0.2127,
+      "encodedY85": 0.2535
+    },
+    {
+      "kind": "cream-lower-field",
+      "photoXYXY": [
+        781,
+        692,
+        798,
+        707
+      ],
+      "medianSRGB": [
+        127.0,
+        110.0,
+        115.0
+      ],
+      "medianLinearRGB": [
+        0.2122,
+        0.1559,
+        0.1714
+      ],
+      "encodedY15": 0.1366,
+      "encodedY50": 0.1723,
+      "encodedY85": 0.2157
+    },
+    {
+      "kind": "warm-pier-mid",
+      "photoXYXY": [
+        829,
+        658,
+        840,
+        675
+      ],
+      "medianSRGB": [
+        203.0,
+        95.0,
+        51.0
+      ],
+      "medianLinearRGB": [
+        0.5972,
+        0.1144,
+        0.0331
+      ],
+      "encodedY15": 0.0908,
+      "encodedY50": 0.2125,
+      "encodedY85": 0.3582
+    },
+    {
+      "kind": "warm-pier-low",
+      "photoXYXY": [
+        829,
+        693,
+        841,
+        709
+      ],
+      "medianSRGB": [
+        221.0,
+        111.0,
+        56.0
+      ],
+      "medianLinearRGB": [
+        0.7231,
+        0.159,
+        0.0395
+      ],
+      "encodedY15": 0.1487,
+      "encodedY50": 0.2665,
+      "encodedY85": 0.5111
+    },
+    {
+      "kind": "warm-cornice",
+      "photoXYXY": [
+        780,
+        728,
+        799,
+        740
+      ],
+      "medianSRGB": [
+        242.0,
+        171.0,
+        100.5
+      ],
+      "medianLinearRGB": [
+        0.8879,
+        0.4072,
+        0.1288
+      ],
+      "encodedY15": 0.1191,
+      "encodedY50": 0.4951,
+      "encodedY85": 0.5802
+    },
+    {
+      "kind": "dark-cornice-under",
+      "photoXYXY": [
+        780,
+        753,
+        798,
+        760
+      ],
+      "medianSRGB": [
+        62.0,
+        31.0,
+        25.0
+      ],
+      "medianLinearRGB": [
+        0.0482,
+        0.0137,
+        0.0097
+      ],
+      "encodedY15": 0.0142,
+      "encodedY50": 0.0214,
+      "encodedY85": 0.1312
+    },
+    {
+      "kind": "window-lower",
+      "photoXYXY": [
+        767,
+        658,
+        779,
+        687
+      ],
+      "medianSRGB": [
+        84.5,
+        57.0,
+        54.0
+      ],
+      "medianLinearRGB": [
+        0.0897,
+        0.0409,
+        0.0369
+      ],
+      "encodedY15": 0.0365,
+      "encodedY50": 0.0502,
+      "encodedY85": 0.1949
+    },
+    {
+      "kind": "cream-mid-field",
+      "photoXYXY": [
+        908,
+        812,
+        925,
+        833
+      ],
+      "medianSRGB": [
+        133.0,
+        90.0,
+        78.0
+      ],
+      "medianLinearRGB": [
+        0.2346,
+        0.1022,
+        0.0762
+      ],
+      "encodedY15": 0.0532,
+      "encodedY50": 0.1311,
+      "encodedY85": 0.1782
+    },
+    {
+      "kind": "cream-lower-field",
+      "photoXYXY": [
+        907,
+        835,
+        925,
+        846
+      ],
+      "medianSRGB": [
+        160.0,
+        112.0,
+        97.5
+      ],
+      "medianLinearRGB": [
+        0.3515,
+        0.162,
+        0.1208
+      ],
+      "encodedY15": 0.1616,
+      "encodedY50": 0.1977,
+      "encodedY85": 0.2531
+    },
+    {
+      "kind": "warm-pier-mid",
+      "photoXYXY": [
+        929,
+        819,
+        940,
+        831
+      ],
+      "medianSRGB": [
+        212.0,
+        104.5,
+        51.0
+      ],
+      "medianLinearRGB": [
+        0.6584,
+        0.1399,
+        0.0331
+      ],
+      "encodedY15": 0.1185,
+      "encodedY50": 0.2473,
+      "encodedY85": 0.365
+    },
+    {
+      "kind": "warm-pier-low",
+      "photoXYXY": [
+        930,
+        839,
+        941,
+        849
+      ],
+      "medianSRGB": [
+        223.0,
+        117.5,
+        60.5
+      ],
+      "medianLinearRGB": [
+        0.7379,
+        0.1795,
+        0.0459
+      ],
+      "encodedY15": 0.1317,
+      "encodedY50": 0.3069,
+      "encodedY85": 0.5329
+    },
+    {
+      "kind": "warm-cornice",
+      "photoXYXY": [
+        909,
+        883,
+        925,
+        894
+      ],
+      "medianSRGB": [
+        239.0,
+        143.5,
+        75.0
+      ],
+      "medianLinearRGB": [
+        0.8632,
+        0.2768,
+        0.0704
+      ],
+      "encodedY15": 0.3053,
+      "encodedY50": 0.3853,
+      "encodedY85": 0.4671
+    },
+    {
+      "kind": "dark-cornice-under",
+      "photoXYXY": [
+        908,
+        900,
+        925,
+        904
+      ],
+      "medianSRGB": [
+        175.5,
+        82.0,
+        47.0
+      ],
+      "medianLinearRGB": [
+        0.4314,
+        0.0844,
+        0.0285
+      ],
+      "encodedY15": 0.0258,
+      "encodedY50": 0.155,
+      "encodedY85": 0.2854
+    },
+    {
+      "kind": "window-lower",
+      "photoXYXY": [
+        947,
+        816,
+        958,
+        840
+      ],
+      "medianSRGB": [
+        94.0,
+        51.0,
+        34.0
+      ],
+      "medianLinearRGB": [
+        0.1119,
+        0.0331,
+        0.016
+      ],
+      "encodedY15": 0.0251,
+      "encodedY50": 0.0486,
+      "encodedY85": 0.1784
+    },
+    {
+      "kind": "cream-mid-field",
+      "photoXYXY": [
+        908,
+        943,
+        925,
+        962
+      ],
+      "medianSRGB": [
+        139.0,
+        101.0,
+        94.0
+      ],
+      "medianLinearRGB": [
+        0.2582,
+        0.1301,
+        0.1119
+      ],
+      "encodedY15": 0.1318,
+      "encodedY50": 0.1569,
+      "encodedY85": 0.183
+    },
+    {
+      "kind": "cream-lower-field",
+      "photoXYXY": [
+        909,
+        974,
+        924,
+        982
+      ],
+      "medianSRGB": [
+        160.0,
+        111.0,
+        97.0
+      ],
+      "medianLinearRGB": [
+        0.3515,
+        0.159,
+        0.1195
+      ],
+      "encodedY15": 0.1681,
+      "encodedY50": 0.1978,
+      "encodedY85": 0.2386
+    },
+    {
+      "kind": "warm-pier-mid",
+      "photoXYXY": [
+        928,
+        942,
+        942,
+        960
+      ],
+      "medianSRGB": [
+        191.0,
+        92.0,
+        50.5
+      ],
+      "medianLinearRGB": [
+        0.521,
+        0.107,
+        0.0325
+      ],
+      "encodedY15": 0.0818,
+      "encodedY50": 0.1878,
+      "encodedY85": 0.3789
+    },
+    {
+      "kind": "warm-pier-low",
+      "photoXYXY": [
+        929,
+        966,
+        940,
+        980
+      ],
+      "medianSRGB": [
+        221.0,
+        110.0,
+        56.5
+      ],
+      "medianLinearRGB": [
+        0.7231,
+        0.1559,
+        0.0402
+      ],
+      "encodedY15": 0.0991,
+      "encodedY50": 0.2711,
+      "encodedY85": 0.4617
+    },
+    {
+      "kind": "warm-cornice",
+      "photoXYXY": [
+        910,
+        995,
+        925,
+        1006
+      ],
+      "medianSRGB": [
+        190.0,
+        97.0,
+        53.0
+      ],
+      "medianLinearRGB": [
+        0.5149,
+        0.1195,
+        0.0356
+      ],
+      "encodedY15": 0.0677,
+      "encodedY50": 0.1975,
+      "encodedY85": 0.2985
+    },
+    {
+      "kind": "dark-cornice-under",
+      "photoXYXY": [
+        910,
+        1015,
+        925,
+        1019
+      ],
+      "medianSRGB": [
+        197.0,
+        95.5,
+        48.0
+      ],
+      "medianLinearRGB": [
+        0.5585,
+        0.1157,
+        0.0296
+      ],
+      "encodedY15": 0.0965,
+      "encodedY50": 0.1999,
+      "encodedY85": 0.3662
+    },
+    {
+      "kind": "window-lower",
+      "photoXYXY": [
+        955,
+        944,
+        969,
+        971
+      ],
+      "medianSRGB": [
+        70.5,
+        41.0,
+        27.0
+      ],
+      "medianLinearRGB": [
+        0.0621,
+        0.0222,
+        0.011
+      ],
+      "encodedY15": 0.0108,
+      "encodedY50": 0.0301,
+      "encodedY85": 0.0609
+    },
+    {
+      "kind": "upper-window-sky",
+      "photoXYXY": [
+        923,
+        500,
+        928,
+        512
+      ],
+      "medianSRGB": [
+        86.5,
+        91.5,
+        105.0
+      ],
+      "medianLinearRGB": [
+        0.0945,
+        0.1058,
+        0.1417
+      ],
+      "encodedY15": 0.024,
+      "encodedY50": 0.106,
+      "encodedY85": 0.2824
+    },
+    {
+      "kind": "upper-window-sky",
+      "photoXYXY": [
+        960,
+        534,
+        964,
+        549
+      ],
+      "medianSRGB": [
+        61.0,
+        67.0,
+        80.0
+      ],
+      "medianLinearRGB": [
+        0.0467,
+        0.0561,
+        0.0802
+      ],
+      "encodedY15": 0.031,
+      "encodedY50": 0.0541,
+      "encodedY85": 0.2601
+    },
+    {
+      "kind": "upper-window-sky",
+      "photoXYXY": [
+        1005,
+        549,
+        1008,
+        560
+      ],
+      "medianSRGB": [
+        126.0,
+        129.0,
+        133.0
+      ],
+      "medianLinearRGB": [
+        0.2086,
+        0.2195,
+        0.2346
+      ],
+      "encodedY15": 0.0088,
+      "encodedY50": 0.2412,
+      "encodedY85": 0.3205
+    },
+    {
+      "kind": "upper-window-sky",
+      "photoXYXY": [
+        1074,
+        601,
+        1078,
+        610
+      ],
+      "medianSRGB": [
+        152.5,
+        143.0,
+        147.0
+      ],
+      "medianLinearRGB": [
+        0.3184,
+        0.2795,
+        0.2972
+      ],
+      "encodedY15": 0.0245,
+      "encodedY50": 0.2968,
+      "encodedY85": 0.6477
+    },
+    {
+      "kind": "sky-reference",
+      "photoXYXY": [
+        1175,
+        475,
+        1205,
+        495
+      ],
+      "medianSRGB": [
+        183.0,
+        210.0,
+        229.0
+      ],
+      "medianLinearRGB": [
+        0.4735,
+        0.6445,
+        0.7835
+      ],
+      "encodedY15": 0.6182,
+      "encodedY50": 0.6182,
+      "encodedY85": 0.6182
+    }
+  ],
+  "actualV75Readouts": [
+    {
+      "kind": "cream-mid-field",
+      "renderXYXY": [
+        103,
+        40,
+        113,
+        55
+      ],
+      "medianSRGB": [
+        92.0,
+        87.0,
+        80.5
+      ],
+      "medianLinearRGB": [
+        0.107,
+        0.0953,
+        0.0813
+      ],
+      "encodedY15": 0.0775,
+      "encodedY50": 0.0967,
+      "encodedY85": 0.1187
+    },
+    {
+      "kind": "cream-lower-field",
+      "renderXYXY": [
+        140,
+        58,
+        150,
+        73
+      ],
+      "medianSRGB": [
+        90.0,
+        85.0,
+        79.0
+      ],
+      "medianLinearRGB": [
+        0.1022,
+        0.0908,
+        0.0782
+      ],
+      "encodedY15": 0.07,
+      "encodedY50": 0.0923,
+      "encodedY85": 0.1094
+    },
+    {
+      "kind": "warm-pier-mid",
+      "renderXYXY": [
+        125,
+        38,
+        132,
+        51
+      ],
+      "medianSRGB": [
+        52.0,
+        27.0,
+        19.0
+      ],
+      "medianLinearRGB": [
+        0.0343,
+        0.011,
+        0.0065
+      ],
+      "encodedY15": 0.0124,
+      "encodedY50": 0.0158,
+      "encodedY85": 0.0241
+    },
+    {
+      "kind": "warm-pier-low",
+      "renderXYXY": [
+        125,
+        63,
+        132,
+        73
+      ],
+      "medianSRGB": [
+        76.5,
+        43.0,
+        27.0
+      ],
+      "medianLinearRGB": [
+        0.0732,
+        0.0242,
+        0.011
+      ],
+      "encodedY15": 0.0269,
+      "encodedY50": 0.0341,
+      "encodedY85": 0.0448
+    },
+    {
+      "kind": "warm-cornice",
+      "renderXYXY": [
+        102,
+        88,
+        114,
+        94
+      ],
+      "medianSRGB": [
+        190.5,
+        93.5,
+        46.0
+      ],
+      "medianLinearRGB": [
+        0.518,
+        0.1107,
+        0.0273
+      ],
+      "encodedY15": 0.0303,
+      "encodedY50": 0.1913,
+      "encodedY85": 0.2232
+    },
+    {
+      "kind": "window-lower",
+      "renderXYXY": [
+        180,
+        55,
+        189,
+        72
+      ],
+      "medianSRGB": [
+        21.0,
+        28.0,
+        33.0
+      ],
+      "medianLinearRGB": [
+        0.0075,
+        0.0116,
+        0.0152
+      ],
+      "encodedY15": 0.002,
+      "encodedY50": 0.011,
+      "encodedY85": 0.0111
+    },
+    {
+      "kind": "cream-mid-field",
+      "renderXYXY": [
+        222,
+        47,
+        230,
+        60
+      ],
+      "medianSRGB": [
+        69.0,
+        68.0,
+        66.0
+      ],
+      "medianLinearRGB": [
+        0.0595,
+        0.0578,
+        0.0545
+      ],
+      "encodedY15": 0.0495,
+      "encodedY50": 0.0582,
+      "encodedY85": 0.0691
+    },
+    {
+      "kind": "cream-lower-field",
+      "renderXYXY": [
+        250,
+        85,
+        259,
+        99
+      ],
+      "medianSRGB": [
+        57.0,
+        59.5,
+        60.0
+      ],
+      "medianLinearRGB": [
+        0.0409,
+        0.0445,
+        0.0452
+      ],
+      "encodedY15": 0.0384,
+      "encodedY50": 0.0438,
+      "encodedY85": 0.07
+    },
+    {
+      "kind": "warm-pier-mid",
+      "renderXYXY": [
+        238,
+        54,
+        242,
+        67
+      ],
+      "medianSRGB": [
+        52.0,
+        29.0,
+        20.0
+      ],
+      "medianLinearRGB": [
+        0.0343,
+        0.0123,
+        0.007
+      ],
+      "encodedY15": 0.0117,
+      "encodedY50": 0.0163,
+      "encodedY85": 0.0236
+    },
+    {
+      "kind": "warm-pier-low",
+      "renderXYXY": [
+        238,
+        82,
+        242,
+        94
+      ],
+      "medianSRGB": [
+        74.5,
+        38.5,
+        26.0
+      ],
+      "medianLinearRGB": [
+        0.0694,
+        0.0198,
+        0.0103
+      ],
+      "encodedY15": 0.0232,
+      "encodedY50": 0.0301,
+      "encodedY85": 0.0476
+    },
+    {
+      "kind": "warm-cornice",
+      "renderXYXY": [
+        223,
+        102,
+        231,
+        108
+      ],
+      "medianSRGB": [
+        194.5,
+        97.5,
+        49.5
+      ],
+      "medianLinearRGB": [
+        0.5426,
+        0.1208,
+        0.0313
+      ],
+      "encodedY15": 0.0663,
+      "encodedY50": 0.2044,
+      "encodedY85": 0.2298
+    },
+    {
+      "kind": "window-lower",
+      "renderXYXY": [
+        278,
+        75,
+        285,
+        87
+      ],
+      "medianSRGB": [
+        23.0,
+        29.0,
+        34.0
+      ],
+      "medianLinearRGB": [
+        0.0086,
+        0.0123,
+        0.016
+      ],
+      "encodedY15": 0.0118,
+      "encodedY50": 0.0118,
+      "encodedY85": 0.0118
+    },
+    {
+      "kind": "cream-mid-field",
+      "renderXYXY": [
+        288,
+        42,
+        296,
+        51
+      ],
+      "medianSRGB": [
+        46.5,
+        19.5,
+        10.0
+      ],
+      "medianLinearRGB": [
+        0.0279,
+        0.0068,
+        0.003
+      ],
+      "encodedY15": 0.0063,
+      "encodedY50": 0.0114,
+      "encodedY85": 0.0373
+    },
+    {
+      "kind": "warm-pier-mid",
+      "renderXYXY": [
+        307,
+        76,
+        314,
+        88
+      ],
+      "medianSRGB": [
+        57.0,
+        31.0,
+        20.5
+      ],
+      "medianLinearRGB": [
+        0.0409,
+        0.0137,
+        0.0072
+      ],
+      "encodedY15": 0.0125,
+      "encodedY50": 0.0192,
+      "encodedY85": 0.0314
+    },
+    {
+      "kind": "warm-cornice",
+      "renderXYXY": [
+        280,
+        112,
+        289,
+        117
+      ],
+      "medianSRGB": [
+        196.0,
+        97.0,
+        47.0
+      ],
+      "medianLinearRGB": [
+        0.552,
+        0.1195,
+        0.0284
+      ],
+      "encodedY15": 0.0727,
+      "encodedY50": 0.205,
+      "encodedY85": 0.2413
+    },
+    {
+      "kind": "window-lower",
+      "renderXYXY": [
+        333,
+        83,
+        338,
+        96
+      ],
+      "medianSRGB": [
+        24.0,
+        31.0,
+        35.0
+      ],
+      "medianLinearRGB": [
+        0.0091,
+        0.0137,
+        0.0168
+      ],
+      "encodedY15": 0.013,
+      "encodedY50": 0.013,
+      "encodedY85": 0.013
+    }
+  ],
+  "sourceReadoutLimits": "Manual class samples from encoded N14 and actual unmatched camera V75 480x308 view; exposure/pose/photometry not calibrated. Ratios compare within each image, not measured scene illumination.",
+  "sourceFacts": "N14 broad pale brick panel light, brightly lit vertical red-clay pilasters/returns, warm horizontally illuminated belts and narrow shadow under moulding; upper panes partly blue sky reflection, lower window glass predominantly dark warm. N11 confirms physical geometry and materials. No pixels copied.",
+  "skyEncodedRGB": [
+    183,
+    210,
+    229
+  ],
+  "skyExposureReference": 1.08,
+  "skyVisibilityPlan": "Only upward reflected ray from upper main north Palace glass crossing exact opposite Peace Hotel south face interior above its modeled upper roof; no broad fake reflection when blocked, no source photo pixels.",
+  "creamContrastEvidence": {
+    "sourceN11WithinPatchReadouts": [
+      {
+        "photoXYXY": [
+          748,
+          1088,
+          791,
+          1154
+        ],
+        "linearY10": 0.24558404466217718,
+        "linearY50": 0.30116224951455345,
+        "linearY90": 0.36009550608662855,
+        "p10p90": 0.6819969716675575
+      },
+      {
+        "photoXYXY": [
+          946,
+          1085,
+          1000,
+          1154
+        ],
+        "linearY10": 0.23389765820456304,
+        "linearY50": 0.3008511310563049,
+        "linearY90": 0.3621756968145246,
+        "p10p90": 0.6458126822472724
+      },
+      {
+        "photoXYXY": [
+          960,
+          1286,
+          1007,
+          1344
+        ],
+        "linearY10": 0.21338446809114442,
+        "linearY50": 0.2872047877020893,
+        "linearY90": 0.3586516806935135,
+        "p10p90": 0.5949629670730374
+      },
+      {
+        "photoXYXY": [
+          735,
+          1300,
+          790,
+          1350
+        ],
+        "linearY10": 0.23547079020879594,
+        "linearY50": 0.31088754093011045,
+        "linearY90": 0.38740072996676594,
+        "p10p90": 0.6078222677303585
+      }
+    ],
+    "nativeAtlas": {
+      "linearY10": 0.17560941213575304,
+      "linearY50": 0.3433804551592751,
+      "linearY90": 0.39796716146584765,
+      "p10p90": 0.44126608710357956,
+      "sha256": "87261b93b4593526063dfb2f603b8e055347e988e4249be0f67931e74fb55e3a",
+      "candidatePower": 0.62,
+      "candidateFullMixP10P90": 0.6021633817183295
+    },
+    "limits": "Encoded photo local patch contrast includes illumination, optics and resolution; use only as directional class cue, not calibrated albedo. Preserve actual existing map, fine tile detail and UVs, no source pixels."
+  }
+}
