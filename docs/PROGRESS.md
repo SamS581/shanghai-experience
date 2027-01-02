@@ -1178,3 +1178,8 @@ V83 actual engineering illumination at gain36 rendered both
 same-source native frames cleanly but failed visual gate due
 severe Monte Carlo noise/bright speckle. Not selected. Source-
 space geometry-aware denoise in progress, then gain/visual review.
+
+V85 source-world denoise completed, 2.233M qualified interiors,
+source alpha unchanged, mean light ~1.7% lower. Packed exact native
+source and optional subdued gain18/legacy.35 compiled; actual
+dusk comparison pending after ferry visual gate.
