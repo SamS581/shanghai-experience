@@ -1369,3 +1369,12 @@ bounce 5–18%. The flat storefront emissive cards remain apparent.
 This directs a depth-rich source hero and actual fixture/UV2 diffuse
 bake rather than baking glossy into albedo or adjusting global gain.
 Not calibrated photometry. See ACT34-CYCLES-TRANSPORT-AUDIT.md.
+
+V95 actual narrower source east asset review excludes west/water/ferry/rail,
+preserving full native skyline and source MAP/foliage/sky/lights.
+Joint V91+M1 Reveal dusk 1.65m off/on/restore exact, aggregate
+1,067,584/205→341,224/190 (68.0% fewer triangles in this scope),
+MAE .318, 1,034px>8, zero error/failed/external. Visual change is
+subtle, more organic dark bank and less luminous low-bank screen.
+No hardware performance or full-scene reflection claim, no selection.
+See ACT34-V95-EAST-ASSET-ACTUAL.md, independent translated proof next.
