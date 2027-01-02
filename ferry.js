@@ -88,6 +88,7 @@ export function buildCrossing(){
  steel=paint(0xbecdd3,.27,.39),yellow=paint(0xffb521),blue=paint(0x124979),
  glass=paint(0x67a8ad,.14,.12,{transparent:true,opacity:.32,depthWrite:false}),
  lamp=paint(0xffedd4,.3,0,{emissive:0xffdfae,emissiveIntensity:2.6}),floor=tread()
+ lamp.userData.fixture=true
  const {slab,pipe,add,finish}=kit()
  // Loft a double-ended chine and continuous rubbing strakes.
  function shell(m,y0,y1,w0,w1,length){

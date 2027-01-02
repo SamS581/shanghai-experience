@@ -14,7 +14,7 @@ const haze=colors([0xc7dae7,0xffc999,0x9687a7,0x495581,0x253859])
 const direct=colors([0xffefda,0xffb471,0xff8152,0x9ab5ff,0x94bcff])
 // Analytic optical depth through exponential density along a finite eye ray.
 function bindMaterial(m,csm,sky){
- const original=m.onBeforeCompile,key=m.customProgramCacheKey()
+ const original=m.onBeforeCompile,key=m.customProgramCacheKey(),ownKey=Object.hasOwn(m,"customProgramCacheKey")?m.customProgramCacheKey:null,defines={...m.defines}
  if(m.isMeshStandardMaterial||m.isMeshPhongMaterial||m.isMeshLambertMaterial)csm.setupMaterial(m)
  const cascade=m.onBeforeCompile
  m.customProgramCacheKey=()=>key+'-metric-height-v1'
@@ -33,7 +33,7 @@ function bindMaterial(m,csm,sky){
    gl_FragColor.rgb=mix(fogColor,gl_FragColor.rgb,transmission);
   #endif`)
  }
- return ()=>{m.onBeforeCompile=original;delete m.customProgramCacheKey}
+ return ()=>{m.onBeforeCompile=original;if(ownKey)m.customProgramCacheKey=ownKey;else delete m.customProgramCacheKey;for(const k of ["USE_CSM","CSM_CASCADES","CSM_FADE"]){if(Object.hasOwn(defines,k))m.defines[k]=defines[k];else if(m.defines)delete m.defines[k]}}
 }
 
 export async function sharedLight(renderer,scene,camera,env){
@@ -56,16 +56,29 @@ export async function sharedLight(renderer,scene,camera,env){
   return light
  })
  const fixtures=new Set()
- const restorers=new Map(),rooms=new Set()
+ const restorers=new Map(),rooms=new Set(),materialUsers=new Map(),registered=new Set()
  env.leaf.emissiveIntensity=0
- scene.traverse(obj=>{
-  if(!obj.isMesh)return
+ const isEmitter=m=>m===env.lamp||m.userData.fixture===true||(m.userData.room??0)>0
+ function register(obj){
+  if(!obj.isMesh||registered.has(obj))return
+  registered.add(obj)
   const m=obj.material
-  if(m===env.lamp||m.userData.fixture||m.emissiveIntensity>=1.8&&m.emissive?.getHex())bloom.selection.add(obj)
+  if(!m||Array.isArray(m))throw Error('Explicit material slots required')
+  materialUsers.set(m,(materialUsers.get(m)||0)+1)
+  if(isEmitter(m))bloom.selection.add(obj)
   if(m.userData.fixture)fixtures.add(m)
   if(m.userData.room!==undefined)rooms.add(m)
   if(m.fog&&!m.isShaderMaterial&&!restorers.has(m))restorers.set(m,bindMaterial(m,csm,sky))
- })
+ }
+ function unregister(obj){
+  if(!registered.delete(obj))return
+  bloom.selection.delete(obj)
+  const m=obj.material,users=materialUsers.get(m)-1
+  if(users){materialUsers.set(m,users);return}
+  materialUsers.delete(m);fixtures.delete(m);rooms.delete(m)
+  if(restorers.has(m)){restorers.get(m)();restorers.delete(m);csm.shaders.delete(m)}
+ }
+ scene.traverse(register)
  composer.addPass(new RenderPass(scene,camera))
  composer.addPass(ao)
  composer.addPass(new EffectPass(camera,bloom,new SMAAEffect(),new ToneMappingEffect({mode:ToneMappingMode.AGX})))
@@ -73,12 +86,18 @@ export async function sharedLight(renderer,scene,camera,env){
  const intensity=[4.3,2.15,.28,.12,.09],altitude=[48,12.3,5,14,24]
  const lerp=T.MathUtils.lerp
  return {
+  register,unregister,
   metrics(){
    return {cascades:csm.lights.map(l=>l.shadow.map?.width),splits:csm.breaks,
     halfFloat:composer.inputBuffer.texture.type===T.HalfFloatType,
     halfRes:ao.configuration.halfRes,emitters:bloom.selection.size,
     pmrem:scene.environment.isPMREMTexture,streetLights:poles.length,
-    foliageEmission:env.leaf.emissiveIntensity}
+    foliageEmission:env.leaf.emissiveIntensity,registeredMeshes:registered.size,boundMaterials:restorers.size,csmMaterialCount:csm.shaders.size,shadowMatrices:csm.lights.map(l=>l.shadow.matrix.toArray()),
+    shadowTexel:csm.lights.map(l=>[l.shadow.camera.right-l.shadow.camera.left,l.shadow.camera.top-l.shadow.camera.bottom].map(v=>v/1536)),
+    emitterViolations:[...bloom.selection].filter(o=>!isEmitter(o.material)).length,
+    glowingMatte:[...materialUsers.keys()].filter(m=>!isEmitter(m)&&m.emissiveIntensity>1.1&&m.emissive?.getHex()).length,
+    glowingMatteDetails:[...materialUsers.keys()].filter(m=>!isEmitter(m)&&m.emissiveIntensity>1.1&&m.emissive?.getHex()).map(m=>({name:m.name,room:m.userData.room,fixture:m.userData.fixture,emissive:m.emissive.getHex(),intensity:m.emissiveIntensity})),
+    emitterViolationDetails:[...bloom.selection].filter(o=>!isEmitter(o.material)).map(o=>({name:o.name,material:o.material.name,type:o.material.type}))}
   },
   resize(){composer.setSize(...renderer.getSize(new T.Vector2()).toArray());csm.updateFrustums()},
   render(light,dt){
@@ -96,7 +115,7 @@ export async function sharedLight(renderer,scene,camera,env){
    if(env.arcade)env.arcade.material.lightMapIntensity=lerp([1.1,.42,.45,.22,.08][i],[1.1,.42,.45,.22,.08][j],f)
    scene.environmentIntensity=.83+Math.max(0,light-2)*.45
    for(const pole of poles)pole.intensity=98*Math.min(1,light*.80)
-   for(const lens of fixtures)lens.color.set(0xffdcaa).multiplyScalar(.7+Math.min(1,light)*2.6)
+   for(const lens of fixtures)if(lens.isMeshBasicMaterial)lens.color.set(0xffdcaa).multiplyScalar(.7+Math.min(1,light)*2.6)
    const indoor=Math.min(1,light*.85)
    for(const room of rooms){
     room.emissive.set(0xffb476)

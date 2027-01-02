@@ -1,4 +1,4 @@
-import {loadArcade} from './native-assets.js'
+import {loadArcade,nativePocketStream} from './native-assets.js'
 import {sharedLight} from './shared-light.js'
 import {instrument,sights,support} from './review-meter.js'
 import {narrator} from './narration.js'
@@ -13,7 +13,7 @@ surfacesReady.then(startTour).catch(error=>{
  console.error(error)
 })
 async function startTour(){
-let pipeline
+let pipeline,streaming
 const $=id=>document.getElementById(id),canvas=document.querySelector('canvas')
 const meter=location.search.includes('review')?instrument(canvas):null
 let stats
@@ -25,7 +25,7 @@ const scene=new T.Scene(),cam=new T.PerspectiveCamera(64,1,.05,3500)
 function resize(){renderer.setPixelRatio(Math.min(1.5,devicePixelRatio));renderer.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();pipeline?.resize()}
 window.onresize=resize;resize();cam.layers.enable(1)
 const arcade=__ARCADE__?await loadArcade(renderer):null
-const env=world(scene,arcade,__PHYSICAL__),sun=new T.DirectionalLight(0xffdb9f,3),sky=new T.HemisphereLight(0xe4efff,0xae8773,1.58)
+const env=world(scene,arcade,__PHYSICAL__,__STREAM_ARCADE__),sun=new T.DirectionalLight(0xffdb9f,3),sky=new T.HemisphereLight(0xe4efff,0xae8773,1.58)
 scene.add(sky,sun,sun.target);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048)
 Object.assign(sun.shadow.camera,{left:-36,right:36,top:36,bottom:-36,near:.1,far:170})
 sun.shadow.normalBias=.045;sun.shadow.bias=-.00015
@@ -45,7 +45,8 @@ if(__PHYSICAL__){
  scene.remove(dome,sky,sun,sun.target)
  pipeline=await sharedLight(renderer,scene,cam,env)
  pipeline.resize()
- window.addEventListener('pagehide',e=>{if(!e.persisted){arcade?.dispose();pipeline.dispose()}})
+ streaming=await nativePocketStream(renderer,env,pipeline)
+ window.addEventListener('pagehide',e=>{if(!e.persisted){void streaming.close().finally(()=>{arcade?.dispose();pipeline.dispose()})}})
 }
 const p={s:0,x:0,boat:0,lift:0}
 let yaw=.51,pitch=.342,guide=false,breeze=false,started=false,t=0,lastInput=0,aim=null,joy=[0,0],drag,shoot=false,unlocked=false
@@ -187,6 +188,7 @@ function draw(now){
  if(s<465&&p.s>=465)tone(109,2,.19)
  }
  const d=Math.hypot(p.s-s,p.x-x),i=act(p.s)
+ if(streaming)void streaming.update(i,p.s-s)
  if(d>.0001)lastInput=t
  if(p.s<657&&s>=657)$('strip').hidden=true
  document.body.classList.toggle('moving',d>.0001)
@@ -227,11 +229,12 @@ if(location.search.includes('review'))window.review={manual:true,
   goto(i);Object.assign(p,{s,x:center(s)+offset,boat:i===3?41:p.boat})
   yaw=a;pitch=b;$('dial').selectedIndex=dial
  },
- metrics:()=>({...stats,lighting:pipeline?.metrics(),arcade:arcade?.info,position:cam.position.toArray(),eye:support(scene,cam),
+ metrics:()=>({...stats,lighting:pipeline?.metrics(),arcade:env.arcade?.info,streaming:streaming?.snapshot(),position:cam.position.toArray(),eye:support(scene,cam),
   resolution:[canvas.width,canvas.height],mood:$('dial').selectedOptions[0].text,
   landmarks:act(p.s)===2?sights(cam,canvas,env.tops):[],
   transfer:[...performance.getEntriesByType('navigation'),...performance.getEntriesByType('resource')]
    .filter(r=>r.name.startsWith(location.origin+'/')).map(r=>({path:new URL(r.name).pathname,bytes:r.transferSize,body:r.encodedBodySize}))}),
+ streamingReady:()=>streaming?.wait(),prepareStreaming:()=>streaming?.update(act(p.s)),
  draw:(step=.05)=>draw(last+1000*clamp(step,0,.1)),p,goto,cam,renderer,look:(a,b)=>{yaw=a;pitch=b},start:()=>{started=true;$('intro').hidden=true;audio=false}}
 if(!window.review?.manual)requestAnimationFrame(draw)
 

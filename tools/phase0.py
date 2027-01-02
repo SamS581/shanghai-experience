@@ -142,8 +142,9 @@ def run(mode='release'):
                 positions=set()
                 for j,pose in enumerate(views):
                     name=f'{hero}-{j+1}-{dial}'
-                    m=page.evaluate("""args=>{
+                    m=page.evaluate("""async args=>{
                        review.pose(...args)
+                       if(review.prepareStreaming)await review.prepareStreaming()
                        review.draw(0)
                        return review.metrics()
                     }""",[i,*pose,dial])
@@ -153,6 +154,13 @@ def run(mode='release'):
                         size=sum(r['bytes'] or 0 for r in cold)
                         print('cold',size,cold,m['after'],m['issues'],flush=True)
                     failures=defects(m,hero,mood)
+                    if (stream:=m.get('streaming')) is not None:
+                        expected=['wukang','yuyuan','bund','ferry','lujiazui'][min(i,4)]
+                        active=stream.get('active') or []
+                        if stream.get('pending') is not None or stream.get('lastError') or stream.get('failedDisposals') or len(active) not in (2,3) or active[0]!='horizon' or active[1]!=expected:
+                            errors.append('invalid pocket state '+name)
+                    if (light:=m.get('lighting')) is not None and (light.get('emitterViolations')!=0 or light.get('glowingMatte')!=0):
+                        errors.append('invalid emitter selection '+name)
                     position=tuple(m['position'])
                     if position in positions: failures.append('duplicate')
                     positions.add(position)

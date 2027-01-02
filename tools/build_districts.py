@@ -7,6 +7,34 @@ import struct
 import subprocess
 from PIL import Image, ImageFilter
 
+def srgb_to_linear(v):
+    return v/12.92 if v<=.04045 else ((v+.055)/1.055)**2.4
+
+def linear_to_srgb(v):
+    v=min(1.,max(0.,v))
+    return 12.92*v if v<=.0031308 else 1.055*v**(1/2.4)-.055
+
+def calibrated_albedo(image, target):
+    """Preserve the authored linear median, modulating it by CC0 texture grain.
+    Avoid multiplying two independent base colors (factor and dark scan).
+    This is artist/source-relative calibration, not measured absolute albedo.
+    """
+    bands=[];stats=[]
+    for i,channel in enumerate(image.convert('RGB').split()):
+        hist=channel.histogram();half=(sum(hist)+1)//2;acc=0
+        for k,n in enumerate(hist):
+            acc+=n
+            if acc>=half:break
+        median=srgb_to_linear(k/255.)
+        if median<=0:raise ValueError('Degenerate albedo median')
+        gain=target[i]/median;values=[srgb_to_linear(v/255.)*gain for v in range(256)]
+        clip=sum(n for n,v in zip(hist,values) if v>1)/sum(hist)
+        if clip>.01:raise ValueError('Albedo calibration clips too much texture detail')
+        bands.append(channel.point([round(linear_to_srgb(v)*255) for v in values]))
+        stats.append(dict(sourceMedianLinear=median,targetLinear=target[i],gain=gain,clippedFraction=clip))
+    return Image.merge('RGB',bands),stats
+
+
 out=Path('dist/districts/wukang')
 cli='node_modules/.bin/gltf-transform'
 
@@ -52,7 +80,9 @@ def build():
     m=scene['materials'][0]
     m['doubleSided']=False
     pbr=m['pbrMetallicRoughness']
-    pbr.update(baseColorTexture=slot(plaster('Diffuse')),roughnessFactor=1)
+    albedo,stats=calibrated_albedo(plaster('Diffuse'),pbr['baseColorFactor'][:3])
+    pbr.update(baseColorFactor=[1,1,1,1],baseColorTexture=slot(albedo),roughnessFactor=1)
+    (out/'albedo-calibration.json').write_text(json.dumps({'method':'source-relative linear median; not absolute material measurement','channels':stats},indent=2)+'\n')
     rough=plaster('Rough').getchannel(0)
     one=Image.new('L',rough.size,255)
     pbr['metallicRoughnessTexture']=slot(Image.merge('RGB',(one,rough,one)))
@@ -71,7 +101,7 @@ def build():
     assert model['materials'][0]['occlusionTexture']['texCoord']==1
     assert 'TEXCOORD_1' in model['meshes'][0]['primitives'][0]['attributes']
     manifest=[dict(file=f.name,bytes=f.stat().st_size,sha256=hashlib.sha256(f.read_bytes()).hexdigest())
-              for f in sorted(out.iterdir()) if f.suffix in ('.blend','.glb','.png','.ktx2')]
+              for f in sorted(out.iterdir()) if f.suffix in ('.blend','.glb','.png','.ktx2') or f.name=='albedo-calibration.json']
     (out/'manifest.json').write_text(json.dumps(manifest,indent=2))
 
 
