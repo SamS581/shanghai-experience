@@ -28,3 +28,21 @@ not full-scene reflection parity. Actual tests must hold camera, light mood,
 and original source state across variants. T1 still underlit compared with
 source appearance; keep candidate status separate from structural correctness.
 Private source overlay/checksums persist in Drive.
+
+## Actual full-scene native reveal
+
+Actual 640×410 dusk at reveal, fixed 1.65 m native walking camera,
+full unmasked source scene with shoreline rails and river reflections:
+OFF 3,914,720 triangles / 888 draws; joint 1,735,640 / 843;
+OFF restored byte-identically at the original 3,914,720 / 888.
+No browser errors, failed or external requests. Joint change in actual
+render mean absolute RGB code difference .81435, 5,742 pixels >8.
+Drawn triangles decline 55.67% in this specific frame (not hardware FPS).
+The water and rail are retained; bank canopy looks more continuous,
+Shanghai Tower glass cleaner but underlit, the museum softer and more
+coherent. The visual change is subtle compared with the larger goal;
+distant buildings remain synthetic and the physical skyline appearance
+requires substantial further reconstruction. The exact full review
+proof is archived privately with report, comparison and checksums.
+No production selection, only a one-station actual full proof; repeat
+translated/ferry and all required moods before integrated promotion.

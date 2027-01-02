@@ -1463,3 +1463,17 @@ the V95 museum and foliage candidates; deterministic generator/tamper
 test passes. Compiled separate derivative, actual full native reveal
 A/B underway, no promotion or full visual claim. See
 ACT34-V97-RIVER-TOWER-LAB.md.
+
+V97 full actual reveal dusk 640×410 1.65m: all three full unmasked
+frames passed; source rails/water/reflections visible. Joint V91+MAP+T1
+3,914,720/888→1,735,640/843 triangles/draws, exact restored frame;
+MAE.81435, 5,742px >8, no browser/failed/external requests. More coherent
+foliage and smoother tower appearance but visibly synthetic buildings;
+not hardware FPS or photorealism. Full actual source proof privately
+archived. No default. See ACT34-V97-RIVER-TOWER-LAB.md.
+
+T2 optional source-pinned Tower material candidate corrects physical
+height in all moods, not just dusk; bounded source-informed dusk inner
+core radiance trial without global gain. Source/fixture native 5/5 and
+compiled derivative pass, actual dusk/day/night visual checks still needed.
+See ACT34-TOWER-T2-WORLDHEIGHT-CALIBRATION.md, no default.
