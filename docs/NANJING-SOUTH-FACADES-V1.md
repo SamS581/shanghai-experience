@@ -55,3 +55,22 @@ mode day/dusk/night. No raw photos or tenant brands embedded.
 92 native Three aperture-center rays hit recessed glass; native rear maximum,
 exact north edge and footprint, setback bounds and texture ownership pass.
 No actual WebGL/full-city visual selection or speed claim.
+
+## Actual full-root native integration V63
+
+Native at NanjingMid, heading 240°, pitch 4°, eye 1.65m, 480×308 dusk
+with the selected V59 material layers identical in both variants.
+Actor and V62 inland/west context candidates disabled. Source-specific
+No61 replacement only; in each variant the exact original OSM batch
+and new facade have mutually exclusive visibility. OFF 3,107,500
+triangles/463 calls; ON 3,177,264/497. Mean RGB difference 2.086/255,
+6,451 pixels changed by >8 (approx. 4.36% of full viewport). Native
+and actual pair qualified, no browser/asset/network errors. Visual
+review: the conspicuous upper gray prism is replaced by a lower
+street-scale silhouette with more coherent physical window rhythm
+and visible dressed retail base. The actual source color remains
+muted in the shaded web scene; glass/lighting/near neighbor are still
+too stylized. This is a more promising, bounded local fix than the
+distant blanket context addition; do not select before an additional
+translated high-resolution native view and exact restoration proof.
+Private native comparison and hashes archived.

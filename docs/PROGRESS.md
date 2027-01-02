@@ -921,3 +921,13 @@ batch visibility passed. Source height/setback remain explicitly
 uncertain. Actual native A/B underway; no default selection. The
 Jialing adjacent restored Art Deco stepped mass is a separate source
 candidate, not part of this replacement.
+
+**V63 actual southwest facade proof:** source-specific No61 improves
+street-level silhouette and architectural rhythm in actual full-root
+dusk render. 6,451 materially changed pixels of 147,840, +69,764
+submitted triangles/+34 calls (all passes), no browser failures.
+Still visually synthetic; keep review optional until translated
+view and restore. Separate distant terminus material-projected LOD
+CPU candidate achieved 246,880→2,030 triangles / 20→8 calls (native
+source geometry retained near); three silhouette masks IoU >.99,
+actual web shading parity pending.
