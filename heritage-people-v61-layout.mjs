@@ -1,3 +1,4 @@
+import {peopleV65NearLayout} from './heritage-people-v65-near-density-layout.mjs';
 import {approachLoop,auditPeopleV17Layout} from './heritage-people-v17-layout.mjs';
 import {peopleV19Layout} from './heritage-people-v19-layout.mjs';
 import source from './reference/nanjing-east-approach-v1.json' with {type:'json'};
@@ -14,8 +15,8 @@ export function peopleV61Layout(D){
  function travel(a,t){const p=a.loop*2.7;return a.speed*t+.21*(Math.sin(.19*t+p)-Math.sin(p));}
  return {domain:C,actors,loops,travel,pose(a,t){return loops[a.loop].pose(a.offset+travel(a,t));}};
 }
-export function auditV61Layout(D,L,{groundAt=null,mappedMargin=null}={}){
- const base=auditPeopleV17Layout(L.domain,L,{groundAt,mappedMargin}),N=peopleV19Layout(D);let pair=Infinity,near=Infinity,nearSame=Infinity,guide=Infinity,minForward=1;
+export function auditV61Layout(D,L,{groundAt=null,mappedMargin=null,nearDensityV65=false}={}){
+ const base=auditPeopleV17Layout(L.domain,L,{groundAt,mappedMargin}),N=nearDensityV65?peopleV65NearLayout(D):peopleV19Layout(D);let pair=Infinity,near=Infinity,nearSame=Infinity,guide=Infinity,minForward=1;
  const old=[];for(let t=0;t<=1200;t+=.25){const pp=L.actors.map(a=>L.pose(a,t)),qq=N.actors.map(a=>N.pose(a,t));for(let i=0;i<pp.length;i++){const p=pp[i];for(let j=0;j<qq.length;j++){const q=qq[j],d=Math.hypot(p.e-q.e,p.s-q.s);near=Math.min(near,d);if(L.actors[i].model===N.actors[j].model)nearSame=Math.min(nearSame,d);}for(let j=i+1;j<pp.length;j++)pair=Math.min(pair,Math.hypot(p.e-pp[j].e,p.s-pp[j].s));if(old[i]){const e=p.e-old[i].e,s=p.s-old[i].s;minForward=Math.min(minForward,(-e*Math.sin(p.yaw)-s*Math.cos(p.yaw))/Math.hypot(e,s));}}
  old.splice(0,old.length,...pp);}
  guide=base.minGuideM;

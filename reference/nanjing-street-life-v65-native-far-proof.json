@@ -1,0 +1,78 @@
+{
+  "layout": {
+    "valid": true,
+    "failures": [],
+    "failureCount": 0,
+    "actors": 12,
+    "walkers": 12,
+    "bodySamples": 3904,
+    "floorProbes": 3904,
+    "minGuideM": 32.3765930470507,
+    "minPoleM": 44.05993430934432,
+    "minPairM": 2.300015414656119,
+    "minMappedM": 6.5434933417654095,
+    "maxFloorStepM": 0,
+    "loopLengthsM": [
+      116.02950014166133,
+      103.18202113251586
+    ],
+    "limits": "Twelve distinct borrowed, animated source models in two visual-context circulation lanes. Exact mapped way centerline, authored representative motion/density, no tracked visitors. The repeated source wardrobe is never within the user route/near cohort; recognizable simultaneous repetitions additionally suppressed by native per-camera silhouette-angle test in runtime. No user-route extension.",
+    "minFarNearM": 37.86416613118174,
+    "minSameSourceSeparationM": 38.118336330933886,
+    "minFarFarM": 2.3000003695763125,
+    "minForward": 0.9927144297901878,
+    "reviewDurationS": 1200,
+    "sourceModels": 12
+  },
+  "inland": {
+    "source": "OpenStreetMap contributors ODbL 1.0; https://api.openstreetmap.org/api/0.6/map.json?bbox=121.4775,31.2380,121.4856,31.2412",
+    "ids": [
+      1196709516,
+      1156620261,
+      380339993,
+      380339997,
+      320908499,
+      1156620263,
+      1196823094,
+      1196823095,
+      1196823096,
+      1196823098,
+      380339916,
+      378107150
+    ],
+    "heroIds": [
+      1196709516,
+      1156620261,
+      380339993,
+      380339997
+    ],
+    "mappedArc": 486.11173847246323,
+    "sourceArea": 8840.317878435208,
+    "groundTriangles": 476,
+    "gradeMin": -1.0277719532396499,
+    "gradeMax": -0.11199999523162842,
+    "seamMaxM": 0.000013817970866441864,
+    "originalNavigationUnchanged": true,
+    "reflectionScope": "Only original reflector; visual distant continuation shares physical paver material",
+    "archOpenings": 154,
+    "rectOpenings": 3025,
+    "storeOpenings": 174,
+    "columns": 44,
+    "dormers": 22,
+    "balconies": 62,
+    "triangles": 149549,
+    "draws": 77,
+    "enabled": true
+  },
+  "hitObjects": {
+    "Visual continuation of native paver surface": 5121
+  },
+  "stepMax": 0,
+  "nativeTriangles": 476,
+  "supportSamples": 5121,
+  "actualRayCount": 71,
+  "minY": -0.1119999960064888,
+  "maxY": -0.1119999960064888,
+  "maxYDiff": 1.7763568394002505e-15,
+  "limits": "Exact V62 inland native ground candidate + V65 near layout and old V60 root floor. Actual highest visible native floor and newly mapped building footprints. Source morphology/grade are modeled; no new walkable route. No browser."
+}

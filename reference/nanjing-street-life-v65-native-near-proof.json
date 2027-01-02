@@ -1,0 +1,336 @@
+{
+  "rootV60": "77fa607724b684a7e0e081c7450fe3dd21064447",
+  "actualNativeGeometry": {
+    "floorTriangles": 5760,
+    "supportCount": 20146,
+    "highestRootGroundComparisonCount": 20146,
+    "independentActualRaycasterComparisons": 301,
+    "indexedGroundTriangles": 7794,
+    "minY": -0.1119999960064888,
+    "maxY": -0.1119999960064888,
+    "maxYDiff": 0
+  },
+  "layout": {
+    "valid": true,
+    "failures": [],
+    "failureCount": 0,
+    "actors": 12,
+    "walkers": 8,
+    "bodySamples": 9488,
+    "floorProbes": 9488,
+    "minGuideM": 1.7801247993337683,
+    "minPoleM": 3.030912814550753,
+    "minPairM": 0.9401079558122791,
+    "minMappedM": 2.223286704689915,
+    "maxFloorStepM": 0,
+    "loopLengthsM": [
+      134.22441294594046,
+      140.13036935838136,
+      125.21445071093066,
+      131.12006770030092
+    ],
+    "limits": "Twelve distinct source rigs, authored social placements and four smooth companion tracks; 0.25s temporal clearance. No observed visitor identity, actual measured gait track, crowd count, or dynamic user-body collision.",
+    "sourceModelCount": 12,
+    "sourceGroups": true,
+    "sideBySide": true,
+    "minimumCompanionDistanceM": 0.9389927624871908,
+    "maximumCompanionDistanceM": 0.9800298056087533,
+    "minimumNonGroupDistanceM": 1.830009535702422,
+    "minimumInstantSpeedMps": 0.6583911863955905,
+    "maximumInstantSpeedMps": 1.5019474554058831,
+    "minimumActualMotionForwardDot": 0.9934229963937073,
+    "maxAccelerationMps2": 1.0205975549375523,
+    "minSidePair": 0.9389927624871908,
+    "sideChecks": 18877,
+    "turnChecks": 327,
+    "reviewDurationS": 1200
+  },
+  "source": {
+    "sourceModels": 12,
+    "actualNativeCPUSelectedClipPoses": 1152,
+    "sourceTriangles": 96962,
+    "sourceSkinnedDraws": 39,
+    "contactDraws": 12,
+    "soleInterpolationRangeM": [
+      0.00428967264161347,
+      0.00962783457286217
+    ],
+    "models": [
+      {
+        "id": 0,
+        "model": "hannah_casual_shirt",
+        "clip": "Walk",
+        "modelSHA256": "6e713e3c5e5b01345841d1b24bb433d0a22b28dab87fa406643d710bfb331cb3",
+        "sourceSpeedMps": 1.2120788807837612,
+        "restHeightM": 1.7554794766284891,
+        "triangleCount": 8598,
+        "draws": 6,
+        "nativePoses": 96,
+        "horizontalBoundsAtScaleM": [
+          -0.24148099359742128,
+          0.2699138099656899,
+          -0.5102508282625647,
+          0.5254906589198962
+        ],
+        "sourceSoleRangeM": [
+          -0.006650122172229624,
+          1.7601082724554893
+        ],
+        "maxInterpolatedContactErrorM": 0.001164405132000829
+      },
+      {
+        "id": 1,
+        "model": "mei_casual",
+        "clip": "Walk",
+        "modelSHA256": "92eb5717b0dac4912cfb0d97f2ad78ceba55ecedd528fda7c7053fdbf2f64432",
+        "sourceSpeedMps": 1.21207868210162,
+        "restHeightM": 1.738893602868436,
+        "triangleCount": 9208,
+        "draws": 3,
+        "nativePoses": 96,
+        "horizontalBoundsAtScaleM": [
+          -0.24764619439604504,
+          0.2811442154425507,
+          -0.5324015924113319,
+          0.5436541954696567
+        ],
+        "sourceSoleRangeM": [
+          -0.0020817380516867413,
+          1.7476564386461129
+        ],
+        "maxInterpolatedContactErrorM": 0.002014434062098629
+      },
+      {
+        "id": 2,
+        "model": "mia_smart",
+        "clip": "Walk",
+        "modelSHA256": "feb11e10e814157d56370a88949b0a25bf8c6cb47be965285699962b683c999a",
+        "sourceSpeedMps": 1.21207868210162,
+        "restHeightM": 1.736178582757121,
+        "triangleCount": 8288,
+        "draws": 3,
+        "nativePoses": 96,
+        "horizontalBoundsAtScaleM": [
+          -0.24579196179197607,
+          0.276435450690067,
+          -0.5126382744388293,
+          0.5350363369539136
+        ],
+        "sourceSoleRangeM": [
+          -0.002066823934267445,
+          1.7444773251920487
+        ],
+        "maxInterpolatedContactErrorM": 0.001439985283644766
+      },
+      {
+        "id": 3,
+        "model": "kenji_formal",
+        "clip": "Walk",
+        "modelSHA256": "fb9c57b0de834f3efb6345b73bff829edaf858fbd127c1d0622efc4c1a4a0607",
+        "sourceSpeedMps": 1.0106097256895015,
+        "restHeightM": 1.823284853643836,
+        "triangleCount": 7448,
+        "draws": 3,
+        "nativePoses": 96,
+        "horizontalBoundsAtScaleM": [
+          -0.3199659840816577,
+          0.31116653458010357,
+          -0.37954258728498425,
+          0.6770707719694229
+        ],
+        "sourceSoleRangeM": [
+          -0.0201942624034512,
+          1.818808655478264
+        ],
+        "maxInterpolatedContactErrorM": 0.0026316434738600826
+      },
+      {
+        "id": 4,
+        "model": "carlos_casual",
+        "clip": "Walk",
+        "modelSHA256": "0ca4e6c789263adf9056cadc9ac1337f5737fb2f13aeda894ffd25a44a08de0c",
+        "sourceSpeedMps": 1.0106097256895015,
+        "restHeightM": 1.8313214907008883,
+        "triangleCount": 7456,
+        "draws": 3,
+        "nativePoses": 96,
+        "horizontalBoundsAtScaleM": [
+          -0.3002261412499161,
+          0.28829025637957434,
+          -0.36247350716705534,
+          0.6556244992619377
+        ],
+        "sourceSoleRangeM": [
+          -0.017339533427371663,
+          1.8284351238035939
+        ],
+        "maxInterpolatedContactErrorM": 0.002292378968117988
+      },
+      {
+        "id": 5,
+        "model": "andre_casual",
+        "clip": "Walk",
+        "modelSHA256": "3e1fc471399c5e6b0278979db98c234824c286bc5dadc8c3d780378e724788b3",
+        "sourceSpeedMps": 1.0106097256895015,
+        "restHeightM": 1.806853172076393,
+        "triangleCount": 6722,
+        "draws": 2,
+        "nativePoses": 96,
+        "horizontalBoundsAtScaleM": [
+          -0.3060507748510763,
+          0.3007655484528525,
+          -0.37081958838255963,
+          0.657666306751414
+        ],
+        "sourceSoleRangeM": [
+          -0.017133190254189523,
+          1.8032490392408995
+        ],
+        "maxInterpolatedContactErrorM": 0.003627834572862169
+      },
+      {
+        "id": 6,
+        "model": "olivia_smart",
+        "clip": "Walk",
+        "modelSHA256": "0965181fc3047fdf1dbdd5e5f866a1ebee729ebc4f07cb8244e3f698c7b92b07",
+        "sourceSpeedMps": 1.21207868210162,
+        "restHeightM": 1.7389947822712974,
+        "triangleCount": 9832,
+        "draws": 3,
+        "nativePoses": 96,
+        "horizontalBoundsAtScaleM": [
+          -0.25641846800053875,
+          0.2866098522658314,
+          -0.5487152020525169,
+          0.5514721054441832
+        ],
+        "sourceSoleRangeM": [
+          -0.00264954542895339,
+          1.7471974462990731
+        ],
+        "maxInterpolatedContactErrorM": 0.0015572778727948261
+      },
+      {
+        "id": 7,
+        "model": "noah_smart",
+        "clip": "Walk",
+        "modelSHA256": "835f2da50804417e81940065a10e2dbcecae26f1940ddbe62a993d9b632c5899",
+        "sourceSpeedMps": 1.0106097256895015,
+        "restHeightM": 1.822745575078009,
+        "triangleCount": 7312,
+        "draws": 3,
+        "nativePoses": 96,
+        "horizontalBoundsAtScaleM": [
+          -0.2982303277570964,
+          0.2904310252568231,
+          -0.3565814912904762,
+          0.6313597084027587
+        ],
+        "sourceSoleRangeM": [
+          -0.023043437923940813,
+          1.820651118460642
+        ],
+        "maxInterpolatedContactErrorM": 0.0013783540258131902
+      },
+      {
+        "id": 8,
+        "model": "emma_casual",
+        "clip": "Talk",
+        "modelSHA256": "dbea565769cce376da1ba6e257dd415172caf389c8a6445d84453535c7ce35c3",
+        "sourceSpeedMps": 1.21207868210162,
+        "restHeightM": 1.7433473691759491,
+        "triangleCount": 8732,
+        "draws": 3,
+        "nativePoses": 96,
+        "horizontalBoundsAtScaleM": [
+          -0.4804091396797422,
+          0.32351692781840585,
+          -0.20855939624952136,
+          0.29041499913816227
+        ],
+        "sourceSoleRangeM": [
+          -0.0056044315398143035,
+          1.74215249066885
+        ],
+        "maxInterpolatedContactErrorM": 0.0007559418489501346
+      },
+      {
+        "id": 9,
+        "model": "ethan_casual",
+        "clip": "Idle",
+        "modelSHA256": "dd2e4d74b0e72995c580b308db23dffb1d559b0090c684314660da2fcef1c5c0",
+        "sourceSpeedMps": 1.0106097256895015,
+        "restHeightM": 1.8236786159156146,
+        "triangleCount": 7440,
+        "draws": 3,
+        "nativePoses": 96,
+        "horizontalBoundsAtScaleM": [
+          -0.30736836116820987,
+          0.3104620377747773,
+          -0.16770962662267197,
+          0.26289922091874246
+        ],
+        "sourceSoleRangeM": [
+          -0.0003973620395223143,
+          1.823735681583039
+        ],
+        "maxInterpolatedContactErrorM": 0.00020794397143183638
+      },
+      {
+        "id": 10,
+        "model": "ryan_smart_formal",
+        "clip": "Think",
+        "modelSHA256": "4b5d6cdaa3a89aca5b37eebe74555c95bf371eaf0082f2ed72fee45b21bf2252",
+        "sourceSpeedMps": 1.0106097256895015,
+        "restHeightM": 1.8257219685545716,
+        "triangleCount": 7650,
+        "draws": 4,
+        "nativePoses": 96,
+        "horizontalBoundsAtScaleM": [
+          -0.3725073705718882,
+          0.3390967610066074,
+          -0.1715125272619506,
+          0.3522437955052917
+        ],
+        "sourceSoleRangeM": [
+          -0.009639913853418806,
+          1.8243605462642074
+        ],
+        "maxInterpolatedContactErrorM": 0.00040992527738134815
+      },
+      {
+        "id": 11,
+        "model": "priya_casual",
+        "clip": "Talk",
+        "modelSHA256": "22a3c166b550eed57b85aa7ffca6d5ed74fc317803a5c54f809aced38493b4c9",
+        "sourceSpeedMps": 1.21207868210162,
+        "restHeightM": 1.7349156689338925,
+        "triangleCount": 8276,
+        "draws": 3,
+        "nativePoses": 96,
+        "horizontalBoundsAtScaleM": [
+          -0.4975663995311332,
+          0.3350706038795877,
+          -0.20270669542366385,
+          0.3007876152515926
+        ],
+        "sourceSoleRangeM": [
+          -0.0011961783444707414,
+          1.739116464356664
+        ],
+        "maxInterpolatedContactErrorM": 0.0007801650955240307
+      }
+    ]
+  },
+  "sourceEnvelopes": {
+    "temporalSampleCount": 4801,
+    "allPairChecks": 316866,
+    "minSeparation": 0.238983043918074,
+    "collisionCount": 0,
+    "collisionExamples": [],
+    "minPoleEnvelope": 2.6828901646208796,
+    "minGuideEnvelope": 1.4034972140266715,
+    "bodyEnvelopeSamples": 9472
+  },
+  "limits": "Native CPU reconstructs actual V60 V6-ground and V40 paving with texture-only loader stub and wet reflector omitted, geometry exact. All floor queries against native triangle spatial index, sampled actual Raycaster cross-check. Actual native Three GLTF source poses parsed with images removed only in diagnostic copy. Conservative source horizontal envelope sampled at 96 phases per rig. No actual browser frames/materials, dynamic user collision, hardware FPS, or survey identity claims."
+}
