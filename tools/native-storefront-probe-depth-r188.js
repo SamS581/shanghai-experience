@@ -30,7 +30,7 @@ export function createNativeDepthAttachment(renderer,size){
 }
 /** GPU pack only, six screen quads, no additional city passes. Distances
  * are from the same probe anchor, not planar face depths. */
-export function extractNativeDepthWitness(renderer,target,size){
+export function extractNativeDepthWitness(renderer,target,size,faceList=[0,1,2,3,4,5]){
  if(!target.depthTexture?.isCubeDepthTexture)throw Error('Missing native aligned depth attachment');
  const old={target:renderer.getRenderTarget(),face:renderer.getActiveCubeFace(),mip:renderer.getActiveMipmapLevel(),autoClear:renderer.autoClear};
  const out=new T.WebGLRenderTarget(size,size,{format:T.RGBAFormat,type:T.UnsignedByteType,depthBuffer:false,colorSpace:T.NoColorSpace,generateMipmaps:false,minFilter:T.NearestFilter,magFilter:T.NearestFilter});
@@ -54,7 +54,8 @@ export function extractNativeDepthWitness(renderer,target,size){
  const scene=new T.Scene();scene.add(new T.Mesh(quad,mat));const camera=new T.Camera(),bytes=new Uint8Array(6*size*size*4),faces=[];
  try{
   renderer.autoClear=true;
-  for(let f=0;f<6;f++){
+  for(const f of faceList){
+   if(!Number.isInteger(f)||f<0||f>5)throw Error("Invalid depth face");
    mat.uniforms.face.value=f;renderer.setRenderTarget(out);renderer.render(scene,camera);
    const p=new Uint8Array(size*size*4).fill(127);renderer.readRenderTargetPixels(out,0,0,size,size,p);
    let count=0,min=Infinity,max=0;

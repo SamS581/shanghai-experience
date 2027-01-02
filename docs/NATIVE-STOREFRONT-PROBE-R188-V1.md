@@ -127,3 +127,21 @@ dominant-channel relative error 0.3113%. Zero page/console errors. Browser
 closed on completion. Actual Shanghai capture, PMREM prefiltering parity and
 visible storefront realism remain unverified. This result is solely an
 engineering feasibility check; no root production changes were made.
+
+### Actual complete-source 512px capture attempt
+The exact V46 Palace x40 dusk 512px native browser boot passed: source assets
+and review entry loaded, with no page/HTTP/external errors observed at
+readiness. The subsequent combined mode preparation + cube render + readback
+did not return within the hard 265-second process budget. Browser terminated
+and exclusive slot released. No color/depth bytes were returned and no
+actual visual result exists. Future capture should split explicit per-face
+stages and archive each completed face instantly; timeouts must retain
+partial evidence. Keep unrendered directions invalid, not silently filled
+as if captured. Material remains disabled pending actual full source proof.
+Draft source API `captureNativeProbeFace` now renders exactly one pinned
+r188 CubeCamera face into a native HDR/depth cube target and extracts only its
+same-pass radial depth. It returns isolated native color and depth bytes;
+a subsequent harness must persist each face immediately, separately verify
+native source witness and avoid loading absent faces into PMREM. No browser
+verification of this one-face API yet. Start with +Z (8/9 Palace native
+512px witness rays) and +X (1/9) after separately timing exact mode setup.

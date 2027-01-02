@@ -129,3 +129,25 @@ export function verifyRawProbeGpuOrientation(renderer,native,bytes,size){
   return {checks:150,passCount:passed,maxRelativeDominantError:max,faceMax,gate:passed===150,limits:'Actual GPU raw native cube vs RGBE-uploaded world directions only; PMREM parity and glass visual selection remain outstanding.'};
  }finally{renderer.autoClear=old.autoClear;renderer.setRenderTarget(old.target,old.face,old.mip);out.dispose();quad.dispose();m.dispose();decoded.dispose();}
 }
+
+/** One actual native face with exact r188 cube child pose; independently
+ * resumable across browser slots. Unrendered faces are absent, never fabricated.
+ * Depth is the original same-color-pass cube attachment. No PMREM or full
+ * orientation claim until every required face is qualified. */
+export function captureNativeProbeFace({renderer,scene,anchor,size=512,face,exclude}){
+ if(T.REVISION!=='188'||!renderer?.isWebGLRenderer||typeof exclude!=='function'||!scene?.isScene||!Array.isArray(anchor)||anchor.length!==3||!anchor.every(Number.isFinite)||!Number.isInteger(face)||face<0||face>5)throw Error('Invalid pinned native face');
+ assertProbeSize(size);const target=new T.WebGLCubeRenderTarget(size,{depthTexture:createNativeDepthAttachment(renderer,size),type:T.HalfFloatType,format:T.RGBAFormat,colorSpace:T.LinearSRGBColorSpace,depthBuffer:true,generateMipmaps:false,minFilter:T.LinearFilter,magFilter:T.LinearFilter});
+ const old={target:renderer.getRenderTarget(),face:renderer.getActiveCubeFace(),mip:renderer.getActiveMipmapLevel(),tone:renderer.toneMapping,exposure:renderer.toneMappingExposure,autoClear:renderer.autoClear,autoClearColor:renderer.autoClearColor,autoClearDepth:renderer.autoClearDepth,autoClearStencil:renderer.autoClearStencil,xr:renderer.xr.enabled};
+ const hides=[];try{
+  scene.traverse(o=>{if(o.visible&&exclude(o)){hides.push(o);o.visible=false;}});
+  renderer.toneMapping=T.NoToneMapping;renderer.toneMappingExposure=1;renderer.autoClear=renderer.autoClearColor=renderer.autoClearDepth=renderer.autoClearStencil=true;renderer.xr.enabled=false;
+  const camera=new T.CubeCamera(PROBE_NEAR,PROBE_FAR,target);camera.coordinateSystem=T.WebGLCoordinateSystem;camera.updateCoordinateSystem();camera.position.fromArray(anchor);camera.updateMatrixWorld(true);
+  renderer.setRenderTarget(target,face);renderer.render(scene,camera.children[face]);
+  const raw=new Uint16Array(size*size*4).fill(0x7e00);renderer.readRenderTargetPixels(target,0,0,size,size,raw,face);
+  const bytes=new Uint8Array(raw.length);let positive=0,maxRadiance=0;
+  for(let i=0;i<raw.length;i+=4){const rgb=[0,1,2].map(c=>T.DataUtils.fromHalfFloat(raw[i+c]));if(!Number.isFinite(T.DataUtils.fromHalfFloat(raw[i+3])))throw Error('Unread face alpha');const m=Math.max(...rgb);if(m>0)positive++;maxRadiance=Math.max(maxRadiance,m);bytes.set(encodeRGBE(...rgb),i);}
+  if(!positive)throw Error('Unread/all-black native face');
+  let depth=null,depthError=null;try{const d=extractNativeDepthWitness(renderer,target,size,[face]);depth=d.bytes.slice(face*raw.length,(face+1)*raw.length);}catch(e){depthError=String(e);}
+  return {raw,bytes,depth,audit:{face,faceName:FACE_NAMES[face],anchor:[...anchor],size,positive,maxRadiance,depthError,hidden:hides.map(o=>o.name||o.type),limits:'One native face; other faces absent. Actual scope, full cube/PMREM and translated glass proof pending.'}};
+ }finally{for(const o of hides)o.visible=true;renderer.toneMapping=old.tone;renderer.toneMappingExposure=old.exposure;renderer.autoClear=old.autoClear;renderer.autoClearColor=old.autoClearColor;renderer.autoClearDepth=old.autoClearDepth;renderer.autoClearStencil=old.autoClearStencil;renderer.xr.enabled=old.xr;renderer.setRenderTarget(old.target,old.face,old.mip);target.dispose();}
+}

@@ -1,0 +1,32 @@
+{
+  "sourcePlan": {
+    "x": 40,
+    "anchor": [
+      137.6742995086328,
+      3.1,
+      -341.16086176947147
+    ],
+    "coverage": 9,
+    "sourceSpan": [
+      20,
+      60
+    ],
+    "clearanceM": 0.22
+  },
+  "sourceKind": "palace",
+  "mode": "dusk",
+  "size": 512,
+  "errors": [],
+  "failed": [],
+  "external": [],
+  "captured": false,
+  "selected": false,
+  "attempt": "actual native source scene Palace x40 dusk 512px",
+  "sourceRoot": "b6bed0521bf5c1bd2d662c67da7180b3652d135d",
+  "captureCodeCommit": "ca226dc7a53b1d8c7372ec1221a6ea456453f1c5",
+  "processExit": 124,
+  "hardTimeoutSeconds": 265,
+  "bootPassed": true,
+  "colorDepthReadbackReturned": false,
+  "limits": "Actual full source browser completed bootstrap with no observed errors at readiness. The combined six-face call did not return before hard timeout. No evidence of which face or mode initialization completed. No native color/depth bytes or visual proof. Process group ended and browser slot released."
+}
