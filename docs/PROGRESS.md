@@ -1505,3 +1505,17 @@ material substantially darkens dusk/night and loses wet highlights.
 Keep daytime combination as review candidate; retain original dusk/night
 for coherent integrated visual work. Source mood gate bounded not
 bit-identical in the transport-only installed shader.
+
+V99 optional West integrated actual review source prepared: continuous
+PHB2 geometry+V94b Peace relief and lower Palace, verified NPM1 daylight,
+separate PCR1 clay color trial. Deterministic source/tamper test and
+compile pass, ownership guarded. Actual four frames/view pending.
+No main change or photorealism selection. See ACT34-V99-WEST-PHYSICAL-LAB.md.
+
+V98 actual full reveal dusk five independent/joint native frames pass,
+new OFF identical previous V97 joint; exact restore, zero errors.
+Water1735640/843 unchanged; C1/joint1738040/843 aggregate mirrored draws.
+Far reflection stripe ratio8.77/2.59/4.03→6.90/1.97/2.59 water-only
+(fixed actual crop diagnostic, uncalibrated source), near little change.
+C1 replaces cartoon green/pink waterfront with neutral darker physical
+glass/hall; closer view needed. No default. See ACT34-V98-RIVER-CONVENTION-LAB.md.

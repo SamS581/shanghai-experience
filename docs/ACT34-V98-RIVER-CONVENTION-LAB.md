@@ -37,3 +37,35 @@ Separate C1/RSP1 native toggles retained. `--joint-only` provides three
 frames when constrained, not independent evidence. Source full scene
 first, `--east-local` fallback clearly scoped if software cannot render.
 Actual verification pending; private source overlay and manifest archived.
+
+## Actual full render, independent and joint
+
+Fixed native 1.65m reveal dusk 640×410, fully retained river, rail,
+all V97 selected scene candidates. New V98 OFF exactly pixel-identical
+to prior actual V97 joint frame (source unchanged). Five actual frames,
+zero browser, failed or external requests, exact OFF restore.
+
+| State | Triangles/draws | Mean abs RGB | Pixels >8 |
+|---|---:|---:|---:|
+| Off | 1,735,640/843 | – | – |
+| RSP1 water | 1,735,640/843 | 2.10381 | 24,409 |
+| C1 convention | 1,738,040/843 | .96448 | 6,807 |
+| Joint | 1,738,040/843 | 2.97417 | 29,936 |
+| Restore | 1,735,640/843 | 0 | 0 |
+
+Aggregate +2,400 triangles includes native mirrored draws of C1 +800
+source geometry, not an added render pass. Actual far-water reflection reads
+less stretched horizontally, source region calmer but near-rail wave strips
+are still visibly repetitive. Fixed same V97 display luma / Gaussian
+high-pass crop gradient vertical/horizontal ratios far 8.77/2.59/4.03 →
+6.90/1.97/2.59 water-only; near 5.22/4.29/4.32→4.78/4.32/4.28.
+Joint far 6.90/1.87/2.59. Reference uncalibrated source far ratio
+approx1.09–1.13, not matched error; far improvement only, no claim of
+calibrated flow. C1 corrected previous cartoon-green globes and pink hall
+to darker glass, more coherent neutral stone proportions; may be too dark
+and insufficiently transparent at this distance. Closer independent ferry
+view remains needed. Geometry and water candidates not selected as default;
+compare actual camera motion and daylight/night source protection before
+promotion. Still clearly synthetic skyline, not photoreal. Actual report,
+source-restored frames, all variants, fixed crop diagnostics in private
+checksummed archive.
