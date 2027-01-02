@@ -1,0 +1,247 @@
+{
+  "layout": {
+    "valid": true,
+    "rows": [
+      {
+        "alias": "stationary_a",
+        "e": -111.29885822412251,
+        "s": -117.79421525764954,
+        "yaw": -2.6721271195958853,
+        "guideM": 11.200000000000003,
+        "poleM": 10.710209444355234,
+        "existingStationaryM": 3.750333318519836,
+        "movingLoopSampleM": 2.2301503076672335,
+        "movingLoopConservativeM": 2.1791503076672334,
+        "minimumMappedRingM": 3.3381948571212043,
+        "groundY": -0.1119999960064888,
+        "floorRingSpanM": 3.552713678800501e-15,
+        "otherSourceM": 30.413812651491117,
+        "valid": true
+      },
+      {
+        "alias": "stationary_b",
+        "e": -86.78938239828754,
+        "s": -135.8021466975127,
+        "yaw": -0.26357275184371043,
+        "guideM": 2.8000000000000016,
+        "poleM": 6.020797289396174,
+        "existingStationaryM": 2.199999999999978,
+        "movingLoopSampleM": 2.6390739726573234,
+        "movingLoopConservativeM": 2.588073972657323,
+        "minimumMappedRingM": 6.6170670575760795,
+        "groundY": -0.1119999960064888,
+        "floorRingSpanM": 1.7763568394002505e-15,
+        "otherSourceM": 30.413812651491117,
+        "valid": true
+      }
+    ],
+    "loopSamples": 19745,
+    "existingStaticCenters": 20,
+    "movingEnvelopeRadiusM": 0.85,
+    "sourceRadiusM": 0.52,
+    "guideMinimumUserExclusionRadiusM": 1.17,
+    "phaseIndependentClearance": true,
+    "limits": "Representative authored stationary placement in mapped paver domain; source N13/N14 support incidental visitors, not surveyed person locations. V70/V74/V79 layouts and route not modified."
+  },
+  "placements": [
+    {
+      "alias": "stationary_a",
+      "bodyRadius": 0.32708028969630787,
+      "placement": {
+        "baseY": -0.1089999960064888,
+        "groundY": -0.1119999960064888,
+        "foot": [
+          {
+            "count": 27,
+            "minClearanceM": 0.0030000000000000027,
+            "maxClearanceM": 0.00686916403658866
+          },
+          {
+            "count": 32,
+            "minClearanceM": 0.003000002475372132,
+            "maxClearanceM": 0.007794423934070482
+          }
+        ],
+        "clearanceMin": 0.0030000000000000027,
+        "soleProbes": 113,
+        "sourceFootCentersLocal": [
+          [
+            0.04720414422142009,
+            0,
+            0.011886083392676449
+          ],
+          [
+            0.0738076034176629,
+            0,
+            0.13489743426907808
+          ]
+        ]
+      },
+      "exactSourceSha256": "ad42ac5e0c13a85560e4d9cde3897ce53375f81c05f0c4b711671004ec9d6672",
+      "collision": {
+        "disabledFinalDistanceM": 0.5000000000001673,
+        "enabledFinalDistanceM": 1.1740003878212042,
+        "blockedMoves": 24
+      },
+      "guidedLocalPathMaxDeltaM": 0
+    },
+    {
+      "alias": "stationary_b",
+      "bodyRadius": 0.3642299044436918,
+      "placement": {
+        "baseY": -0.10899999600649057,
+        "groundY": -0.1119999960064888,
+        "foot": [
+          {
+            "count": 38,
+            "minClearanceM": 0.0030384742052101954,
+            "maxClearanceM": 0.007848100710660222
+          },
+          {
+            "count": 28,
+            "minClearanceM": 0.0030000000000000027,
+            "maxClearanceM": 0.007359916783867493
+          }
+        ],
+        "clearanceMin": 0.0030000000000000027,
+        "soleProbes": 184,
+        "sourceFootCentersLocal": [
+          [
+            0.08976467142469789,
+            0,
+            0.06462713913367081
+          ],
+          [
+            -0.05791266112282756,
+            0,
+            -0.15732336457378032
+          ]
+        ]
+      },
+      "exactSourceSha256": "69c81f38858cbd045057579a9114145879ca8dd5ed8a1d796b0051d17bacdcd6",
+      "collision": {
+        "disabledFinalDistanceM": 0.49999999999957334,
+        "enabledFinalDistanceM": 1.1711441100709143,
+        "blockedMoves": 21
+      },
+      "guidedLocalPathMaxDeltaM": 0
+    }
+  ],
+  "cameraPoses": [
+    {
+      "e": -112.65608734744822,
+      "s": -120.4696458971535,
+      "y": 1.5380000039935111,
+      "bearing": 153.10160627529365,
+      "pitch": -10.018874606313465,
+      "eyeHeight": 1.65,
+      "alias": "stationary_a",
+      "distance": 3,
+      "angle": 0
+    },
+    {
+      "e": -114.91813588632441,
+      "s": -124.92869696299341,
+      "y": 1.5380000039935111,
+      "bearing": 153.10160627529353,
+      "pitch": -3.7903065706935513,
+      "eyeHeight": 1.65,
+      "alias": "stationary_a",
+      "distance": 8,
+      "angle": 0
+    },
+    {
+      "e": -87.57097712438316,
+      "s": -132.90575071558283,
+      "y": 1.5380000039935111,
+      "bearing": 15.10160627529342,
+      "pitch": -10.018874606313465,
+      "eyeHeight": 1.65,
+      "alias": "stationary_b",
+      "distance": 3,
+      "angle": 0
+    },
+    {
+      "e": -88.87363500120921,
+      "s": -128.07842407903306,
+      "y": 1.5380000039935111,
+      "bearing": 15.101606275293591,
+      "pitch": -3.7903065706935513,
+      "eyeHeight": 1.65,
+      "alias": "stationary_b",
+      "distance": 8,
+      "angle": 0
+    }
+  ],
+  "sourcePins": [
+    {
+      "file": "act34-roam-v89-ferry-cabin.js",
+      "sha256": "657f2a806c565273b423b5d70281dd5be86f7120e05bb86a18c5910b8dca95fd"
+    },
+    {
+      "file": "act34-roam-v89-ferry-cabin.html",
+      "sha256": "80efb4af4a683f5afe503a9fae6ced65f0c540eea9a2f602e8f98c0da4534d59"
+    },
+    {
+      "file": "reference/nanjing-east-approach-v1.json",
+      "sha256": "3953b89a8926f92c7964f686dc3271d1628f4ee088a7548b2290d6c343029230"
+    },
+    {
+      "file": "reference/nanjing-lightrow-v40.json",
+      "sha256": "136a02c21da60a317435db92d7ae358878cd171d4c812e809098e53bdd8c1591"
+    },
+    {
+      "file": "reference/bund-frame.json",
+      "sha256": "d16b10db3b717c1e9c50a9909494018d9fc623244968f14a851698e5d37d474b"
+    },
+    {
+      "file": ".slice-components-v6/reference/bund-heritage-source.json",
+      "sha256": "f1f5fee1e0e83ab88ad1e3be362537639346bce5a239f1a5f708bd1495d5c904"
+    },
+    {
+      "file": ".slice-components-v6/reference/bund-heritage-road-v3.json",
+      "sha256": "7eb2ab97954efb7dbc9374f75db7149fa8a2608cab360fd803a9785e7c3edfff"
+    },
+    {
+      "file": ".slice-components-v6/heritage-ground.js",
+      "sha256": "dea0a8017b9246fce2290fd1ad542e8359c179a732ec3586c7ac288b9ac21ec2"
+    },
+    {
+      "file": ".slice-components-v6/heritage-street.js",
+      "sha256": "74a95c5550bd4e97c1e8ccf37ac27c4c3bb97bd51d6001dc66481a551726b756"
+    },
+    {
+      "file": "joined-terrain.js",
+      "sha256": "6a3eec2a55362e8ee1ce6dc406192204e7d33d44a4e2daa8056d602957fbf395"
+    },
+    {
+      "file": "nanjing-approach-v40.js",
+      "sha256": "b7928a160ba7090e2811fcf39093418e8f3878ae753e6729a2c6ce184a6981b4"
+    },
+    {
+      "file": "heritage-people-v70-human-look.mjs",
+      "sha256": "e711ce7e9c56982ee4bd8f568cd1e1b437e7db9bc37517b20fcaaa45a1d61892"
+    },
+    {
+      "file": "heritage-people-v70-layout.mjs",
+      "sha256": "012e07aab5179e9af8bf270ed1c90cb48a5dd97f832171b237560f984ae81add"
+    },
+    {
+      "file": "heritage-people-v74-layout.mjs",
+      "sha256": "82a9b3bf62a20b226fe3067f12fc9864d27a2adfbb6f092a53ac40990627ca8e"
+    },
+    {
+      "file": "heritage-people-v79-layout.mjs",
+      "sha256": "7f3421f34f54dd3ab0f736d2b184457c2e54988e966df7adadd61a72ff327182"
+    },
+    {
+      "file": "unified-roam-v25.js",
+      "sha256": "c1079ab232408fbadc7e27d0f560c9445ecdbda0d2709cad5e92e310ae98eb10"
+    },
+    {
+      "file": "private-assets/heritage-v6/v4-sources/street-controls.json",
+      "sha256": "a681188671dc54c6b87e5251f14be2d25b3883ab1730a95715fb9d5560f94e9f"
+    }
+  ],
+  "limits": "Actual Three source-native paver and root ground geometry Raycaster CPU, exact source GLB accessors, static collision and guided-path controller. Texture decode/lighting/reflection/actual browser/visual approval pending; no hardware claim."
+}

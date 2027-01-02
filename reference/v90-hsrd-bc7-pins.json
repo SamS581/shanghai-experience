@@ -1,0 +1,4 @@
+{
+  "stationary_a":{"path":"v90-hsrd-bc7-assets/stationary_a.bc7-source.ktx2.glb","bytes":17903868,"sha256":"96bad69448ac56edf883b64f3b677f621b2d6ff7f24a7a577531cffd95091f60","sourceSha256":"ad42ac5e0c13a85560e4d9cde3897ce53375f81c05f0c4b711671004ec9d6672","triangles":10012,"cpuQualified":true,"nativeBC7MipPayloadBytes":22369648},
+  "stationary_b":{"path":"v90-hsrd-bc7-assets/stationary_b.bc7-source.ktx2.glb","bytes":18589116,"sha256":"49f333b6ededb9ec4b78417f12cc6ea8761ad42500aee5b49d4764a61f23c3e1","sourceSha256":"69c81f38858cbd045057579a9114145879ca8dd5ed8a1d796b0051d17bacdcd6","triangles":9996,"cpuQualified":true,"nativeBC7MipPayloadBytes":22369648}
+}
