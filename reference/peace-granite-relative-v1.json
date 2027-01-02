@@ -1,0 +1,109 @@
+{
+  "source": {
+    "title": "Peace Hotel - Sassoon House 20251127.jpg",
+    "author": "Supanut Arunoprayote",
+    "license": "CC BY 4.0",
+    "licenseURL": "https://creativecommons.org/licenses/by/4.0/",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Peace_Hotel_-_Sassoon_House_20251127.jpg",
+    "sourceURL": "https://upload.wikimedia.org/wikipedia/commons/a/a0/Peace_Hotel_-_Sassoon_House_20251127.jpg",
+    "sha1": "1eaab9cb4185e2f7d79a9b64ad16dd05d6168e29",
+    "sha256": "87ca31ae17e9e53302c0dd83af437ad2d7cecc056d71fbabd7289ee36a6ad056",
+    "adaptation": "Four selected frontal stone-only patches, local planar photometric detrend, bounded normalized relative luminance, mirrored repeat; no people, logos, signs, seams, sky, or architectural projection"
+  },
+  "channels": [
+    {
+      "cropPx": [
+        610,
+        3472,
+        638,
+        3500
+      ],
+      "meanLinear": 0.20672500520269754,
+      "planeCoefficients": [
+        0.20672500520269768,
+        -0.002657068635361061,
+        0.025339145414638175
+      ],
+      "variationMean": 0.9999564800962295,
+      "variationStd": 0.07948307333288449,
+      "variationRange": [
+        0.8,
+        1.2
+      ],
+      "pathChannel": "R"
+    },
+    {
+      "cropPx": [
+        770,
+        3472,
+        798,
+        3500
+      ],
+      "meanLinear": 0.21771839419749053,
+      "planeCoefficients": [
+        0.21771839419749064,
+        -0.0019836982762832384,
+        0.04906267162107743
+      ],
+      "variationMean": 1.0000775609304429,
+      "variationStd": 0.10743749560546659,
+      "variationRange": [
+        0.8,
+        1.2
+      ],
+      "pathChannel": "G"
+    },
+    {
+      "cropPx": [
+        1210,
+        3472,
+        1238,
+        3500
+      ],
+      "meanLinear": 0.24343586036405693,
+      "planeCoefficients": [
+        0.243435860364057,
+        -0.02300427754170818,
+        0.029236896274971523
+      ],
+      "variationMean": 1.0003881764147737,
+      "variationStd": 0.09290483884525826,
+      "variationRange": [
+        0.8,
+        1.2
+      ],
+      "pathChannel": "B"
+    },
+    {
+      "cropPx": [
+        1410,
+        3472,
+        1438,
+        3500
+      ],
+      "meanLinear": 0.2600140815484067,
+      "planeCoefficients": [
+        0.2600140815484068,
+        0.004796083354250497,
+        0.07279281090110848
+      ],
+      "variationMean": 1.0005081575165953,
+      "variationStd": 0.09175716646970733,
+      "variationRange": [
+        0.8,
+        1.2
+      ],
+      "pathChannel": "A"
+    }
+  ],
+  "shape": [
+    64,
+    64,
+    4
+  ],
+  "bytes": 16384,
+  "sha256": "2613b8873b70c515b9f1e4fa4812cca5a8d62447c36572e70e008a13dcc74d5d",
+  "periodM": 0.5166051660516605,
+  "sourcePixelsPerM": 108.4,
+  "qualifier": "Metric scale conditional on native portal spacing. Tilt-shift near-frontal source; tiny planar swatches no additional perspective fit required. Relative finish variation, not calibrated albedo or photogrammetric normal."
+}
