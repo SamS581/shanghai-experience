@@ -672,3 +672,8 @@ full city integration unverified. Storefront proxy reflection visually
 rejected despite exact native parity. V19 and V20 native crowd candidates
 prepared, actual full scene pending. Continue larger physical quality
 work, not cosmetic tweaks.
+
+V49 optional exact Three r188 SMAA pass added before existing HDR
+OutputPass, official lookup decode guarded, three screen quads and no
+new native scene rendering. Two lifecycle/ordering tests passed.
+Actual matched visual and resource review pending; old V48/47 remain.
