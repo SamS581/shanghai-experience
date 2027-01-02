@@ -889,3 +889,15 @@ close part of the distant empty street horizon, but most are occluded here;
 +237 draws is too expensive for the small visible gain. Private runtime,
 source references and visual proof have checksum manifests. Do not select
 before the wider V62 context/sightline review.
+
+**V62 optional actual context synthesis:** integrated the two near
+source-conditioned facades, twelve mapped inland buildings and three
+Henan terminus masses; actual 1.65 m native dusk A/B restored exact V62
+baseline. Visual benefit is modest and added submission cost substantial
+(2.31 M → 3.63 M triangles, 419 → 809 calls); no promotion. New near
+occluding buildings identified via exact mapped ray intersections:
+1196704494 and 1196704492. Prioritize evidence-based reconstruction of
+these large visible obstructions and source-preserving distant LOD.
+Private proofs, exact runtime and checksum manifest archived. Optional
+native pedestrian candidate has independent grounding verification,
+but still requires actual user-eye-height visual validation.

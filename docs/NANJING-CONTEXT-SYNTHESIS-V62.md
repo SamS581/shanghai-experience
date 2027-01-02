@@ -41,3 +41,38 @@ Use the same material states, toggle exact original/new facade visibility,
 and require exact OFF→ON→OFF restoration. Browser tests (SwiftShader)
 are visual evidence, not hardware performance. No default changes;
 Visual selection remains pending actual full-scene outcome.
+
+## Actual full-root visual and performance observations (Jan 2)
+
+Native 1.65m eye height, NanjingMid, heading 260°, pitch 4°, dusk,
+640×410. OFF state uses the same prior selected V59 material layers.
+ON switches all 17 source-specific new/replaced context footprints at once.
+All 7 module native tests and 192 aperture rays pass. Actual browser:
+ 
+| | Drawn triangles (all passes) | Calls |
+| --- | ---: | ---: |
+| V62 OFF | 2,310,202 | 419 |
+| V62 ON | 3,628,069 | 809 |
+| V62 restored OFF | 2,310,202 | 419 |
+
+ON: mean RGB difference 1.539/255, 7,429 pixels change by >8 in one
+or more channels. Restored OFF is byte-identical to V62 OFF; no browser,
+network, terminal, connector or Nanjing errors. V62 OFF is **not**
+pixel-identical to V61 OFF (mean 1.107/255, 16,699 pixels >8).
+Its six extra calls result from splitting original material batches to
+permit reversible replacement. Visual differences between baselines are
+small, mostly lighting/ordering; no claim of cross-version exactness.
+
+Visual inspection: skyline at the end of Nanjing Road is more continuous
+and the additional façades make the far street recognizable. This is
+not an adequate visual jump for the +1.32M submitted triangles and +390
+calls, and the large near dark generic building remains distracting.
+No default promotion. 2D exact mapped rays from this camera show the
+nearest west context obstruction at bearings 221–245° is
+OSM 1196704494 (新黄浦金融大厦), ~60–80 m behind the Palace Hotel;
+OSM 1196704492 (Jialing Building) is next at ~134–143 m. Both currently
+use an approximate 59.2m height and generic facade shader. Prioritize
+source-confirmed near façades before adding distant detail. Potential
+next efficiency work: a low-frequency model-derived facade atlas/LOD
+for distant context, tested from fixed near and far native viewpoints,
+preserving actual near recesses and silhouette.
