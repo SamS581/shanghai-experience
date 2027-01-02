@@ -1032,3 +1032,10 @@ qualify; actual direct walking-height comparison pending.
 rhythm/ground illumination, but a close pole dominates one fixed
 view; inferred positions and expensive global spotlight variant
 remain optional. Private actual comparison archived.
+
+**V73 native human look and mid-layer option:** source-fitted original
+phone and two totes, 2,136 additional prop triangles and three draws;
+same actor count, six existing context actors redistributed to nearer
+loops. Independent exact native attachment/pose/support checks passed;
+root combined V71 pole margin 2.150m over 460,896 samples. Matched
+new fresh-boot browser validation pending; dense crowd remains unmet.
