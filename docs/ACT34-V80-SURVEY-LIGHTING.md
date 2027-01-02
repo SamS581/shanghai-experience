@@ -45,3 +45,18 @@ mode-gated warm compensation. Uses dummy light texture for this test,
 not a claim that the actual Cycles image is finished. Existing V39/V2
 legacy key is still accepted; only exact engineering V80 material
 prefix is added for the new source.
+
+## Actual CPU Cycles bake complete
+24 diffuse samples, actual 552.3 seconds (3 threads), source-bound
+4,436,986 defined texels on 2758×2762 atlas; exact native target and
+occluder counts retained. Raw array SHA recorded in private archive.
+Packing lossless companded RGBA with scale2 produces 1,585,486B
+texture +1,117,632B uint16 UVs. Independent raster audited 2,232,748
+strict interior texels with zero chart overlaps; 90.65% source-face
+centroids defined. 47,624 very small triangles are subpixel; exact
+geometry is untouched and alpha validity preserves the legacy wash
+where unobserved. Linear texel MAE 7.69e-5, native face sample P95
+0.003024 in normalized authored light units. No measured photometry;
+gain36 is an optional review setting only. Private exact raw and
+runtime assets verified and manifested. Actual browser dusk selection
+still pending.

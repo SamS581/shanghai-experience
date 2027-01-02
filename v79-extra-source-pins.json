@@ -1,0 +1,107 @@
+{
+  "source": "https://github.com/ch-bas/rocketbox-threejs/releases/tag/v0.3.1",
+  "conversionCommit": "f0203b991d1ec3267fd05284efdf3f16c5f256f5",
+  "upstream": {
+    "repository": "microsoft/Microsoft-Rocketbox",
+    "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9"
+  },
+  "archiveSHA256": "a245739cf1d5dc95334030339fe5ef8ff74d74a0e9cc50d68535192401607b34",
+  "models": {
+    "Female_Adult_06": {
+      "gender": "female",
+      "file": "Female_Adult_06.mid.glb",
+      "bytes": 939596,
+      "gzipBytes": 673525,
+      "sha256": "e5e0d50f708bc48c2b2df26714ba576ec4fefd01ecd706ff2118745d6d57058e",
+      "triangles": 6992,
+      "vertices": 4372,
+      "morphTargets": 67,
+      "textures": 7,
+      "path": "v79-extra-native-assets/Female_Adult_06.mid.glb"
+    },
+    "Female_Adult_16": {
+      "gender": "female",
+      "file": "Female_Adult_16.mid.glb",
+      "bytes": 391380,
+      "gzipBytes": 312606,
+      "sha256": "e71d74ee5a30e2115524aca443239aec3d10b63a066fa7ce027335527ed9066a",
+      "triangles": 4344,
+      "vertices": 2833,
+      "morphTargets": 67,
+      "textures": 3,
+      "path": "v79-extra-native-assets/Female_Adult_16.mid.glb"
+    },
+    "Business_Female_01": {
+      "gender": "female",
+      "file": "Business_Female_01.mid.glb",
+      "bytes": 1219204,
+      "gzipBytes": 948608,
+      "sha256": "770547be2d5b7474d9f1627f158f9d585131926e75e29e4d6724c851ef6e519b",
+      "triangles": 8966,
+      "vertices": 6119,
+      "morphTargets": 67,
+      "textures": 7,
+      "path": "v79-extra-native-assets/Business_Female_01.mid.glb"
+    },
+    "Business_Female_03": {
+      "gender": "female",
+      "file": "Business_Female_03.mid.glb",
+      "bytes": 1076920,
+      "gzipBytes": 865368,
+      "sha256": "2343cf68940c7270dbd909fcf06c22c4d405aef90b7c1dff8bbe8a91c2be7481",
+      "triangles": 8438,
+      "vertices": 5808,
+      "morphTargets": 67,
+      "textures": 7,
+      "path": "v79-extra-native-assets/Business_Female_03.mid.glb"
+    },
+    "Business_Female_04": {
+      "gender": "female",
+      "file": "Business_Female_04.mid.glb",
+      "bytes": 914772,
+      "gzipBytes": 654304,
+      "sha256": "f2c756294b30d7afd51f5ea103a24223bf66ea003dfff9f649d74b0c460d200a",
+      "triangles": 8270,
+      "vertices": 5284,
+      "morphTargets": 67,
+      "textures": 7,
+      "path": "v79-extra-native-assets/Business_Female_04.mid.glb"
+    },
+    "Business_Male_01": {
+      "gender": "male",
+      "file": "Business_Male_01.mid.glb",
+      "bytes": 1026016,
+      "gzipBytes": 816375,
+      "sha256": "2da01fc14819a7797a690d9660d2259a3e818a2d3de1be09c37814187c0d6095",
+      "triangles": 7435,
+      "vertices": 4710,
+      "morphTargets": 67,
+      "textures": 7,
+      "path": "v79-extra-native-assets/Business_Male_01.mid.glb"
+    },
+    "Business_Male_06": {
+      "gender": "male",
+      "file": "Business_Male_06.mid.glb",
+      "bytes": 758036,
+      "gzipBytes": 555326,
+      "sha256": "e92cb92ff200a0dbe426d389bcbae343e574677d423790fe2895893ef028863a",
+      "triangles": 6950,
+      "vertices": 4150,
+      "morphTargets": 67,
+      "textures": 6,
+      "path": "v79-extra-native-assets/Business_Male_06.mid.glb"
+    },
+    "Business_Male_07": {
+      "gender": "male",
+      "file": "Business_Male_07.mid.glb",
+      "bytes": 994256,
+      "gzipBytes": 729909,
+      "sha256": "db292c8a7f0bd0e0fc81833851c7841f22608ea71c1f0ab6dd47ad28771a6e1d",
+      "triangles": 6722,
+      "vertices": 4002,
+      "morphTargets": 67,
+      "textures": 6,
+      "path": "v79-extra-native-assets/Business_Male_07.mid.glb"
+    }
+  }
+}

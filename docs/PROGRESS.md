@@ -1144,3 +1144,15 @@ new engineering native bake separate. Verified private proof.
 V80/V81 native compatibility: exact source UV2 irradiance, UV3
 metric maps, contrast and warm material shader chain 3/3 tests passed.
 Actual source image bake remains in progress.
+
+V80 actual CPU Cycles bake complete (24 samples, 4.437M defined
+texels); 2.233M strict interior overlap audit passes, 90.65% native
+face-centroid validity, source geometry exact. Linear/source atlas
+packed and private manifest verified, actual dusk gate pending.
+V81 actual daylight hero-local PCW1 corrects cool-blue gray toward
+neutral warm stone, still too dark compared to pale source tile.
+Both scopes exact 1.237M triangles/138 draws, no browser errors.
+New V82 expanded street flow integrated as optional exact source
+cohort, 56 total figures incl 44 distinct underlying identities.
+Actual scene density comparison underway; native silhouette
+projection indicated ~4.8× fresh visible body pixels, not photorealism.
