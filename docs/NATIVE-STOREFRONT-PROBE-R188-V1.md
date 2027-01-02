@@ -145,3 +145,25 @@ a subsequent harness must persist each face immediately, separately verify
 native source witness and avoid loading absent faces into PMREM. No browser
 verification of this one-face API yet. Start with +Z (8/9 Palace native
 512px witness rays) and +X (1/9) after separately timing exact mode setup.
+
+### Incremental source face harness
+The separate adapter and Python runner persist boot, resource readiness, exact
+root mode selection, and each individual source face as separate stages. A hard
+kill leaves the last completed stage plus the running stage. The first run is
+strictly Palace x40 dusk +Z (8/9 qualifying source witness rays), then +X (1/9)
+in a separate invocation, 512px each. Both color and original HalfFloat bytes
+are persisted atomically before depth/visual audit. The face uses exact native
+r188 view orientation and existing source-native frustum/static range culling,
+not unvalidated deletion of visible geometry; no new material or scope filtering
+except the previously audited dynamic actor/recursive planar reflector exclusions.
+
+```sh
+python tools/native-storefront-probe-face-adapter.py
+node_modules/.bin/esbuild act34-roam-v46-native-probe-face.js --bundle --minify --format=esm --outfile=staged-dist/act34-roam-v46-native-probe-face.js
+# only in an explicitly scheduled exclusive browser slot
+CHROME=/tmp/chromium python -u tools/capture_native_storefront_probe_face.py --out private-review/native-probe-palace-x40-z --face 4
+# +X only after +Z review and another explicit slot if needed
+```
+Both Python files compile and the generated JS passes Node syntax check. No local
+bundle or actual browser proof is claimed for this revision; local environment
+was read-only while preparing it. Missing faces cannot be used in a full cube.
