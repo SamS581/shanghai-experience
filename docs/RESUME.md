@@ -452,3 +452,31 @@ raw photo, texture, native source GLB and proof assets remain
 outside Git. Use the named diagnostics in ACT34-V64, ACT34-V65,
 ACT34-V66, ACT34-V67, ACT34-V68 and ACT34-V69 docs for native gates.
 None is a production default; review flags require explicit opt-in.
+
+## V70–V72 look-development (Jan 2)
+
+Continue the V69 exact restore chain. V69 fresh native matched street-life
+A/B and V70 source continuation reflector A/B are now archived in
+04_visual_proofs_and_renders; manifests in 05_manifests_and_checkpoints.
+V70 two full native eye-height comparisons passed, with exact restored
+PNG and no extra calls; still optional. V69 distribution changed native
+actor positions so it is intentionally not pixel-identical.
+
+- `Act34-V70-Continuation-Reflect-Runtime.zip` and runtime manifest:
+  coplanar receiver extension only. `continuationReflect=review`.
+- `Act34-V71-Continuation-Lamps-Runtime.zip`: source-informed eight
+  continuation fixtures. Compiled bundle SHA256
+  62ac4e2b3003711bfc4f9b4e2b68fb649aa05fd046accffe44f6e6f8abba2a82.
+  `continuationLamps=review`.
+- `Act34-V72-Palace-Transom-Runtime.zip`: reversible PRT1 insertion
+  behind exact Palace native apertures. Compiled bundle SHA256
+  7708c7e4a84629d57f39968f36f7eaef9ea21821846a47a3dc37771ca9b42d29.
+  `palaceTransom=review`.
+
+V71 and V72 checksums, exact archive/target paths and source commits are
+in private `Act34-V71-V72-Runtime-Manifests.json`. Both source modules
+and native unit tests are committed; real-device performance and broad
+visual approval remain open. No source photos or private asset IDs in
+Git. Rebuild each root entry after recovery with pinned local esbuild
+(`--bundle --minify --format=esm --outfile=staged-dist/<same>.js`).
+Use matching tools/verify_act34_v70..v72 diagnostics for actual pairs.

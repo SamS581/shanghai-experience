@@ -1025,3 +1025,10 @@ openings with warm independent inserts behind existing glass/grille;
 3 skipped. No copied source pixels, 3,648 triangles/5 draws, no added
 lights or shadow passes, existing geometry untouched. Native tests
 qualify; actual direct walking-height comparison pending.
+
+**V71 actual dusk lamp A/B:** source paver supports all eight bases,
+2.625m route-center margin; actual OFF→ON→OFF restored exactly,
++43,968 tris/+30 calls, no failed requests/errors. It adds plausible
+rhythm/ground illumination, but a close pole dominates one fixed
+view; inferred positions and expensive global spotlight variant
+remain optional. Private actual comparison archived.
