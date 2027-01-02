@@ -24,7 +24,17 @@ if(query.get('captureNativeFace')==='v1'){
     // toward the source upper facade rather than the expensive broad
     // horizon. The actual probe face gets its own CubeCamera and
     // exact source rendering; no static scene object is hidden here.
-    pose=act34Review.select('nanjingMid','dusk',.35,[42.091667172446556,43.090039423909396]);stage='settled';
+    if(!R.composer||wireTexturePool||heritageLight.needsCapture('dusk'))throw Error('Exact state-only probe requires eager pinned textures, composer and no recursive local capture');
+    // Run the unmodified source state setters/camera setup, suppress only
+    // the final viewer raster. Native capture renders its own CubeCamera.
+    // Eager original texture paths are loaded at materialsReady (no lazy
+    // wire demand can leave placeholder colors in a first probe face).
+    const oldRender=R.composer.render;let skipped=0;R.composer.render=()=>{skipped++;};
+    try{pose=act34Review.select('nanjingMid','dusk',.35,[42.091667172446556,43.090039423909396]);}
+    finally{R.composer.render=oldRender;}
+    if(skipped!==1)throw Error('Unexpected viewer raster count');
+    scene.updateMatrixWorld(true);R.camera.updateMatrixWorld(true);
+    pose={...pose,viewerRasterSkipped:true,exactSourceTextureEager:true};stage='settled';
    }else throw Error('Invalid stage '+name+' from '+stage);
    return {...audit(),milliseconds:performance.now()-start};
   }finally{busy=false}
