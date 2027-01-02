@@ -1,0 +1,84 @@
+{
+  "schema": 1,
+  "source": "V54 independently reconstructed exact native Palace source geometry from prior V46/V42 source group",
+  "sourceGeometry": "unchanged; no source photos used as material",
+  "scope": "three exact Palace cream/red/trim source materials, all native face corners; lower trim retains existing lighting",
+  "frame": {
+    "A": [
+      98.48070808333019,
+      0,
+      -333.13434999993893
+    ],
+    "U": [
+      0.9757343266413874,
+      0,
+      -0.21895781286283952
+    ],
+    "N": [
+      0.21895781286283952,
+      0,
+      0.9757343266413874
+    ],
+    "L": 69.9678161728662,
+    "grade": 0,
+    "local": "x along facade, -y outward, z up"
+  },
+  "target": [
+    {
+      "i": 20,
+      "key": "hn1-wash-palace-0.70;palace-source-v39-cream",
+      "vertices": 32028,
+      "triangles": 10676,
+      "start": 0,
+      "sourcePositionSHA256": "0c6eb37f4441cdea45fb97cf6c3aeab008033740df59f7e323741d46da5e6d98",
+      "sourceNormalSHA256": "0dc5ae003255b2e5cb6a515a54d37efad3be6b7f792f882fce1321fb149087f4",
+      "sourceUVSHA256": "464a3064432b676430b34fd8e283afb991c8c8224c1f1503c9dc2b7fdfd6697e",
+      "sourceUV1SHA256": "a28c9eef8830b88cbf33e5b0246322b1f70c1699e98860b9e6d1ada16a5c6dfb",
+      "localPositionFile": "target-20.pos",
+      "localNormalFile": "target-20.nor",
+      "localPositionSHA256": "cdbe534bc3a9ddb1f235c3b646f092a42ffcda1f3ce724f3e420cb988f5265e3",
+      "localNormalSHA256": "fa9156dcf14f116e1fe7e8ba28aa611fe7141bbaa5c8456e8202ddbddcb8562b"
+    },
+    {
+      "i": 25,
+      "key": "hn1-wash-palace-0.95;palace-source-v39-red",
+      "vertices": 59460,
+      "triangles": 19820,
+      "start": 32028,
+      "sourcePositionSHA256": "3fa26e980b879294011ab5961ce6447cc3f8e56fac1836f3d62e952af18d3a09",
+      "sourceNormalSHA256": "8b58219c8f0795a8effc76ad11622e0351d9f8ef9d6d3c14dd923cddda8ab1cb",
+      "sourceUVSHA256": "a2aadbd6cd9e8700228e1c12865263a6c086f22e15fe44182fa7f7f6568f40e9",
+      "sourceUV1SHA256": "a2aadbd6cd9e8700228e1c12865263a6c086f22e15fe44182fa7f7f6568f40e9",
+      "localPositionFile": "target-25.pos",
+      "localNormalFile": "target-25.nor",
+      "localPositionSHA256": "44841a25f5c6bf218669f77c47437b2ba17ee44bc8c1df97d17e61c7856dfc4c",
+      "localNormalSHA256": "842ea5030d7cf7972676e091e63539b4d5a588a17d8173fb1462bc08858d39f4"
+    },
+    {
+      "i": 26,
+      "key": "hn1-wash-palace-1.12;palace-source-v39-trim",
+      "vertices": 147720,
+      "triangles": 49240,
+      "start": 91488,
+      "sourcePositionSHA256": "d0a8dd14ea87202457d8a92ad82b7d3c0c7ca08b37dcda76113bf4c3ec3d00c1",
+      "sourceNormalSHA256": "f8a9f8c038a7460322813ba036f071f751beeb71dc051969091fd856ea00b200",
+      "sourceUVSHA256": "6a9a211a76e8c03781bd50cd6cc74a1d03ca855f9849555355dd2b26b7aeb8a3",
+      "sourceUV1SHA256": "6a9a211a76e8c03781bd50cd6cc74a1d03ca855f9849555355dd2b26b7aeb8a3",
+      "localPositionFile": "target-26.pos",
+      "localNormalFile": "target-26.nor",
+      "localPositionSHA256": "901f4d008c35c93001edaa466facd2edfd454ec25dcae5815abd98deb860eab4",
+      "localNormalSHA256": "404810707c077a3f6a4b3eca75e58efdfbe1d4c60334a1207899dff6a186feda"
+    }
+  ],
+  "counts": {
+    "targetMeshes": 3,
+    "targetTris": 79736,
+    "targetVertices": 239208,
+    "occluderTris": 60453
+  },
+  "occluders": {
+    "file": "occluders.pos",
+    "sha256": "0fc58f2d94e384ce9964ff5daf844ba65c4d77afb666b073d0cb87ac5d7545a5"
+  },
+  "limits": "Lighting rig not surveyed, source photograph observed actual localized wash; native occluders include exact opaque near-facade geometry only."
+}

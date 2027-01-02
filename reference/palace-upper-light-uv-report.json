@@ -1,0 +1,18 @@
+{
+  "sourceMeshes": 3,
+  "sourceTriangles": 79736,
+  "sourceVertices": 239208,
+  "chartAdjacencyVertices": 94839,
+  "paddingTexels": 2,
+  "atlasWidth": 2656,
+  "atlasHeight": 2656,
+  "charts": 17350,
+  "utilization": 0.8937212228775024,
+  "nondegenerateNativeFaces": 79736,
+  "lostUVFaces": 0,
+  "quantizedLostUVFaces": 0,
+  "quantizationMaxUV": 7.659196853637695e-06,
+  "uvFloatSHA256": "55a91be1ef8ba79953ad1cc36a1cde38dc1bbbb8f8c074b01fa85e158da0149b",
+  "uvUint16SHA256": "545e4caa88ef7f6d880b31b0ffc2d330e1b3497010829ca15cb7feb958170dc5",
+  "limits": "New independent lightmap UV2 only; legacy uv and uv1 are untouched. xatlas chart packing, four texel padding, quantized UV collapsed faces rejected; exact float retained when necessary."
+}

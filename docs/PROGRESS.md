@@ -784,3 +784,11 @@ V54 actual matched close browser proof passed, stable source amber and
 reduced visible masonry neighbor variation by ~10.6% mean (same
 geometry/material/camera; 128 vs64 samples). Retain as best optional
 physical wash, not a default scene or whole-city realism claim.
+
+Palace upper actual-source physical lighting prepared: export 79,736
+exact native cream/red/trim triangles, 60,453 nearby opaque blockers;
+source measured model cornice relief guides inferred continuous
+area strips. Initial quantized UV candidate rejected two collapses;
+revised2656px atlas preserves all source triangle UV corners.
+Actual24-sample diffuse Cycles bake underway. No source geometry
+or default lighting change.
