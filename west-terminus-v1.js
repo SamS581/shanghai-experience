@@ -26,7 +26,7 @@ export function addWestTerminusV1(scene,{terrainPlan=null,enabled=false,sandston
  function put(m,g){let arr=batches.get(m);if(!arr)batches.set(m,arr=[]);arr.push(g);primitiveCount++;}
  function box(m,f,u,y,w,h,d,offset=0){if(w<=.001||h<=.001||d<=.001)return;const pos=f.a.clone().addScaledVector(f.u,u).addScaledVector(f.n,offset);pos.y=y;const g=new T.BoxGeometry(w,h,d);g.rotateY(f.angle);g.translate(pos.x,pos.y,pos.z);put(m,g);}
  function surface(m,ps,y){const sh=new T.Shape(ps.map(p=>new T.Vector2(p.x,-p.z)));const g=new T.ShapeGeometry(sh);g.rotateX(-Math.PI/2);g.translate(0,y,0);put(m,g);}
- function facePanels(f,g0,g1,y0,y1,windowW,matWall,matGlass,matFrame,seed,{lit=null,double=false,recess=.35}={}){
+ function facePanels(f,g0,g1,y0,y1,windowW,matWall,matGlass,matFrame,seed,{lit=null,double=false,recess=.35,grid=0}={}){
   // Wall built around actual apertures: no opaque window plane at face.
   const center=(g0+g1)/2,w=g1-g0,h=y1-y0;const side=(w-windowW)/2;
   const lo=y0+h*.19,hi=y1-h*.15;
@@ -37,7 +37,7 @@ export function addWestTerminusV1(scene,{terrainPlan=null,enabled=false,sandston
   box(matFrame,f,center,lo+.045,windowW,.09,recess+.16,-recess*.45);box(matFrame,f,center,hi-.045,windowW,.09,recess+.16,-recess*.45);
   box(lit&&rng(seed,Math.round(center),Math.round(y0))>.79?lit:matGlass,f,center,(lo+hi)/2,windowW-.12,hi-lo-.12,.06,-recess);
   if(double)box(matFrame,f,center,(lo+hi)/2,.10,hi-lo,.13,-recess+.04);
-  box(matFrame,f,center,lo+(hi-lo)*.72,windowW,.09,.13,-recess+.04);
+  if(grid){for(let j=1;j<grid;j++)box(matFrame,f,center,lo+(hi-lo)*j/grid,windowW,.052,.09,-recess+.04);for(const q of [-.25,.25])box(matFrame,f,center+windowW*q,(lo+hi)/2,.048,hi-lo,.07,-recess+.035);}else box(matFrame,f,center,lo+(hi-lo)*.72,windowW,.09,.13,-recess+.04);
  }
  function steppedCornice(f,y,m=limestoneHi){for(const [d,h,off] of [[.28,.25,.10],[.55,.18,.16],[.73,.14,.19]])box(m,f,f.length/2,y+h*.5,f.length+.12,h,d,off);}
  function arch(f,c,y,w,h,wall,glazing,frame){
@@ -76,14 +76,14 @@ export function addWestTerminusV1(scene,{terrainPlan=null,enabled=false,sandston
      const n=18;for(let k=0;k<n;k++){let x0=c-rad+2*rad*k/n,x1=c-rad+2*rad*(k+1)/n;let x=(x0+x1)/2;let archTop=spring+Math.sqrt(Math.max(0,rad*rad-(x-c)**2))+.28;box(limestone,f,x,(archTop+base+13.2)/2,x1-x0+.03,base+13.2-archTop,.40,-.18);}
      box(limestone,f,c,base+23.4,f.length,20.4,.4,-.14);const mediaW=f.length*.79,mediaH=16.8;box(mallFrame,f,c,base+22.0,mediaW+.28,mediaH+.3,.18,.11);box(screen,f,c,base+22.0,mediaW,mediaH,.11,.24);
     }else{
-     const n=Math.max(1,Math.round(f.length/5.6)),bw=f.length/n,ys=[0,5.8,10.5,15.2,19.9,24.6,29.3,33.8];
+     const n=Math.max(1,Math.round(f.length/4.2)),bw=f.length/n,ys=[0,8.35,14.18,20.0,25.82,30.0,33.8];
      for(let j=0;j<n;j++){let a=j*bw,z=(j+.5)*bw;
       // Grand retail bays at grade, then tall vertically grouped paired windows.
-      facePanels(f,a,a+bw,base,base+5.8,bw*.77,limestoneDark,front?mallShop:mallGlass,mallFrame,100+j+i*21,{lit:mallLight,double:true,recess:.5});
-      for(let k=1;k<7;k++)facePanels(f,a,a+bw,base+ys[k],base+ys[k+1],bw*(k===1?.60:.67),limestone,(j+i)%3===0?mallGlass2:mallGlass,mallFrame,j+i*43+k,{lit:mallLight,double:true,recess:.42});
+      facePanels(f,a,a+bw,base,base+8.35,bw*.76,limestoneDark,front?mallShop:mallGlass,mallFrame,100+j+i*21,{lit:mallLight,double:true,recess:.55,grid:3});
+      for(let k=1;k<ys.length-1;k++)facePanels(f,a,a+bw,base+ys[k],base+ys[k+1],bw*(k===1?.66:.69),limestone,(j+i)%4===0?mallGlass2:mallGlass,mallFrame,j+i*43+k,{double:true,recess:.42,grid:4});
       // Paired shafts on major facade pilasters; subtle relief rather than painted stripes.
-      if(j>0){for(let zOff of [-.16,.16])box(limestoneHi,f,a+zOff,base+20.1,.18,25.9,.26,.15);}
-      if(front)box(limestoneHi,f,z,base+5.84,bw,.22,.52,.13);
+      if(j>0){box(limestoneHi,f,a,base+19.2,.39,21.5,.51,.19);for(let zOff of [-.23,.23])box(limestoneHi,f,a+zOff,base+19.2,.09,21.45,.37,.09);box(limestoneHi,f,a,base+8.56,.74,.38,.72,.24);box(limestoneHi,f,a,base+29.85,.73,.34,.64,.20);}
+      if(front){box(limestoneHi,f,z,base+8.35,bw,.28,.59,.22);box(limestoneHi,f,z,base+8.62,bw,.17,.48,.16);}box(limestoneHi,f,z,base+29.97,bw,.22,.39,.09);
      }
     }
     steppedCornice(f,base+33.8);box(limestoneHi,f,f.length/2,base+34.7,f.length+.06,1.05,.42,.04);
