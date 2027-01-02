@@ -35,3 +35,7 @@ __pycache__/
 heritage-v12-assets/
 .slice-bank12/
 bank12-stone/
+
+# Local facade reflection private derived runtime.
+local-reflection-v46-assets/
+staged-dist/act34-roam-v46-local-reflection.js

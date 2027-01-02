@@ -1,0 +1,96 @@
+{
+  "schema": 1,
+  "modeOrder": [
+    "day",
+    "dusk",
+    "night"
+  ],
+  "rows": [
+    {
+      "kind": "peace",
+      "origin": [
+        222.88070808333018,
+        0,
+        -334.7943499999389
+      ],
+      "u": [
+        -0.9795762038154971,
+        0,
+        0.20107327251133958
+      ],
+      "n": [
+        -0.20107327251133958,
+        0,
+        -0.9795762038154971
+      ],
+      "length": 133.384211959287,
+      "grade": 0,
+      "yMin": -0.2,
+      "yMax": 41.7,
+      "width": 512,
+      "height": 256,
+      "atlasHeight": 792,
+      "padding": 4,
+      "depthAlpha": {
+        "minM": -1.6,
+        "maxM": 3,
+        "invalidByte": 0,
+        "levels": 255
+      },
+      "projectedTriangles": 133854,
+      "rasterSamples": 304703,
+      "coveredPixels": 128468,
+      "coverageFraction": 0.980133056640625,
+      "lowerCovered": 24532,
+      "lowerPixels": 25088,
+      "lowerCoverage": 0.9778380102040817,
+      "rawRGBAHash": "6c0c6cbb996a2abd6f3a9fda3847d3d386e09dad2c7a7b3e5f3f496f3ad5ec53",
+      "assetName": "peace.png",
+      "assetBytes": 80808,
+      "assetSHA256": "bccf48f341edc4eb07b700f4313c84bd4492a805d82fd46112ae0e050055f743"
+    },
+    {
+      "kind": "palace",
+      "origin": [
+        98.48070808333019,
+        0,
+        -333.13434999993893
+      ],
+      "u": [
+        0.9757343266413874,
+        0,
+        -0.21895781286283952
+      ],
+      "n": [
+        0.21895781286283952,
+        0,
+        0.9757343266413874
+      ],
+      "length": 69.9678161728662,
+      "grade": 0,
+      "yMin": -0.2,
+      "yMax": 29.2,
+      "width": 512,
+      "height": 256,
+      "atlasHeight": 792,
+      "padding": 4,
+      "depthAlpha": {
+        "minM": -1.6,
+        "maxM": 3,
+        "invalidByte": 0,
+        "levels": 255
+      },
+      "projectedTriangles": 85634,
+      "rasterSamples": 324482,
+      "coveredPixels": 128147,
+      "coverageFraction": 0.9776840209960938,
+      "lowerCovered": 35328,
+      "lowerPixels": 35328,
+      "lowerCoverage": 1,
+      "rawRGBAHash": "19348eef9ebf8d57336ba82c3e87a3b4bd7d43b5c6fe889dac6b2f52f4fa0742",
+      "assetName": "palace.png",
+      "assetBytes": 49837,
+      "assetSHA256": "e2f637cadde99e3ae2c56c2430b4f2ce564bf19862dde960ae5ac44020c8f8cf"
+    }
+  ]
+}
