@@ -22,6 +22,6 @@ with sync_playwright() as pw:
           return review.cam.position.toArray()
         }""",[s,x,t,yaw])
         print(s,eye,flush=True)
-        page.screenshot(path=f'review/ferry-{s}.jpg',quality=93)
+        page.screenshot(path=f'review/ferry-{s}.jpg',type='jpeg',quality=93)
     browser.close()
     assert not errors,errors

@@ -2,10 +2,9 @@ name: Tour checkpoint
 on:
   workflow_dispatch:
   push:
+    branches: [main, 'dot/consolidation-v1']
+  pull_request:
     branches: [main]
-    paths:
-      - '.github/workflows/tour-check.yml'
-      - 'docs/checkpoint.txt'
 permissions:
   contents: read
 jobs:
