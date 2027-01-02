@@ -751,3 +751,24 @@ Same area fixture geometry and exposure, irradiance mean stable
 within .0565%; neighbor P90 reduced in all height bands. Source
 material untouched; warm optional runtime repack and actual visual
 comparison needed before selection.
+
+Independent Palace local-source reflection: two actual 512px HDR/depth
+faces successfully captured from the exact V46 scene, all nine native
+depth witnesses pass within 2.031mm; no errors. A bounded two-face
+candidate retains existing HDR for missing or depth-invalid rays, with
+source Palace Fresnel/absorption and other geometry/material identity
+preserved. Native shader-injection and actual raw-face lookup tests pass.
+Actual WebGL glass shader render still pending and any final capture
+must use accepted source geometry/lighting.
+
+Independent F05 terminal V50 actual native browser recovery completed:
+prior V50 baked assets restored exactly, baseline/combined/restore
+all 3,672 connector +1,641 terminal probes zero failures/errors.
+Full software render timed out before frame; retain scoped V3 evidence
+and native full integration, no promotion yet.
+
+Codex Palace P1 independent Blender authored retail bay completed:
+64-sample UV2 AO/indirect, native PBR and compressed delivery, 12
+translated actual eye-height images verified. Pipeline accepted for
+reuse; selective exact-root integration and less repetitive materials
+remain in progress on its independent branch. Main unchanged.
