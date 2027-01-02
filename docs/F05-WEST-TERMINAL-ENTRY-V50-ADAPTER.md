@@ -108,3 +108,8 @@ compiled ES module 3,876,457B SHA-256
 d8b43cc9f38ea7c73e321aca6b45543ffd4f78d0a6eb8b2099c0c29ede745a30.
 Private artifact contains exact generated HTML/bundle/atlas and detailed
 CPU report. No public raw binary commit, no root branch update, no promotion.
+
+## Full-root native browser recovery and bounded render attempt
+The first independent V50 browser boot lacked the two required exact V50 Peace light-map files. Restored the existing `peace-light-v2-assets/` from the exact V50 private runtime checkpoint (both source byte hashes matched the original pins), leaving the baseline and root source unchanged. The recovered actual browser successfully prepared source scene and reported baseline → combined → baseline native gating: all 3,672 connector and 1,641 terminal probes passed in every variant, source-reversible and exact native route metrics, zero browser, HTTP or external errors. This verifies the actual native full root adapter rather than only local CPU scope.
+
+The 320 s software WebGL full-scene render attempt timed out (exit124) before any frame readback; no full-scene visual comparison or selection is claimed. Preserve both failure and recovered native report. Next run the closer/justified scoped native review first, then a smaller single matched full-root pose or optimize exact reflection submission without deleting visible scenery. This is not a GPU hardware performance measurement.
