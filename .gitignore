@@ -35,3 +35,6 @@ __pycache__/
 heritage-v12-assets/
 .slice-bank12/
 bank12-stone/
+
+# Private licensed street-life runtime source assets
+heritage-v18-compact-merged/

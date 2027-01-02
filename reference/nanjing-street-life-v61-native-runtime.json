@@ -1,0 +1,250 @@
+{
+  "records": [
+    {
+      "name": "andre_casual",
+      "bytes": 2768852,
+      "sha": "3e1fc471399c5e6b0278979db98c234824c286bc5dadc8c3d780378e724788b3",
+      "skinnedDraws": 2,
+      "triangles": 6722,
+      "sourceSkeletons": 1
+    },
+    {
+      "name": "mei_casual",
+      "bytes": 2759740,
+      "sha": "92eb5717b0dac4912cfb0d97f2ad78ceba55ecedd528fda7c7053fdbf2f64432",
+      "skinnedDraws": 3,
+      "triangles": 9208,
+      "sourceSkeletons": 1
+    },
+    {
+      "name": "carlos_casual",
+      "bytes": 3449852,
+      "sha": "0ca4e6c789263adf9056cadc9ac1337f5737fb2f13aeda894ffd25a44a08de0c",
+      "skinnedDraws": 3,
+      "triangles": 7456,
+      "sourceSkeletons": 1
+    },
+    {
+      "name": "hannah_casual_shirt",
+      "bytes": 3513188,
+      "sha": "6e713e3c5e5b01345841d1b24bb433d0a22b28dab87fa406643d710bfb331cb3",
+      "skinnedDraws": 6,
+      "triangles": 8598,
+      "sourceSkeletons": 1
+    },
+    {
+      "name": "kenji_formal",
+      "bytes": 2143464,
+      "sha": "fb9c57b0de834f3efb6345b73bff829edaf858fbd127c1d0622efc4c1a4a0607",
+      "skinnedDraws": 3,
+      "triangles": 7448,
+      "sourceSkeletons": 1
+    },
+    {
+      "name": "olivia_smart",
+      "bytes": 3038768,
+      "sha": "0965181fc3047fdf1dbdd5e5f866a1ebee729ebc4f07cb8244e3f698c7b92b07",
+      "skinnedDraws": 3,
+      "triangles": 9832,
+      "sourceSkeletons": 1
+    },
+    {
+      "name": "priya_casual",
+      "bytes": 3042084,
+      "sha": "22a3c166b550eed57b85aa7ffca6d5ed74fc317803a5c54f809aced38493b4c9",
+      "skinnedDraws": 3,
+      "triangles": 8276,
+      "sourceSkeletons": 1
+    },
+    {
+      "name": "noah_smart",
+      "bytes": 3004288,
+      "sha": "835f2da50804417e81940065a10e2dbcecae26f1940ddbe62a993d9b632c5899",
+      "skinnedDraws": 3,
+      "triangles": 7312,
+      "sourceSkeletons": 1
+    },
+    {
+      "name": "emma_casual",
+      "bytes": 2568180,
+      "sha": "dbea565769cce376da1ba6e257dd415172caf389c8a6445d84453535c7ce35c3",
+      "skinnedDraws": 3,
+      "triangles": 8732,
+      "sourceSkeletons": 1
+    },
+    {
+      "name": "ryan_smart_formal",
+      "bytes": 3078556,
+      "sha": "4b5d6cdaa3a89aca5b37eebe74555c95bf371eaf0082f2ed72fee45b21bf2252",
+      "skinnedDraws": 4,
+      "triangles": 7650,
+      "sourceSkeletons": 1
+    },
+    {
+      "name": "mia_smart",
+      "bytes": 3337296,
+      "sha": "feb11e10e814157d56370a88949b0a25bf8c6cb47be965285699962b683c999a",
+      "skinnedDraws": 3,
+      "triangles": 8288,
+      "sourceSkeletons": 1
+    },
+    {
+      "name": "ethan_casual",
+      "bytes": 2402588,
+      "sha": "dd2e4d74b0e72995c580b308db23dffb1d559b0090c684314660da2fcef1c5c0",
+      "skinnedDraws": 3,
+      "triangles": 7440,
+      "sourceSkeletons": 1
+    }
+  ],
+  "proof": {
+    "feetSamples": 156,
+    "minFootM": 0.004599552993963113,
+    "maxFootM": 0.007929781414453704,
+    "maxPositionErrorM": 0,
+    "contactsSamples": 156,
+    "snapshotChecks": 156,
+    "suppressionChecks": 6,
+    "cameraTrials": [
+      {
+        "arc": 2,
+        "bearing": 270,
+        "suppressed": 0,
+        "visible": 8
+      },
+      {
+        "arc": 2,
+        "bearing": 90,
+        "suppressed": 0,
+        "visible": 8
+      },
+      {
+        "arc": 2,
+        "bearing": 0,
+        "suppressed": 0,
+        "visible": 8
+      },
+      {
+        "arc": 2,
+        "bearing": 180,
+        "suppressed": 0,
+        "visible": 8
+      },
+      {
+        "arc": 35,
+        "bearing": 270,
+        "suppressed": 0,
+        "visible": 12
+      },
+      {
+        "arc": 35,
+        "bearing": 90,
+        "suppressed": 0,
+        "visible": 12
+      },
+      {
+        "arc": 35,
+        "bearing": 0,
+        "suppressed": 0,
+        "visible": 12
+      },
+      {
+        "arc": 35,
+        "bearing": 180,
+        "suppressed": 0,
+        "visible": 12
+      },
+      {
+        "arc": 65,
+        "bearing": 270,
+        "suppressed": 0,
+        "visible": 12
+      },
+      {
+        "arc": 65,
+        "bearing": 90,
+        "suppressed": 0,
+        "visible": 12
+      },
+      {
+        "arc": 65,
+        "bearing": 0,
+        "suppressed": 0,
+        "visible": 12
+      },
+      {
+        "arc": 65,
+        "bearing": 180,
+        "suppressed": 0,
+        "visible": 12
+      },
+      {
+        "arc": 80,
+        "bearing": 270,
+        "suppressed": 0,
+        "visible": 12
+      },
+      {
+        "arc": 80,
+        "bearing": 90,
+        "suppressed": 0,
+        "visible": 12
+      },
+      {
+        "arc": 80,
+        "bearing": 0,
+        "suppressed": 0,
+        "visible": 12
+      },
+      {
+        "arc": 80,
+        "bearing": 180,
+        "suppressed": 0,
+        "visible": 12
+      }
+    ],
+    "sourceDisposals": 0
+  },
+  "finalRuntime": {
+    "valid": true,
+    "failures": [],
+    "failureCount": 0,
+    "actors": 12,
+    "walkers": 12,
+    "bodySamples": 3904,
+    "floorProbes": 0,
+    "minGuideM": 32.12522541854342,
+    "minPoleM": 215.3931397393932,
+    "minPairM": 2.300015414656119,
+    "minMappedM": 10,
+    "maxFloorStepM": 0,
+    "loopLengthsM": [
+      116.02950014166133,
+      103.18202113251586
+    ],
+    "limits": "Twelve distinct borrowed, animated source models in two visual-context circulation lanes. Exact mapped way centerline, authored representative motion/density, no tracked visitors. The repeated source wardrobe is never within the user route/near cohort; recognizable simultaneous repetitions additionally suppressed by native per-camera silhouette-angle test in runtime. No user-route extension. Borrowed exact source materials/geometries; shared native skinning, no shader skin approximation, no added source fetches. Contact shade follows posed source foot/toe over actual floor; direct camera suppression has angular hysteresis, reflection and visual continuity unverified.",
+    "minFarNearM": 37.444085054841494,
+    "minSameSourceSeparationM": 37.444085054841494,
+    "minFarFarM": 2.3000003695763125,
+    "minForward": 0.9927144297901878,
+    "reviewDurationS": 1200,
+    "sourceModels": 12,
+    "enabled": true,
+    "closed": false,
+    "maxNativeStepM": 0,
+    "nativeFloorSupportSamples": 731,
+    "borrowedSourceModels": 12,
+    "additionalSourceFetches": 0,
+    "maximumAdditionalBodyDraws": 39,
+    "maximumAdditionalTriangles": 96962,
+    "visibleAdditionalBodyDraws": 39,
+    "visibleAdditionalTriangles": 96962,
+    "contactDraws": 1,
+    "visibleContacts": 12,
+    "sameSourceSuppressed": 0,
+    "sourceNativeSkinning": true,
+    "looping": true,
+    "visible": true
+  },
+  "limits": "All 12 exact GLB hashes verified. Diagnostic parse strips images only to check native skeletons, geometry ownership, body pose/ground, two-foot contacts and duplicate suppression. No photorealism, WebGL shader or actual hardware rendering claim."
+}

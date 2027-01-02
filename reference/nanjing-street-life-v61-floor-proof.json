@@ -1,0 +1,34 @@
+{
+  "layout": {
+    "valid": true,
+    "failures": [],
+    "failureCount": 0,
+    "actors": 12,
+    "walkers": 12,
+    "bodySamples": 3904,
+    "floorProbes": 3904,
+    "minGuideM": 32.3765930470507,
+    "minPoleM": 44.05993430934432,
+    "minPairM": 2.300015414656119,
+    "minMappedM": 6.5434933417654095,
+    "maxFloorStepM": 0,
+    "loopLengthsM": [
+      116.02950014166133,
+      103.18202113251586
+    ],
+    "limits": "Twelve distinct borrowed, animated source models in two visual-context circulation lanes. Exact mapped way centerline, authored representative motion/density, no tracked visitors. The repeated source wardrobe is never within the user route/near cohort; recognizable simultaneous repetitions additionally suppressed by native per-camera silhouette-angle test in runtime. No user-route extension.",
+    "minFarNearM": 37.444085054841494,
+    "minSameSourceSeparationM": 37.444085054841494,
+    "minFarFarM": 2.3000003695763125,
+    "minForward": 0.9927144297901878,
+    "reviewDurationS": 1200,
+    "sourceModels": 12
+  },
+  "nativeTriangles": 7794,
+  "supportSamples": 4392,
+  "actualRayCount": 61,
+  "minY": -0.12999999523162842,
+  "maxY": -0.12999999523162842,
+  "maxYDiff": 1.7763568394002505e-15,
+  "limits": "Native V60 old backing land only. Exact OSM mapped continuation, actual source geometry and western context footprint clearance. Separate future paved continuation may improve realism. No browser."
+}
