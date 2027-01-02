@@ -704,3 +704,9 @@ wall-wash removes discrete V48 blobs. Native camera/geometry/draws
 unchanged and restored frame exact. Color shifts toward warm stone
 but remains too dark relative to site photography; retain optional
 and test bounded source-relative lighting intensity, not global exposure.
+
+V51 bounded gain review tests 6/36/96/180 normalization on exactly
+V50's source-native physical wash. No geometry, material color or
+exposure changes; all intensity changes reversible on the existing
+light map and arbitrary inputs fail closed. Native tests retained
+source pins and reject unapproved gains; actual visual review pending.
