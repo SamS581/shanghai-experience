@@ -1,0 +1,213 @@
+{
+  "schema": 1,
+  "sources": {
+    "N13": {
+      "sha256": "501bfd9f942c122a6f08fadb9b3200932536cb6c23e1e0c9f10aab490aa5d55c",
+      "size": [
+        1440,
+        2159
+      ],
+      "bands": {
+        "high": {
+          "normalizedBoxXYXY": [
+            0.07,
+            0.06,
+            0.47,
+            0.13
+          ],
+          "pixels": 86976,
+          "acceptedFraction": 1.0,
+          "p10RGB": [
+            26.0,
+            85.0,
+            123.0
+          ],
+          "medianRGB": [
+            36.0,
+            100.0,
+            143.0
+          ],
+          "p90RGB": [
+            46.0,
+            115.0,
+            158.0
+          ]
+        },
+        "mid": {
+          "normalizedBoxXYXY": [
+            0.24,
+            0.19,
+            0.59,
+            0.27
+          ],
+          "pixels": 86688,
+          "acceptedFraction": 1.0,
+          "p10RGB": [
+            68.0,
+            140.0,
+            181.0
+          ],
+          "medianRGB": [
+            79.0,
+            151.0,
+            192.0
+          ],
+          "p90RGB": [
+            92.0,
+            163.0,
+            200.0
+          ]
+        },
+        "lower": {
+          "normalizedBoxXYXY": [
+            0.25,
+            0.33,
+            0.51,
+            0.41
+          ],
+          "pixels": 64673,
+          "acceptedFraction": 0.9995517912892955,
+          "p10RGB": [
+            95.0,
+            159.0,
+            195.0
+          ],
+          "medianRGB": [
+            102.0,
+            166.0,
+            200.0
+          ],
+          "p90RGB": [
+            107.0,
+            172.0,
+            204.0
+          ]
+        }
+      }
+    },
+    "N14": {
+      "sha256": "5d08988bf74759bf6ba4049f18b77bbee3bb7413f2593cce14f614e82c59f8d6",
+      "size": [
+        2048,
+        1366
+      ],
+      "bands": {
+        "high": {
+          "normalizedBoxXYXY": [
+            0.06,
+            0.04,
+            0.25,
+            0.15
+          ],
+          "pixels": 58500,
+          "acceptedFraction": 1.0,
+          "p10RGB": [
+            88.0,
+            139.0,
+            177.0
+          ],
+          "medianRGB": [
+            100.0,
+            152.0,
+            189.0
+          ],
+          "p90RGB": [
+            118.0,
+            168.0,
+            203.0
+          ]
+        },
+        "mid": {
+          "normalizedBoxXYXY": [
+            0.39,
+            0.02,
+            0.68,
+            0.065
+          ],
+          "pixels": 36234,
+          "acceptedFraction": 1.0,
+          "p10RGB": [
+            114.0,
+            164.0,
+            199.0
+          ],
+          "medianRGB": [
+            120.0,
+            170.0,
+            204.0
+          ],
+          "p90RGB": [
+            126.0,
+            175.0,
+            208.0
+          ]
+        },
+        "lower": {
+          "normalizedBoxXYXY": [
+            0.65,
+            0.23,
+            0.79,
+            0.34
+          ],
+          "pixels": 42900,
+          "acceptedFraction": 1.0,
+          "p10RGB": [
+            171.0,
+            201.0,
+            222.0
+          ],
+          "medianRGB": [
+            178.0,
+            206.0,
+            226.0
+          ],
+          "p90RGB": [
+            184.0,
+            210.0,
+            229.0
+          ]
+        }
+      }
+    }
+  },
+  "sourcePage": "https://www.snohetta.com/projects/shanghai-nanjing-road-east-extension",
+  "photographer": "Justin Szeremeta",
+  "palette": {
+    "lower": {
+      "elevationDegreesApprox": 12,
+      "displayRGB": [
+        125,
+        178,
+        208
+      ]
+    },
+    "mid": {
+      "elevationDegreesApprox": 25,
+      "displayRGB": [
+        91,
+        157,
+        196
+      ]
+    },
+    "high": {
+      "elevationDegreesApprox": 50,
+      "displayRGB": [
+        55,
+        116,
+        157
+      ]
+    },
+    "horizon": {
+      "elevationDegreesApprox": 0,
+      "displayRGB": [
+        135,
+        185,
+        213
+      ],
+      "inferred": true
+    }
+  },
+  "weightN13": 0.7,
+  "weightN14": 0.3,
+  "limits": "Reference-only numeric sRGB medians. Different LDR exposures/views, not calibrated HDR, no camera pose solution or measured elevation. Approximate bands and horizon are explicit visual interpretation. Preserve the prior overcast sky contribution and eastern directions."
+}
