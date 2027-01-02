@@ -124,3 +124,86 @@ Use alpha-aware valid texels and gutter, safe linear decoding, no
 unvalidated UV flip/mip or color-space transform. KTX2/quantized UV
 optional only after native texture/position identity and comparative
 visual proof. None of these future implementation/visual gates has run.
+
+## Actual original-rig geometry proof, preview fixture-only bake and PCR1 trial
+
+Actual 640×410 original-rig Mid195 PHB2 raw multilayer Cycles EXR:
+144.14 s, 32spp CPU2, same 316 source lights, relative HDR 2.222 and
+AgX EV+2.4. SHA `701fabd6cce8149b2fe11e2f483b116e1aaa55f611e9c1b02b3e13455148e972`
+24,459,302 B. Source and PHB1 matched raw EXR checksums from prior
+verified private proof; source/PHB1/PHB2 actual comparison filtered by
+the same pinned official OIDN2.4.0 approximate clipped DiffCol+GlossCol
+and normal diagnostic (not a dedicated Denoising Albedo nor
+a source detail reconstruction). Raw reconstruction MAE .4543 RGB
+code values, max2, no pixel >8. The continuous geometry looks more
+architecturally coherent but dark window recesses, excessive orange
+warm clay, nearly white frieze, flat lower shops and pavement remain.
+The render remains far from lifelike.
+
+262,400 actual candidate source center rays (all local context blockers),
+compared to actual EXR forward depth, median discrepancy 0.0000267m.
+After <.07m depth gate and one-pixel role erosion, 12,673 clay,
+718 ceramic, 1,716 frame pixels. Candidate mean scene-linear Y vs
+original source corresponding eye rays: clay +24.3%, ceramic +79.2%,
+frame -80.6%; relative PHB1 +16.8%, +12.54%, -75.5%.
+191,214 stable depth source pixels -0.84% vs original and -0.19% vs
+PHB1. These are candidate role-specific same-eye-ray diagnostics with
+different old first surfaces, not measurement of relative photographic
+accuracy. The 8spp fixture-only preview bakes completed:
+clay2048² 85.35s / 1,505,763 alpha-valid texels; ceramic512² 8.27s /
+60,568; frame512² 7.62s / 55,543. Raw float RGBA, bottom-left, SHA
+respectively `46c0dbb6e3d86119fb0873413f9c05cea60d005d54d65724734ad7fe9a0e9b93`,
+`ed511ad7c49e93eb68f4478cf0901b4fd85e7f0247501f48bffebd4d6a916e51`,
+`b24979178a2bb5b07a9a6aaf26cd064947f6fdd4e332da1a8eee5b6c69e13750`.
+Conservative visible UV alpha-valid four-neighbor coverage
+99.495%/100%/100%; positive valid transport 97.93%/100%/98.25%.
+Despite strong visible coverage, fixture-only * actual diffuse albedo
+versus corresponding noisy total diffuse shows severe outliers: positive
+samples exceed twice full actual diffuse in 25.0%,21.6%,12.5% and
+p95 ratios 21.0×/10.0×/17.8×. Both the atlas and actual 32spp raw
+have stochastic noise, and the sample is a single center ray, not an
+inequality for every pixel. The preview has unacceptable unresolved
+noise/transport normalization and no source-confirmed per-role scale.
+**Reject runtime binding; preserve raw diagnostics.** No inferred missing
+texel fill. Next full-quality gate: isolated visible chart groups, higher
+32–64spp and/or progressive accumulation, independently calibrated unit
+diffuse receiver, separate direct/indirect plus chart-aware noise
+reduction preserving chart boundaries, validate against matched
+physical EXR and multiple translated WebGL poses before texture
+binding and any gain selection. No glossy or camera image bake;
+world/native street lighting excluded from fixture-only transport.
+
+N12 designer source research photograph SHA
+`8c7fe08e77e122b88c3ebb09b81636de625e82b3defb7f09f3b6a15d6680aa3f`,
+three manually adjacent clay/pale wall patch pairs produce encoded-linear
+Y ratios .133–.196, source clay R/G about 2.2–2.6. Source photo material
+surfaces are not calibrated for reflectance, lighting, white balance or
+orientation; roughness is not measurable from a single view. Existing
+native clay map 192×52, normal scale .29, material roughness .75,
+model median clay/cream linear albedo Y .4327 and clay R/G2.894.
+**PCR1** is optional bounded *new PHB2 clay only* linear color factor
+[.75,.90,1.00], moves model ratio to .361 and R/G2.412 while retaining
+source map, normal/roughness and material identity. It is an authored
+trial based on chroma/contrast evidence, not measured land/material
+albedo or proof of photographic match. Don't overdarken other source
+materials or globally change exposure. The more convincing long-term
+solution is a licensed high-res monotone warm-brown terracotta micrograin
+and separate roughness/normal calibrated to the source grooves and seam
+depth, no pasted photo and no synthetic gloss stripe. N14 night apparent
+pier/wall 1.354 and cornice/wall2.456 are source relative, not directly
+comparable to all role aggregates. Candidate filtered role-median display
+Y ratio clay/source cream .333, ceramic1.514, frame.0285; source warmth
+and dark recess deserve independent source-specific treatment.
+
+PCR1 native 5/5 actual tests: exact 63,860 new clay source triangles;
+all original and new geometry/map identity preserved, factor-only
+color change, exact off/dispose restoration and tampered tint refusal.
+Source module `palace-phb2-clay-relative-v1.js`; compile exact PHB2
+derivative via `tools/palace-phb2-clay-relative-v1-adapter.py`.
+Query `palaceHeroClay=review`, explicitly active PCF1 then prepare/set
+PHB2 true before preparing PCR1. `await act34Review.preparePHB2Clay();`
+`act34Review.setPHB2Clay(true)`; disable/dispose PCR1 before PHB2 and
+source PCF1 options. Actual browser source-only verifier
+`tools/verify_act34_v89_phb2_clay_relative.py` compares OFF/ON/OFF
+with PHB2 geometry held on, expect zero triangle and draw change.
+No actual PCR1 visual result or selection yet.

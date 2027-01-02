@@ -6,6 +6,7 @@ import bpy,time,sys,json,argparse,hashlib
 from pathlib import Path
 from mathutils import Vector
 ap=argparse.ArgumentParser();ap.add_argument('--mode',choices=['full','smoke'],required=True);ap.add_argument('--threads',type=int,choices=[1,2],default=1);ap.add_argument('--out',type=Path,required=True);a=ap.parse_args(sys.argv[sys.argv.index('--')+1:]);d=a.out;d.mkdir(parents=True,exist_ok=True)
+packedSHA256=hashlib.sha256(Path(bpy.data.filepath).read_bytes()).hexdigest();assert packedSHA256=='30e870f598a453e28fdc53c1d10a5610647c3b971b2017f4a9dec807d6ccd29e'
 s=bpy.context.scene;meshes=[o for o in s.objects if o.type=='MESH'];new=[o for o in meshes if o.get('source_tag')=='hero-extension'];lights=[o for o in s.objects if o.type=='LIGHT']
 assert len(meshes)==117 and sum(len(o.data.polygons) for o in meshes)==871227 and len(new)==3 and sum(len(o.data.polygons) for o in new)==65372
 assert all(not o.data.uv_layers.get('uv2') for o in new) and s.camera.name=='Exact V89 Mid195' and (s.camera.location-Vector([0,0,1.5380000039935093])).length<1e-6
@@ -17,6 +18,6 @@ s.render.resolution_x=W;s.render.resolution_y=H;s.render.resolution_percentage=1
 s.render.image_settings.file_format='OPEN_EXR_MULTILAYER';s.render.image_settings.color_depth='32';s.render.image_settings.exr_codec='ZIP';s.render.filepath=str(d/'mid195.exr')
 t=time.monotonic();bpy.ops.render.render(write_still=True);seconds=time.monotonic()-t;print('RENDER_SECONDS',seconds,flush=True)
 im=bpy.data.images['Render Result'];s.render.image_settings.file_format='PNG';s.render.image_settings.color_depth='8';s.render.image_settings.color_mode='RGB';im.save_render(str(d/'mid195.png'),scene=s);s.view_settings.exposure=0;im.save_render(str(d/'mid195-ev0.png'),scene=s)
-r={'variant':'original','mode':a.mode,'resolution':[W,H],'samples':s.cycles.samples,'threads':a.threads,'rawNoDenoise':True,'maxBounces':6,'worldRelativeStrength':1/.45,'AgXEV':2.4,'unchangedSourceFixtureRig':True,'sameSourceNativeCamera':True,'meshTriangles':871227,'heroTriangles':65372,'lights':len(lights),'renderSeconds':seconds,'artifacts':[{'filename':f.name,'bytes':f.stat().st_size,'sha256':hashlib.sha256(f.read_bytes()).hexdigest()} for f in sorted(d.iterdir()) if f.suffix in ['.png','.exr']]}
+r={'packedSceneSHA256':packedSHA256,'variant':'original','mode':a.mode,'resolution':[W,H],'samples':s.cycles.samples,'threads':a.threads,'rawNoDenoise':True,'maxBounces':6,'worldRelativeStrength':1/.45,'AgXEV':2.4,'unchangedSourceFixtureRig':True,'sameSourceNativeCamera':True,'meshTriangles':871227,'heroTriangles':65372,'lights':len(lights),'renderSeconds':seconds,'artifacts':[{'filename':f.name,'bytes':f.stat().st_size,'sha256':hashlib.sha256(f.read_bytes()).hexdigest()} for f in sorted(d.iterdir()) if f.suffix in ['.png','.exr']]}
 (d/'render-settings-report.json').write_text(json.dumps(r,indent=2));print(json.dumps(r,indent=2),flush=True)
 
