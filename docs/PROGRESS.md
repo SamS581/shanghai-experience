@@ -1294,3 +1294,9 @@ Owner priority update: defer detailed people and vehicle development until
 the buildings, materials, streets, vegetation, water and physical lighting
 achieve convincing lifelike quality. Existing optional actor work is
 preserved without further refinement in the environment-quality phase.
+
+DVB1 Palace shaft actual two independent eye-height heritage-local dusk
+triples pass; exact restores and no errors/failed/external requests.
+Very small shaft visibility improvement (MAE .166/.381), but synthetic
+bright cornice bands remain. No selection. Source/material correction
+underway; see ACT34-DVB1-ACTUAL.md and verified private proofs.
