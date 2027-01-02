@@ -12,7 +12,7 @@ const centroid=ps=>ps.reduce((a,p)=>a.add(p),new T.Vector3()).multiplyScalar(1/p
 const inward=(ps,f)=>{const c=centroid(ps);return ps.map(p=>c.clone().add(p.clone().sub(c).multiplyScalar(f)));};
 const polygonArea=ps=>ps.reduce((a,p,i)=>a+p.x*ps[(i+1)%ps.length].z-p.z*ps[(i+1)%ps.length].x,0)/2;
 const rng=(i,j,k)=>((Math.imul(i+1,1664525)^Math.imul(j+9,1013904223)^Math.imul(k+7,374761393))>>>0)/4294967295;
-export function addWestTerminusV1(scene,{terrainPlan=null,enabled=false,sandstone=null,tile=null,sourceIds=[]}={}) {
+export function addWestTerminusV1(scene,{terrainPlan=null,enabled=false,sandstone=null,tile=null,sourceIds=[],capturePrimitive=null}={}) {
  const already=new Set(sourceIds.map(String));
  for(const id of WEST_TERMINUS_IDS)if(already.has(id))throw Error(`West terminus duplicate ${id}: exclude exact source ID first`);
  const group=new T.Group();group.name='Henan verified mapped architectural context candidate';scene.add(group);group.visible=enabled;
@@ -22,8 +22,8 @@ export function addWestTerminusV1(scene,{terrainPlan=null,enabled=false,sandston
  const towerPier=mat('201 tower bronze stone',0x887b6f,.68),towerSpandrel=mat('201 tower spandrel',0x77766f,.66),towerGlass=mat('201 tower deep blue windows',0x436271,.22,{metalness:.3}),towerLight=mat('201 occupied glazing',0x8f8067,.5,{emissive:0xffce88,emissiveIntensity:0});
  // Optional existing source textures; cloned only here to preserve shared settings. Default geometry/material is self-contained.
  for(const [m,tex] of [[limestone,sandstone],[electricTile,tile]])if(tex){for(const [field,source] of Object.entries(tex)){if(source?.isTexture){const t=source.clone();t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(1,1);t.needsUpdate=true;m[field]=t;}}}
- let batches=new Map(),reports=[],primitiveCount=0;
- function put(m,g){let arr=batches.get(m);if(!arr)batches.set(m,arr=[]);arr.push(g);primitiveCount++;}
+ let batches=new Map(),reports=[],primitiveCount=0,activeBuildingId=null;
+ function put(m,g){capturePrimitive?.(activeBuildingId,m,g);let arr=batches.get(m);if(!arr)batches.set(m,arr=[]);arr.push(g);primitiveCount++;}
  function box(m,f,u,y,w,h,d,offset=0){if(w<=.001||h<=.001||d<=.001)return;const pos=f.a.clone().addScaledVector(f.u,u).addScaledVector(f.n,offset);pos.y=y;const g=new T.BoxGeometry(w,h,d);g.rotateY(f.angle);g.translate(pos.x,pos.y,pos.z);put(m,g);}
  function surface(m,ps,y){const sh=new T.Shape(ps.map(p=>new T.Vector2(p.x,-p.z)));const g=new T.ShapeGeometry(sh);g.rotateX(-Math.PI/2);g.translate(0,y,0);put(m,g);}
  function facePanels(f,g0,g1,y0,y1,windowW,matWall,matGlass,matFrame,seed,{lit=null,double=false,recess=.35,grid=0}={}){
@@ -60,7 +60,7 @@ export function addWestTerminusV1(scene,{terrainPlan=null,enabled=false,sandston
  '378107140':{h:126,kind:'tower',name:'201 former East China Electric dispatch tower',floors:33,heightStatus:'official municipal/ECADI 126m including roof form'}
  };
  // Root already covers some blocks in this range; fail closed if this call would duplicate a known source ID.
- for(const b of data.buildings){const cfgB=cfg[b.id],raw=b.ring,avg=raw.reduce((a,q)=>[a[0]+q[0]/raw.length,a[1]+q[1]/raw.length],[0,0]);const base=terrainPlan?.landGrade(...avg)??-.18; if(!Number.isFinite(base))throw Error('invalid land grade '+b.id);
+ for(const b of data.buildings){activeBuildingId=b.id;const cfgB=cfg[b.id],raw=b.ring,avg=raw.reduce((a,q)=>[a[0]+q[0]/raw.length,a[1]+q[1]/raw.length],[0,0]);const base=terrainPlan?.landGrade(...avg)??-.18; if(!Number.isFinite(base))throw Error('invalid land grade '+b.id);
   let ps=raw.map(p=>P(p,base)); const area=polygonArea(ps);if(Math.abs(area)<1)throw Error('invalid footprint');const countBefore=primitiveCount;
   const segments=ps.map((a,i)=>segment(a,ps[(i+1)%ps.length],area));
   if(cfgB.kind==='mall'){
