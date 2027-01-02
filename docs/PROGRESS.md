@@ -48,3 +48,13 @@ Huangpu water in the shared primary renderer. All three geographic GLB leases
 were identical across four browser comparison views, with no legacy skyline
 duplicates. See `docs/REVIEW-06B.md`; authentic dusk/night light, detailed west
 architecture, supporting pier/deck and usable metric route remain active.
+
+### 2027-01-02 · Phase 2, checkpoint 06C (development only)
+Consolidated the reused source-native west heritage façades and first 264m
+physical Bund promenade with the complete east native skyline and modeled
+night illumination. Actual entry-point 903m real-distance Bund walk now
+works from Nanjing arrival to a bounded Jinling pier approach, with mapped
+floor checks, input and guided drift. The same renderer runs all assets;
+no legacy skyline duplication. See `docs/REVIEW-06C.md`. Phase exit still
+requires the authentic ferry boarding/crossing, full integrated visual
+quality, geographic east approach, and delivery optimization.

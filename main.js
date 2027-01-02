@@ -1,4 +1,5 @@
 import {createMetricCity} from './metric-city.js'
+import {metricWestRoute,newWalker,walkerPose,routeTangent,advanceWalker,aimWalker} from './metric-walk.js'
 import {loadArcade,nativePocketStream} from './native-assets.js'
 import {sharedLight} from './shared-light.js'
 import {instrument,sights,support} from './review-meter.js'
@@ -52,7 +53,7 @@ if(__PHYSICAL__){
 }
 const p={s:0,x:0,boat:0,lift:0}
 let yaw=.51,pitch=.342,guide=false,breeze=false,started=false,t=0,lastInput=0,aim=null,joy=[0,0],drag,shoot=false,unlocked=false
-let keys=new Set(),album={},audio=true,cc=true
+let keys=new Set(),album={},audio=true,cc=true,walker=null,walkEnded=false
 try{album=JSON.parse(localStorage.postcards||'{}');unlocked=localStorage.complete==='yes'}catch{}
 for(let i=0;i<5;i++){
  const c=document.createElementNS('http://www.w3.org/2000/svg','circle')
@@ -60,11 +61,12 @@ for(let i=0;i<5;i++){
  $('jump').add(new Option(stops[i],i))
 }
 function goto(i){
+ walker=null;walkEnded=false;metric?.setReview(null);
  Object.assign(p,{s:[0,108,246,481,510,657][i],x:0,boat:i>=4?82:0,lift:i===5?15:0})
  yaw=i===5?Math.PI:i===0?.51:.2;pitch=i===5?-.46:i===0?.342:.14;aim=null;setGuide(false);$('strip').hidden=true
 }
 $('jump').add(new Option('Observatory',5));$('jump').onchange=()=>goto(+$('jump').value)
-const setGuide=b=>{guide=b;$('guide').textContent=b?'Pause drift':'Guide me';$('guide').classList.toggle('on',b);aim=null}
+const setGuide=b=>{guide=b;$('guide').textContent=b?'Pause drift':'Guide me';$('guide').classList.toggle('on',b);aim=null;if(walker)walker.aim=null}
 $('guide').onclick=()=>setGuide(!guide)
 $('thread').onclick=()=>{$('thread').classList.toggle('on',breeze=!breeze)}
 $('info').onclick=()=>{$('card').hidden=false;setGuide(false)}
@@ -108,7 +110,7 @@ canvas.onpointerup=e=>{
  const hit=ray.intersectObjects(markers)[0]
  if(hit&&p.lift===15){strip(markers.indexOf(hit.object));return}
  const d=ray.ray.direction
- if(d.y<-.04){setGuide(false);let k=Math.min(12,-1.65/d.y);aim=[p.x+k*d.x,p.s-k*d.z]}
+ if(d.y<-.04){setGuide(false);let k=Math.min(12,-1.65/d.y);if(walker)aimWalker(walker,cam.position.x+k*d.x,cam.position.z+k*d.z);else aim=[p.x+k*d.x,p.s-k*d.z]}
 }
 $('joy').onpointerdown=e=>{$('joy').setPointerCapture(e.pointerId);setGuide(false)}
 $('joy').onpointermove=e=>{if(!$('joy').hasPointerCapture(e.pointerId))return
@@ -124,6 +126,7 @@ function thread(){
  if(!ribbon.visible)return
  let a=ribbon.geometry.attributes.position
  for(let j=0;j<=65;j++){
+ if(walker){const pose=walkerPose({distance:Math.min(metricWestRoute.lengthM,walker.distance+j*.26),offset:walker.offset*Math.exp(-j/8)});for(let k=0;k<2;k++)a.setXYZ(j*2+k,pose.world[0]+pose.right[0]*(k-.5)*.16,.071+.015*Math.sin(j*.5-t*3),pose.world[2]+pose.right[1]*(k-.5)*.16);continue}
  const s=Math.min(p.s+j*.26,p.boat<82?504.5:p.lift<15?651:671)
  for(let k=0;k<2;k++)a.setXYZ(j*2+k,center(s)+(p.x-center(p.s))*Math.exp(-j/8)+(k-.5)*.16,height(s,p.lift)+.065+.015*Math.sin(j*.5-t*3),-s-env.deck.position.z*-1)
  }
@@ -174,14 +177,30 @@ function sound(dt,d,i){
  playCue(cue)
  $('caption').textContent=t<until?flash:cc?cue.caption:''
 }
-$('start').onclick=()=>{started=true;$('intro').hidden=true;lastInput=t;initAudio();$('cc').classList.add('on');$('sound').classList.add('on')}
+function syncWalker(){
+ const d=walker.distance,r=metricWestRoute;p.s=d<=r.revealM?240+80*d/r.revealM:320+159.5*(d-r.revealM)/(r.lengthM-r.revealM);p.x=walker.offset;p.boat=0;p.lift=0
+ const pose=walkerPose(walker);return metric.setWalkPosition(pose.world)
+}
+async function startMetricWalk(distance=0){
+ if(!metric)throw Error('Not metric development build');goto(2);walker=newWalker(distance);walkEnded=false;syncWalker();const t=routeTangent(walker.distance);yaw=Math.atan2(-t[0],-t[1]);pitch=.06
+ await streaming.update(2);await streaming.wait();if(!metric.stats().loaded)throw Error('Metric source asset load failed');if(!syncWalker())throw Error('No mapped floor support at route start')
+ started=true;$('intro').hidden=true;lastInput=t;audio=false
+}
+if(metric){$('start').textContent='Explore the mapped Bund →';$('intro').querySelector('p').textContent='Metric development walk · Nanjing arrival to Jinling pier. WASD / touch / drag to look. Guide me follows the real mapped route; ferry boarding and remaining acts are not yet commissioned.'}
+$('start').onclick=async()=>{
+ if(metric){$('start').disabled=true;$('start').textContent='Preparing the mapped walk…';try{await startMetricWalk()}catch(error){$('start').disabled=false;$('start').textContent='Retry mapped walk';console.error(error)}return}
+ started=true;$('intro').hidden=true;lastInput=t;initAudio();$('cc').classList.add('on');$('sound').classList.add('on')
+}
 let last=performance.now(),previous=-1
 function draw(now){
  const dt=Math.min(.1,(now-last)/1000);last=now;t+=dt
- const s=p.s,x=p.x
+ const s=p.s,x=p.x,priorWalk=walker?walkerPose(walker).world:null
  if(started){
  const a=joy[0]+keys.has('KeyD')-keys.has('KeyA'),b=joy[1]+keys.has('KeyW')-keys.has('KeyS')
  let dx=a*Math.cos(yaw)-b*Math.sin(yaw),ds=b*Math.cos(yaw)+a*Math.sin(yaw)
+ if(walker){const old={...walker};const pose=advanceWalker(walker,dx,-ds,dt,guide);if(!syncWalker()){Object.assign(walker,old);syncWalker();setGuide(false);notify('End of verified floor support.')}
+ if(pose.end&&!walkEnded){walkEnded=true;setGuide(false);notify('Jinling pier. Ferry boarding is under development.')}else if(!pose.end)walkEnded=false
+ }else{
  if(aim){dx=aim[0]-x;ds=aim[1]-s;if(Math.hypot(dx,ds)<.12)aim=null}
  const k=dt*1.35/Math.max(aim?0.12:1,Math.hypot(dx,ds))
  const [u,v]=guide?drift(p,dt):[dx*k,ds*k]
@@ -189,7 +208,8 @@ function draw(now){
  if(aim&&Math.hypot(p.s-s,p.x-x)<.00001)aim=null
  if(s<465&&p.s>=465)tone(109,2,.19)
  }
- const d=Math.hypot(p.s-s,p.x-x),i=act(p.s)
+ }
+ const d=walker&&priorWalk?Math.hypot(walkerPose(walker).world[0]-priorWalk[0],walkerPose(walker).world[2]-priorWalk[2]):Math.hypot(p.s-s,p.x-x),i=act(p.s)
  if(streaming)void streaming.update(i,p.s-s)
  if(d>.0001)lastInput=t
  if(p.s<657&&s>=657)$('strip').hidden=true
@@ -204,8 +224,8 @@ function draw(now){
  setGuide(false);unlocked=true;try{localStorage.complete='yes'}catch{}
  strip();notify('Look back across the river. Select a light for your postcard.')
  }
- $('jump').hidden=$('dial').hidden=!unlocked
- env.deck.position.z=legacyDeckZ(p.boat/82);env.lift.position.y=height(645,p.lift)
+ $('jump').hidden=!!walker||!unlocked;$('dial').hidden=!walker&&!unlocked
+ if(!metric?.position()){env.deck.position.z=legacyDeckZ(p.boat/82);env.lift.position.y=height(645,p.lift)}
  const sway=.045*Math.sin(t*1.7)*Math.sin(Math.PI*p.boat/82)
  env.deck.position.y=sway
  cam.position.set(p.x,height(p.s,p.lift)+1.65+sway,-p.s+env.deck.position.z)
@@ -221,9 +241,9 @@ function draw(now){
  sky.intensity=1.68-.98*clamp(light/2);sun.intensity=3.1-2.95*clamp(light/2)
  sun.position.copy(cam.position).add(new T.Vector3(40,42-7*light,28));sun.target.position.copy(cam.position)
  env.eaves.emissive.set(0xff9a32);env.eaves.emissiveIntensity=2*ease((p.s-138)/5)
- thread();if(metric?.position())ribbon.visible=false;if(started)sound(dt,d,i)
+ thread();if(metric?.position()&&!walker)ribbon.visible=false;if(started)sound(dt,d,i)
  if(meter){renderer.info.reset();meter().begin()}
- if(pipeline)pipeline.render(light,dt)
+ if(pipeline)pipeline.render(light,dt,!!metric?.position())
  else renderer.render(scene,cam)
  if(meter)stats=meter().end(renderer.info)
  if(!window.review?.manual)requestAnimationFrame(draw)
@@ -233,10 +253,11 @@ if(location.search.includes('review'))window.review={manual:true,
   metric?.setReview(null);goto(i);Object.assign(p,{s,x:center(s)+offset,boat:i===3?41:p.boat})
   yaw=a;pitch=b;$('dial').selectedIndex=dial
  },
+ startMetricWalk,walkState:()=>walker?{...walker,position:metric.position(),distanceM:metricWestRoute.lengthM}:null,
  metricPose:(i,e,s,y,a,b,dial)=>{if(!metric)throw Error("Not metric development build");goto(i);metric.setReview({e,s,y});yaw=a;pitch=b;$("dial").selectedIndex=dial},
  metrics:()=>({...stats,metricCity:metric?.stats(),lighting:pipeline?.metrics(),arcade:env.arcade?.info,streaming:streaming?.snapshot(),position:cam.position.toArray(),eye:support(scene,cam),
   resolution:[canvas.width,canvas.height],mood:$('dial').selectedOptions[0].text,
-  landmarks:act(p.s)===2?sights(cam,canvas,env.tops):[],
+  landmarks:metric?.position()?metric.landmarks(cam,canvas):act(p.s)===2?sights(cam,canvas,env.tops):[],
   transfer:[...performance.getEntriesByType('navigation'),...performance.getEntriesByType('resource')]
    .filter(r=>r.name.startsWith(location.origin+'/')).map(r=>({path:new URL(r.name).pathname,bytes:r.transferSize,body:r.encodedBodySize}))}),
  streamingReady:()=>streaming?.wait(),prepareStreaming:()=>streaming?.update(act(p.s)),

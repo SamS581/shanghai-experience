@@ -2,6 +2,9 @@ import * as T from 'three'
 import {Water} from 'three/examples/jsm/objects/Water.js'
 import {loadF10Textures,installF10WaterV2} from './ferry-water-f10-v2.js'
 import {bundFrame,toWorld} from './bund-frame.js'
+import {metricWestRoute} from './metric-walk.js'
+import lanternSource from './reference/metric-lanterns.json' with {type:'json'}
+import metricAnchors from './reference/metric-hero-anchors.json' with {type:'json'}
 import {metricSource,buildMappedPlane,positionMappedPlane,METRIC_WATER_Y} from './metric-geography.js'
 
 // Development city root: one absolute metric E/up/S world, no second renderer,
@@ -12,30 +15,77 @@ export async function createMetricCity(scene,env){
  const legacy=[...scene.children],root=new T.Group();root.name='Shared metric city';root.visible=false;scene.add(root)
  const ground=positionMappedPlane(new T.Mesh(buildMappedPlane(metricSource.river.land),new T.MeshStandardMaterial({color:0x777470,roughness:.88,metalness:0})),0)
  ground.name='OSM / Overture mapped land (inferred datum)';ground.receiveShadow=true;root.add(ground)
+ const pierRing=metricWestRoute.pierRingEN;const ring=pierRing[0][0]===pierRing.at(-1)[0]&&pierRing[0][1]===pierRing.at(-1)[1]?pierRing.slice(0,-1):pierRing
+ const pier=positionMappedPlane(new T.Mesh(buildMappedPlane([[ring]]),new T.MeshStandardMaterial({color:0x777572,roughness:.83})),.004)
+ pier.name='Mapped Jinling pier support (inferred datum; no boarding geometry yet)';pier.receiveShadow=true;root.add(pier)
+ const supportMeshes=new Set([ground,pier]),supportRay=new T.Raycaster(new T.Vector3(),new T.Vector3(0,-1,0),0,4)
+ function floorAt(x,z){supportRay.ray.origin.set(x,3,z);for(const mesh of supportMeshes)mesh.updateWorldMatrix(true,false);const hit=supportRay.intersectObjects([...supportMeshes],false)[0];return hit?.point.y??null}
+ function setWalkPosition(world){const floor=floorAt(world[0],world[2]);if(floor===null)return false;active=true;review={world:[world[0],floor+1.65,world[2]],walking:true};return true}
+
  const normal=env.water[1].material.uniforms.normalSampler.value
  const water=positionMappedPlane(new Water(buildMappedPlane(metricSource.river.water),{textureWidth:1024,textureHeight:512,waterNormals:normal,waterColor:0x284754,sunDirection:new T.Vector3(.5,.8,.3),distortionScale:.27,fog:true}),METRIC_WATER_Y)
  water.name='Overture Huangpu actual polygon';root.add(water);env.water.push(water)
  const spectrum=installF10WaterV2(water,{textures:await loadF10Textures(),mode:'dusk'})
- let handles=null,active=false,snapshot=null,review=null
+ let handles=null,active=false,snapshot=null,review=null,heroTops=new Map(),neon=new Set(),lanternMaterials=new Set(),westEmission=new Map()
  const [ae,as]=bundFrame.frame.anchorEN
  const modelRoot=new T.Group();modelRoot.rotation.y=Math.PI;modelRoot.position.set(ae,0,as-320);root.add(modelRoot)
+ const lanterns=lanternSource.positionsEUpS.map(p=>({p,world:toWorld(p[0],p[2],p[1])}));
+ const nearLights=Array.from({length:4},()=>{const l=new T.PointLight(0xffdfae,0,17,2);modelRoot.add(l);return l});
+ function extractHeroTops(model){
+  heroTops=new Map();const groups=new Map(),v=new T.Vector3();model.scene.updateWorldMatrix(true,true)
+  const idFor=n=>/swfc/i.test(n)?'10691100':/jin.?mao|upper.?stepped.?flanges/i.test(n)?'376075961':/pearl/i.test(n)?'40778038':/shanghai.?tower/i.test(n)?'165792123':null
+  model.scene.traverse(obj=>{if(!obj.isMesh)return;let id=idFor(obj.name);if(!id)for(let p=obj.parent;p&&p!==model.scene&&!id;p=p.parent)id=idFor(p.name);if(!id)return
+   const pts=groups.get(id)??{maxY:-Infinity,upper:[]};groups.set(id,pts);const a=obj.geometry.attributes.position
+   for(let i=0;i<a.count;i++){v.fromBufferAttribute(a,i).applyMatrix4(obj.matrixWorld);if(v.y>pts.maxY+.001){pts.maxY=v.y;pts.upper=[]}if(v.y>=pts.maxY-.001)pts.upper.push(v.clone())}
+  });
+  for(const [id,p] of groups){const q=p.upper.filter(v=>v.y>=p.maxY-.001),median=k=>{const a=q.map(v=>v[k]).sort((a,b)=>a-b);return(a[(a.length-1)>>1]+a[a.length>>1])/2};heroTops.set(id,new T.Vector3(median('x'),p.maxY,median('z')))}
+  if(heroTops.size!==4)throw Error('Missing loaded native landmark tops '+[...heroTops.keys()])
+ }
+ function landmarks(cam,canvas){
+  if(!active||!handles)return []
+  const angles=v=>{const d=v.clone().sub(cam.position);return [Math.atan2(-d.x,d.z)*180/Math.PI,Math.atan2(d.y,Math.hypot(d.x,d.z))*180/Math.PI]}
+  return metricAnchors.heroes.map(h=>{const top=heroTops.get(h.id),expected=new T.Vector3(...toWorld(...h.mapTopCentroidEN,h.publishedHeight));if(!top)return {id:h.id,missing:true}
+   const p=top.clone().project(cam),measured=angles(top),reference=angles(expected);return {id:h.id,name:h.name,source:'Overture roof centroid + published height (not surveyed)',top:top.toArray(),reference:expected.toArray(),expected:reference,measured,error:measured.map((v,i)=>Math.abs((v-reference[i]+540)%360-180)),pixel:[(1+p.x)*canvas.width/2,(1-p.y)*canvas.height/2],onScreen:Math.max(Math.abs(p.x),Math.abs(p.y),Math.abs(p.z))<=1}
+  })
+ }
  function mount(next,pipeline){
-  if(handles===next||handles?.context===next?.context&&handles?.heroes===next?.heroes&&handles?.east===next?.east)return
-  if(handles){for(const model of [handles.context,handles.heroes,handles.east]){model.scene.traverse(obj=>pipeline.unregister(obj));modelRoot.remove(model.scene)}}
-  handles=next
-  if(next)for(const model of [next.context,next.heroes,next.east]){
+  if(handles===next||handles&&next&&handles.length===next.length&&handles.every((h,i)=>h.key===next[i].key&&h.model===next[i].model))return
+  const desired=next??[]
+  for(const entry of handles??[])if(!desired.some(h=>h.model===entry.model)){
+   entry.model.scene.traverse(obj=>{if(obj.isMesh){neon.delete(obj.material);lanternMaterials.delete(obj.material);westEmission.delete(obj.material);supportMeshes.delete(obj)}pipeline.unregister(obj)});modelRoot.remove(entry.model.scene)
+  }
+  for(const entry of desired)if(!handles?.some(h=>h.model===entry.model)){
+   const {key,model}=entry
    modelRoot.add(model.scene);model.scene.traverse(obj=>{
     if(!obj.isMesh)return
-    obj.castShadow=false;obj.receiveShadow=true
+    obj.castShadow=key==='west-promenade'||key==='west-heritage';obj.receiveShadow=true
     const m=obj.material
+    if(key==='west-promenade'&&(/granite paving|mapped Zhongshan roadway/i.test(m.name)))supportMeshes.add(obj)
     // Bloom only true mapped emissive sources, not opaque glass/stone.
-    if(m.emissiveMap&&m.emissiveIntensity>1.1)m.userData.fixture=true
+    if(m.name.startsWith('NEON |')){
+     const {dayIntensity,duskIntensity,nightIntensity}=m.userData
+     if(dayIntensity!==0||![duskIntensity,nightIntensity].every(v=>Number.isFinite(v)&&v>=0&&v<=4.5))throw Error('Invalid authored neon program '+m.name)
+     m.emissiveIntensity=0;m.userData.fixture=true;neon.add(m)
+    }else if(key==='west-heritage'&&m.emissive?.getHex()){
+     // Exact role audit of native West source materials, not merely luminance.
+     // 30 is a survey transom interior backing, not an actual fixture.
+     const id=m.userData.nativeSourceMaterial,fixture=[32,37,42,57,67,109,116,163,210].includes(id),strength=m.emissiveIntensity
+     m.emissiveIntensity=0;if(fixture)m.userData.fixture=true
+     westEmission.set(m,{night:fixture?Math.min(strength,4.5):Math.min(strength,.30),fixture})
+    }else if(key==='west-promenade'&&m.name==='Lantern warm opal diffuser'){m.emissive.set(0xffdfae);m.emissiveIntensity=0;m.userData.fixture=true;lanternMaterials.add(m)}else if(m.emissiveMap&&m.emissiveIntensity>1.1)m.userData.fixture=true
     pipeline.register(obj)
    })
   }
+  handles=next
+  const hero=desired.find(e=>e.key==='heroes');if(hero)extractHeroTops(hero.model);else heroTops.clear()
  }
  function update(t,light=2){
   spectrum.setMode(light<1.6?'day':light<3.6?'dusk':'night')
+  for(const m of neon){const {duskIntensity,nightIntensity}=m.userData;m.emissiveIntensity=light<=2?T.MathUtils.lerp(0,duskIntensity,T.MathUtils.smoothstep(light,1,2)):T.MathUtils.lerp(duskIntensity,nightIntensity,T.MathUtils.smoothstep(light,2,4))}
+  const lamp=T.MathUtils.smoothstep(light,1.5,2.7)
+  for(const m of lanternMaterials)m.emissiveIntensity=2.8*lamp
+  for(const [m,source] of westEmission)m.emissiveIntensity=source.night*T.MathUtils.smoothstep(light,1.35,3.8)
+  if(active&&handles&&review&&lanternMaterials.size){const pos=review.world,near=[...lanterns].sort((a,b)=>Math.hypot(a.world[0]-pos[0],a.world[2]-pos[2])-Math.hypot(b.world[0]-pos[0],b.world[2]-pos[2])).slice(0,4);nearLights.forEach((l,i)=>{l.position.set(...near[i].p);l.intensity=110*lamp})}else for(const l of nearLights)l.intensity=0
   root.visible=active&&!!handles;water.visible=root.visible;water.material.uniforms.time.value=t*.32
   if(root.visible){if(!snapshot)snapshot=legacy.map(o=>o.visible);for(const node of legacy)node.visible=false}
   else if(snapshot){legacy.forEach((o,i)=>o.visible=snapshot[i]);snapshot=null}
@@ -46,6 +96,6 @@ export async function createMetricCity(scene,env){
   if(![e,s,y].every(Number.isFinite)||y<1.6)throw Error('Invalid metric eye pose')
   active=true;review={...pose,world:toWorld(e,s,y)}
  }
- function stats(){return {active,visible:root.visible,loaded:!!handles,eye:review?.world??null,models:handles?[handles.context.scene.uuid,handles.heroes.scene.uuid,handles.east.scene.uuid]:[],legacyVisible:root.visible?legacy.filter(n=>n.visible).length:undefined,source:metricSource.river.sourceRelease,water:spectrum.audit()}}
- return {mount,update,setReview,position:()=>review?.world??null,stats}
+ function stats(){return {active,visible:root.visible,loaded:!!handles,eye:review?.world??null,models:handles?handles.map(h=>h.model.scene.uuid):[],modelKeys:handles?handles.map(h=>h.key):[],legacyVisible:root.visible?legacy.filter(n=>n.visible).length:undefined,source:metricSource.river.sourceRelease,westEmitters:{roles:westEmission.size,fixtures:[...westEmission.values()].filter(r=>r.fixture).length},lanterns:{mapped:lanterns.length,active:nearLights.filter(l=>l.intensity>0).length},neon:{materials:neon.size,min:neon.size?Math.min(...[...neon].map(m=>m.emissiveIntensity)):0,max:neon.size?Math.max(...[...neon].map(m=>m.emissiveIntensity)):0},water:spectrum.audit()}}
+ return {mount,update,setReview,setWalkPosition,floorAt,landmarks,position:()=>review?.world??null,stats}
 }

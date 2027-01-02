@@ -38,3 +38,11 @@ test('native east context replaces every east proxy exactly once, preserving Wes
  assert.equal(ex.remainingRootEastProxyIDs.length,0);assert.equal(metricSource.context.context.filter(b=>!ids.has(b.id)).length,380);
  for(const h of bundFrame.heroes)assert.ok(!ids.has(h.id));
 })
+
+test('measured source native West detail replaces 15 exact proxy IDs, remaining context 365',async()=>{
+ const {default:ex}=await import('./reference/metric-west-exclusions.json',{with:{type:'json'}})
+ const ids=new Set(ex.rootProxySuppressIDs),remaining=new Set(ex.remainingRootWestProxyIDs),west=metricSource.context.context.filter(b=>b.bank==='west');
+ assert.equal(ids.size,15);assert.equal(remaining.size,365);assert.ok(west.every(b=>ids.has(b.id)!==remaining.has(b.id)));assert.equal(west.length,380)
+ const {default:lamps}=await import('./reference/metric-lanterns.json',{with:{type:'json'}});assert.equal(lamps.positionsEUpS.length,22);assert.ok(lamps.positionsEUpS.every(p=>p.every(Number.isFinite)&&Math.abs(p[1]-4.26)<.001));
+ const {default:h}=await import('./reference/metric-hero-anchors.json',{with:{type:'json'}});assert.deepEqual(h.heroes.map(x=>x.id).sort(),bundFrame.heroes.map(x=>x.id).sort());assert.ok(h.heroes.every(x=>Number.isFinite(x.publishedHeight)))
+})

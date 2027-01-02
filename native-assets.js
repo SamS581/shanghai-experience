@@ -77,9 +77,9 @@ export async function nativePocketStream(renderer,env,pipeline,metric=null){
    // existing floor, controller and full shared legacy silhouette remain.
    let city=null
    if(metric&&['bund','ferry','lujiazui'].some(id=>bundles.includes(id))&&byPath.has('assets/models/metric-heroes.glb')){
-    const context=handles.get(byPath.get('assets/models/metric-context.glb'))?.value,heroes=handles.get(byPath.get('assets/models/metric-heroes.glb'))?.value,east=handles.get(byPath.get('assets/models/metric-east-context.glb'))?.value
-    if(!context||!heroes||!east)throw Error('Incomplete metric shared horizon')
-    city=metricMounted?.context===context&&metricMounted?.heroes===heroes&&metricMounted?.east===east?metricMounted:{context,heroes,east}
+    const entries=[...byPath].filter(([path])=>/^assets\/models\/metric-[a-z-]+\.glb$/.test(path)).map(([path,sha])=>({key:path.slice('assets/models/metric-'.length,-4),model:handles.get(sha)?.value})).sort((a,b)=>a.key.localeCompare(b.key));
+    if(entries.some(entry=>!entry.model)||!['context','heroes','east-context','west-promenade'].every(key=>entries.some(entry=>entry.key===key)))throw Error('Incomplete metric shared horizon')
+    city=metricMounted?.length===entries.length&&metricMounted.every((entry,i)=>entry.model===entries[i].model&&entry.key===entries[i].key)?metricMounted:entries
    }
    return {arcade,city,ready:{decodeUpload:true,collision:true,route:true,visibleContinuity:true}}
   },

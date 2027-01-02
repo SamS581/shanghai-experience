@@ -34,13 +34,26 @@ export async function atmosphere(renderer,scene){
  const make=()=>({a:{value:null},b:{value:null},f:{value:0}})
  const sky=make()
  const read='uniform sampler2D a,b; uniform float f; vec3 radiance(vec2 uv){return mix(texture2D(a,uv).rgb,texture2D(b,uv).rgb,f);}'
- const horizon=scene.fog.color
+ const horizon=scene.fog.color,urban={value:0},urbanZenith={value:new T.Color(0x3e3732)}
  const dome=new T.Mesh(new T.SphereGeometry(1,48,24),new T.ShaderMaterial({
-  side:T.BackSide,depthWrite:false,uniforms:{...sky,horizon:{value:horizon}},
+  side:T.BackSide,depthWrite:false,uniforms:{...sky,horizon:{value:horizon},urban,urbanZenith},
   vertexShader:'varying vec3 d; void main(){d=position;gl_Position=(projectionMatrix*vec4(mat3(viewMatrix)*d,1.)).xyww;}',
-  fragmentShader:read+` varying vec3 d; uniform vec3 horizon;
+  fragmentShader:read+` varying vec3 d; uniform vec3 horizon,urbanZenith; uniform float urban;
   void main(){vec3 r=normalize(d);vec2 uv=vec2(atan(r.z,r.x)*0.15915494+.5,asin(max(r.y,0.))*0.31830989+.5);
-  gl_FragColor=vec4(mix(horizon,radiance(uv),smoothstep(-.015,.10,r.y)),1.);}`
+  vec3 skyRGB=radiance(uv);
+  if(urban>0.0001){
+   // Urban winter night sky: retain low-frequency clouds from CC0 HDRI,
+   // suppress isolated stars and desaturate city-light scattering. The
+   // observed warm-gray photo patches are qualitative color references,
+   // not pixel textures or calibrated absolute radiance measurements.
+   vec3 low=skyRGB*.2;
+   low+=(radiance(uv+vec2(.012,0.))+radiance(uv-vec2(.012,0.))+radiance(uv+vec2(0.,.012))+radiance(uv-vec2(0.,.012)))*.2;
+   float cloud=clamp(dot(low,vec3(.2126,.7152,.0722)),0.,.22);
+   float gradient=mix(1.15,.62,pow(max(r.y,0.),.65));
+   vec3 polluted=urbanZenith*gradient*(.80+.35*cloud/.22);
+   skyRGB=mix(skyRGB,polluted,urban);
+  }
+  gl_FragColor=vec4(mix(horizon,skyRGB,smoothstep(-.015,.10,r.y)),1.);}`
  }))
  dome.raycast=()=>{};dome.frustumCulled=false;dome.renderOrder=-500;scene.add(dome)
  let last=-1
@@ -59,7 +72,8 @@ export async function atmosphere(renderer,scene){
     #endif
     ${chunk}`)
   },
-  update(light){
+  update(light,metricUrban=false){
+   urban.value=metricUrban?T.MathUtils.smoothstep(light,2.4,4):0;
    const k=Math.min(3,light<=2?light:2+(light-2)*.5)
    if(last===k)return
    const i=Math.floor(k),j=Math.min(i+1,3)

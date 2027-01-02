@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "source": "Overture 2026-12-16.0 building_part, ODbL 1.0; \u00a9 OpenStreetMap contributors, Overture Maps Foundation",
+  "sourceAuditSHA256": "22aea7ac37c9caaea01c9a9019099da3af37b3c0cb2399adc8916951113b847c",
+  "limits": "Map top footprint centroid plus published height; approximate source registration, not surveyed independent photograph alignment. The renderer measures actual loaded geometry, not placemark projections. Prior historical source remains in bund-frame.json.",
+  "heroes": [
+    {
+      "name": "Shanghai World Financial Center",
+      "id": "10691100",
+      "building_id": "119c8e0e-bd88-4f46-bf99-8559cc7b23ac",
+      "mapTopCentroidEN": [
+        1609.5193921401792,
+        347.1790436263542
+      ],
+      "mappedMaxHeight": 492.0,
+      "publishedHeight": 492.0
+    },
+    {
+      "name": "Oriental Pearl Tower",
+      "id": "40778038",
+      "building_id": "712993ca-e798-479a-a971-6dffc956725e",
+      "mapTopCentroidEN": [
+        869.031343255742,
+        -243.6374751715027
+      ],
+      "mappedMaxHeight": 468.0,
+      "publishedHeight": 468
+    },
+    {
+      "name": "Shanghai Tower",
+      "id": "165792123",
+      "building_id": "a7a88991-3395-4d27-a7b9-c88f587d0ba9",
+      "mapTopCentroidEN": [
+        1423.5535888974807,
+        456.1423632053523
+      ],
+      "mappedMaxHeight": 630.0,
+      "publishedHeight": 632.0
+    },
+    {
+      "name": "Jin Mao Tower",
+      "id": "376075961",
+      "building_id": "cb5b6f14-ce36-487a-972f-20b3dbe3991e",
+      "mapTopCentroidEN": [
+        1453.0584410965944,
+        272.0923076965214
+      ],
+      "mappedMaxHeight": 420.0,
+      "publishedHeight": 420.5
+    }
+  ]
+}

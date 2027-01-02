@@ -100,7 +100,7 @@ export async function sharedLight(renderer,scene,camera,env){
     emitterViolationDetails:[...bloom.selection].filter(o=>!isEmitter(o.material)).map(o=>({name:o.name,material:o.material.name,type:o.material.type}))}
   },
   resize(){composer.setSize(...renderer.getSize(new T.Vector2()).toArray());csm.updateFrustums()},
-  render(light,dt){
+  render(light,dt,metricUrban=false){
    camera.updateMatrixWorld()
    const i=Math.floor(light),j=Math.min(i+1,4),f=light-i
    const angle=lerp(altitude[i],altitude[j],f)*Math.PI/180
@@ -111,9 +111,11 @@ export async function sharedLight(renderer,scene,camera,env){
    }
    scene.fog.color.copy(haze[i]).lerp(haze[j],f)
    scene.fog.color.multiplyScalar(lerp([.82,.38,.49,.54,.65][i],[.82,.38,.49,.54,.65][j],f))
-   scene.fog.density=.00036
+   if(metricUrban){const urban=T.MathUtils.smoothstep(light,2.4,4);scene.fog.color.lerp(new T.Color(0x443b34),urban);}
+   scene.fog.density=metricUrban?T.MathUtils.lerp(.00036,.00026,T.MathUtils.smoothstep(light,2.4,4)):.00036
    if(env.arcade)env.arcade.material.lightMapIntensity=lerp([1.1,.42,.45,.22,.08][i],[1.1,.42,.45,.22,.08][j],f)
    scene.environmentIntensity=.83+Math.max(0,light-2)*.45
+   if(metricUrban)scene.environmentIntensity*=T.MathUtils.lerp(1.22,1,T.MathUtils.smoothstep(light,0,1.6))*T.MathUtils.lerp(1,.67,T.MathUtils.smoothstep(light,2.5,4))
    for(const pole of poles)pole.intensity=98*Math.min(1,light*.80)
    for(const lens of fixtures)if(lens.isMeshBasicMaterial)lens.color.set(0xffdcaa).multiplyScalar(.7+Math.min(1,light)*2.6)
    const indoor=Math.min(1,light*.85)
@@ -129,7 +131,7 @@ export async function sharedLight(renderer,scene,camera,env){
     u.sunDirection.value.copy(csm.lightDirection).negate()
     u.sunColor.value.copy(csm.lights[0].color).multiplyScalar(csm.lights[0].intensity*.42)
    }
-   csm.update();sky.update(light);composer.render(dt)
+   csm.update();sky.update(light,metricUrban);composer.render(dt)
   },
   dispose(){
    composer.dispose();loader.dispose();sky.dispose();scene.remove(...poles)

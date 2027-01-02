@@ -8,12 +8,17 @@ from pathlib import Path
 from mathutils import Vector
 from mathutils.geometry import tessellate_polygon
 args=sys.argv[sys.argv.index('--')+1:];source,glb,blend=map(Path,args[:3]);exclude=set()
-if len(args)==4:
+east=set();west=set()
+if len(args)>=4:
     path=Path(args[3]); assert hashlib.sha256(path.read_bytes()).hexdigest()=='67102bab3e2027b19d5bcc9c75220ff7fc732a765c7ea0ea82974dda29584ff3'
-    exclusion=json.loads(path.read_text());exclude=set(exclusion['rootProxySuppressIDs']);assert not exclusion['remainingRootEastProxyIDs']
+    exclusion=json.loads(path.read_text());east=set(exclusion['rootProxySuppressIDs']);assert not exclusion['remainingRootEastProxyIDs']
+if len(args)>=5:
+    path=Path(args[4]);assert hashlib.sha256(path.read_bytes()).hexdigest()=='30ba9cd6745289ca7eceb65b0174b91ef1170929bde06262b72edc46f5049e62'
+    exclusion=json.loads(path.read_text());west=set(exclusion['rootProxySuppressIDs']);remaining=set(exclusion['remainingRootWestProxyIDs']);assert exclusion['metricContextSHA256']==hashlib.sha256(source.read_bytes()).hexdigest()
 obj=json.loads(source.read_text()); bpy.ops.wm.read_factory_settings(use_empty=True)
-if exclude:
-    assert exclude=={b['id'] for b in obj['context'] if b['bank']=='east'},'Exact east proxy exclusion mismatch'
+if east:assert east=={b['id'] for b in obj['context'] if b['bank']=='east'},'Exact east proxy exclusion mismatch'
+if west:assert west|remaining=={b['id'] for b in obj['context'] if b['bank']=='west'} and not west&remaining,'Exact west subset proxy exclusion mismatch'
+assert not east&west;exclude=east|west
 materials={}
 for name,color,rough,metal in [('west_stone',(.43,.36,.29,1),.83,0),('west_roof',(.32,.28,.25,1),.81,0),('east_glass',(.16,.23,.29,1),.34,.25),('east_roof',(.29,.32,.34,1),.68,.1)]:
     m=bpy.data.materials.new(name);m.use_nodes=True;p=m.node_tree.nodes.get('Principled BSDF');p.inputs['Base Color'].default_value=color;p.inputs['Roughness'].default_value=rough;p.inputs['Metallic'].default_value=metal;materials[name]=m
@@ -39,4 +44,4 @@ for (bank,x,y),(verts,faces,slots) in chunks.items():
     o['source']='OSM mapped footprint context; actual facade not modeled'
 for p in (glb,blend):p.parent.mkdir(parents=True,exist_ok=True)
 bpy.ops.wm.save_as_mainfile(filepath=str(blend.resolve()));bpy.ops.export_scene.gltf(filepath=str(glb.resolve()),export_format='GLB',export_apply=True,export_extras=True)
-print(json.dumps({'objects':len(chunks),'sourceFeatures':len(obj['context'])-len(exclude),'excludedEastFeatures':len(exclude),'sourceSHA256':hashlib.sha256(source.read_bytes()).hexdigest(),'glbBytes':glb.stat().st_size,'glbSHA256':hashlib.sha256(glb.read_bytes()).hexdigest()},sort_keys=True))
+print(json.dumps({'objects':len(chunks),'sourceFeatures':len(obj['context'])-len(exclude),'excludedEastFeatures':len(east),'excludedWestFeatures':len(west),'sourceSHA256':hashlib.sha256(source.read_bytes()).hexdigest(),'glbBytes':glb.stat().st_size,'glbSHA256':hashlib.sha256(glb.read_bytes()).hexdigest()},sort_keys=True))
