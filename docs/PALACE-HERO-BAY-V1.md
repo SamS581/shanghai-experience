@@ -188,3 +188,94 @@ blender -b /tmp/PHB-Cycles-build/Palace-Cycles-Lookdev-V1.blend --threads 1 --py
 # Actual render only with explicit CPU review slot. The packed file
 # defaults to multilayer EXR, no previous V85 or integrated denoise.
 ```
+
+## Actual geometry and original-rig / local fixture physical review
+
+Coordinator independently verified actual WebGL daylight source
+Mid195 OFF/ON/OFF (640×410 native hero-local; 1,259,365 triangles/
+139 draws →1,260,849/142, exact restoration, no old bake; geometry
+A/B MAE1.259 with 7,515 pixels >8). Correct sculpted cornice,
+curved surrounds, missing false lower piers visible; local prototype
+seam obvious. This is actual native geometry improvement, not
+photorealistic release.
+
+Exact original physical fixture PHB1 full render completed
+138.750s, 640×410, 32spp raw, CPU2, initial source fixture rig
+unchanged (316 lights) and source actual previous benchmark exposure
+and sky normalization exactly retained. Raw multi-layer scene-linear
+EXR SHA b36cf57fc33329ac22bd5838d5233eff4cbb812287cf6dea874691ceecdb1eb7,
+24,453,108 B; displayed raw AgX EV+2.4 PNG SHA
+423d9a917514dad450025451b2e3619628ed928fcce6d3eefb925348fd24a9b1,
+same raw scene EV0 PNG retained. No internal denoising (installed
+Blender lacks OIDN). Direct/indirect diffuse, glossy, color,
+normal, depth and AO pass retained. No composited AO or old V85
+irradiance on new geometry. Source original physical frame and
+candidate same exact eye-height camera, fixture/world, material
+source phase; compare only changed axial geometry and material
+allocation. Independent OIDN can inspect noise-free-ish lighting
+as a diagnostic, not new detail or source evidence.
+
+The original-rig physical raw crop shows materially better layered
+shadow shape and broad pale frieze instead of three thin orange
+boxes, but the new bright frieze is nearly whitish under AgX;
+the adjacent older strip differs in profile and brightness.
+One-bay transitional ends remain conspicuous. The deeper new
+frame is dark and source window reflections/interior still not
+lifelike. Do not select defaults.
+
+The optional local equal-power fixture split physically built
+and completed paired actual 320×205, 24spp, two CPU thread
+raw smokes. Original fixture smoke 33.89s; changed fixture smoke 36.89s; changed fixture
+smoke source split 18 original segments →318 area fixtures
+from original 306, 328 total including fixed street lamps.
+Area-fixture relative radiant power 1390.34163535→1390.34163490
+(absolute difference 4.5e−7 relative W). Source segment geometry
+outside bay remains retained; actual world, exposure, camera,
+mesh, materials, resolution, sample count and total power same.
+The local revised aim makes the pale fascia hotter even with
+conserved total power. **Reject local fixture candidate**; this
+is a useful failed physical transport trial, not an improvement.
+Future source-constrained aim should direct the primary lobe
+past the protruding pale frieze toward the shaded upper wall/
+returns (higher vertical aim, narrower lobe if source evidence
+supports it) and conserve energy; maintain some broad warm
+wash on pale fascia like N14. No arbitrary global gain or
+absolute photometry claim. Revalidate physical look before
+whole-width propagation or baking.
+
+Linear pass diagnostic from same exact CPU geometry Mid195
+crop and supplemental distinct new-clay role mask (native
+first-hit supports approximate pixel roles, excludes off-scope
+geometry, not source-photo registration). Exact EXR pass
+recombination residual ≤2.8e−7 scene-linear Y. In 834 new-ceramic
+full-resolution role pixels source→PHB1 original fixture:
+mean linear Y .0540→.1106, median .0151→.1001, aggregate R/G
+3.213→1.718 (true pale material changes chroma, not measured
+radiometry). Changed-depth 8,619 common role pixels mean Y
+.0402→.0605; stable-source first hits 11,813 pixels mean
+.0407→.0375, medians .0077→.0088 (raw Monte Carlo variance
+and local changed occlusion, no exact pixel quality claim).
+New frame region 719 full native-role pixels mean .0207→.0044
+because real deeper frame shadows/opacity; this cautions against
+equating geometric form with realistic glass/interior.
+
+For paired 24spp smoke the conservative low-res mask requires
+3/4 same high-res role coverage. Pale ceramic 193 pixels:
+original→local fixture mean linear Y .1072→.3086 (~2.88×),
+median .0872→.1580, direct diffuse energy fraction 83.0→89.1%.
+Clay 1,178 pixels mean .0555→.0579, barely affected. Stable
+source first-hit 2,795 pixels means .0358→.0346, medians
+.0079→.0078. So proposed local fixture redistributes direct
+light disproportionately into already hot frieze, not the
+needed wall/return shadow detail. Reject, retain unchanged
+source rig for further reference work.
+
+Reproduce actual original and optional review fixture:
+```bash
+blender -b Palace-PHB1-Cycles-Mid195.blend --threads 2 --python tools/render_phb1_packed_scene_v1.py -- --mode full --variant original --out /tmp/PHB-actual
+blender -b Palace-PHB1-Cycles-Mid195.blend --threads 2 --python tools/render_phb1_packed_scene_v1.py -- --mode smoke --variant original --out /tmp/PHB-smoke-original
+blender -b Palace-PHB1-Cycles-local-fixture-review.blend --threads 2 --python tools/render_phb1_packed_scene_v1.py -- --mode smoke --variant local-fixture --fixture-audit /tmp/PHB-fixture-review/fixture-audit.json --out /tmp/PHB-smoke-local
+python tools/audit_palace_hero_bay_projection_v1.py --source /private/PCF-Cycles-native-export --hero /tmp/PHB-geometry --out /tmp/PHB-transport-mask --mid-only --distinct-new-clay
+# OpenEXR 3.4.4 helper reads actual scene-linear multi-layer files.
+python tools/audit_phb1_transport_v1.py --mask /tmp/PHB-transport-mask/mid195-native-role-depth.npz --source /private/PCF-actual/mid195.exr --phb /tmp/PHB-actual/mid195.exr --smoke-source /tmp/PHB-smoke-original/mid195.exr --smoke-fixture /tmp/PHB-smoke-local/mid195.exr --out /tmp/PHB-actual/transport-diagnostic.json
+```

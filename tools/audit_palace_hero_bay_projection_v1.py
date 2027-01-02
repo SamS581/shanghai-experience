@@ -6,7 +6,7 @@ import argparse,json,hashlib,math
 from pathlib import Path
 import numpy as np
 from PIL import Image,ImageDraw,ImageFont
-ap=argparse.ArgumentParser();ap.add_argument('--source',type=Path,required=True);ap.add_argument('--hero',type=Path,required=True);ap.add_argument('--out',type=Path,required=True);args=ap.parse_args();d=args.source;h=args.hero;o=args.out;o.mkdir(parents=True,exist_ok=True)
+ap=argparse.ArgumentParser();ap.add_argument('--source',type=Path,required=True);ap.add_argument('--hero',type=Path,required=True);ap.add_argument('--out',type=Path,required=True);ap.add_argument('--mid-only',action='store_true');ap.add_argument('--distinct-new-clay',action='store_true');args=ap.parse_args();d=args.source;h=args.hero;o=args.out;o.mkdir(parents=True,exist_ok=True)
 s=json.loads((d/'scene.json').read_text());q=json.loads((h/'audit.json').read_text());assert s['camera']['eyeHeight']==1.65 and s['camera']['bearing']==195
 design=q['audit']['source'];X0,X1=design['bounds'];A,U,N,origin=[np.array(s['frame'][k]) for k in ['A','U','N','origin']];grade=s['frame']['grade']
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
@@ -28,7 +28,7 @@ for m in s['meshes']:
  role={'cream':0,'red':1,'trim':2}.get(m['role'],3);part=subset(p,n,role);old.append(part)
  if m['role'] not in ['red','trim']:new.append(part)
 for m in q['geometry']:
- role={'red-retained':1,'trim-retained':2,'clay-new':1,'ceramic-new':4,'frame-new':5}[m['role']];new.append(subset(load(h,m['position']),load(h,m['normal']),role))
+ role={'red-retained':1,'trim-retained':2,'clay-new':6 if args.distinct_new_clay else 1,'ceramic-new':4,'frame-new':5}[m['role']];new.append(subset(load(h,m['position']),load(h,m['normal']),role))
 def combine(a):return tuple(np.concatenate([x[i] for x in a]) for i in range(3))
 old=combine(old);new=combine(new);floor=np.concatenate(floor)
 # Exact native source projection of retained support (actual path index75
@@ -44,7 +44,7 @@ def project(p,cam):
 def perspective_crop(cam):
  p=np.array([world(x,y,z) for x in [X0-.2,X1+.2] for y in [5.8,18.7] for z in [0,.6]])
  v,z=project(p,cam);assert np.min(z)>0;lo=np.floor(v.min(0)).astype(int);hi=np.ceil(v.max(0)).astype(int);return [max(0,lo[0]-10),max(0,lo[1]-10),min(W,hi[0]+10),min(H,hi[1]+10)]
-palette=np.array([[179,166,146],[158,86,60],[179,100,67],[67,66,61],[223,207,166],[91,62,43]],dtype=float)
+palette=np.array([[179,166,146],[158,86,60],[179,100,67],[67,66,61],[223,207,166],[91,62,43],[158,86,60]],dtype=float)
 # Actual source-native first-hit rasterization. Normals are a neutral geometry
 # visualization; lighting not computed. Perspective-correct interpolated depth.
 def draw(data,cam,roi,ortho=False):
@@ -72,6 +72,8 @@ def draw(data,cam,roi,ortho=False):
 report={'scope':'native geometry first-hit role/normal diagram, no actual lighting/material or route quality claim','sourceTriangleSubset':len(old[0]),'candidateTriangleSubset':len(new[0]),'views':[]}
 font=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf',14)
 def comparison(name,cam,roi,ortho=False):
- aa,da,ra=draw(old,cam,roi,ortho);bb,db,rb=draw(new,cam,roi,ortho);h,w=ra.shape;im=Image.new('RGB',(2*w,h+44),(19,23,29));d0=ImageDraw.Draw(im);im.paste(Image.fromarray(aa),(0,24));im.paste(Image.fromarray(bb),(w,24));d0.text((3,4),'Native V76',font=font,fill='white');d0.text((w+3,4),'PHB1 authored relief',font=font,fill='white');d0.text((3,h+27),'Role + neutral surface normal diagram, not a visual render',font=font,fill='white');im.save(o/f'{name}-native-geometry.png');valid=np.isfinite(da)&np.isfinite(db);delta=np.abs(da[valid]-db[valid]);report['views'].append({'name':name,'camera':None if ortho else cam.tolist(),'crop':[int(v) for v in roi],'commonFirstHitPixels':int(valid.sum()),'depthChangedGreaterThan1cm':int((delta>.01).sum()),'depthDeltaMPercentiles':np.percentile(delta,[50,90,95,99,100]).tolist(),'roleChangedPixels':int((ra!=rb).sum()),'candidateOnlyFirstHits':int((~np.isfinite(da)&np.isfinite(db)).sum()),'sourceOnlyFirstHits':int((np.isfinite(da)&~np.isfinite(db)).sum())})
-comparison('mid195',p80,perspective_crop(p80));comparison('translated75',p75,perspective_crop(p75));comparison('orthographic',None,[0,0,int((X1-X0+.7)*90),int((18.85-5.8)*90)],True)
+ aa,da,ra=draw(old,cam,roi,ortho);bb,db,rb=draw(new,cam,roi,ortho);h,w=ra.shape;im=Image.new('RGB',(2*w,h+44),(19,23,29));d0=ImageDraw.Draw(im);im.paste(Image.fromarray(aa),(0,24));im.paste(Image.fromarray(bb),(w,24));d0.text((3,4),'Native V76',font=font,fill='white');d0.text((w+3,4),'PHB1 authored relief',font=font,fill='white');d0.text((3,h+27),'Role + neutral surface normal diagram, not a visual render',font=font,fill='white');im.save(o/f'{name}-native-geometry.png');np.savez_compressed(o/f'{name}-native-role-depth.npz',sourceRoles=ra,candidateRoles=rb,sourceDepth=da,candidateDepth=db,crop=np.array(roi,dtype=np.int32));valid=np.isfinite(da)&np.isfinite(db);delta=np.abs(da[valid]-db[valid]);report['views'].append({'name':name,'camera':None if ortho else cam.tolist(),'crop':[int(v) for v in roi],'commonFirstHitPixels':int(valid.sum()),'depthChangedGreaterThan1cm':int((delta>.01).sum()),'depthDeltaMPercentiles':np.percentile(delta,[50,90,95,99,100]).tolist(),'roleChangedPixels':int((ra!=rb).sum()),'candidateOnlyFirstHits':int((~np.isfinite(da)&np.isfinite(db)).sum()),'sourceOnlyFirstHits':int((np.isfinite(da)&~np.isfinite(db)).sum())})
+comparison('mid195',p80,perspective_crop(p80));
+if not args.mid_only:
+ comparison('translated75',p75,perspective_crop(p75));comparison('orthographic',None,[0,0,int((X1-X0+.7)*90),int((18.85-5.8)*90)],True)
 (o/'projection-report.json').write_text(json.dumps(report,indent=2));print(json.dumps(report,indent=2))
