@@ -1477,3 +1477,11 @@ height in all moods, not just dusk; bounded source-informed dusk inner
 core radiance trial without global gain. Source/fixture native 5/5 and
 compiled derivative pass, actual dusk/day/night visual checks still needed.
 See ACT34-TOWER-T2-WORLDHEIGHT-CALIBRATION.md, no default.
+
+NPM1 actual Peace daylight native West-local five independent frames pass,
+all1,748,723/468 triangles/draws, exact restore and zero browser errors.
+Source-mapped shadow is visible, less glaring warmth; fixed V56 projected
+satin >235 fraction44.07%→1.45% joint (material10.41%,transport37.29%),
+far74.12%→7.06%. Still synthetic; facade-specific sun/sky physical
+transport under development. See ACT34-NPM1-ACTUAL-DAY.md. No default
+before additional views and light-mode tests.
