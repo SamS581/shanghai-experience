@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "source": "https://imagepphcloud.thepaper.cn/pph/image/286/658/831.jpg",
+  "primaryRestorationArchitect": "https://m.thepaper.cn/newsDetail_forward_26000920",
+  "date": "2010 restoration plan, published 2024",
+  "previewPx": [
+    1000,
+    563
+  ],
+  "axisPx": [
+    [
+      56,
+      540
+    ],
+    [
+      954,
+      554
+    ]
+  ],
+  "sourcePortalCentersPx": [
+    [
+      323.0,
+      512.0
+    ],
+    [
+      488.0,
+      512.0
+    ],
+    [
+      654.0,
+      512.0
+    ]
+  ],
+  "meanReadRadiusPx": 7.4,
+  "manualReadUncertaintyPx": 3,
+  "sourceFacadeSpanM": 133.38421195928703,
+  "scaleMPerPx": 0.1485167094734102,
+  "approxRevolvingDoorDiameterM": 2.198047300206471,
+  "approxReadDepthUncertaintyM": 0.44555012842023056,
+  "oldModelPortalAxisM": [
+    39.74024459405562,
+    64.35444453293437,
+    88.96864447181309
+  ],
+  "registeredDoorAxesAndDepthM": [
+    [
+      39.58431980354869,
+      -4.776100681636657
+    ],
+    [
+      64.08659935476062,
+      -5.158096131210118
+    ],
+    [
+      88.73737756991932,
+      -5.542406704720387
+    ]
+  ],
+  "deltaOldAxesM": [
+    -0.15592479050692987,
+    -0.26784517817374365,
+    -0.2312669018937754
+  ],
+  "priorPCV1BoundedInnerDrumDepthM": 1.6,
+  "assessment": "The plan directly confirms 3 revolving doors, estimated ~2.2m diameter and 4.8\u20135.5m inside mapped south fa\u00e7ade; source was already used for front portal centers only. Native shadow core lies at 2.739m and PCV1 stops at 2.65m. Do not select deep cut until real entrance sightlines and gallery walls are calibrated; current PCV1 drum is bounded illustration not measured as built. Drawing is not dimensioned survey; approximate OSM source edge and plan register, not exact interior dimensions. No image pixels embedded or redistributed."
+}
