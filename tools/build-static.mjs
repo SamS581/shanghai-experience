@@ -27,9 +27,12 @@ if(arcade||streamArcade){
  }
 }
 if(metricCity){
+ await mkdir(join(root,'f10-assets'),{recursive:true});
+ const pins=JSON.parse(await readFile('reference/f10-spectral-map-pins.json','utf8'));
  const {createHash}=await import('node:crypto');
+ for(const band of pins.bands){const bytes=await readFile('f10-assets/'+band.filename);if(bytes.length!==band.bytes||createHash('sha256').update(bytes).digest('hex')!==band.sha256)throw Error('F10 exact source '+band.id);await writeFile(join(root,'f10-assets',band.filename),bytes)}
  const manifest=JSON.parse(await readFile('dist/metric/manifest.json','utf8'));
- for(const name of ['context','heroes']){
+ for(const name of ['context','heroes','east-context']){
   const bytes=await readFile('dist/metric/'+name+'.glb'),sha256=createHash('sha256').update(bytes).digest('hex');
   const expected=manifest.find(row=>row.file===name+'.glb');if(expected?.sha256!==sha256||expected.bytes!==bytes.length)throw Error('Metric source checksum '+name);
   const path='assets/models/metric-'+name+'.glb';await writeFile(join(root,path),bytes);

@@ -41,3 +41,10 @@ and shared asset ownership in the existing primary app. See `docs/REVIEW-06A.md`
 This is not a finished traversal nor the Phase 2 release gate. The realistic
 master-art workflow is prioritized over premature polygon/texture reduction;
 all release budgets and visual acceptance remain required.
+
+### 2027-01-02 · Phase 2, checkpoint 06B (development only)
+Reused the actual prior 129-ID east context and deterministic spectral
+Huangpu water in the shared primary renderer. All three geographic GLB leases
+were identical across four browser comparison views, with no legacy skyline
+duplicates. See `docs/REVIEW-06B.md`; authentic dusk/night light, detailed west
+architecture, supporting pier/deck and usable metric route remain active.

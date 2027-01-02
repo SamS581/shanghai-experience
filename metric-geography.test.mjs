@@ -29,3 +29,12 @@ test('context footprint source IDs are distinct and never duplicate four registe
  for(const b of c.context)assert.ok(b.ring.length>=3&&b.height>=1&&b.heightSource)
  assert.deepEqual(metricCameraPose('reveal'),[0,1.65,-320]);assert.deepEqual(metricCameraPose('ferry_midpoint',3.45),toWorld(...bundFrame.stations.ferry_midpoint,3.45))
 })
+
+test('native east context replaces every east proxy exactly once, preserving West and heroes',async()=>{
+ const {default:ex}=await import('./reference/metric-east-exclusions.json',{with:{type:'json'}});
+ const ids=new Set(ex.rootProxySuppressIDs),e=metricSource.context.context.filter(b=>b.bank==='east');
+ assert.equal(ids.size,129);assert.equal(ids.size,ex.rootProxySuppressIDs.length);
+ assert.equal(e.length,ids.size);assert.deepEqual([...ids].sort(),e.map(b=>b.id).sort());
+ assert.equal(ex.remainingRootEastProxyIDs.length,0);assert.equal(metricSource.context.context.filter(b=>!ids.has(b.id)).length,380);
+ for(const h of bundFrame.heroes)assert.ok(!ids.has(h.id));
+})

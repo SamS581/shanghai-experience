@@ -1,0 +1,86 @@
+{
+  "schema": 1,
+  "resolution": 512,
+  "encoding": "RG signed slopes = (channel*255-128)/240; B mean-square slope / .4; alpha 255; no color conversion",
+  "source": "Procedural spectral filtering of deterministic original Gaussian white-noise height fields. Not sampled source photograph, measured wind spectra or CFD.",
+  "bands": [
+    {
+      "id": "gravity",
+      "tileM": 61.44,
+      "minWavelengthM": 1.2,
+      "maxWavelengthM": 9.0,
+      "peakWavelengthM": 3.1,
+      "logBandwidth": 0.52,
+      "directionRadians": 0.36,
+      "directionalFloor": 0.29,
+      "slopeRMS": 0.09,
+      "seed": 105197,
+      "filename": "gravity.png",
+      "nonzeroSpectralModes": 8100,
+      "trueSlopeRMS": 0.09000000000000001,
+      "decodedSlopeRMS": 0.09001242905024048,
+      "heightRMSm": 0.04937439049287837,
+      "peakHeightP98m": 0.1170645600155247,
+      "decodedQuantizationRMSE": 0.001700923969403951,
+      "clippedSlopeTexels": 0,
+      "meanDecodedSlope": [
+        5.880991617838467e-07,
+        -2.066294352212882e-07
+      ],
+      "bytes": 274820,
+      "sha256": "f065b9cb894107a63a467b46fd13ed5027efd8209cb48bbe7197444abacae03b"
+    },
+    {
+      "id": "chop",
+      "tileM": 18.37,
+      "minWavelengthM": 0.22,
+      "maxWavelengthM": 2.3,
+      "peakWavelengthM": 0.65,
+      "logBandwidth": 0.58,
+      "directionRadians": 0.18,
+      "directionalFloor": 0.37,
+      "slopeRMS": 0.16,
+      "seed": 238119,
+      "filename": "chop.png",
+      "nonzeroSpectralModes": 21688,
+      "trueSlopeRMS": 0.16,
+      "decodedSlopeRMS": 0.16000888236874986,
+      "heightRMSm": 0.019258066902417437,
+      "peakHeightP98m": 0.044663861687268235,
+      "decodedQuantizationRMSE": 0.0017056889952089963,
+      "clippedSlopeTexels": 7,
+      "meanDecodedSlope": [
+        5.880991617838548e-07,
+        1.0331471761066172e-06
+      ],
+      "bytes": 462151,
+      "sha256": "ebf98381981075af09e056de84e43b91fdd99531bbce4024023ac6f5788a6aa0"
+    },
+    {
+      "id": "capillary",
+      "tileM": 4.93,
+      "minWavelengthM": 0.055,
+      "maxWavelengthM": 0.48,
+      "peakWavelengthM": 0.14,
+      "logBandwidth": 0.52,
+      "directionRadians": 0.67,
+      "directionalFloor": 0.55,
+      "slopeRMS": 0.09,
+      "seed": 893411,
+      "filename": "capillary.png",
+      "nonzeroSpectralModes": 24856,
+      "trueSlopeRMS": 0.08999999999999998,
+      "decodedSlopeRMS": 0.09001937985749482,
+      "heightRMSm": 0.0022784559227677606,
+      "peakHeightP98m": 0.005326577103520763,
+      "decodedQuantizationRMSE": 0.0017020799870399372,
+      "clippedSlopeTexels": 0,
+      "meanDecodedSlope": [
+        -2.2252400716145945e-06,
+        -1.7642974853515774e-06
+      ],
+      "bytes": 383258,
+      "sha256": "f1286970d5f6a7a6df594eba4198c6854b08da42779e43e74a29198bcc78cc89"
+    }
+  ]
+}

@@ -18,7 +18,7 @@ with app_server() as url,sync_playwright() as pw:
     for name,*args in places:
         m=p.evaluate('async a=>{review.metricPose(...a);await review.prepareStreaming();await review.streamingReady();review.draw(0);return review.metrics()}',args)
         city=m['metricCity'];assert city['active'] and city['visible'] and city['loaded'] and city['legacyVisible']==0,(city,m['streaming'])
-        assert len(city['models'])==2 and max(abs(a-b) for a,b in zip(m['position'],city['eye']))<1e-6
+        assert len(city['models'])==3 and max(abs(a-b) for a,b in zip(m['position'],city['eye']))<1e-6
         assert not errors and m['glError']==0 and not m['issues'],(errors,m['issues'])
         f=out/f'{name}.png';f.write_bytes(base64.b64decode(p.evaluate("review.renderer.domElement.toDataURL('image/png').split(',')[1]")))
         results.append({'view':name,'args':args,'metrics':m});print(name,'actual shares',city['models'],'camera',m['position'],'legacy',city['legacyVisible'],flush=True)
