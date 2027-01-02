@@ -1084,3 +1084,12 @@ Two native tests: unrelated 10 building attribute hashes exactly
 unchanged, 11 direct true geometry aperture rays pass, native PC1
 core repair still exact. Major source accuracy leap, not actual
 visual proof; actual day/dusk verification pending.
+
+**V77 source upper light and central Peace arrival depth:** independent
+PGL1 exact decoded native baked-field correction improves broad
+vertical grazing profile, preserves UV/material maps and geometry;
+PCV1 removes 60 specifically pinned shallow proxy triangles, builds
+true recessed modeled revolving-door vestibule, all exterior glass
+and adjacent source geometry retained. Native gates each passed.
+Both independently integrated, old native source variant only;
+actual visual comparisons pending, no default promotion.
