@@ -1234,3 +1234,8 @@ promising in 32 actual isolated front/back day/dusk 3m/8m
 frames, realistic clothing and pose vs existing Rocketbox.
 No visual claim for movement or integrated scene. Optional
 source-bound stationary contact/placement and in-scene tests next.
+
+V87 fixed minified native pin now passes actual hero-local three
+frames, exact restoration. Source storefront morphology improved
+but dark glazing remains and translated third bay not tested.
+No production selection, actual proof privately archived.

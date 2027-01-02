@@ -24,3 +24,12 @@ and default program-cache key, preserve explicit HR2 key and exact
 ordered geometry pins. This rejects arbitrary custom hooks even
 if their source spelling matches; no broadened material semantics.
 Actual root comparison rerun necessary after compiling.
+
+Actual fixed minified root passed native pin and three OFF/ON/OFF
+hero-local frames at Mid260 pitch4 dusk, eye1.65m, 480×308.
+639,667/97→656,041/107→exact restore, MAE1.94979, 6,482 pixels
+over8; zero browser errors/failed/external. Visible front source
+panels now have more authentic plinth and glazing subdivision;
+glazing itself is too dark, and third bay requires independent
+translated view. Prefer source morphology for next review only,
+not visual selection or full scene claim.
