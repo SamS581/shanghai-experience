@@ -73,3 +73,25 @@ in this task. All reference photographs are diagnostic only. The raw
 source and large runtime assets remain private; the proof archive
 contains only generated native numeric/model outputs and actual root
 image mask (not redistributed source photos).
+
+Native and fully bundled/minified source checks each pass 3/3. To
+reproduce diagnostic with actual saved Start screenshot/report and exact
+source runtime recovered (no photo pixels):
+
+```
+node tools/export_palace_survey_lightmap_v80.mjs /tmp/dvb1-native
+python tools/audit_palace_dusk_shaft_v1.py --native /tmp/dvb1-native --report /path/to/V89/report.json --frame /path/to/V89/start.png --out /tmp/dvb1-mask
+```
+
+Private 03 compiled archived source/runtime overlay
+`Dusk-to-Neon-DVB1-source-overlay.zip` (1,725,526 B, SHA256
+`0401d18464bb7a0f27cd7a326736a9841b5d6a3c1bc62604e3c80b9396c44e73`),
+04 actual source/native diagnostic `Dusk-to-Neon-DVB1-native-diagnostic.zip`
+(1,790,749 B, SHA256 `7519d15124c1f4e2eb7a5833b043ae30d75bb7c3d0642befa7f2228daf9c832c`),
+05 `Dusk-to-Neon-DVB1-manifest.json` (1,464 B, SHA256
+`808e76a4b62c5402a52eb105be7f282a54caf0c6734dfd7cab83eb6562e40253`)
+verified exact SHA/size, owner-only. Compiled ESM SHA256
+`d03c2a6a26319cc8d229e42a3178b5d2c25198c009d5cd87168a964a724396a6`.
+No new raw references in Git; original V89 remains unchanged. This
+is not an actual new browser render and does not establish a visual
+improvement until the root compares translated eye-height images.
