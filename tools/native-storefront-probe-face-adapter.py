@@ -20,7 +20,11 @@ if(query.get('captureNativeFace')==='v1'){
     await act34Review.prepareAppearanceMode('dusk');
     if(useStagedSkyline&&!await act34Review.prepareSkyline())throw Error('Exact skyline readiness required');stage='resources';
    }else if(name==='mode'&&stage==='resources'){
-    pose=act34Review.select('nanjingMid','dusk',.35);stage='settled';
+    // Same native NanjingMid world position and dusk mode; look
+    // toward the source upper facade rather than the expensive broad
+    // horizon. The actual probe face gets its own CubeCamera and
+    // exact source rendering; no static scene object is hidden here.
+    pose=act34Review.select('nanjingMid','dusk',.35,[42.091667172446556,43.090039423909396]);stage='settled';
    }else throw Error('Invalid stage '+name+' from '+stage);
    return {...audit(),milliseconds:performance.now()-start};
   }finally{busy=false}
