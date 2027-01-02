@@ -1,0 +1,8 @@
+import test from 'node:test';import assert from 'node:assert/strict';import * as T from 'three';import {makeSkinBounds} from './heritage-people-v63-skin-bounds.js';
+test('conservative weighted skin bounds contain native deformed points at translated and rotated poses',()=>{
+ const g=new T.BufferGeometry(),pos=[-1,0,0,1,1,0,0,2,1,-.2,.7,-.3],weights=[1,0,0,0,.4,.6,0,0,0,1,0,0,.7,.3,0,0];g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setAttribute('skinIndex',new T.Uint16BufferAttribute([0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1],4));g.setAttribute('skinWeight',new T.Float32BufferAttribute(weights,4));
+ const root=new T.Group(),m=new T.SkinnedMesh(g,new T.MeshStandardMaterial()),a=new T.Bone(),b=new T.Bone();b.position.y=1;a.add(b);m.add(a);root.add(m);root.updateMatrixWorld(true);m.bind(new T.Skeleton([a,b]));const p=makeSkinBounds(m);assert.equal(p.active,2);
+ for(let i=0;i<100;i++){a.rotation.z=Math.sin(i)*1.1;b.rotation.x=Math.cos(i*.37)*1.7;root.position.set(Math.sin(i)*4,3,Math.cos(i)*8);root.rotation.y=i*.10;root.updateMatrixWorld(true);const s=p.update();for(let j=0;j<4;j++){const v=new T.Vector3().fromBufferAttribute(g.attributes.position,j);m.applyBoneTransform(j,v);assert(s.containsPoint(v));}
+  const camera=new T.PerspectiveCamera(51,1.77,.1,250);camera.position.set(0,1.65,7);camera.lookAt(0,1,0);camera.updateMatrixWorld(true);const f=new T.Frustum().setFromProjectionMatrix(new T.Matrix4().multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse));if(!f.intersectsObject(m)){for(let j=0;j<4;j++){const v=new T.Vector3().fromBufferAttribute(g.attributes.position,j);m.applyBoneTransform(j,v);v.applyMatrix4(m.matrixWorld);assert(!f.containsPoint(v));}}
+ }
+});
