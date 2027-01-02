@@ -106,3 +106,14 @@ Extraction/orientation failures are retained explicitly and never erase
 otherwise readable original native color bytes, allowing diagnosis without
 a second costly full-city capture. PMREM parity and matched physical-glass
 A/B remain future gates.
+Before using an expensive actual source scene, compile and run the strictly
+synthetic technical microcheck (with a granted browser slot):
+```sh
+node_modules/.bin/esbuild tools/native-probe-microcheck.js --bundle --minify --format=esm --outfile=staged-dist/native-probe-microcheck.js
+CHROME=/tmp/chromium python tools/verify_native_probe_microcheck.py --out private-review/native-probe-microcheck
+```
+Six unequal-distance radiance walls and three asymmetric interior patches
+test native color/depth attachment, GPU raw cube upload and 150 independently
+raycast synthetic depth samples (≤2cm error). This is only a hardware/software
+engineering test and says nothing about Shanghai visual fidelity. The microcheck
+has not yet been executed.
