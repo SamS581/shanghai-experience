@@ -1,0 +1,42 @@
+[
+  {
+    "alias": "stationary_a",
+    "sourceSubsetZIPsha256": "5ce1ed8a6f743fc9cbbb25b40e184adfb8515c2387c432f605c9197be5fcf728",
+    "regeneratedGLBSha256": "ad42ac5e0c13a85560e4d9cde3897ce53375f81c05f0c4b711671004ec9d6672",
+    "originalCanonicalGLBSha256": "ad42ac5e0c13a85560e4d9cde3897ce53375f81c05f0c4b711671004ec9d6672",
+    "sanitizedSourceRegenerationByteIdentical": true,
+    "sourceSignedVolumeM3": 0.09951420459906657,
+    "degenerateSourceFaces": 4,
+    "sourceBoundaryEdges": 36,
+    "sourceNonManifoldEdges": 0,
+    "sourceUVMins": [
+      0.000122,
+      0.000123
+    ],
+    "sourceUVMaxs": [
+      0.999875,
+      0.960327
+    ],
+    "notes": "Original face winding preserved; no hole fill or source topology modifications. Positive signed volumes. A has small open boundaries and four degenerate source faces; B closed. Visual check required."
+  },
+  {
+    "alias": "stationary_b",
+    "sourceSubsetZIPsha256": "e2e634e894f132bdc847820e266cfc8171ce84f1c96b66775291c80609193297",
+    "regeneratedGLBSha256": "69c81f38858cbd045057579a9114145879ca8dd5ed8a1d796b0051d17bacdcd6",
+    "originalCanonicalGLBSha256": "69c81f38858cbd045057579a9114145879ca8dd5ed8a1d796b0051d17bacdcd6",
+    "sanitizedSourceRegenerationByteIdentical": true,
+    "sourceSignedVolumeM3": 0.1117814453382273,
+    "degenerateSourceFaces": 0,
+    "sourceBoundaryEdges": 0,
+    "sourceNonManifoldEdges": 0,
+    "sourceUVMins": [
+      0.000122,
+      0.000125
+    ],
+    "sourceUVMaxs": [
+      0.999861,
+      0.994995
+    ],
+    "notes": "Original face winding preserved; no hole fill or source topology modifications. Positive signed volumes. A has small open boundaries and four degenerate source faces; B closed. Visual check required."
+  }
+]
