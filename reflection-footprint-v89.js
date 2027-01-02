@@ -4,6 +4,7 @@ import * as T from 'three';
 import pins from './reflection-shader-pins-v89.json' with {type:'json'};
 import {reflectionSampleMargin,expandSampleBounds,croppedCullCamera} from './reflection-footprint-v1.js';
 import {boundedReceiverV89} from './reflection-receiver-bound-v89.js';
+import {boundPlanarReceiverHullV89} from './reflection-receiver-hull-v89.js';
 import {buildStaticRange,staticVisibleRange} from './tools/act34-static-range-cull.js';
 const finiteMat=m=>m?.elements?.length===16&&m.elements.every(Number.isFinite);
 const finiteBox=b=>b?.min?.toArray().every(Number.isFinite)&&b.max.toArray().every(Number.isFinite)&&!b.isEmpty();
@@ -49,7 +50,7 @@ const counters=r=>{const x=r.info?.render;return x&&Number.isFinite(x.calls+x.tr
 // Parent adapter pins exact V89 mutual hide pair, before installing this wrapper.
 export async function installReflectionFootprintV89(renderer,scene,mainCamera,receivers,{mode='profile',rangeRoots=[],maxReceiverTriangles=30000,hash=sha}={}){
  if(!renderer?.isWebGLRenderer||typeof renderer.render!=='function'||typeof renderer.renderBufferDirect!=='function'||!modes.has(mode)||!mainCamera?.isPerspectiveCamera)throw Error('Exact WebGL reflection review arguments required');
- let activeMode=mode,disposed=false,summary,stack=[],reflection=null;const records=[],boundCache=new WeakMap(),ranges=new Map();const f=new T.Frustum(),matrix=new T.Matrix4();
+ let activeMode=mode,disposed=false,summary,stack=[],reflection=null;const records=[],boundCache=new WeakMap(),receiverHulls=new WeakMap(),ranges=new Map();const f=new T.Frustum(),matrix=new T.Matrix4();
  for(const root of rangeRoots.filter(Boolean))root.traverse(o=>{if(!ranges.has(o)){const r=buildStaticRange(o,{minTriangles:8192,blockTriangles:1024});if(r)ranges.set(o,r);}});
  function reset(){if(stack.length)throw Error('Cannot reset in renderer pass');summary={passes:[],receiverPasses:[],skippedPasses:0,skippedCalls:0,skippedTriangles:0,trimmedTriangles:0,scissoredPixels:0,fallbacks:{}};}
  reset();const fail=k=>summary.fallbacks[k]=(summary.fallbacks[k]??0)+1;
@@ -75,8 +76,8 @@ export async function installReflectionFootprintV89(renderer,scene,mainCamera,re
     const target=r.getRenderTarget(),texture=m.uniforms?.[spec[2]]?.value,pass={profile,receiver:receiver.name,mode:activeMode,skippedCalls:0,skippedTriangles:0,trimmedTriangles:0,scissoredPixels:0};summary.receiverPasses.push(pass);
     const run=()=>{const old=reflection;reflection=profile;nested=true;try{return callRender.call(this,s,c,...rest);}finally{nested=false;reflection=old;}};
     if(!targetSafe(target,texture,spec)||!textureExclusive(world,receiver,texture)){fail('target/filter/other consumer');return run();}
-    const fp=boundedReceiverV89(receiver,camera,m.uniforms?.textureMatrix?.value,{space:spec[3],maxTriangles:maxReceiverTriangles});
-    if(!fp.valid){fail(fp.reason);return run();}Object.assign(pass,{clippedTriangles:fp.clippedTriangles,receiverTriangles:fp.triangles,uv:fp.uv,minDistance:fp.minDistance,maxClipError:fp.maxClipError,maxSampleError:fp.maxSampleError});
+    const tm=m.uniforms?.textureMatrix?.value;let fp=boundPlanarReceiverHullV89(receiver,camera,tm,spec[3],receiverHulls);if(!fp?.valid)fp=boundedReceiverV89(receiver,camera,tm,{space:spec[3],maxTriangles:maxReceiverTriangles});
+    if(!fp.valid){fail(fp.reason);return run();}Object.assign(pass,{clippedTriangles:fp.clippedTriangles,receiverTriangles:fp.sourceTriangles??fp.triangles,enclosure:!!fp.enclosure,hullTriangles:fp.hullTriangles??null,uv:fp.uv,minDistance:fp.minDistance,maxClipError:fp.maxClipError,maxSampleError:fp.maxSampleError});
     if(fp.empty){if(activeMode==='profile')return run();pass.skippedPass=true;summary.skippedPasses++;return;}
     if(profile==='waterV44'&&(!Number.isFinite(m.uniforms.riverV4Phase?.value)||m.uniforms.riverV4Phase.value<0||m.uniforms.riverV4Phase.value>1)){fail('water phase outside audited range');return run();}
     if(profile==='wetV56'&&(!Number.isFinite(m.uniforms.n35Wet?.value)||m.uniforms.n35Wet.value<0||m.uniforms.n35Wet.value>1)){fail('wetness outside audited range');return run();}
