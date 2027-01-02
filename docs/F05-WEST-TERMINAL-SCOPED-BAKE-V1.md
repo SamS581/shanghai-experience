@@ -114,3 +114,25 @@ The optional standalone ES module is 868,104 B (SHA-256
 this and the atlas are privately archived, not committed. Existing verified
 V42/V46 base assets and their manifests must be restored before this
 source can run. Rebuild only from exact branch and pinned dependencies.
+
+## Optional full-source adapter (compiled, not actual)
+
+For later whole-root verification, `build-terminal-canopy-baked-review-v46.mjs`
+generates a **separate** entry from exact preserved V46 source.
+Its flag `terminalCanopy=baked-review` pin-checks the native atlas and
+shares checked source granite textures; default V46 and V47 are untouched.
+`act34TerminalCanopy.setVariant('baked')` enables the optional candidate,
+`'baseline'` restores. This branch's previous full-source proof (no frames)
+is not evidence for the new baked mode. The full separate ES build is
+3,781,897 B, SHA-256
+`8b1e8c909fcc64a96fa57374ce47b8b86f19972730f0fdfb6bab0969705fd900`.
+
+```sh
+node build-terminal-canopy-baked-review-v46.mjs
+node_modules/.bin/esbuild act34-roam-v46-terminal-canopy-baked-review.js --bundle --minify --format=esm --outfile=staged-dist/act34-roam-v46-terminal-canopy-baked-review.js
+```
+
+Actual isolated material review first; only on useful visual improvement
+should the full-source integration be tested with normal root settings
+and supported free-look/translation, exact native route parity and
+whole-scene proof. No source or asset selection by compilation alone.
