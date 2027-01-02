@@ -1,0 +1,100 @@
+{
+  "asset": "Tree Small 02 by Rico Cilliers / Poly Haven",
+  "source": "https://polyhaven.com/a/tree_small_02",
+  "license": "CC0 1.0",
+  "licenseURL": "https://polyhaven.com/license",
+  "apiTerms": "https://github.com/Poly-Haven/Public-API/blob/master/ToS.md",
+  "sourceFiles": [
+    {
+      "relativePath": "tree_small_02_1k.blend",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/blend/1k/tree_small_02/tree_small_02_1k.blend",
+      "publishedMD5": "d602d9e4df77457454ac427fd37d0b53",
+      "sha256": "af3fef6da3eb97057d9d4d3c4281c5944696b8d518715deddd8500482d30b1bd",
+      "bytes": 63805841
+    },
+    {
+      "relativePath": "textures/tree_small_02_branch_diff_1k.png",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/1k/tree_small_02/tree_small_02_branch_diff_1k.png",
+      "publishedMD5": "2da9ea379228636c4fda2fde9a11d760",
+      "sha256": "a93ce54213c4a98cd01cb5c5f7ab46b77defcd66e1dd082e6912f6e60632e630",
+      "bytes": 1277270
+    },
+    {
+      "relativePath": "textures/tree_small_02_branch_nor_gl_1k.png",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/1k/tree_small_02/tree_small_02_branch_nor_gl_1k.png",
+      "publishedMD5": "4b6ae81428061986d42f205d03ec1989",
+      "sha256": "0338a1400391893fdf6c6cbd1c22a573d6ab2300ad771d4916184bf206e1a671",
+      "bytes": 5754879
+    },
+    {
+      "relativePath": "textures/tree_small_02_branch_rough_1k.png",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/1k/tree_small_02/tree_small_02_branch_rough_1k.png",
+      "publishedMD5": "6189ac57979c248f9eb362ca04c5619e",
+      "sha256": "f285a54d141f30e39c7741e84a813c5cbccd9e9ee397af687176213f77d3e9a5",
+      "bytes": 421614
+    },
+    {
+      "relativePath": "textures/tree_small_02_diff_1k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/tree_small_02/tree_small_02_diff_1k.jpg",
+      "publishedMD5": "a7287a3f4e7f0d4577cb949b245f5b14",
+      "sha256": "4e0093f407b3a1120a36de49a48ebe5a465a9a9b77e361c7a3e66866e115e404",
+      "bytes": 863246
+    },
+    {
+      "relativePath": "textures/tree_small_02_leaves_alpha_1k.png",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/1k/tree_small_02/tree_small_02_leaves_alpha_1k.png",
+      "publishedMD5": "63199ba87a9e8928424bd8c3b8017bd0",
+      "sha256": "4f143e2dda8a6a572f427ac378b92255d21761e4611de0d26e21816c01aa533b",
+      "bytes": 264711
+    },
+    {
+      "relativePath": "textures/tree_small_02_leaves_diff_1k.png",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/1k/tree_small_02/tree_small_02_leaves_diff_1k.png",
+      "publishedMD5": "2c667193084725e8553062ddbdc73c7d",
+      "sha256": "d3fc48522c76aa1f91076c6b86f302669822ebe4e2acabd67d42c4d57eaa5ba0",
+      "bytes": 2338424
+    },
+    {
+      "relativePath": "textures/tree_small_02_leaves_nor_gl_1k.png",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/1k/tree_small_02/tree_small_02_leaves_nor_gl_1k.png",
+      "publishedMD5": "e81c5d7e7fc09af321e8c5ac5b4948f2",
+      "sha256": "fa4ad390f2e68b745db8f568cad64c3272696c5e01312ae564795e37724d79b8",
+      "bytes": 4903387
+    },
+    {
+      "relativePath": "textures/tree_small_02_leaves_rough_1k.png",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/1k/tree_small_02/tree_small_02_leaves_rough_1k.png",
+      "publishedMD5": "49c08fb74ed781e9632b543b8e19c8cb",
+      "sha256": "f005213467e38bcb355b00c9a6eb9896b8d810ee885d5c7fa308d9f3326ef602",
+      "bytes": 1043665
+    },
+    {
+      "relativePath": "textures/tree_small_02_nor_gl_1k.exr",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/exr/1k/tree_small_02/tree_small_02_nor_gl_1k.exr",
+      "publishedMD5": "eccf7df1617a8d6d841dff98bf58dc3a",
+      "sha256": "cf999e30663267b55b6fab43ca97c1e96176bdc67268e6c25854d53f15267d64",
+      "bytes": 2462999
+    },
+    {
+      "relativePath": "textures/tree_small_02_rough_1k.exr",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/exr/1k/tree_small_02/tree_small_02_rough_1k.exr",
+      "publishedMD5": "af3b33e4b262b8ac40a94ee5d93ce13e",
+      "sha256": "1ed5ad24397c065beb2b2d3521470730f24e957cbd5fb323ad3f9b6d267b4585",
+      "bytes": 978557
+    }
+  ],
+  "sourceOriginalLODs": {
+    "LOD1": 495533
+  },
+  "v89": {
+    "jsSHA256": "657f2a806c565273b423b5d70281dd5be86f7120e05bb86a18c5910b8dca95fd",
+    "htmlSHA256": "80efb4af4a683f5afe503a9fae6ced65f0c540eea9a2f602e8f98c0da4534d59",
+    "privateOrigComponentSHA256": "68c763608a1e2290da7930a30f4fe73796266b1e6a77e3351642c920fb34e55b"
+  },
+  "derivative": {
+    "sourceSHA256": "e0b4e4eb62c3bf70c0e73a1f749e8250c8e75c74f16507222f2262fc47890f99",
+    "htmlSHA256": "28fa55ebd0cdfd2d144a1dc9838c3b1e91c42f1e73bde986195eb6ae4d5d98fc",
+    "compiledSHA256": "6230b0f6448d29512a4ce88a888101b48a56dde1cd0b16058d8a3d6577781f06",
+    "atlasSHA256": "6be071e327251ec87e0385fd8ff3a87b6f9c2f7665fb838b97d5d2f3b986969f"
+  }
+}

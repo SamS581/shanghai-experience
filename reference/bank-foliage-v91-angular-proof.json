@@ -1,0 +1,313 @@
+{
+  "independentDirections": [
+    {
+      "azimuthDeg": 45,
+      "elevationDeg": 0,
+      "nativeSHA256": "e085ad315ee89f309e87e8220ab0940e46d883eb5574e690ed74aca15c8b5d44",
+      "layeredSHA256": "3a6139932aa152960c039fbce2b64fc67faf1a5fcee7eb9ce0f49b071b0ec4e1",
+      "resolutionTests": [
+        {
+          "renderPixels": 480,
+          "nativeAlphaCoverage": 0.17672743055555556,
+          "layeredAlphaCoverage": 0.222265625,
+          "coverageRatio": 1.2576747384449138,
+          "silhouetteIoU": 0.585074832747086,
+          "meanAlphaRatio": 1.2500057563584057
+        },
+        {
+          "renderPixels": 64,
+          "nativeAlphaCoverage": 0.1923828125,
+          "layeredAlphaCoverage": 0.236328125,
+          "coverageRatio": 1.2284263959390862,
+          "silhouetteIoU": 0.6395891690009337,
+          "meanAlphaRatio": 1.2496176763606597
+        },
+        {
+          "renderPixels": 32,
+          "nativeAlphaCoverage": 0.197265625,
+          "layeredAlphaCoverage": 0.2392578125,
+          "coverageRatio": 1.2128712871287128,
+          "silhouetteIoU": 0.6555555555555556,
+          "meanAlphaRatio": 1.249885722992534
+        },
+        {
+          "renderPixels": 16,
+          "nativeAlphaCoverage": 0.20703125,
+          "layeredAlphaCoverage": 0.25,
+          "coverageRatio": 1.2075471698113207,
+          "silhouetteIoU": 0.7205882352941176,
+          "meanAlphaRatio": 1.2497713646987094
+        },
+        {
+          "renderPixels": 8,
+          "nativeAlphaCoverage": 0.21875,
+          "layeredAlphaCoverage": 0.21875,
+          "coverageRatio": 1.0,
+          "silhouetteIoU": 0.8666666666666667,
+          "meanAlphaRatio": 1.251423921887714
+        }
+      ]
+    },
+    {
+      "azimuthDeg": 135,
+      "elevationDeg": 0,
+      "nativeSHA256": "4c65f07d997379f319bfcfb74009e9cee61f1568be89b82a521fbede9b78b777",
+      "layeredSHA256": "a08b558db374a9fcd26d01e7a098b3a58d3e41b927094424b9ac9c53cca8c20a",
+      "resolutionTests": [
+        {
+          "renderPixels": 480,
+          "nativeAlphaCoverage": 0.198515625,
+          "layeredAlphaCoverage": 0.2354644097222222,
+          "coverageRatio": 1.1861253224889587,
+          "silhouetteIoU": 0.5828056733996074,
+          "meanAlphaRatio": 1.2035481150670815
+        },
+        {
+          "renderPixels": 64,
+          "nativeAlphaCoverage": 0.220947265625,
+          "layeredAlphaCoverage": 0.249267578125,
+          "coverageRatio": 1.1281767955801105,
+          "silhouetteIoU": 0.6518010291595198,
+          "meanAlphaRatio": 1.2042568930344375
+        },
+        {
+          "renderPixels": 32,
+          "nativeAlphaCoverage": 0.23046875,
+          "layeredAlphaCoverage": 0.259765625,
+          "coverageRatio": 1.1271186440677967,
+          "silhouetteIoU": 0.7133105802047781,
+          "meanAlphaRatio": 1.2036668824563026
+        },
+        {
+          "renderPixels": 16,
+          "nativeAlphaCoverage": 0.24609375,
+          "layeredAlphaCoverage": 0.2734375,
+          "coverageRatio": 1.1111111111111112,
+          "silhouetteIoU": 0.7272727272727273,
+          "meanAlphaRatio": 1.2032565454713664
+        },
+        {
+          "renderPixels": 8,
+          "nativeAlphaCoverage": 0.25,
+          "layeredAlphaCoverage": 0.25,
+          "coverageRatio": 1.0,
+          "silhouetteIoU": 0.8823529411764706,
+          "meanAlphaRatio": 1.2030325443786984
+        }
+      ]
+    },
+    {
+      "azimuthDeg": 225,
+      "elevationDeg": 0,
+      "nativeSHA256": "b16d21caff0d71e780011e71df9c23f525e23457d744e8878393b1c75744b436",
+      "layeredSHA256": "bc5aee0330e09ec953bfe82a5e63373fd1d12a798150b2062f36a0b25c0dcc38",
+      "resolutionTests": [
+        {
+          "renderPixels": 480,
+          "nativeAlphaCoverage": 0.17703559027777777,
+          "layeredAlphaCoverage": 0.222265625,
+          "coverageRatio": 1.255485547574101,
+          "silhouetteIoU": 0.5853149986214502,
+          "meanAlphaRatio": 1.2484875035520493
+        },
+        {
+          "renderPixels": 64,
+          "nativeAlphaCoverage": 0.193603515625,
+          "layeredAlphaCoverage": 0.234619140625,
+          "coverageRatio": 1.2118537200504413,
+          "silhouetteIoU": 0.6407857811038353,
+          "meanAlphaRatio": 1.2491499835071427
+        },
+        {
+          "renderPixels": 32,
+          "nativeAlphaCoverage": 0.197265625,
+          "layeredAlphaCoverage": 0.240234375,
+          "coverageRatio": 1.2178217821782178,
+          "silhouetteIoU": 0.6592592592592592,
+          "meanAlphaRatio": 1.2482051802430303
+        },
+        {
+          "renderPixels": 16,
+          "nativeAlphaCoverage": 0.20703125,
+          "layeredAlphaCoverage": 0.25,
+          "coverageRatio": 1.2075471698113207,
+          "silhouetteIoU": 0.7205882352941176,
+          "meanAlphaRatio": 1.247666396103896
+        },
+        {
+          "renderPixels": 8,
+          "nativeAlphaCoverage": 0.21875,
+          "layeredAlphaCoverage": 0.21875,
+          "coverageRatio": 1.0,
+          "silhouetteIoU": 0.8666666666666667,
+          "meanAlphaRatio": 1.2500000000000002
+        }
+      ]
+    },
+    {
+      "azimuthDeg": 315,
+      "elevationDeg": 0,
+      "nativeSHA256": "ca3c089c59dbb2c1ea6f02082a665a5f96a4ff26c7040c0083a165909578ae55",
+      "layeredSHA256": "3370d69c2f9b85158751dff96460505a5f1ac41da40d7c676d67f22795bcdf4f",
+      "resolutionTests": [
+        {
+          "renderPixels": 480,
+          "nativeAlphaCoverage": 0.1986111111111111,
+          "layeredAlphaCoverage": 0.23549479166666668,
+          "coverageRatio": 1.185708041958042,
+          "silhouetteIoU": 0.5824881730297612,
+          "meanAlphaRatio": 1.2038430586065976
+        },
+        {
+          "renderPixels": 64,
+          "nativeAlphaCoverage": 0.219482421875,
+          "layeredAlphaCoverage": 0.2470703125,
+          "coverageRatio": 1.1256952169076753,
+          "silhouetteIoU": 0.651685393258427,
+          "meanAlphaRatio": 1.202603390300551
+        },
+        {
+          "renderPixels": 32,
+          "nativeAlphaCoverage": 0.23046875,
+          "layeredAlphaCoverage": 0.2587890625,
+          "coverageRatio": 1.1228813559322033,
+          "silhouetteIoU": 0.7157534246575342,
+          "meanAlphaRatio": 1.203668578830496
+        },
+        {
+          "renderPixels": 16,
+          "nativeAlphaCoverage": 0.2421875,
+          "layeredAlphaCoverage": 0.2734375,
+          "coverageRatio": 1.1290322580645162,
+          "silhouetteIoU": 0.7368421052631579,
+          "meanAlphaRatio": 1.2035905978160282
+        },
+        {
+          "renderPixels": 8,
+          "nativeAlphaCoverage": 0.25,
+          "layeredAlphaCoverage": 0.25,
+          "coverageRatio": 1.0,
+          "silhouetteIoU": 0.8823529411764706,
+          "meanAlphaRatio": 1.2026627218934913
+        }
+      ]
+    },
+    {
+      "azimuthDeg": 45,
+      "elevationDeg": 27,
+      "nativeSHA256": "38e30d966a7ed4e71015ab64df344c6479e0bb347a25107395b5f0443cc58464",
+      "layeredSHA256": "25802c03c04ef38938059c516f73e7cf3c25f0601be62aab74c0204390c15190",
+      "resolutionTests": [
+        {
+          "renderPixels": 480,
+          "nativeAlphaCoverage": 0.1942795138888889,
+          "layeredAlphaCoverage": 0.26350260416666665,
+          "coverageRatio": 1.356306688709173,
+          "silhouetteIoU": 0.576836251102573,
+          "meanAlphaRatio": 1.3611389217372998
+        },
+        {
+          "renderPixels": 64,
+          "nativeAlphaCoverage": 0.213623046875,
+          "layeredAlphaCoverage": 0.278076171875,
+          "coverageRatio": 1.3017142857142858,
+          "silhouetteIoU": 0.6454248366013072,
+          "meanAlphaRatio": 1.3619275046400963
+        },
+        {
+          "renderPixels": 32,
+          "nativeAlphaCoverage": 0.2197265625,
+          "layeredAlphaCoverage": 0.291015625,
+          "coverageRatio": 1.3244444444444445,
+          "silhouetteIoU": 0.6603174603174603,
+          "meanAlphaRatio": 1.361089908171998
+        },
+        {
+          "renderPixels": 16,
+          "nativeAlphaCoverage": 0.2265625,
+          "layeredAlphaCoverage": 0.2890625,
+          "coverageRatio": 1.2758620689655173,
+          "silhouetteIoU": 0.7142857142857143,
+          "meanAlphaRatio": 1.3615662316023327
+        },
+        {
+          "renderPixels": 8,
+          "nativeAlphaCoverage": 0.25,
+          "layeredAlphaCoverage": 0.28125,
+          "coverageRatio": 1.125,
+          "silhouetteIoU": 0.7894736842105263,
+          "meanAlphaRatio": 1.3613476490188818
+        }
+      ]
+    },
+    {
+      "azimuthDeg": 210,
+      "elevationDeg": -12,
+      "nativeSHA256": "60f0cf918ab40842babc964570f7a5fb8638dffb07963e8c773b5d097bc55606",
+      "layeredSHA256": "be12967981e1be5e9e4c0a7f841888f5d9c55c3cad8bb34b0f5990286fd8436f",
+      "resolutionTests": [
+        {
+          "renderPixels": 480,
+          "nativeAlphaCoverage": 0.17983506944444444,
+          "layeredAlphaCoverage": 0.23552951388888888,
+          "coverageRatio": 1.3096973500024134,
+          "silhouetteIoU": 0.5646458701196783,
+          "meanAlphaRatio": 1.319684130731392
+        },
+        {
+          "renderPixels": 64,
+          "nativeAlphaCoverage": 0.20068359375,
+          "layeredAlphaCoverage": 0.25048828125,
+          "coverageRatio": 1.2481751824817517,
+          "silhouetteIoU": 0.6441281138790036,
+          "meanAlphaRatio": 1.320888661899898
+        },
+        {
+          "renderPixels": 32,
+          "nativeAlphaCoverage": 0.208984375,
+          "layeredAlphaCoverage": 0.251953125,
+          "coverageRatio": 1.205607476635514,
+          "silhouetteIoU": 0.6737588652482269,
+          "meanAlphaRatio": 1.319599989795658
+        },
+        {
+          "renderPixels": 16,
+          "nativeAlphaCoverage": 0.23046875,
+          "layeredAlphaCoverage": 0.26953125,
+          "coverageRatio": 1.1694915254237288,
+          "silhouetteIoU": 0.8028169014084507,
+          "meanAlphaRatio": 1.3192205672311774
+        },
+        {
+          "renderPixels": 8,
+          "nativeAlphaCoverage": 0.234375,
+          "layeredAlphaCoverage": 0.265625,
+          "coverageRatio": 1.1333333333333333,
+          "silhouetteIoU": 0.8823529411764706,
+          "meanAlphaRatio": 1.32
+        }
+      ]
+    }
+  ],
+  "axisSlabChecks": [
+    {
+      "axis": "x",
+      "coverageRatio": 1.0003066720334273,
+      "silhouetteIoU": 0.9986211387096157,
+      "compositeAlphaMAE": 0.002746182052688569
+    },
+    {
+      "axis": "y",
+      "coverageRatio": 1.0003914730061567,
+      "silhouetteIoU": 0.9989864414314292,
+      "compositeAlphaMAE": 0.00266461159347892
+    },
+    {
+      "axis": "z",
+      "coverageRatio": 1.0002082448959977,
+      "silhouetteIoU": 0.9990554332599559,
+      "compositeAlphaMAE": 0.00289105202316642
+    }
+  ],
+  "method": "Blender actual orthographic emission renders from true native source LOD1 and fixed layered planes. Image alpha threshold .28 on composited pixels, not browser per-plane alphaTest. Compare exact source proxy only, no claim compared with Shanghai photograph."
+}

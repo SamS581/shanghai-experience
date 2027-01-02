@@ -1,0 +1,39 @@
+{
+  "source": {
+    "maxCenterErrorM": 0.00006782398610645458,
+    "originalTriangleCount": 737104,
+    "originalTrunkCount": 92,
+    "originalTrunkTriangles": 2944,
+    "lobes": 644,
+    "priorLeafClusters": 30912
+  },
+  "candidate": {
+    "trees": 92,
+    "lobes": 644,
+    "vertices": 15456,
+    "triangles": 7728,
+    "independentDepthPlanes": 3864,
+    "maxFloat32EnvelopeDeviationM": 0.00005996087656967575,
+    "minimumDepthSlabSeparationM": 0.9584999084472656,
+    "triangleSavingPercent": 98.55217174238642
+  },
+  "route": {
+    "crossingChecks": 75532,
+    "terminalChecks": 187956,
+    "minVesselCenterToTrunkM": 132.89609722160512,
+    "conservativeHullClearanceToRootM": 118.39299410537512,
+    "minTerminalTraversableDistanceM": 202.60995127695335,
+    "closeEnterM": 90,
+    "closeLeaveM": 110,
+    "unchangedWestRouteAndFloorCode": true
+  },
+  "visibility": {
+    "nativeUntouchedArrays": true,
+    "exactOriginalTrunkObject": true,
+    "chunkStateRestored": true,
+    "closeSourceBufferViewsExact": true,
+    "closeCount": 5,
+    "farRestored": true
+  },
+  "limits": "Actual Three native source geometry and conservative route-domain checks only; no actual browser framebuffer, no FPS, no botanical survey or final approval."
+}

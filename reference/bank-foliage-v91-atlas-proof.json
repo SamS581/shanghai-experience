@@ -1,0 +1,440 @@
+{
+  "width": 2048,
+  "height": 1024,
+  "sourceFile": "bank-foliage-v91-atlas.png",
+  "generatedSHA256": "6be071e327251ec87e0385fd8ff3a87b6f9c2f7665fb838b97d5d2f3b986969f",
+  "bytes": 1898384,
+  "contentSize": 480,
+  "gutter": 16,
+  "alphaUnmodifiedExceptDownsample": true,
+  "records": [
+    {
+      "tile": {
+        "file": "x0.png",
+        "axis": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "right": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "up": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "offset": 0.5,
+        "clips": [
+          3.00001,
+          4
+        ]
+      },
+      "sourceSHA256": "8756b42bfb41e9166e6ba43ac5d219c8d6b0a229d85c0d297775936d16cba473",
+      "alphaNonzero": 0.35608506944444446,
+      "alphaMean": 0.21399863834422658,
+      "decodedAlphaExactAfterPad": true,
+      "coverageAtMips": [
+        {
+          "pixels": 480,
+          "meanAlpha": 0.21399863834422658,
+          "coverageAlpha28": 0.26688368055555556
+        },
+        {
+          "pixels": 240,
+          "meanAlpha": 0.21475068082788668,
+          "coverageAlpha28": 0.2790798611111111
+        },
+        {
+          "pixels": 120,
+          "meanAlpha": 0.21438698257080613,
+          "coverageAlpha28": 0.29305555555555557
+        },
+        {
+          "pixels": 60,
+          "meanAlpha": 0.2142156862745098,
+          "coverageAlpha28": 0.3013888888888889
+        },
+        {
+          "pixels": 30,
+          "meanAlpha": 0.21412200435729845,
+          "coverageAlpha28": 0.3111111111111111
+        },
+        {
+          "pixels": 15,
+          "meanAlpha": 0.21390849673202614,
+          "coverageAlpha28": 0.31555555555555553
+        },
+        {
+          "pixels": 8,
+          "meanAlpha": 0.21390931372549019,
+          "coverageAlpha28": 0.34375
+        },
+        {
+          "pixels": 4,
+          "meanAlpha": 0.21372549019607845,
+          "coverageAlpha28": 0.4375
+        }
+      ]
+    },
+    {
+      "tile": {
+        "file": "x1.png",
+        "axis": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "right": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "up": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "offset": -0.5,
+        "clips": [
+          4.00001,
+          5
+        ]
+      },
+      "sourceSHA256": "5571bffe26cf5a5f7c62d8d8ce0e627ca36be19f4ab54365aa8917720ede75ec",
+      "alphaNonzero": 0.3314626736111111,
+      "alphaMean": 0.19634300108932462,
+      "decodedAlphaExactAfterPad": true,
+      "coverageAtMips": [
+        {
+          "pixels": 480,
+          "meanAlpha": 0.19634300108932462,
+          "coverageAlpha28": 0.24364583333333334
+        },
+        {
+          "pixels": 240,
+          "meanAlpha": 0.19705446623093678,
+          "coverageAlpha28": 0.2548611111111111
+        },
+        {
+          "pixels": 120,
+          "meanAlpha": 0.19671895424836602,
+          "coverageAlpha28": 0.26645833333333335
+        },
+        {
+          "pixels": 60,
+          "meanAlpha": 0.19653485838779955,
+          "coverageAlpha28": 0.27194444444444443
+        },
+        {
+          "pixels": 30,
+          "meanAlpha": 0.19646623093681917,
+          "coverageAlpha28": 0.2788888888888889
+        },
+        {
+          "pixels": 15,
+          "meanAlpha": 0.19651416122004356,
+          "coverageAlpha28": 0.28444444444444444
+        },
+        {
+          "pixels": 8,
+          "meanAlpha": 0.1963235294117647,
+          "coverageAlpha28": 0.3125
+        },
+        {
+          "pixels": 4,
+          "meanAlpha": 0.19632352941176473,
+          "coverageAlpha28": 0.25
+        }
+      ]
+    },
+    {
+      "tile": {
+        "file": "y0.png",
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "right": [
+          -1.0,
+          0.0,
+          0.0
+        ],
+        "up": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "offset": 0.5,
+        "clips": [
+          3.00001,
+          4
+        ]
+      },
+      "sourceSHA256": "d5d4cb1f172e5173f058fa23dbc9795485793565677ecde96b5f31b1d4d66a07",
+      "alphaNonzero": 0.4544227430555556,
+      "alphaMean": 0.31939196963507627,
+      "decodedAlphaExactAfterPad": true,
+      "coverageAtMips": [
+        {
+          "pixels": 480,
+          "meanAlpha": 0.31939196963507627,
+          "coverageAlpha28": 0.3725954861111111
+        },
+        {
+          "pixels": 240,
+          "meanAlpha": 0.32026436546840964,
+          "coverageAlpha28": 0.38689236111111114
+        },
+        {
+          "pixels": 120,
+          "meanAlpha": 0.3198567538126362,
+          "coverageAlpha28": 0.40465277777777775
+        },
+        {
+          "pixels": 60,
+          "meanAlpha": 0.31964161220043574,
+          "coverageAlpha28": 0.4175
+        },
+        {
+          "pixels": 30,
+          "meanAlpha": 0.3195599128540305,
+          "coverageAlpha28": 0.4388888888888889
+        },
+        {
+          "pixels": 15,
+          "meanAlpha": 0.31940740740740736,
+          "coverageAlpha28": 0.43555555555555553
+        },
+        {
+          "pixels": 8,
+          "meanAlpha": 0.3193627450980392,
+          "coverageAlpha28": 0.46875
+        },
+        {
+          "pixels": 4,
+          "meanAlpha": 0.3196078431372549,
+          "coverageAlpha28": 0.5625
+        }
+      ]
+    },
+    {
+      "tile": {
+        "file": "y1.png",
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "right": [
+          -1.0,
+          0.0,
+          0.0
+        ],
+        "up": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "offset": -0.5,
+        "clips": [
+          4.00001,
+          5
+        ]
+      },
+      "sourceSHA256": "f1d80eabddb46be588c22801098ce16f844abd25e845440959bc52f067e0471e",
+      "alphaNonzero": 0.29899739583333335,
+      "alphaMean": 0.19600619553376905,
+      "decodedAlphaExactAfterPad": true,
+      "coverageAtMips": [
+        {
+          "pixels": 480,
+          "meanAlpha": 0.19600619553376905,
+          "coverageAlpha28": 0.23597222222222222
+        },
+        {
+          "pixels": 240,
+          "meanAlpha": 0.19661894063180826,
+          "coverageAlpha28": 0.24708333333333332
+        },
+        {
+          "pixels": 120,
+          "meanAlpha": 0.1963251633986928,
+          "coverageAlpha28": 0.2611805555555556
+        },
+        {
+          "pixels": 60,
+          "meanAlpha": 0.19616230936819173,
+          "coverageAlpha28": 0.2733333333333333
+        },
+        {
+          "pixels": 30,
+          "meanAlpha": 0.1960740740740741,
+          "coverageAlpha28": 0.28
+        },
+        {
+          "pixels": 15,
+          "meanAlpha": 0.19602614379084965,
+          "coverageAlpha28": 0.29777777777777775
+        },
+        {
+          "pixels": 8,
+          "meanAlpha": 0.19601715686274507,
+          "coverageAlpha28": 0.34375
+        },
+        {
+          "pixels": 4,
+          "meanAlpha": 0.19607843137254902,
+          "coverageAlpha28": 0.3125
+        }
+      ]
+    },
+    {
+      "tile": {
+        "file": "z0.png",
+        "axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "right": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "up": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "offset": 0.5,
+        "clips": [
+          3.00001,
+          4
+        ]
+      },
+      "sourceSHA256": "999d7ad26e6edce1c226b9ff295f6c35504a6bb1136423ea8fb890c6088b5edf",
+      "alphaNonzero": 0.47824652777777776,
+      "alphaMean": 0.3522208946078431,
+      "decodedAlphaExactAfterPad": true,
+      "coverageAtMips": [
+        {
+          "pixels": 480,
+          "meanAlpha": 0.35222089460784317,
+          "coverageAlpha28": 0.40736979166666665
+        },
+        {
+          "pixels": 240,
+          "meanAlpha": 0.3530743464052288,
+          "coverageAlpha28": 0.42161458333333335
+        },
+        {
+          "pixels": 120,
+          "meanAlpha": 0.3526851851851852,
+          "coverageAlpha28": 0.4370833333333333
+        },
+        {
+          "pixels": 60,
+          "meanAlpha": 0.35247385620915034,
+          "coverageAlpha28": 0.44277777777777777
+        },
+        {
+          "pixels": 30,
+          "meanAlpha": 0.3523572984749455,
+          "coverageAlpha28": 0.46555555555555556
+        },
+        {
+          "pixels": 15,
+          "meanAlpha": 0.35224400871459693,
+          "coverageAlpha28": 0.47555555555555556
+        },
+        {
+          "pixels": 8,
+          "meanAlpha": 0.35202205882352944,
+          "coverageAlpha28": 0.5
+        },
+        {
+          "pixels": 4,
+          "meanAlpha": 0.35220588235294115,
+          "coverageAlpha28": 0.625
+        }
+      ]
+    },
+    {
+      "tile": {
+        "file": "z1.png",
+        "axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "right": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "up": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "offset": -0.5,
+        "clips": [
+          4.00001,
+          5
+        ]
+      },
+      "sourceSHA256": "94387cac849c0279b6fd5d4e2957d1ba4329e7fd9f085d5f9665d4f9a7e56131",
+      "alphaNonzero": 0.28076388888888887,
+      "alphaMean": 0.16835758782679738,
+      "decodedAlphaExactAfterPad": true,
+      "coverageAtMips": [
+        {
+          "pixels": 480,
+          "meanAlpha": 0.16835758782679738,
+          "coverageAlpha28": 0.20954861111111112
+        },
+        {
+          "pixels": 240,
+          "meanAlpha": 0.16896092047930283,
+          "coverageAlpha28": 0.22152777777777777
+        },
+        {
+          "pixels": 120,
+          "meanAlpha": 0.1686587690631808,
+          "coverageAlpha28": 0.23333333333333334
+        },
+        {
+          "pixels": 60,
+          "meanAlpha": 0.1685119825708061,
+          "coverageAlpha28": 0.24166666666666667
+        },
+        {
+          "pixels": 30,
+          "meanAlpha": 0.16842701525054465,
+          "coverageAlpha28": 0.24666666666666667
+        },
+        {
+          "pixels": 15,
+          "meanAlpha": 0.16847058823529412,
+          "coverageAlpha28": 0.2577777777777778
+        },
+        {
+          "pixels": 8,
+          "meanAlpha": 0.16813725490196077,
+          "coverageAlpha28": 0.265625
+        },
+        {
+          "pixels": 4,
+          "meanAlpha": 0.1681372549019608,
+          "coverageAlpha28": 0.25
+        }
+      ]
+    }
+  ],
+  "materialsSource": "exact source UV raster albedo/alpha by Blender Cycles emission without baked scene light",
+  "license": "CC0 source Poly Haven Tree Small 02"
+}
