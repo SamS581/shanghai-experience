@@ -1,0 +1,263 @@
+{
+  "models": [
+    {
+      "model": "carlos_casual",
+      "sourceSHA256": "0ca4e6c789263adf9056cadc9ac1337f5737fb2f13aeda894ffd25a44a08de0c",
+      "sourceImageSHA256": "9ed767188aaba6cfa5d2921656f5e7888916f77bacf8c8ffc956503b237314b0",
+      "material": "m011_body",
+      "width": 1024,
+      "height": 1024,
+      "maskPixels": 378814,
+      "maskFraction": 0.3612651824951172,
+      "maskSHA256": "e9b2cb19f43887cbc2141011ba56e64791018e7dbddb926f7be765d3dc389af7",
+      "maskBytes": 3148,
+      "maskFile": "carlos_casual-garment-mask.png",
+      "rectangles": [
+        [
+          0.33,
+          0.025,
+          0.67,
+          0.87
+        ],
+        [
+          0.0,
+          0.44,
+          0.3,
+          0.68
+        ],
+        [
+          0.7,
+          0.44,
+          1,
+          0.68
+        ]
+      ],
+      "fabricPredicate": "red",
+      "erosionPixels": 5,
+      "palettesLinear": [
+        [
+          0.2,
+          0.34,
+          0.23
+        ],
+        [
+          0.26,
+          0.19,
+          0.38
+        ],
+        [
+          0.48,
+          0.29,
+          0.12
+        ]
+      ],
+      "unchangedSourceRGBAOutsideMask": true,
+      "alphaUnchanged": true
+    },
+    {
+      "model": "emma_casual",
+      "sourceSHA256": "dbea565769cce376da1ba6e257dd415172caf389c8a6445d84453535c7ce35c3",
+      "sourceImageSHA256": "a99d6d1dc493192e87e78865b655c644aea51f4e944a456ff1a53c6d42f99d83",
+      "material": "f001_body",
+      "width": 1024,
+      "height": 1024,
+      "maskPixels": 303253,
+      "maskFraction": 0.28920459747314453,
+      "maskSHA256": "4f59b1834cd1f5f4aefa690b4e564ae2779da5f087efe81daed073431ad0df3d",
+      "maskBytes": 3195,
+      "maskFile": "emma_casual-garment-mask.png",
+      "rectangles": [
+        [
+          0.325,
+          0.03,
+          0.68,
+          0.94
+        ],
+        [
+          0.0,
+          0.27,
+          0.15,
+          0.57
+        ],
+        [
+          0.85,
+          0.27,
+          1,
+          0.57
+        ]
+      ],
+      "fabricPredicate": "pink",
+      "erosionPixels": 5,
+      "palettesLinear": [
+        [
+          0.2,
+          0.34,
+          0.23
+        ],
+        [
+          0.26,
+          0.19,
+          0.38
+        ],
+        [
+          0.48,
+          0.29,
+          0.12
+        ]
+      ],
+      "unchangedSourceRGBAOutsideMask": true,
+      "alphaUnchanged": true
+    },
+    {
+      "model": "mei_casual",
+      "sourceSHA256": "92eb5717b0dac4912cfb0d97f2ad78ceba55ecedd528fda7c7053fdbf2f64432",
+      "sourceImageSHA256": "3145e23df4af65095d28a1b9a070d16a23695f32243b7deaea93a2eaf0e67262",
+      "material": "f003_body",
+      "width": 1024,
+      "height": 1024,
+      "maskPixels": 206057,
+      "maskFraction": 0.19651126861572266,
+      "maskSHA256": "5e08545cfc20dee4b7a3009214f47d29b3e538bbb7bea8f03a1ae5f7d7148864",
+      "maskBytes": 2755,
+      "maskFile": "mei_casual-garment-mask.png",
+      "rectangles": [
+        [
+          0.32,
+          0.02,
+          0.68,
+          0.31
+        ],
+        [
+          0.28,
+          0.44,
+          0.72,
+          0.95
+        ]
+      ],
+      "fabricPredicate": "purple",
+      "erosionPixels": 5,
+      "palettesLinear": [
+        [
+          0.2,
+          0.34,
+          0.23
+        ],
+        [
+          0.26,
+          0.19,
+          0.38
+        ],
+        [
+          0.48,
+          0.29,
+          0.12
+        ]
+      ],
+      "unchangedSourceRGBAOutsideMask": true,
+      "alphaUnchanged": true
+    },
+    {
+      "model": "olivia_smart",
+      "sourceSHA256": "0965181fc3047fdf1dbdd5e5f866a1ebee729ebc4f07cb8244e3f698c7b92b07",
+      "sourceImageSHA256": "a0dc30f8fb4aa058ee5a5e7f8a187a7c9de3bd9496e54f4e31786e1afe925084",
+      "material": "f018_body",
+      "width": 1024,
+      "height": 1024,
+      "maskPixels": 325180,
+      "maskFraction": 0.3101158142089844,
+      "maskSHA256": "4c06288f32edc82776b97ff05c95995a66b236023f5caa66a20431ec9af6854c",
+      "maskBytes": 2656,
+      "maskFile": "olivia_smart-garment-mask.png",
+      "rectangles": [
+        [
+          0.3,
+          0.025,
+          0.7,
+          0.7
+        ],
+        [
+          0.0,
+          0.26,
+          0.3,
+          0.43
+        ],
+        [
+          0.7,
+          0.26,
+          1,
+          0.43
+        ]
+      ],
+      "fabricPredicate": "blue",
+      "erosionPixels": 5,
+      "palettesLinear": [
+        [
+          0.2,
+          0.34,
+          0.23
+        ],
+        [
+          0.26,
+          0.19,
+          0.38
+        ],
+        [
+          0.48,
+          0.29,
+          0.12
+        ]
+      ],
+      "unchangedSourceRGBAOutsideMask": true,
+      "alphaUnchanged": true
+    },
+    {
+      "model": "andre_casual",
+      "sourceSHA256": "3e1fc471399c5e6b0278979db98c234824c286bc5dadc8c3d780378e724788b3",
+      "sourceImageSHA256": "98753efc9911ab27777afac02c9fd2ce2f7bb63e187011ec4444c10a2bff7ea6",
+      "material": "m007_body",
+      "width": 1024,
+      "height": 1024,
+      "maskPixels": 525602,
+      "maskFraction": 0.5012531280517578,
+      "maskSHA256": "4a29b15954b3f817c3c5d16f510bd79f568fb5fc9e3c0d352f8398a5a4356efa",
+      "maskBytes": 4357,
+      "maskFile": "andre_casual-garment-mask.png",
+      "rectangles": [
+        [
+          0.025,
+          0.03,
+          0.97,
+          0.72
+        ],
+        [
+          0.33,
+          0.72,
+          0.68,
+          0.96
+        ]
+      ],
+      "fabricPredicate": "denim",
+      "erosionPixels": 5,
+      "palettesLinear": [
+        [
+          0.2,
+          0.34,
+          0.23
+        ],
+        [
+          0.26,
+          0.19,
+          0.38
+        ],
+        [
+          0.48,
+          0.29,
+          0.12
+        ]
+      ],
+      "unchangedSourceRGBAOutsideMask": true,
+      "alphaUnchanged": true
+    }
+  ],
+  "limits": "Garment-only masks on original synthetic licensed texture atlas. Preserve all decoded nonmask RGBA and alpha. Actual native UV filtering, source mesh visual wardrobe variants and density integration pending."
+}
