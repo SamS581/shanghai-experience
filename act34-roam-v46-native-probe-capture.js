@@ -704,7 +704,7 @@ if(query.get('captureNativeProbe')==='v1'){
    const scopedExcludes=new Set([R.water,mirror,traffic?.group,people?.group,riverTraffic?.group,ferryPassengers?.group].filter(Boolean));
    const c=captureNativeProbe({renderer:R.renderer,scene,anchor,size,exclude:o=>scopedExcludes.has(o)});
    const raw=includeRaw?c.faces.map(f=>asBase64(new Uint8Array(f.buffer,f.byteOffset,f.byteLength))):null;
-   return {encoded:asBase64(c.encoded.bytes),depth:asBase64(c.depth.bytes),raw,audit:{...c.audit,codec:c.encoded.audit,pose,mode,plan:pinnedNativeProbePlan,source:'V46 b6bed052 exact material and geometry, original sky fallback; native capture not source photograph'}};
+   return {encoded:asBase64(c.encoded.bytes),depth:c.depth?asBase64(c.depth.bytes):null,raw,audit:{...c.audit,codec:c.encoded.audit,pose,mode,plan:pinnedNativeProbePlan,source:'V46 b6bed052 exact material and geometry, original sky fallback; native capture not source photograph'}};
   }finally{captureActive=false}
  };
 }

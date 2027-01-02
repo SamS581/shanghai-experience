@@ -96,3 +96,13 @@ harness checks these independently against the real GPU depth readback,
 retains failed witnesses as diagnostic evidence, and produces a contact sheet
 from the actual linear HDR and radial-depth face bytes. It never silently
 promotes missed witnesses or the material itself.
+A single additional 25×6 GPU quad (150 samples, pixel-centred across all
+six faces) now tests raw native cube versus separately RGBE-decoded external
+cube orientation. Qualification requires every dominant-channel relative
+difference at most 1.2% (a .02 floor avoids meaningless near-black relative
+errors), no source target sampler changes, and valid readback. This is
+actual raw upload parity, not PMREM or visible material fidelity.
+Extraction/orientation failures are retained explicitly and never erase
+otherwise readable original native color bytes, allowing diagnosis without
+a second costly full-city capture. PMREM parity and matched physical-glass
+A/B remain future gates.

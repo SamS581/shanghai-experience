@@ -68,8 +68,10 @@ try:
    c=p.evaluate('opts=>captureNativeStorefrontProbe(opts)',{'anchor':anchor,'size':a.size,'mode':a.mode,'includeRaw':a.raw})
    out['audit']=c['audit'];raw=base64.b64decode(c['encoded']);assert len(raw)==6*a.size*a.size*4
    (a.out/'native.rgbe').write_bytes(raw);out['bytes']=len(raw);out['sha256']=hashlib.sha256(raw).hexdigest()
-   depth=base64.b64decode(c['depth']);assert len(depth)==6*a.size*a.size*4
-   (a.out/'native-depth.rgba8').write_bytes(depth);out['depthBytes']=len(depth);out['depthSHA256']=hashlib.sha256(depth).hexdigest();out['sourceDepthWitness']=inspect_cube_color_depth(raw,depth)
+   if c['depth'] is not None:
+    depth=base64.b64decode(c['depth']);assert len(depth)==6*a.size*a.size*4
+    (a.out/'native-depth.rgba8').write_bytes(depth);out['depthBytes']=len(depth);out['depthSHA256']=hashlib.sha256(depth).hexdigest();out['sourceDepthWitness']=inspect_cube_color_depth(raw,depth)
+   else:out['sourceDepthWitness']={'gate':False,'error':c['audit'].get('depthError','Missing depth'), 'limits':'Color-only capture; no visibility or material selection.'}
    if a.raw:
     out['masterFaces']=[]
     for i,face in enumerate(c['raw']):
