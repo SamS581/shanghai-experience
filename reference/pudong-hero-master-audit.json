@@ -1,0 +1,226 @@
+{
+  "sourceBlendSha256": "9998fe9925b53be020ff2e13e87dd0392dd3d14e57d537420d837e282c5d8b16",
+  "sourceDatum": "Blender E=x,N=y,up=z; -4 legacy grade normalized to 0; glTF built-in Y-up => x=E,y=up,z=S",
+  "mapSource": "Overture 2026-12-16.0 building_part, ODbL 1.0; \u00a9 OpenStreetMap contributors, Overture Maps Foundation",
+  "heroes": {
+    "swfc": {
+      "mapAnchorENHeight": [
+        1609.5194091796875,
+        -347.1790466308594,
+        492.0
+      ],
+      "sourceRoofMedianENZ": [
+        1609.8137817382812,
+        -346.72593688964844,
+        488.0
+      ],
+      "appliedDeltaENZ": [
+        -0.29437255859375,
+        -0.4531097412109375,
+        4.0
+      ],
+      "sourceVertexCount": 30560,
+      "sourcePolygonCount": 57554,
+      "sourceObjects": [
+        "swfc preserved measured upper structure",
+        "SWFC physical lower shell"
+      ],
+      "crownCalibration": null,
+      "finalBoundsENZ": [
+        [
+          1576.33544921875,
+          -378.95361328125,
+          0.0
+        ],
+        [
+          1642.927001953125,
+          -316.078857421875,
+          492.0
+        ]
+      ],
+      "finalObjects": [
+        "swfc preserved measured upper structure",
+        "SWFC physical lower shell"
+      ]
+    },
+    "jinmao": {
+      "mapAnchorENHeight": [
+        1453.0584716796875,
+        -272.0923156738281,
+        420.5
+      ],
+      "sourceRoofMedianENZ": [
+        1453.963623046875,
+        -272.1703796386719,
+        416.5
+      ],
+      "appliedDeltaENZ": [
+        -0.9051513671875,
+        0.07806396484375,
+        4.0
+      ],
+      "sourceVertexCount": 8096,
+      "sourcePolygonCount": 11464,
+      "sourceObjects": [
+        "jinmao preserved measured upper structure",
+        "Jin Mao physical stepped lower tier",
+        "Jin Mao physical stepped lower tier.001",
+        "Jin Mao physical stepped lower tier.002",
+        "Jin Mao physical stepped lower tier.003",
+        "Jin Mao physical stepped lower tier.004",
+        "Jin Mao physical stepped lower tier.005",
+        "Jin Mao physical stepped lower tier.006",
+        "Jin Mao physical stepped lower tier.007",
+        "Jin Mao physical stepped lower tier.008",
+        "Jin Mao physical stepped lower tier.009",
+        "Upper stepped flanges"
+      ],
+      "crownCalibration": null,
+      "inferredSeamConnectorHeightM": 3.884765625,
+      "finalBoundsENZ": [
+        [
+          1419.798828125,
+          -305.3519592285156,
+          0.0
+        ],
+        [
+          1486.3182373046875,
+          -238.8326416015625,
+          420.5
+        ]
+      ],
+      "finalObjects": [
+        "jinmao preserved measured upper structure",
+        "Jin Mao physical stepped lower tier",
+        "Jin Mao physical stepped lower tier.001",
+        "Jin Mao physical stepped lower tier.002",
+        "Jin Mao physical stepped lower tier.003",
+        "Jin Mao physical stepped lower tier.004",
+        "Jin Mao physical stepped lower tier.005",
+        "Jin Mao physical stepped lower tier.006",
+        "Jin Mao physical stepped lower tier.007",
+        "Jin Mao physical stepped lower tier.008",
+        "Jin Mao physical stepped lower tier.009",
+        "Upper stepped flanges",
+        "Jin Mao bounded source seam connector"
+      ]
+    },
+    "pearl": {
+      "mapAnchorENHeight": [
+        869.0313720703125,
+        243.63748168945312,
+        468.0
+      ],
+      "sourceRoofMedianENZ": [
+        869.1864013671875,
+        243.77059173583984,
+        463.9960632324219
+      ],
+      "appliedDeltaENZ": [
+        -0.155029296875,
+        -0.13311004638671875,
+        4.003936767578125
+      ],
+      "sourceVertexCount": 16992,
+      "sourcePolygonCount": 14414,
+      "sourceObjects": [
+        "Pearl tower CP1415",
+        "Pearl mapped inclined support 1",
+        "Pearl mapped inclined support 2",
+        "Pearl mapped inclined support 3"
+      ],
+      "crownCalibration": null,
+      "finalBoundsENZ": [
+        [
+          818.2536010742188,
+          202.60614013671875,
+          -1.22816002368927
+        ],
+        [
+          902.1947021484375,
+          291.5423278808594,
+          468.0
+        ]
+      ],
+      "finalObjects": [
+        "Pearl tower CP1415",
+        "Pearl mapped inclined support 1",
+        "Pearl mapped inclined support 2",
+        "Pearl mapped inclined support 3"
+      ]
+    },
+    "shanghai": {
+      "mapAnchorENHeight": [
+        1423.5535888671875,
+        -456.1423645019531,
+        632.0
+      ],
+      "sourceRoofMedianENZ": [
+        1451.95068359375,
+        -435.2535705566406,
+        627.9880981445312
+      ],
+      "appliedDeltaENZ": [
+        0.0,
+        0.0,
+        4.0
+      ],
+      "sourceVertexCount": 19728,
+      "sourcePolygonCount": 19586,
+      "sourceObjects": [
+        "Shanghai Tower source-informed continuous exterior"
+      ],
+      "crownCalibration": {
+        "preservedAllXY": true,
+        "nativeHighestRingMedianENZ": [
+          1451.95068359375,
+          -435.2535705566406,
+          627.9880981445312
+        ],
+        "phaseShiftPanels": 40,
+        "localCrownSourceTopPartCentroidENZ": [
+          1423.5535888671875,
+          -456.1423645019531,
+          632.0
+        ],
+        "newHighestRingPointENZ": [
+          1419.96337890625,
+          -454.9594421386719,
+          632.0
+        ],
+        "note": "Map top part is a thin west fin, not a tower-axis constraint. Native exact map base preserved; source crown rise shifted around same 144-point perimeter, not globally translated. Mapped max 630m, published height 632m."
+      },
+      "finalBoundsENZ": [
+        [
+          1389.3800048828125,
+          -501.53143310546875,
+          0.0
+        ],
+        [
+          1492.0186767578125,
+          -405.8474426269531,
+          632.0
+        ]
+      ],
+      "finalObjects": [
+        "Shanghai Tower source-informed continuous exterior"
+      ]
+    }
+  },
+  "licenses": {
+    "geometry": "existing user project native/source-informed; geographic anchors Overture ODbL 1.0; \u00a9 OpenStreetMap contributors, Overture Maps Foundation",
+    "materials": "new deterministic original authored texture maps; no reference photo pixels"
+  },
+  "outputImageNames": [
+    "Authored Pudong jinmao-base",
+    "Authored Pudong jinmao-emit",
+    "Authored Pudong jinmao-orm",
+    "Authored Pudong pearl-base",
+    "Authored Pudong shanghai-base",
+    "Authored Pudong shanghai-emit",
+    "Authored Pudong shanghai-orm",
+    "Authored Pudong swfc-base",
+    "Authored Pudong swfc-emit",
+    "Authored Pudong swfc-orm"
+  ]
+}

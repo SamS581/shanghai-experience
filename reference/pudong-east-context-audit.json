@@ -1,0 +1,2220 @@
+{
+  "sourceNativeBlendSha256": "9998fe9925b53be020ff2e13e87dd0392dd3d14e57d537420d837e282c5d8b16",
+  "sourceNativePhysicalGeometrySha256": "219d540d4cb15f1793589a099ce5a3a064a3fed0076baabbf9f632f7ab6a2dd5",
+  "sourceJSGeometry": {
+    "sourceGLBSha256": "71679a273d76b28579a76ca2bfc6210081ef79c0393b024e551892ec0791a4ef",
+    "selected": [
+      {
+        "role": "Convention Centre / Museum of Art Pudong",
+        "ids": [
+          "40778072",
+          "803292747"
+        ],
+        "originalBoundsWorld": [
+          [
+            -670.4592895507812,
+            -1.3700001239776611,
+            -444.9443359375
+          ],
+          [
+            -500.46929931640625,
+            47.71199989318848,
+            -179.48838416131588
+          ]
+        ],
+        "appliedGradeShiftM": 1.3700001239776611,
+        "triangles": 41920,
+        "omittedPhotoDependentSignMeshes": 0
+      },
+      {
+        "role": "Wanxiang / Foxconn / Bank Shanghai",
+        "ids": [
+          "165166856",
+          "165985305",
+          "520990197"
+        ],
+        "originalBoundsWorld": [
+          [
+            -1379.1576919951228,
+            -1.5999997854232788,
+            -510.4337087009716
+          ],
+          [
+            -641.409264515813,
+            248,
+            33.00902527223095
+          ]
+        ],
+        "appliedGradeShiftM": 1.5999997854232788,
+        "triangles": 41024,
+        "omittedPhotoDependentSignMeshes": 0
+      },
+      {
+        "role": "river vent tower",
+        "ids": [
+          "165166855"
+        ],
+        "originalBoundsWorld": [
+          [
+            -553.0293489340025,
+            -1.375000238418579,
+            -519.9149551437876
+          ],
+          [
+            -512.2402361504996,
+            54.89820861816406,
+            -478.9058072249523
+          ]
+        ],
+        "appliedGradeShiftM": 1.375000238418579,
+        "triangles": 1984,
+        "omittedPhotoDependentSignMeshes": 0
+      },
+      {
+        "role": "Super Brand Mall",
+        "ids": [
+          "40779113"
+        ],
+        "originalBoundsWorld": [
+          [
+            -923.4791870117188,
+            -1.3671777248382568,
+            -663.9072875976562
+          ],
+          [
+            -686.5863647460938,
+            58.812225341796875,
+            -467.9035339355469
+          ]
+        ],
+        "appliedGradeShiftM": 1.3671777248382568,
+        "triangles": 15432,
+        "omittedPhotoDependentSignMeshes": 1
+      },
+      {
+        "role": "adjacent river podium",
+        "ids": [
+          "165166871"
+        ],
+        "originalBoundsWorld": [
+          [
+            -580.749267578125,
+            -1.3671780824661255,
+            -555.3343505859375
+          ],
+          [
+            -537.5345458984375,
+            25.706560134887695,
+            -521.0343627929688
+          ]
+        ],
+        "appliedGradeShiftM": 1.3671780824661255,
+        "triangles": 188,
+        "omittedPhotoDependentSignMeshes": 0
+      },
+      {
+        "role": "Shangri-La River Wing",
+        "ids": [
+          "281580982"
+        ],
+        "originalBoundsWorld": [
+          [
+            -796.392822265625,
+            -1.3671777248382568,
+            -709.9827270507812
+          ],
+          [
+            -732.8409423828125,
+            114.44367980957031,
+            -652.8143310546875
+          ]
+        ],
+        "appliedGradeShiftM": 1.3671777248382568,
+        "triangles": 15066,
+        "omittedPhotoDependentSignMeshes": 2
+      }
+    ],
+    "errors": [],
+    "materialNames": [
+      "Convention source-chart globe north",
+      "Convention source-chart globe south",
+      "Convention natural cream stone",
+      "Convention pale projecting plinth cornices",
+      "Convention lower ribbon windows",
+      "Convention mullioned silver glazing frame",
+      "Shadow side and soffits",
+      "Convention architectural rose-lit stone",
+      "Convention deep arch glazing",
+      "MAP flamed white granite and ashlar joints",
+      "MAP lower long mirror gallery",
+      "MAP anodized pale gallery frame",
+      "MAP upper long mirror gallery",
+      "MAP recessed side and entrance glazing",
+      "Deep glazing recess and shadow",
+      "Wanxiang natural white stone (source-informed)",
+      "Wanxiang double-height glazing",
+      "Foxconn metal folds",
+      "Foxconn folded double skin glazing",
+      "Bank of Shanghai pale stone cladding",
+      "Bank Shanghai central glass",
+      "Vent shaft white granite",
+      "Vent projecting stone horizontal bands",
+      "Vent recessed horizontal shadow",
+      "Vent recess black shadow",
+      "Vent dark metallic gills",
+      "Vent sign housing white granite",
+      "Vent warm recessed linear soffit lighting",
+      "Vent graphic mask face 0",
+      "Vent graphic mask face 1",
+      "Mall deep structural backing",
+      "Mall roof matte warm grey",
+      "Mall terracotta cladding bands",
+      "Mall warm retail floor ribbon glass",
+      "Mall projecting cornice bronze",
+      "Mall slim brushed curtain mullions",
+      "Mall warm pale stone bands",
+      "Mall low-reflectance dark blue media transoms",
+      "Mall dark blue north media curtain",
+      "Mall lower mixed limestone",
+      "Mall rounded lower colonnade piers",
+      "Mall source-informed patterned south media glass",
+      "Podium pale grey-white granite",
+      "Podium raised pale structural frame",
+      "Podium deep two-level reflective glazing",
+      "Podium deep glazing recess",
+      "Podium dark glazed transoms",
+      "River Wing warm brown masonry",
+      "River Wing broad stone corner pilasters",
+      "River Wing dark masonry window reveal",
+      "River Wing recessed metal sash",
+      "River Wing warm guest windows",
+      "River Wing thin stone cornices",
+      "River Wing unlit dark guest glazing",
+      "River Wing roof cornice warm grazing lights",
+      "River Wing recessed tall crown glazing",
+      "River Wing illuminated upper glazing",
+      "River Wing dark sign backplate",
+      "River Wing sloping warm roof",
+      "River Wing dark roof crest"
+    ],
+    "sourceTextureBytesExported": false
+  },
+  "rootContextLicense": "\u00a9 OpenStreetMap contributors, ODbL 1.0; https://www.openstreetmap.org/copyright",
+  "sourceOSMContextIds": 129,
+  "physicalReplacementIDs": [
+    "165166855",
+    "165166856",
+    "165166871",
+    "165985305",
+    "281580982",
+    "40778072",
+    "40779113",
+    "520990197",
+    "803292747"
+  ],
+  "solidReplacements": [
+    {
+      "id": "40778736",
+      "name": "\u6e2f\u52a1\u5927\u53a6",
+      "rootHeightM": 22.2,
+      "rootHeightSource": "levels",
+      "priorSourceHeightM": 22.19999933242798,
+      "maxOutsideM": 0.4500292970090608,
+      "sourcePolygons": 20,
+      "sourceMaterialNames": [
+        "Distant unobserved bays"
+      ]
+    },
+    {
+      "id": "135635393",
+      "name": "Taiping Financial Mansion",
+      "rootHeightM": 238.0,
+      "rootHeightSource": "height",
+      "priorSourceHeightM": 238.00000619888306,
+      "maxOutsideM": 0.4499853516683854,
+      "sourcePolygons": 5,
+      "sourceMaterialNames": [
+        "Distant unobserved bays"
+      ]
+    },
+    {
+      "id": "160074074",
+      "name": "",
+      "rootHeightM": 12,
+      "rootHeightSource": "estimated",
+      "priorSourceHeightM": 21.000000476837158,
+      "maxOutsideM": 0.4500195312764398,
+      "sourcePolygons": 5,
+      "sourceMaterialNames": [
+        "Pale podium coping",
+        "Dusk bays 160074074"
+      ]
+    },
+    {
+      "id": "160074076",
+      "name": "",
+      "rootHeightM": 12,
+      "rootHeightSource": "estimated",
+      "priorSourceHeightM": 25.000000476837158,
+      "maxOutsideM": 0.4500073242601369,
+      "sourcePolygons": 9,
+      "sourceMaterialNames": [
+        "Pale podium coping",
+        "Dusk bays 160074076"
+      ]
+    },
+    {
+      "id": "160074079",
+      "name": "",
+      "rootHeightM": 12,
+      "rootHeightSource": "estimated",
+      "priorSourceHeightM": 21.000000476837158,
+      "maxOutsideM": 0.44999023454060844,
+      "sourcePolygons": 5,
+      "sourceMaterialNames": [
+        "Pale podium coping",
+        "Dusk bays 160074079"
+      ]
+    },
+    {
+      "id": "160074088",
+      "name": "",
+      "rootHeightM": 12,
+      "rootHeightSource": "estimated",
+      "priorSourceHeightM": 23.000000476837158,
+      "maxOutsideM": 0.450024414228014,
+      "sourcePolygons": 11,
+      "sourceMaterialNames": [
+        "Pale podium coping",
+        "Dusk bays 160074088"
+      ]
+    },
+    {
+      "id": "160165834",
+      "name": "",
+      "rootHeightM": 18.5,
+      "rootHeightSource": "levels",
+      "priorSourceHeightM": 18.500000476837158,
+      "maxOutsideM": 0.4500537109458627,
+      "sourcePolygons": 15,
+      "sourceMaterialNames": [
+        "Distant unobserved bays"
+      ]
+    },
+    {
+      "id": "164901932",
+      "name": "CMBC Tower",
+      "rootHeightM": 12,
+      "rootHeightSource": "estimated",
+      "priorSourceHeightM": 177.00000619888306,
+      "maxOutsideM": 0.45000976586346797,
+      "sourcePolygons": 9,
+      "sourceMaterialNames": [
+        "Distant unobserved bays"
+      ]
+    },
+    {
+      "id": "164903482",
+      "name": "Gold Mansion",
+      "rootHeightM": 166.5,
+      "rootHeightSource": "levels",
+      "priorSourceHeightM": 166.50000619888306,
+      "maxOutsideM": 0.44994628914374735,
+      "sourcePolygons": 5,
+      "sourceMaterialNames": [
+        "Distant unobserved bays"
+      ]
+    },
+    {
+      "id": "164905211",
+      "name": "DBS Building",
+      "rootHeightM": 90.0,
+      "rootHeightSource": "height",
+      "priorSourceHeightM": 89.99999856948853,
+      "maxOutsideM": 0.4500000001656139,
+      "sourcePolygons": 6,
+      "sourceMaterialNames": [
+        "Distant unobserved bays",
+        "Dusk bays 164905211"
+      ]
+    },
+    {
+      "id": "164957811",
+      "name": "\u4e2d\u94f6\u5927\u53a6",
+      "rootHeightM": 22.2,
+      "rootHeightSource": "levels",
+      "priorSourceHeightM": 22.19999933242798,
+      "maxOutsideM": 0.4500146484411706,
+      "sourcePolygons": 5,
+      "sourceMaterialNames": [
+        "Distant unobserved bays"
+      ]
+    },
+    {
+      "id": "164959120",
+      "name": "",
+      "rootHeightM": 12,
+      "rootHeightSource": "estimated",
+      "priorSourceHeightM": 34.00000047683716,
+      "maxOutsideM": 0.44995117204058643,
+      "sourcePolygons": 5,
+      "sourceMaterialNames": [
+        "Distant unobserved bays"
+      ]
+    },
+    {
+      "id": "164959124",
+      "name": "",
+      "rootHeightM": 12,
+      "rootHeightSource": "estimated",
+      "priorSourceHeightM": 37.999998569488525,
+      "maxOutsideM": 0.45002929693467353,
+      "sourcePolygons": 8,
+      "sourceMaterialNames": [
+        "Distant unobserved bays"
+      ]
+    },
+    {
+      "id": "164968674",
+      "name": "HSBC Building",
+      "rootHeightM": 249.9,
+      "rootHeightSource": "height",
+      "priorSourceHeightM": 249.90000009536743,
+      "maxOutsideM": 0.4499926757863024,
+      "sourcePolygons": 9,
+      "sourceMaterialNames": [
+        "Distant unobserved bays",
+        "IFC photographic upper glass trial"
+      ]
+    },
+    {
+      "id": "164970992",
+      "name": "Aurora Plaza",
+      "rootHeightM": 185.0,
+      "rootHeightSource": "height",
+      "priorSourceHeightM": 185.00000619888306,
+      "maxOutsideM": 0.4500048828539417,
+      "sourcePolygons": 26,
+      "sourceMaterialNames": [
+        "Aurora shadow return",
+        "Aurora curved gold glass"
+      ]
+    },
+    {
+      "id": "164971463",
+      "name": "China Merchants Bank Mansion",
+      "rootHeightM": 230.0,
+      "rootHeightSource": "height",
+      "priorSourceHeightM": 230.00000619888306,
+      "maxOutsideM": 0.4500341798530195,
+      "sourcePolygons": 10,
+      "sourceMaterialNames": [
+        "Distant unobserved bays",
+        "Dusk bays 164971463"
+      ]
+    },
+    {
+      "id": "164971466",
+      "name": "Zhongrong Jasper Tower",
+      "rootHeightM": 12,
+      "rootHeightSource": "estimated",
+      "priorSourceHeightM": 220.00000619888306,
+      "maxOutsideM": 0.45004882825918685,
+      "sourcePolygons": 17,
+      "sourceMaterialNames": [
+        "Distant unobserved bays"
+      ]
+    },
+    {
+      "id": "164971470",
+      "name": "\u4ea4\u94f6\u91d1\u878d\u5927\u53a6",
+      "rootHeightM": 12,
+      "rootHeightSource": "estimated",
+      "priorSourceHeightM": 20.000000476837158,
+      "maxOutsideM": 0.44996093750042304,
+      "sourcePolygons": 18,
+      "sourceMaterialNames": [
+        "Distant unobserved bays",
+        "Dusk bays 164971470"
+      ]
+    },
+    {
+      "id": "165166858",
+      "name": "\u6d66\u6c5f\u6865\u96a7\u8fd0\u8425\u7ba1\u7406\u6709\u9650\u516c\u53f8\u5ef6\u4e1c\u5206\u516c\u53f8",
+      "rootHeightM": 44.4,
+      "rootHeightSource": "levels",
+      "priorSourceHeightM": 44.40000009536743,
+      "maxOutsideM": 0.4500097656276415,
+      "sourcePolygons": 7,
+      "sourceMaterialNames": [
+        "Distant unobserved bays",
+        "Dusk bays 165166858"
+      ]
+    },
+    {
+      "id": "165166864",
+      "name": "",
+      "rootHeightM": 22.2,
+      "rootHeightSource": "levels",
+      "priorSourceHeightM": 22.19999933242798,
+      "maxOutsideM": 0.4500195312565724,
+      "sourcePolygons": 6,
+      "sourceMaterialNames": [
+        "Distant unobserved bays"
+      ]
+    },
+    {
+      "id": "165166866",
+      "name": "",
+      "rootHeightM": 12,
+      "rootHeightSource": "estimated",
+      "priorSourceHeightM": 12.000000476837158,
+      "maxOutsideM": 0.449985351643663,
+      "sourcePolygons": 7,
+      "sourceMaterialNames": [
+        "Distant unobserved bays"
+      ]
+    },
+    {
+      "id": "165166867",
+      "name": "",
+      "rootHeightM": 12,
+      "rootHeightSource": "estimated",
+      "priorSourceHeightM": 29.000000476837158,
+      "maxOutsideM": 0.4500048829185127,
+      "sourcePolygons": 9,
+      "sourceMaterialNames": [
+        "Distant unobserved bays"
+      ]
+    },
+    {
+      "id": "165166877",
+      "name": "",
+      "rootHeightM": 22.2,
+      "rootHeightSource": "levels",
+      "priorSourceHeightM": 22.19999933242798,
+      "maxOutsideM": 0.45002929711347583,
+      "sourcePolygons": 9,
+      "sourceMaterialNames": [
+        "Distant unobserved bays"
+      ]
+    },
+    {
+      "id": "165166878",
+      "name": "Shanghai IFC Residence",
+      "rootHeightM": 69.0,
+      "rootHeightSource": "height",
+      "priorSourceHeightM": 68.99999856948853,
+      "maxOutsideM": 0.44995117190853123,
+      "sourcePolygons": 9,
+      "sourceMaterialNames": [
+        "Distant unobserved bays"
+      ]
+    },
+    {
+      "id": "165166879",
+      "name": "Shanghai Pudong Customs",
+      "rootHeightM": 12,
+      "rootHeightSource": "estimated",
+      "priorSourceHeightM": 32.00000047683716,
+      "maxOutsideM": 0.4500292968757416,
+      "sourcePolygons": 33,
+      "sourceMaterialNames": [
+        "Distant unobserved bays"
+      ]
+    },
+    {
+      "id": "165168178",
+      "name": "",
+      "rootHeightM": 12,
+      "rootHeightSource": "estimated",
+      "priorSourceHeightM": 27.000000476837158,
+      "maxOutsideM": 0.4500390625001853,
+      "sourcePolygons": 9,
+      "sourceMaterialNames": [
+        "Distant unobserved bays"
+      ]
+    },
+    {
+      "id": "165168179",
+      "name": "",
+      "rootHeightM": 12,
+      "rootHeightSource": "estimated",
+      "priorSourceHeightM": 28.000000476837158,
+      "maxOutsideM": 0.4499414062525782,
+      "sourcePolygons": 5,
+      "sourceMaterialNames": [
+        "Distant unobserved bays"
+      ]
+    },
+    {
+      "id": "165168180",
+      "name": "\u9648\u6842\u6625\u4f4f\u5b85",
+      "rootHeightM": 12,
+      "rootHeightSource": "estimated",
+      "priorSourceHeightM": 37.999998569488525,
+      "maxOutsideM": 0.4500195312584452,
+      "sourcePolygons": 5,
+      "sourceMaterialNames": [
+        "Distant unobserved bays"
+      ]
+    },
+    {
+      "id": "165168430",
+      "name": "",
+      "rootHeightM": 12,
+      "rootHeightSource": "estimated",
+      "priorSourceHeightM": 12.000000476837158,
+      "maxOutsideM": 0.44997802742485066,
+      "sourcePolygons": 5,
+      "sourceMaterialNames": [
+        "Distant unobserved bays"
+      ]
+    },
+    {
+      "id": "165591946",
+      "name": "",
+      "rootHeightM": 18.5,
+      "rootHeightSource": "levels",
+      "priorSourceHeightM": 18.500000476837158,
+      "maxOutsideM": 0.450004882978003,
+      "sourcePolygons": 44,
+      "sourceMaterialNames": [
+        "Distant unobserved bays"
+      ]
+    },
+    {
+      "id": "165985306",
+      "name": "",
+      "rootHeightM": 22.2,
+      "rootHeightSource": "levels",
+      "priorSourceHeightM": 22.19999933242798,
+      "maxOutsideM": 0.4499951174258484,
+      "sourcePolygons": 11,
+      "sourceMaterialNames": [
+        "Distant unobserved bays"
+      ]
+    },
+    {
+      "id": "165985308",
+      "name": "China Merchants Bank Mansion North Tower",
+      "rootHeightM": 22.2,
+      "rootHeightSource": "levels",
+      "priorSourceHeightM": 22.19999933242798,
+      "maxOutsideM": 0.450053711043433,
+      "sourcePolygons": 8,
+      "sourceMaterialNames": [
+        "Distant unobserved bays"
+      ]
+    },
+    {
+      "id": "166125926",
+      "name": "",
+      "rootHeightM": 12,
+      "rootHeightSource": "estimated",
+      "priorSourceHeightM": 34.00000047683716,
+      "maxOutsideM": 0.4500146484639355,
+      "sourcePolygons": 9,
+      "sourceMaterialNames": [
+        "Distant unobserved bays"
+      ]
+    },
+    {
+      "id": "166125932",
+      "name": "",
+      "rootHeightM": 12,
+      "rootHeightSource": "estimated",
+      "priorSourceHeightM": 35.999998569488525,
+      "maxOutsideM": 0.4500219726599842,
+      "sourcePolygons": 5,
+      "sourceMaterialNames": [
+        "Distant unobserved bays",
+        "Dusk bays 166125932"
+      ]
+    },
+    {
+      "id": "166126953",
+      "name": "Riviera TwinStar Square 1",
+      "rootHeightM": 216.0,
+      "rootHeightSource": "height",
+      "priorSourceHeightM": 216.00000619888306,
+      "maxOutsideM": 0.45005371136128647,
+      "sourcePolygons": 8,
+      "sourceMaterialNames": [
+        "Distant unobserved bays"
+      ]
+    },
+    {
+      "id": "166544770",
+      "name": "",
+      "rootHeightM": 12,
+      "rootHeightSource": "estimated",
+      "priorSourceHeightM": 32.00000047683716,
+      "maxOutsideM": 0.4500390625038068,
+      "sourcePolygons": 28,
+      "sourceMaterialNames": [
+        "Distant unobserved bays"
+      ]
+    },
+    {
+      "id": "166545281",
+      "name": "",
+      "rootHeightM": 12,
+      "rootHeightSource": "estimated",
+      "priorSourceHeightM": 12.000000476837158,
+      "maxOutsideM": 0.449970703126674,
+      "sourcePolygons": 6,
+      "sourceMaterialNames": [
+        "Distant unobserved bays"
+      ]
+    },
+    {
+      "id": "167049144",
+      "name": "",
+      "rootHeightM": 12,
+      "rootHeightSource": "estimated",
+      "priorSourceHeightM": 32.00000047683716,
+      "maxOutsideM": 0.4500537109374818,
+      "sourcePolygons": 19,
+      "sourceMaterialNames": [
+        "Distant unobserved bays"
+      ]
+    },
+    {
+      "id": "167061959",
+      "name": "",
+      "rootHeightM": 18.5,
+      "rootHeightSource": "levels",
+      "priorSourceHeightM": 18.500000476837158,
+      "maxOutsideM": 0.4500537109875603,
+      "sourcePolygons": 10,
+      "sourceMaterialNames": [
+        "Distant unobserved bays"
+      ]
+    },
+    {
+      "id": "255624910",
+      "name": "Apple Pudong",
+      "rootHeightM": 12,
+      "rootHeightSource": "estimated",
+      "priorSourceHeightM": 13.000000476837158,
+      "maxOutsideM": 0.4500000000004594,
+      "sourcePolygons": 28,
+      "sourceMaterialNames": [
+        "Distant unobserved bays"
+      ]
+    },
+    {
+      "id": "281583582",
+      "name": "Shangri-La",
+      "rootHeightM": 159.1,
+      "rootHeightSource": "levels",
+      "priorSourceHeightM": 174.40000009536743,
+      "maxOutsideM": 0.45000000001039353,
+      "sourcePolygons": 16,
+      "sourceMaterialNames": [
+        "Distant unobserved bays",
+        "East wing vertical glass study"
+      ]
+    },
+    {
+      "id": "375966620",
+      "name": "Oriental Financial Centre",
+      "rootHeightM": 200.0,
+      "rootHeightSource": "height",
+      "priorSourceHeightM": 200.00000619888306,
+      "maxOutsideM": 0.450048828131713,
+      "sourcePolygons": 5,
+      "sourceMaterialNames": [
+        "Distant unobserved bays"
+      ]
+    },
+    {
+      "id": "415667888",
+      "name": "",
+      "rootHeightM": 12,
+      "rootHeightSource": "estimated",
+      "priorSourceHeightM": 17.000000476837158,
+      "maxOutsideM": 0.4499755868911351,
+      "sourcePolygons": 5,
+      "sourceMaterialNames": [
+        "Distant unobserved bays"
+      ]
+    },
+    {
+      "id": "423304682",
+      "name": "Two International Finance Center",
+      "rootHeightM": 259.9,
+      "rootHeightSource": "height",
+      "priorSourceHeightM": 259.90000009536743,
+      "maxOutsideM": 0.4500439453273724,
+      "sourcePolygons": 10,
+      "sourceMaterialNames": [
+        "Distant unobserved bays",
+        "IFC photographic upper glass trial"
+      ]
+    },
+    {
+      "id": "446935274",
+      "name": "BEA Financial Tower",
+      "rootHeightM": 197.7,
+      "rootHeightSource": "height",
+      "priorSourceHeightM": 197.70000314712524,
+      "maxOutsideM": 0.4499853515640739,
+      "sourcePolygons": 15,
+      "sourceMaterialNames": [
+        "Distant unobserved bays"
+      ]
+    },
+    {
+      "id": "448072315",
+      "name": "",
+      "rootHeightM": 12,
+      "rootHeightSource": "estimated",
+      "priorSourceHeightM": 20.000000476837158,
+      "maxOutsideM": 0.45001953125036387,
+      "sourcePolygons": 12,
+      "sourceMaterialNames": [
+        "Pale podium coping",
+        "Dusk bays 448072315"
+      ]
+    },
+    {
+      "id": "448242492",
+      "name": "Mirae Asset Tower",
+      "rootHeightM": 12,
+      "rootHeightSource": "estimated",
+      "priorSourceHeightM": 180.00000619888306,
+      "maxOutsideM": 0.4499853516039253,
+      "sourcePolygons": 42,
+      "sourceMaterialNames": [
+        "Distant unobserved bays",
+        "Mirae curved glass upper trial"
+      ]
+    },
+    {
+      "id": "520990201",
+      "name": "China Ping'an Finance Building",
+      "rootHeightM": 12,
+      "rootHeightSource": "estimated",
+      "priorSourceHeightM": 38.999998569488525,
+      "maxOutsideM": 0.4500195312649642,
+      "sourcePolygons": 17,
+      "sourceMaterialNames": [
+        "Distant unobserved bays",
+        "Dusk bays 520990201"
+      ]
+    },
+    {
+      "id": "520990202",
+      "name": "Citigroup Tower",
+      "rootHeightM": 155.4,
+      "rootHeightSource": "levels",
+      "priorSourceHeightM": 174.40000009536743,
+      "maxOutsideM": 0.4500195313559092,
+      "sourcePolygons": 8,
+      "sourceMaterialNames": [
+        "Aurora shadow return",
+        "East corner silver glazing"
+      ]
+    },
+    {
+      "id": "526005642",
+      "name": "Shanghai IFC Mall",
+      "rootHeightM": 25.9,
+      "rootHeightSource": "levels",
+      "priorSourceHeightM": 25.90000009536743,
+      "maxOutsideM": 0.4499951171891966,
+      "sourcePolygons": 36,
+      "sourceMaterialNames": [
+        "Distant unobserved bays"
+      ]
+    },
+    {
+      "id": "803305610",
+      "name": "",
+      "rootHeightM": 12,
+      "rootHeightSource": "estimated",
+      "priorSourceHeightM": 22.000000476837158,
+      "maxOutsideM": 0.45000976562671025,
+      "sourcePolygons": 9,
+      "sourceMaterialNames": [
+        "Distant unobserved bays"
+      ]
+    },
+    {
+      "id": "957451688",
+      "name": "\u81ea\u7531\u8d38\u6613\u8bd5\u9a8c\u533a\u89c8\u6d77\u56fd\u9645\u5e7f\u573a",
+      "rootHeightM": 12,
+      "rootHeightSource": "estimated",
+      "priorSourceHeightM": 19.000000476837158,
+      "maxOutsideM": 0.450004882893564,
+      "sourcePolygons": 57,
+      "sourceMaterialNames": [
+        "Distant unobserved bays"
+      ]
+    },
+    {
+      "id": "957456632",
+      "name": "",
+      "rootHeightM": 12,
+      "rootHeightSource": "estimated",
+      "priorSourceHeightM": 20.000000476837158,
+      "maxOutsideM": 0.45004882829064147,
+      "sourcePolygons": 29,
+      "sourceMaterialNames": [
+        "Distant unobserved bays"
+      ]
+    },
+    {
+      "id": "957456633",
+      "name": "",
+      "rootHeightM": 12,
+      "rootHeightSource": "estimated",
+      "priorSourceHeightM": 23.000000476837158,
+      "maxOutsideM": 0.4500146486758562,
+      "sourcePolygons": 5,
+      "sourceMaterialNames": [
+        "Distant unobserved bays"
+      ]
+    },
+    {
+      "id": "959649120",
+      "name": "",
+      "rootHeightM": 12,
+      "rootHeightSource": "estimated",
+      "priorSourceHeightM": 177.40000009536743,
+      "maxOutsideM": 0.4500439453538608,
+      "sourcePolygons": 13,
+      "sourceMaterialNames": [
+        "Distant unobserved bays",
+        "Dusk bays 959649120"
+      ]
+    },
+    {
+      "id": "961322821",
+      "name": "",
+      "rootHeightM": 12,
+      "rootHeightSource": "estimated",
+      "priorSourceHeightM": 39.999998569488525,
+      "maxOutsideM": 0.4500341804887541,
+      "sourcePolygons": 16,
+      "sourceMaterialNames": [
+        "Distant unobserved bays"
+      ]
+    },
+    {
+      "id": "961322823",
+      "name": "",
+      "rootHeightM": 12,
+      "rootHeightSource": "estimated",
+      "priorSourceHeightM": 39.999998569488525,
+      "maxOutsideM": 0.44997558593740905,
+      "sourcePolygons": 20,
+      "sourceMaterialNames": [
+        "Distant unobserved bays"
+      ]
+    },
+    {
+      "id": "961322825",
+      "name": "\u4e0a\u6d77\u65b0\u5e1d\u8c6a\u9152\u5e97\u5f0f\u670d\u52a1\u516c\u5bd3",
+      "rootHeightM": 12,
+      "rootHeightSource": "estimated",
+      "priorSourceHeightM": 38.999998569488525,
+      "maxOutsideM": 0.4500146490996977,
+      "sourcePolygons": 16,
+      "sourceMaterialNames": [
+        "Distant unobserved bays"
+      ]
+    },
+    {
+      "id": "961322826",
+      "name": "\u4e0a\u6d77\u65b0\u5e1d\u8c6a\u9152\u5e97\u5f0f\u670d\u52a1\u516c\u5bd3",
+      "rootHeightM": 12,
+      "rootHeightSource": "estimated",
+      "priorSourceHeightM": 39.999998569488525,
+      "maxOutsideM": 0.45000000010600927,
+      "sourcePolygons": 16,
+      "sourceMaterialNames": [
+        "Distant unobserved bays"
+      ]
+    },
+    {
+      "id": "961322827",
+      "name": "\u4e0a\u6d77\u65b0\u5e1d\u8c6a\u9152\u5e97\u5f0f\u670d\u52a1\u516c\u5bd3",
+      "rootHeightM": 12,
+      "rootHeightSource": "estimated",
+      "priorSourceHeightM": 38.999998569488525,
+      "maxOutsideM": 0.45001953157456376,
+      "sourcePolygons": 20,
+      "sourceMaterialNames": [
+        "Distant unobserved bays"
+      ]
+    },
+    {
+      "id": "961322828",
+      "name": "\u4e0a\u6d77\u65b0\u5e1d\u8c6a\u9152\u5e97\u5f0f\u670d\u52a1\u516c\u5bd3",
+      "rootHeightM": 12,
+      "rootHeightSource": "estimated",
+      "priorSourceHeightM": 12.000000476837158,
+      "maxOutsideM": 0.44994140657454734,
+      "sourcePolygons": 20,
+      "sourceMaterialNames": [
+        "Distant unobserved bays"
+      ]
+    },
+    {
+      "id": "961322834",
+      "name": "",
+      "rootHeightM": 12,
+      "rootHeightSource": "estimated",
+      "priorSourceHeightM": 39.999998569488525,
+      "maxOutsideM": 0.4500244144862868,
+      "sourcePolygons": 22,
+      "sourceMaterialNames": [
+        "Distant unobserved bays"
+      ]
+    },
+    {
+      "id": "961322841",
+      "name": "\u4e0a\u6d77\u4e2d\u7cae\u6d77\u666f\u58f9\u53f7\u9152\u5e97\u516c\u5bd3",
+      "rootHeightM": 12,
+      "rootHeightSource": "estimated",
+      "priorSourceHeightM": 38.999998569488525,
+      "maxOutsideM": 0.4500439456369552,
+      "sourcePolygons": 15,
+      "sourceMaterialNames": [
+        "Distant unobserved bays"
+      ]
+    },
+    {
+      "id": "961634158",
+      "name": "",
+      "rootHeightM": 12,
+      "rootHeightSource": "estimated",
+      "priorSourceHeightM": 12.000000476837158,
+      "maxOutsideM": 0.450043945512791,
+      "sourcePolygons": 30,
+      "sourceMaterialNames": [
+        "Distant unobserved bays"
+      ]
+    },
+    {
+      "id": "961656405",
+      "name": "",
+      "rootHeightM": 12,
+      "rootHeightSource": "estimated",
+      "priorSourceHeightM": 12.000000476837158,
+      "maxOutsideM": 0.44999199514064064,
+      "sourcePolygons": 7,
+      "sourceMaterialNames": [
+        "Distant unobserved bays"
+      ]
+    },
+    {
+      "id": "961656406",
+      "name": "",
+      "rootHeightM": 12,
+      "rootHeightSource": "estimated",
+      "priorSourceHeightM": 12.000000476837158,
+      "maxOutsideM": 0.4500000000037708,
+      "sourcePolygons": 5,
+      "sourceMaterialNames": [
+        "Distant unobserved bays"
+      ]
+    },
+    {
+      "id": "964405390",
+      "name": "",
+      "rootHeightM": 12,
+      "rootHeightSource": "estimated",
+      "priorSourceHeightM": 132.80000925064087,
+      "maxOutsideM": 0.44995605469401423,
+      "sourcePolygons": 21,
+      "sourceMaterialNames": [
+        "Aurora shadow return",
+        "Southern bank residential glazing"
+      ]
+    },
+    {
+      "id": "964405391",
+      "name": "",
+      "rootHeightM": 12,
+      "rootHeightSource": "estimated",
+      "priorSourceHeightM": 39.999998569488525,
+      "maxOutsideM": 0.4499853515690411,
+      "sourcePolygons": 30,
+      "sourceMaterialNames": [
+        "Distant unobserved bays"
+      ]
+    },
+    {
+      "id": "964405392",
+      "name": "",
+      "rootHeightM": 12,
+      "rootHeightSource": "estimated",
+      "priorSourceHeightM": 209.50000619888306,
+      "maxOutsideM": 0.4499853516683854,
+      "sourcePolygons": 32,
+      "sourceMaterialNames": [
+        "Distant unobserved bays",
+        "Dusk bays 964405392"
+      ]
+    },
+    {
+      "id": "964405393",
+      "name": "",
+      "rootHeightM": 12,
+      "rootHeightSource": "estimated",
+      "priorSourceHeightM": 36.999998569488525,
+      "maxOutsideM": 0.45002929687507276,
+      "sourcePolygons": 5,
+      "sourceMaterialNames": [
+        "Distant unobserved bays"
+      ]
+    },
+    {
+      "id": "964405394",
+      "name": "",
+      "rootHeightM": 12,
+      "rootHeightSource": "estimated",
+      "priorSourceHeightM": 38.999998569488525,
+      "maxOutsideM": 0.4500024414078966,
+      "sourcePolygons": 6,
+      "sourceMaterialNames": [
+        "Distant unobserved bays"
+      ]
+    },
+    {
+      "id": "964405395",
+      "name": "",
+      "rootHeightM": 12,
+      "rootHeightSource": "estimated",
+      "priorSourceHeightM": 141.30000925064087,
+      "maxOutsideM": 0.44999023450914977,
+      "sourcePolygons": 21,
+      "sourceMaterialNames": [
+        "Aurora shadow return",
+        "Southern bank residential glazing"
+      ]
+    },
+    {
+      "id": "964405396",
+      "name": "",
+      "rootHeightM": 12,
+      "rootHeightSource": "estimated",
+      "priorSourceHeightM": 137.30000925064087,
+      "maxOutsideM": 0.44995605501193675,
+      "sourcePolygons": 6,
+      "sourceMaterialNames": [
+        "Distant unobserved bays"
+      ]
+    },
+    {
+      "id": "964405397",
+      "name": "",
+      "rootHeightM": 12,
+      "rootHeightSource": "estimated",
+      "priorSourceHeightM": 35.00000047683716,
+      "maxOutsideM": 0.45002929698102967,
+      "sourcePolygons": 5,
+      "sourceMaterialNames": [
+        "Pale podium coping",
+        "Dusk bays 964405397"
+      ]
+    },
+    {
+      "id": "964405398",
+      "name": "",
+      "rootHeightM": 12,
+      "rootHeightSource": "estimated",
+      "priorSourceHeightM": 199.00000619888306,
+      "maxOutsideM": 0.4500219728565871,
+      "sourcePolygons": 21,
+      "sourceMaterialNames": [
+        "Distant unobserved bays",
+        "Dusk bays 964405398"
+      ]
+    },
+    {
+      "id": "964405399",
+      "name": "",
+      "rootHeightM": 12,
+      "rootHeightSource": "estimated",
+      "priorSourceHeightM": 133.00000619888306,
+      "maxOutsideM": 0.4500122072696621,
+      "sourcePolygons": 30,
+      "sourceMaterialNames": [
+        "Aurora shadow return",
+        "Southern bank residential glazing"
+      ]
+    },
+    {
+      "id": "964405400",
+      "name": "",
+      "rootHeightM": 12,
+      "rootHeightSource": "estimated",
+      "priorSourceHeightM": 12.000000476837158,
+      "maxOutsideM": 0.44998535162213843,
+      "sourcePolygons": 10,
+      "sourceMaterialNames": [
+        "Distant unobserved bays"
+      ]
+    },
+    {
+      "id": "964420073",
+      "name": "",
+      "rootHeightM": 12,
+      "rootHeightSource": "estimated",
+      "priorSourceHeightM": 29.000000476837158,
+      "maxOutsideM": 0.45000244151220414,
+      "sourcePolygons": 7,
+      "sourceMaterialNames": [
+        "Pale podium coping",
+        "Dusk bays 964420073"
+      ]
+    },
+    {
+      "id": "964420090",
+      "name": "",
+      "rootHeightM": 12,
+      "rootHeightSource": "estimated",
+      "priorSourceHeightM": 12.000000476837158,
+      "maxOutsideM": 0.4500146486758562,
+      "sourcePolygons": 12,
+      "sourceMaterialNames": [
+        "Pale podium coping",
+        "Dusk bays 964420090"
+      ]
+    },
+    {
+      "id": "964420091",
+      "name": "",
+      "rootHeightM": 12,
+      "rootHeightSource": "estimated",
+      "priorSourceHeightM": 12.000000476837158,
+      "maxOutsideM": 0.45000976582538804,
+      "sourcePolygons": 9,
+      "sourceMaterialNames": [
+        "Distant unobserved bays"
+      ]
+    },
+    {
+      "id": "964420099",
+      "name": "",
+      "rootHeightM": 12,
+      "rootHeightSource": "estimated",
+      "priorSourceHeightM": 28.000000476837158,
+      "maxOutsideM": 0.45000488281917267,
+      "sourcePolygons": 7,
+      "sourceMaterialNames": [
+        "Pale podium coping",
+        "Dusk bays 964420099"
+      ]
+    },
+    {
+      "id": "964420100",
+      "name": "",
+      "rootHeightM": 12,
+      "rootHeightSource": "estimated",
+      "priorSourceHeightM": 12.000000476837158,
+      "maxOutsideM": 0.45000000020038333,
+      "sourcePolygons": 5,
+      "sourceMaterialNames": [
+        "Pale podium coping",
+        "Dusk bays 964420100"
+      ]
+    },
+    {
+      "id": "964446742",
+      "name": "",
+      "rootHeightM": 12,
+      "rootHeightSource": "estimated",
+      "priorSourceHeightM": 37.999998569488525,
+      "maxOutsideM": 0.449970703166413,
+      "sourcePolygons": 10,
+      "sourceMaterialNames": [
+        "Distant unobserved bays"
+      ]
+    },
+    {
+      "id": "964446750",
+      "name": "",
+      "rootHeightM": 12,
+      "rootHeightSource": "estimated",
+      "priorSourceHeightM": 36.999998569488525,
+      "maxOutsideM": 0.45002929688997295,
+      "sourcePolygons": 7,
+      "sourceMaterialNames": [
+        "Distant unobserved bays"
+      ]
+    },
+    {
+      "id": "964446762",
+      "name": "",
+      "rootHeightM": 12,
+      "rootHeightSource": "estimated",
+      "priorSourceHeightM": 34.00000047683716,
+      "maxOutsideM": 0.4500292968815814,
+      "sourcePolygons": 23,
+      "sourceMaterialNames": [
+        "Pale podium coping",
+        "Dusk bays 964446762"
+      ]
+    },
+    {
+      "id": "964446774",
+      "name": "",
+      "rootHeightM": 12,
+      "rootHeightSource": "estimated",
+      "priorSourceHeightM": 35.00000047683716,
+      "maxOutsideM": 0.4500439453538608,
+      "sourcePolygons": 5,
+      "sourceMaterialNames": [
+        "Distant unobserved bays"
+      ]
+    },
+    {
+      "id": "964446775",
+      "name": "",
+      "rootHeightM": 22.2,
+      "rootHeightSource": "levels",
+      "priorSourceHeightM": 22.19999933242798,
+      "maxOutsideM": 0.45002929690144833,
+      "sourcePolygons": 7,
+      "sourceMaterialNames": [
+        "Distant unobserved bays"
+      ]
+    },
+    {
+      "id": "964446779",
+      "name": "",
+      "rootHeightM": 12,
+      "rootHeightSource": "estimated",
+      "priorSourceHeightM": 36.999998569488525,
+      "maxOutsideM": 0.4499755859639014,
+      "sourcePolygons": 9,
+      "sourceMaterialNames": [
+        "Distant unobserved bays"
+      ]
+    },
+    {
+      "id": "965004722",
+      "name": "\u6e2f\u52a1\u5927\u53a6-\u5317\u697c",
+      "rootHeightM": 12,
+      "rootHeightSource": "estimated",
+      "priorSourceHeightM": 106.49999856948853,
+      "maxOutsideM": 0.45001708987024447,
+      "sourcePolygons": 9,
+      "sourceMaterialNames": [
+        "Distant unobserved bays",
+        "Northern bank observed surfaces"
+      ]
+    },
+    {
+      "id": "965004725",
+      "name": "",
+      "rootHeightM": 12,
+      "rootHeightSource": "estimated",
+      "priorSourceHeightM": 23.000000476837158,
+      "maxOutsideM": 0.4499804687500273,
+      "sourcePolygons": 12,
+      "sourceMaterialNames": [
+        "Distant unobserved bays",
+        "Dusk bays 965004725"
+      ]
+    },
+    {
+      "id": "965004727",
+      "name": "",
+      "rootHeightM": 12,
+      "rootHeightSource": "estimated",
+      "priorSourceHeightM": 24.000000476837158,
+      "maxOutsideM": 0.45000976568465795,
+      "sourcePolygons": 6,
+      "sourceMaterialNames": [
+        "Distant unobserved bays"
+      ]
+    },
+    {
+      "id": "965004728",
+      "name": "",
+      "rootHeightM": 12,
+      "rootHeightSource": "estimated",
+      "priorSourceHeightM": 20.000000476837158,
+      "maxOutsideM": 0.45001953126029753,
+      "sourcePolygons": 48,
+      "sourceMaterialNames": [
+        "Distant unobserved bays"
+      ]
+    },
+    {
+      "id": "965004729",
+      "name": "",
+      "rootHeightM": 12,
+      "rootHeightSource": "estimated",
+      "priorSourceHeightM": 12.000000476837158,
+      "maxOutsideM": 0.45000488283904067,
+      "sourcePolygons": 5,
+      "sourceMaterialNames": [
+        "Distant unobserved bays"
+      ]
+    },
+    {
+      "id": "965004730",
+      "name": "",
+      "rootHeightM": 12,
+      "rootHeightSource": "estimated",
+      "priorSourceHeightM": 31.000000476837158,
+      "maxOutsideM": 0.4500000000414376,
+      "sourcePolygons": 7,
+      "sourceMaterialNames": [
+        "Distant unobserved bays"
+      ]
+    },
+    {
+      "id": "965004734",
+      "name": "",
+      "rootHeightM": 12,
+      "rootHeightSource": "estimated",
+      "priorSourceHeightM": 12.000000476837158,
+      "maxOutsideM": 0.450026855707168,
+      "sourcePolygons": 9,
+      "sourceMaterialNames": [
+        "Distant unobserved bays"
+      ]
+    },
+    {
+      "id": "965004738",
+      "name": "\u4e2d\u56fd\u91d1\u878d\u4fe1\u606f\u4e2d\u5fc3",
+      "rootHeightM": 12,
+      "rootHeightSource": "estimated",
+      "priorSourceHeightM": 106.90000009536743,
+      "maxOutsideM": 0.450012207072641,
+      "sourcePolygons": 21,
+      "sourceMaterialNames": [
+        "Distant unobserved bays",
+        "Dusk bays 965004738"
+      ]
+    },
+    {
+      "id": "965004744",
+      "name": "",
+      "rootHeightM": 12,
+      "rootHeightSource": "estimated",
+      "priorSourceHeightM": 36.999998569488525,
+      "maxOutsideM": 0.45002929693467353,
+      "sourcePolygons": 5,
+      "sourceMaterialNames": [
+        "Distant unobserved bays"
+      ]
+    },
+    {
+      "id": "965004762",
+      "name": "",
+      "rootHeightM": 12,
+      "rootHeightSource": "estimated",
+      "priorSourceHeightM": 35.999998569488525,
+      "maxOutsideM": 0.44999023438010705,
+      "sourcePolygons": 7,
+      "sourceMaterialNames": [
+        "Distant unobserved bays"
+      ]
+    },
+    {
+      "id": "965004763",
+      "name": "",
+      "rootHeightM": 12,
+      "rootHeightSource": "estimated",
+      "priorSourceHeightM": 36.999998569488525,
+      "maxOutsideM": 0.44997070312543214,
+      "sourcePolygons": 5,
+      "sourceMaterialNames": [
+        "Distant unobserved bays"
+      ]
+    },
+    {
+      "id": "965004764",
+      "name": "",
+      "rootHeightM": 12,
+      "rootHeightSource": "estimated",
+      "priorSourceHeightM": 181.30000925064087,
+      "maxOutsideM": 0.4499414062516468,
+      "sourcePolygons": 5,
+      "sourceMaterialNames": [
+        "Distant unobserved bays",
+        "Dusk bays 965004764"
+      ]
+    },
+    {
+      "id": "965004765",
+      "name": "",
+      "rootHeightM": 12,
+      "rootHeightSource": "estimated",
+      "priorSourceHeightM": 36.999998569488525,
+      "maxOutsideM": 0.4500244140959803,
+      "sourcePolygons": 5,
+      "sourceMaterialNames": [
+        "Distant unobserved bays"
+      ]
+    },
+    {
+      "id": "965004767",
+      "name": "Bank of Shanghai Headquarters",
+      "rootHeightM": 12,
+      "rootHeightSource": "estimated",
+      "priorSourceHeightM": 39.999998569488525,
+      "maxOutsideM": 0.449970703158548,
+      "sourcePolygons": 5,
+      "sourceMaterialNames": [
+        "Distant unobserved bays"
+      ]
+    },
+    {
+      "id": "965004773",
+      "name": "",
+      "rootHeightM": 12,
+      "rootHeightSource": "estimated",
+      "priorSourceHeightM": 147.70000314712524,
+      "maxOutsideM": 0.450048828131713,
+      "sourcePolygons": 5,
+      "sourceMaterialNames": [
+        "Distant unobserved bays",
+        "Dusk bays 965004773"
+      ]
+    },
+    {
+      "id": "965004774",
+      "name": "\u6c47\u4e9a\u5927\u53a6",
+      "rootHeightM": 12,
+      "rootHeightSource": "estimated",
+      "priorSourceHeightM": 160.20000314712524,
+      "maxOutsideM": 0.44994628926297087,
+      "sourcePolygons": 6,
+      "sourceMaterialNames": [
+        "Distant unobserved bays",
+        "Dusk bays 965004774"
+      ]
+    },
+    {
+      "id": "965004775",
+      "name": "\u6c47\u4e9a\u5927\u53a6",
+      "rootHeightM": 12,
+      "rootHeightSource": "estimated",
+      "priorSourceHeightM": 39.999998569488525,
+      "maxOutsideM": 0.4499462893010562,
+      "sourcePolygons": 5,
+      "sourceMaterialNames": [
+        "Distant unobserved bays"
+      ]
+    },
+    {
+      "id": "965030361",
+      "name": "One Lujiazui",
+      "rootHeightM": 12,
+      "rootHeightSource": "estimated",
+      "priorSourceHeightM": 36.999998569488525,
+      "maxOutsideM": 0.4500195314884719,
+      "sourcePolygons": 20,
+      "sourceMaterialNames": [
+        "Distant unobserved bays"
+      ]
+    },
+    {
+      "id": "965030362",
+      "name": "One Lujiazui",
+      "rootHeightM": 12,
+      "rootHeightSource": "estimated",
+      "priorSourceHeightM": 269.1000123023987,
+      "maxOutsideM": 0.45000976570618134,
+      "sourcePolygons": 19,
+      "sourceMaterialNames": [
+        "Distant unobserved bays",
+        "Dusk bays 965030362"
+      ]
+    },
+    {
+      "id": "965030377",
+      "name": "One Lujiazui",
+      "rootHeightM": 12,
+      "rootHeightSource": "estimated",
+      "priorSourceHeightM": 36.999998569488525,
+      "maxOutsideM": 0.4500146486030085,
+      "sourcePolygons": 5,
+      "sourceMaterialNames": [
+        "Distant unobserved bays"
+      ]
+    },
+    {
+      "id": "965047362",
+      "name": "Huaneng Union Tower",
+      "rootHeightM": 12,
+      "rootHeightSource": "estimated",
+      "priorSourceHeightM": 33.00000047683716,
+      "maxOutsideM": 0.4500048828227842,
+      "sourcePolygons": 9,
+      "sourceMaterialNames": [
+        "Distant unobserved bays"
+      ]
+    },
+    {
+      "id": "965047400",
+      "name": "HSBC Tower",
+      "rootHeightM": 12,
+      "rootHeightSource": "estimated",
+      "priorSourceHeightM": 35.999998569488525,
+      "maxOutsideM": 0.4500439453190948,
+      "sourcePolygons": 23,
+      "sourceMaterialNames": [
+        "Distant unobserved bays"
+      ]
+    },
+    {
+      "id": "965081037",
+      "name": "",
+      "rootHeightM": 12,
+      "rootHeightSource": "estimated",
+      "priorSourceHeightM": 12.000000476837158,
+      "maxOutsideM": 0.45002197265719035,
+      "sourcePolygons": 5,
+      "sourceMaterialNames": [
+        "Distant unobserved bays"
+      ]
+    },
+    {
+      "id": "967281056",
+      "name": "Shanghai Grand Kempinski Hotel",
+      "rootHeightM": 12,
+      "rootHeightSource": "estimated",
+      "priorSourceHeightM": 124.99999856948853,
+      "maxOutsideM": 0.45000976628731404,
+      "sourcePolygons": 24,
+      "sourceMaterialNames": [
+        "Distant unobserved bays",
+        "Dusk bays 967281056"
+      ]
+    },
+    {
+      "id": "967281057",
+      "name": "",
+      "rootHeightM": 12,
+      "rootHeightSource": "estimated",
+      "priorSourceHeightM": 37.999998569488525,
+      "maxOutsideM": 0.45003906273847977,
+      "sourcePolygons": 20,
+      "sourceMaterialNames": [
+        "Distant unobserved bays"
+      ]
+    },
+    {
+      "id": "967281058",
+      "name": "",
+      "rootHeightM": 12,
+      "rootHeightSource": "estimated",
+      "priorSourceHeightM": 35.00000047683716,
+      "maxOutsideM": 0.4499951172139185,
+      "sourcePolygons": 13,
+      "sourceMaterialNames": [
+        "Distant unobserved bays"
+      ]
+    },
+    {
+      "id": "1211163026",
+      "name": "",
+      "rootHeightM": 12,
+      "rootHeightSource": "estimated",
+      "priorSourceHeightM": 34.00000047683716,
+      "maxOutsideM": 0.44998535156625724,
+      "sourcePolygons": 10,
+      "sourceMaterialNames": [
+        "Distant unobserved bays",
+        "Dusk bays 1211163026"
+      ]
+    },
+    {
+      "id": "1211163027",
+      "name": "",
+      "rootHeightM": 12,
+      "rootHeightSource": "estimated",
+      "priorSourceHeightM": 30.000000476837158,
+      "maxOutsideM": 0.4500048828228979,
+      "sourcePolygons": 13,
+      "sourceMaterialNames": [
+        "Distant unobserved bays",
+        "Dusk bays 1211163027"
+      ]
+    },
+    {
+      "id": "1211163028",
+      "name": "",
+      "rootHeightM": 12,
+      "rootHeightSource": "estimated",
+      "priorSourceHeightM": 20.000000476837158,
+      "maxOutsideM": 0.4500170898474797,
+      "sourcePolygons": 9,
+      "sourceMaterialNames": [
+        "Distant unobserved bays"
+      ]
+    },
+    {
+      "id": "1467947086",
+      "name": "Service center 6",
+      "rootHeightM": 12,
+      "rootHeightSource": "estimated",
+      "priorSourceHeightM": 12.000000476837158,
+      "maxOutsideM": 0.45000000002653645,
+      "sourcePolygons": 6,
+      "sourceMaterialNames": [
+        "Distant unobserved bays",
+        "Dusk bays 1467947086"
+      ]
+    },
+    {
+      "id": "1518555763",
+      "name": "",
+      "rootHeightM": 12,
+      "rootHeightSource": "estimated",
+      "priorSourceHeightM": 12.000000476837158,
+      "maxOutsideM": 0.44997314453162757,
+      "sourcePolygons": 5,
+      "sourceMaterialNames": [
+        "Pale podium coping",
+        "Dusk bays 1518555763"
+      ]
+    },
+    {
+      "id": "1533181378",
+      "name": "\u4e0a\u6d77\u6d77\u6d0b\u6c34\u65cf\u9986\u7ba1\u7406\u697c",
+      "rootHeightM": 12,
+      "rootHeightSource": "estimated",
+      "priorSourceHeightM": 38.999998569488525,
+      "maxOutsideM": 0.4500341799258641,
+      "sourcePolygons": 9,
+      "sourceMaterialNames": [
+        "Distant unobserved bays"
+      ]
+    }
+  ],
+  "rejected": [],
+  "physicalUpperComponents": [
+    {
+      "id": "164957811",
+      "nativeObject": "BOC folded shoulders",
+      "maxOutsideM": 0,
+      "polygons": 320
+    },
+    {
+      "id": "164957811",
+      "nativeObject": "BOC projecting cornice",
+      "maxOutsideM": 0,
+      "polygons": 82
+    },
+    {
+      "id": "164957811",
+      "nativeObject": "BOC silver reveal",
+      "maxOutsideM": 0,
+      "polygons": 82
+    },
+    {
+      "id": "164957811",
+      "nativeObject": "BOC upper drum",
+      "maxOutsideM": 0,
+      "polygons": 322
+    },
+    {
+      "id": "164957811",
+      "nativeObject": "BOC vertical ribs",
+      "maxOutsideM": 0,
+      "polygons": 480
+    },
+    {
+      "id": "164971470",
+      "nativeObject": "BOCOM connector",
+      "maxOutsideM": 0,
+      "polygons": 6
+    },
+    {
+      "id": "164971470",
+      "nativeObject": "BOCOM north",
+      "maxOutsideM": 0,
+      "polygons": 6
+    },
+    {
+      "id": "164971470",
+      "nativeObject": "BOCOM north corner",
+      "maxOutsideM": 0,
+      "polygons": 6
+    },
+    {
+      "id": "164971470",
+      "nativeObject": "BOCOM north edge",
+      "maxOutsideM": 0,
+      "polygons": 6
+    },
+    {
+      "id": "164971470",
+      "nativeObject": "BOCOM north slope",
+      "maxOutsideM": 0,
+      "polygons": 6
+    },
+    {
+      "id": "164971470",
+      "nativeObject": "BOCOM south",
+      "maxOutsideM": 0,
+      "polygons": 6
+    },
+    {
+      "id": "164971470",
+      "nativeObject": "BOCOM south corner",
+      "maxOutsideM": 0,
+      "polygons": 6
+    },
+    {
+      "id": "164971470",
+      "nativeObject": "BOCOM south edge",
+      "maxOutsideM": 0,
+      "polygons": 6
+    },
+    {
+      "id": "164971470",
+      "nativeObject": "BOCOM south slope",
+      "maxOutsideM": 0,
+      "polygons": 6
+    },
+    {
+      "id": "520990201",
+      "nativeObject": "Dome finial",
+      "maxOutsideM": 0,
+      "polygons": 242
+    },
+    {
+      "id": "520990201",
+      "nativeObject": "Drum",
+      "maxOutsideM": 0,
+      "polygons": 82
+    },
+    {
+      "id": "520990201",
+      "nativeObject": "Drum cornice",
+      "maxOutsideM": 0,
+      "polygons": 242
+    },
+    {
+      "id": "520990201",
+      "nativeObject": "Drum pilaster",
+      "maxOutsideM": 0,
+      "polygons": 6
+    },
+    {
+      "id": "520990201",
+      "nativeObject": "Drum pilaster.001",
+      "maxOutsideM": 0,
+      "polygons": 6
+    },
+    {
+      "id": "520990201",
+      "nativeObject": "Drum pilaster.002",
+      "maxOutsideM": 0,
+      "polygons": 6
+    },
+    {
+      "id": "520990201",
+      "nativeObject": "Drum pilaster.003",
+      "maxOutsideM": 0,
+      "polygons": 6
+    },
+    {
+      "id": "520990201",
+      "nativeObject": "Drum pilaster.004",
+      "maxOutsideM": 0,
+      "polygons": 6
+    },
+    {
+      "id": "520990201",
+      "nativeObject": "Drum pilaster.005",
+      "maxOutsideM": 0,
+      "polygons": 6
+    },
+    {
+      "id": "520990201",
+      "nativeObject": "Drum pilaster.006",
+      "maxOutsideM": 0,
+      "polygons": 6
+    },
+    {
+      "id": "520990201",
+      "nativeObject": "Drum pilaster.007",
+      "maxOutsideM": 0,
+      "polygons": 6
+    },
+    {
+      "id": "520990201",
+      "nativeObject": "Drum pilaster.008",
+      "maxOutsideM": 0,
+      "polygons": 6
+    },
+    {
+      "id": "520990201",
+      "nativeObject": "Drum pilaster.009",
+      "maxOutsideM": 0,
+      "polygons": 6
+    },
+    {
+      "id": "520990201",
+      "nativeObject": "Drum pilaster.010",
+      "maxOutsideM": 0,
+      "polygons": 6
+    },
+    {
+      "id": "520990201",
+      "nativeObject": "Drum pilaster.011",
+      "maxOutsideM": 0,
+      "polygons": 6
+    },
+    {
+      "id": "520990201",
+      "nativeObject": "Drum pilaster.012",
+      "maxOutsideM": 0,
+      "polygons": 6
+    },
+    {
+      "id": "520990201",
+      "nativeObject": "Drum pilaster.013",
+      "maxOutsideM": 0,
+      "polygons": 6
+    },
+    {
+      "id": "520990201",
+      "nativeObject": "Drum pilaster.014",
+      "maxOutsideM": 0,
+      "polygons": 6
+    },
+    {
+      "id": "520990201",
+      "nativeObject": "Drum pilaster.015",
+      "maxOutsideM": 0,
+      "polygons": 6
+    },
+    {
+      "id": "520990201",
+      "nativeObject": "Drum pilaster.016",
+      "maxOutsideM": 0,
+      "polygons": 6
+    },
+    {
+      "id": "520990201",
+      "nativeObject": "Drum pilaster.017",
+      "maxOutsideM": 0,
+      "polygons": 6
+    },
+    {
+      "id": "520990201",
+      "nativeObject": "Drum pilaster.018",
+      "maxOutsideM": 0,
+      "polygons": 6
+    },
+    {
+      "id": "520990201",
+      "nativeObject": "Drum pilaster.019",
+      "maxOutsideM": 0,
+      "polygons": 6
+    },
+    {
+      "id": "520990201",
+      "nativeObject": "Drum pilaster.020",
+      "maxOutsideM": 0,
+      "polygons": 6
+    },
+    {
+      "id": "520990201",
+      "nativeObject": "Drum pilaster.021",
+      "maxOutsideM": 0,
+      "polygons": 6
+    },
+    {
+      "id": "520990201",
+      "nativeObject": "Drum pilaster.022",
+      "maxOutsideM": 0,
+      "polygons": 6
+    },
+    {
+      "id": "520990201",
+      "nativeObject": "Drum pilaster.023",
+      "maxOutsideM": 0,
+      "polygons": 6
+    },
+    {
+      "id": "520990201",
+      "nativeObject": "Drum pilaster.024",
+      "maxOutsideM": 0,
+      "polygons": 6
+    },
+    {
+      "id": "520990201",
+      "nativeObject": "Drum pilaster.025",
+      "maxOutsideM": 0,
+      "polygons": 6
+    },
+    {
+      "id": "520990201",
+      "nativeObject": "Drum pilaster.026",
+      "maxOutsideM": 0,
+      "polygons": 6
+    },
+    {
+      "id": "520990201",
+      "nativeObject": "Drum pilaster.027",
+      "maxOutsideM": 0,
+      "polygons": 6
+    },
+    {
+      "id": "520990201",
+      "nativeObject": "Drum pilaster.028",
+      "maxOutsideM": 0,
+      "polygons": 6
+    },
+    {
+      "id": "520990201",
+      "nativeObject": "Drum pilaster.029",
+      "maxOutsideM": 0,
+      "polygons": 6
+    },
+    {
+      "id": "520990201",
+      "nativeObject": "Drum pilaster.030",
+      "maxOutsideM": 0,
+      "polygons": 6
+    },
+    {
+      "id": "520990201",
+      "nativeObject": "Drum pilaster.031",
+      "maxOutsideM": 0,
+      "polygons": 6
+    },
+    {
+      "id": "520990201",
+      "nativeObject": "Ping An dome",
+      "maxOutsideM": 0,
+      "polygons": 1282
+    },
+    {
+      "id": "520990201",
+      "nativeObject": "Ping An stone shaft",
+      "maxOutsideM": 0,
+      "polygons": 6
+    },
+    {
+      "id": "520990201",
+      "nativeObject": "Stone corner",
+      "maxOutsideM": 0,
+      "polygons": 6
+    },
+    {
+      "id": "520990201",
+      "nativeObject": "Stone corner.001",
+      "maxOutsideM": 0,
+      "polygons": 6
+    },
+    {
+      "id": "520990201",
+      "nativeObject": "Stone corner.002",
+      "maxOutsideM": 0,
+      "polygons": 6
+    },
+    {
+      "id": "520990201",
+      "nativeObject": "Stone corner.003",
+      "maxOutsideM": 0,
+      "polygons": 6
+    },
+    {
+      "id": "520990201",
+      "nativeObject": "Stone ledge",
+      "maxOutsideM": 0,
+      "polygons": 6
+    },
+    {
+      "id": "520990201",
+      "nativeObject": "Stone ledge.001",
+      "maxOutsideM": 0,
+      "polygons": 6
+    },
+    {
+      "id": "520990201",
+      "nativeObject": "Stone ledge.002",
+      "maxOutsideM": 0,
+      "polygons": 6
+    },
+    {
+      "id": "520990201",
+      "nativeObject": "Stone ledge.003",
+      "maxOutsideM": 0,
+      "polygons": 6
+    },
+    {
+      "id": "520990201",
+      "nativeObject": "Stone ledge.004",
+      "maxOutsideM": 0,
+      "polygons": 6
+    },
+    {
+      "id": "965004722",
+      "nativeObject": "Harbour setback roof",
+      "maxOutsideM": 3.2286098316832725,
+      "polygons": 48
+    }
+  ],
+  "rootProxySuppressIDs": [
+    "1211163026",
+    "1211163027",
+    "1211163028",
+    "135635393",
+    "1467947086",
+    "1518555763",
+    "1533181378",
+    "160074074",
+    "160074076",
+    "160074079",
+    "160074088",
+    "160165834",
+    "164901932",
+    "164903482",
+    "164905211",
+    "164957811",
+    "164959120",
+    "164959124",
+    "164968674",
+    "164970992",
+    "164971463",
+    "164971466",
+    "164971470",
+    "165166855",
+    "165166856",
+    "165166858",
+    "165166864",
+    "165166866",
+    "165166867",
+    "165166871",
+    "165166877",
+    "165166878",
+    "165166879",
+    "165168178",
+    "165168179",
+    "165168180",
+    "165168430",
+    "165591946",
+    "165985305",
+    "165985306",
+    "165985308",
+    "166125926",
+    "166125932",
+    "166126953",
+    "166544770",
+    "166545281",
+    "167049144",
+    "167061959",
+    "255624910",
+    "281580982",
+    "281583582",
+    "375966620",
+    "40778072",
+    "40778736",
+    "40779113",
+    "415667888",
+    "423304682",
+    "446935274",
+    "448072315",
+    "448242492",
+    "520990197",
+    "520990201",
+    "520990202",
+    "526005642",
+    "803292747",
+    "803305610",
+    "957451688",
+    "957456632",
+    "957456633",
+    "959649120",
+    "961322821",
+    "961322823",
+    "961322825",
+    "961322826",
+    "961322827",
+    "961322828",
+    "961322834",
+    "961322841",
+    "961634158",
+    "961656405",
+    "961656406",
+    "964405390",
+    "964405391",
+    "964405392",
+    "964405393",
+    "964405394",
+    "964405395",
+    "964405396",
+    "964405397",
+    "964405398",
+    "964405399",
+    "964405400",
+    "964420073",
+    "964420090",
+    "964420091",
+    "964420099",
+    "964420100",
+    "964446742",
+    "964446750",
+    "964446762",
+    "964446774",
+    "964446775",
+    "964446779",
+    "965004722",
+    "965004725",
+    "965004727",
+    "965004728",
+    "965004729",
+    "965004730",
+    "965004734",
+    "965004738",
+    "965004744",
+    "965004762",
+    "965004763",
+    "965004764",
+    "965004765",
+    "965004767",
+    "965004773",
+    "965004774",
+    "965004775",
+    "965030361",
+    "965030362",
+    "965030377",
+    "965047362",
+    "965047400",
+    "965081037",
+    "967281056",
+    "967281057",
+    "967281058"
+  ],
+  "remainingRootEastProxyIDs": [],
+  "outputImages": [
+    "Authored context context-blue-base",
+    "Authored context context-blue-emit",
+    "Authored context context-blue-orm",
+    "Authored context context-dark-base",
+    "Authored context context-dark-emit",
+    "Authored context context-dark-orm",
+    "Authored context context-gold-base",
+    "Authored context context-gold-emit",
+    "Authored context context-gold-orm",
+    "Authored context context-hotel-base",
+    "Authored context context-hotel-emit",
+    "Authored context context-hotel-orm",
+    "Authored context context-silver-base",
+    "Authored context context-silver-emit",
+    "Authored context context-silver-orm",
+    "Authored context convention-globe-base"
+  ],
+  "meshCount": 244,
+  "polygons": 120675,
+  "limits": "Prior source native shapes and inferred details; exact identity/footprint scope, approximate height/appearance for unsurveyed structures. Nine prior architect-driven source-native detailed geometry IDs; no source photo pixels. This is a material/geographic foundation, not complete lifelike Lujiazui close walking."
+}

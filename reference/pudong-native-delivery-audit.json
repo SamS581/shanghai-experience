@@ -1,0 +1,12 @@
+{
+  "heroSha256": "8e8156fcd3ae61e3ac39c855820e58b5b4b014989a695a8dfbb781689096e606",
+  "contextSha256": "97889b6c2dd27b110c871fe0753386f90c84b24acaf27f0e30e0cbd1779ea1bc",
+  "heroMeshNodes": 20,
+  "contextMeshes": 244,
+  "authoredOnlyImages": 26,
+  "removedEastProxyIDs": 129,
+  "westProxyIDsUnaffected": true,
+  "maxSourceSolidFootprintOutsideM": 0.45005371136128647,
+  "publishedHeightsPass": true,
+  "browserVerification": "parent primary integrated entry separately; this static audit does not replace visual proof"
+}
