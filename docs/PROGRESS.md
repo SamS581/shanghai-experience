@@ -1309,3 +1309,16 @@ See ACT34-PRP1-ACTUAL.md. Source-pinned V90 optional one-boot environment
 review lab composes PRP1, DVB1, FCV1 and R2 without changing production
 entry; deterministic pin/tamper tests and ESM compilation pass,
 actual joint verification pending. See ACT34-V90-ENVIRONMENT-LAB.md.
+
+R2 exact V56 native full-scene profiling boot passed; the actual start
+baseline render was stopped before the first framebuffer after excessive
+cloud software time, so no pixel parity or performance selection.
+Prioritize physical environment verification before optimization.
+
+V92 source-pinned optional physical environment lab composes PCF1
+ceramic/terracotta, NSF1 genuine granite wet finish, V91 source-textured
+bank foliage, MAP M1 paired mirror halls and FPD1 ferry physical detail.
+All independent native gates passed, 2/2 deterministic/tamper lab tests
+and compile passed. Actual co-enabled quality proof underway. User
+priority: buildings/physical scenery first, no detailed actors/vehicles.
+See ACT34-V92-PHYSICAL-LAB.md. No production entry or defaults changed.
