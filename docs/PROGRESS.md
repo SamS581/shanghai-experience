@@ -826,3 +826,15 @@ available rather than duplicate its uncommitted continuation. Root
 bounded real source glass actual off/on/off proof also passed with
 small localized effect, not visually decisive; source should be
 recaptured once stronger lighting/frontage is accepted.
+
+### January 2 — V57 physical Palace review and recovery
+The complete five-frame actual gain comparison passed exact source,
+native support and restoration. It exposes severe Monte Carlo noise
+and a flat cream masonry material; none of the 24-sample gains is
+selected. A higher-sample source-identical bake and source-surface
+noise filtering are underway, with pale-brick material update as a
+separate test. The consolidated private V57 exact review checkpoint
+and checksummed manifest preserve 966 files; V57 rebundled identically
+after empty-workspace recovery. Current phase remains the Act 3–4
+hero-quality vertical slice; full photorealism and desktop performance
+are not yet achieved.

@@ -322,3 +322,33 @@ crowd V21 directional HDR remain independent, optional and disabled
 by default. Use their exact source commits and private manifests,
 then run actual independent baseline/candidate/restore tests before
 merging. See their branch readmes and the current progress notes.
+
+### Fast consolidated exact V57 review recovery
+After another genuinely empty cloud workspace, V42's 209 runtime
+payloads, all needed pinned V44–V57 runtime data and the 39 prior
+source commit objects were recovered. V57 recompiles byte-identically
+(SHA256 e1a89051bfe64634b1d6b8465fb78423c84f98517fc81d785667216105eafc1b)
+and its two native tests pass. A single **private** consolidated
+Act34-V57-Exact-Review-Checkpoint.zip with 966 checksummed
+files (94,804,629 bytes) now avoids repeating the series of downloads.
+It includes the restored optional review sources and compiled
+assets, not npm dependencies, proofs or raw source-photo captures;
+independent V56 source branch remains separate. Obtain the matching
+private manifest file Act34-V57-Exact-Review-Checkpoint.json from
+the requested Drive checkpoint folder. Use the exact external
+archive SHA256 from the manifest, not an unverified download:
+
+```sh
+python tools/pack_recoverable_act34_checkpoint.py restore /path/to/Act34-V57-Exact-Review-Checkpoint.zip --root /path/to/empty-review --sha256 6e359329b3bade453414efd812ca142e2a841fdddfb8efb906da1db9bd6b848c
+cd /path/to/empty-review
+npm ci --cache /tmp/dusk-npm-cache
+node --test tools/palace-upper-light-native.test.mjs
+node_modules/.bin/esbuild act34-roam-v57-palace-physical.js --bundle --minify --format=esm --outfile=/tmp/v57-rebuilt.js
+sha256sum /tmp/v57-rebuilt.js staged-dist/act34-roam-v57-palace-physical.js
+```
+
+Source revision for the archived worktree is ed0319eb1e3bafb6330f608b463662a800000fdd.
+Restore into an empty directory; the script rejects inconsistent
+existing source/asset bytes, symlinks, duplicate paths and mismatched
+hashes. Do not put this private archive in git or treat it as a release.
+Latest subsequent source-only commits may be applied separately.

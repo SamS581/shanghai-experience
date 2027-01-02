@@ -80,3 +80,27 @@ node --test tools/palace-upper-light-native.test.mjs
 node_modules/.bin/esbuild act34-roam-v57-palace-physical.js --bundle --minify --format=esm --outfile=staged-dist/act34-roam-v57-palace-physical.js
 python tools/verify_act34_v57_palace_physical.py --out private-review/v57-palace-physical --station nanjingMid --fraction .55 --target-height 15 --restore --size 640 410
 ```
+
+## Actual V57 gain sweep, January 2
+All five actual WebGL2/SwiftShader full-root native frames (640×410,
+NanjingMid, eye 1.65m, source-derived heading 197.667521°, pitch
+37.025107°) completed successfully. 3,176,907 submitted triangles
+and 534 draw calls in every frame. All native terminal, connector
+and Nanjing probes passed; no errors, failed or external requests.
+The final off framebuffer exactly matches the first off framebuffer.
+Gains 6, 36 and 96 differed in mean RGB by 16.655, 24.012 and
+41.990 per 255, respectively. These are not quality scores.
+
+**Do not select the 24-sample bake visually.** Source N13/N14
+shows amber-lit actual horizontal cornice relief and darker
+blue-gray individual brick walls. The existing analytic baseline
+has an overly uniform cream wall and oversaturated line strips.
+Gain 6 replaces much of the orange but visibly darkens the wall
+and produces severe mottled illumination. Gain 36 and especially
+96 create prominent speckled hotspots unlike the real stone/brick
+surface. The exact geometric pipeline and reversibility are proved,
+but the physical light map requires much better noise control and
+a source-conditioned masonry material before selection. The
+private proof archive contains baseline, three active gains,
+restored framebuffer and complete observed native report.
+A higher-sample bake of the identical rig is a separate trial.

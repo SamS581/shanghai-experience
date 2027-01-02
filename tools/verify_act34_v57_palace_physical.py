@@ -17,6 +17,8 @@ ap.add_argument('--target-height',type=float,default=15.)
 ap.add_argument('--mode',choices=['day','dusk','night'],default='dusk')
 ap.add_argument('--restore',action='store_true')
 ap.add_argument('--native-only',action='store_true')
+ap.add_argument('--scope',choices=['all','west-local'],default='all')
+ap.add_argument('--gains',type=float,nargs='+',default=[6,36,96])
 ap.add_argument('--size',type=int,nargs=2,default=(640,410))
 a=ap.parse_args();a.out.mkdir(parents=True,exist_ok=True)
 import math
@@ -28,7 +30,7 @@ pins=json.load(open('reference/palace-upper-light-v1-pins.json'))
 for name,sz,sha in [(pins['texture'],pins['textureBytes'],pins['sha256']),(pins['uv'],pins['uvBytes'],pins['uvSHA256'])]:
  p=Path('palace-light-v1-assets')/name;data=p.read_bytes()
  assert len(data)==sz and hashlib.sha256(data).hexdigest()==sha
-out={'scope':'all','station':a.station,'mode':a.mode,'targetWorldEN':target,'targetFraction':a.fraction,
+out={'scope':a.scope,'scopeNote':'west-local retains exact local source pavement, heritage, lights, sky and real planar receiver but excludes far city; not full-scene validation' if a.scope=='west-local' else 'full native root','station':a.station,'mode':a.mode,'targetWorldEN':target,'targetFraction':a.fraction,
      'errors':[],'failed':[],'external':[],'frames':[],'nativeQualified':False,'visualSelected':False}
 transfers=[]
 class Quiet(http.server.SimpleHTTPRequestHandler):
@@ -66,18 +68,21 @@ try:
    assert not out['errors'] and not out['failed'] and not out['external']
    coords=p.evaluate('s=>act34Review.landStations[s]',a.station);de=target[0]-coords[0];ds=target[1]-coords[1];dy=target[2]-coords[2];look=[math.degrees(math.atan2(de,-ds))%360,a.pitch if a.pitch is not None else math.degrees(math.atan2(dy,math.hypot(de,ds)))];out['view']=look;out['nativeCameraEN']=coords[:3];out['nativeQualified']=True;save();print('V57 PALACE PHYSICAL NATIVE BOOT',look,flush=True)
    if not a.native_only:
-    assert p.evaluate('act34Review.prepareSkyline()');p.evaluate('mode=>act34Review.prepareAppearanceMode(mode)',a.mode)
-    for i,gain in enumerate([0,6,36,96]+([0] if a.restore else [])):
+    if a.scope=='west-local':
+     out['visibility']=p.evaluate("""()=>{const R=pudongReview;const names=['heritage-geometry','heritage-ground-prototype','source-bounded near-field physical plants','source-informed central axis lighting row','mapped-edge provisional river rail','infinite world-direction sky background','wet-ground-actual-mirrored-view'];return R.scene.children.map(o=>{const keep=o.isLight||names.includes(o.name)||(o.isMesh&&o.material?.uniforms?.pureSkyTexture);if(!keep)o.visible=false;return {name:o.name,keep:!!keep};});}""");save()
+    else:assert p.evaluate('act34Review.prepareSkyline()')
+    p.evaluate('mode=>act34Review.prepareAppearanceMode(mode)',a.mode)
+    for i,gain in enumerate([0]+a.gains+([0] if a.restore else [])):
      enabled=gain>0
-     start=time.monotonic()
+     out['runningGain']=gain;save();start=time.monotonic()
      row=p.evaluate('''([s,m,look,on,gain])=>{const A=act34Review;A.setPalaceGain(gain||6);A.setPalaceBake(on);A.resetExactRange();const view=A.select(s,m,.35,look);return {view,bake:A.palaceBakeAudit(),range:A.exactRangeAudit()}}''',[a.station,a.mode,look,enabled,gain])
      row['enabled']=enabled;row['gain']=gain;row['softwareWallSeconds']=time.monotonic()-start
      assert row['bake']['enabled']==enabled and row['bake']['unchangedGeometry'] and row['bake']['normalizedGain']==(gain or 6)
      assert abs(row['view']['eyeHeight']-1.65)<.002
      img=a.out/f'frame-{i}.png';img.write_bytes(base64.b64decode(p.evaluate("document.querySelector('canvas').toDataURL('image/png').split(',')[1]")))
      if i:row['difference']=image_stats(a.out/'frame-0.png',img)
-     if i==4:assert row['difference']['exact']
-     out['frames'].append(row);save();print('V57 PALACE PHYSICAL FRAME',i,row['view']['triangles'],row['view']['calls'],row.get('difference'),flush=True)
+     if i and not enabled:assert row['difference']['exact']
+     out['frames'].append(row);out['runningGain']=None;save();print('V57 PALACE PHYSICAL FRAME',i,row['view']['triangles'],row['view']['calls'],row.get('difference'),flush=True)
      assert not out['errors'] and not out['failed'] and not out['external']
     assert len({(r['view']['triangles'],r['view']['calls']) for r in out['frames']})==1
     # Candidate must affect actual image to pass; perceptual selection remains separate.
