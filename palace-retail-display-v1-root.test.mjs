@@ -1,0 +1,15 @@
+import * as T from 'three';
+import assert from 'node:assert/strict';
+import {createHeritage,worldEN} from './.slice-hn1/heritage-geometry-hn1.js';
+import {customs13} from './.slice-c13/customs13.js';
+import {createPeaceHotelV42} from './peace-hotel-reflection-v42.js';
+import {preparePalaceV37} from './palace-surface-v39.js';
+import {applyPalaceCornerPC1Core} from './palace-corner-pc1.js';
+import {preparePalaceRetailDisplayV1} from './palace-retail-display-v1.js';
+const sample=()=>new T.DataTexture(new Uint8Array([128,128,128,255]),1,1);
+const ctrl=preparePalaceV37({textures:{cream:sample(),clay:sample(),normal:sample(),roughness:sample()}});
+const scene=new T.Scene(),factory=createPeaceHotelV42({scene,useLocalProbe:false,upperHR3:true,palaceRetailV41:true,cornerPC1:true,palaceControl:ctrl});
+const native=createHeritage(scene,{detail:true,block3:true,frontage10:true,nanjingHotelStudy:factory.factory,customsStudy:customs13,groundElevation:()=>1.42});
+const pc=applyPalaceCornerPC1Core(native,{worldEN,grade:1.42});assert(pc.applied&&pc.changedVertices>0);
+const shadow=native.children.find(o=>o.material?.userData?.heritageMaterial==='shadow'),old=shadow.geometry;const p=preparePalaceRetailDisplayV1({heritageGroup:native,parent:scene,enabled:true});
+const audit=p.audit();assert.equal(audit.sourceTriangles,636);assert.equal(audit.clippedSourceTriangles,2);assert.equal(audit.replacementTriangles,96);assert(Math.abs(audit.removedAreaM2-65.65390883311106)<1e-5);const g=shadow.geometry,offset=audit.originalTargetOffsets[0],delta=g.attributes.position.count-old.attributes.position.count;for(const k of Object.keys(old.attributes)){const a=old.attributes[k],b=g.attributes[k],s=a.itemSize;assert.deepEqual(a.array.slice(0,offset*s),b.array.slice(0,offset*s));assert.deepEqual(a.array.slice((offset+6)*s),b.array.slice((offset+6+delta)*s));}console.log('root variant',audit);p.dispose();assert.equal(shadow.geometry,old);factory.dispose();

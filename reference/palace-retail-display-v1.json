@@ -1,0 +1,422 @@
+{
+  "version": "PRD1",
+  "sourceProject": "https://www.snohetta.com/projects/shanghai-nanjing-road-east-extension",
+  "photos": {
+    "N13": {
+      "url": "https://snohetta.b-cdn.net/uploads/oa/shanghai-nanjing-road-east-extension/2019236_HK_N13_webimageport.jpg",
+      "sha256": "501bfd9f942c122a6f08fadb9b3200932536cb6c23e1e0c9f10aab490aa5d55c",
+      "bytes": 719394
+    },
+    "N14": {
+      "url": "https://snohetta.b-cdn.net/uploads/oa/shanghai-nanjing-road-east-extension/2019236_HK_N14_webimageland.jpg",
+      "sha256": "5d08988bf74759bf6ba4049f18b77bbee3bb7413f2593cce14f614e82c59f8d6",
+      "bytes": 713107
+    },
+    "N11": {
+      "url": "https://snohetta.b-cdn.net/uploads/oa/shanghai-nanjing-road-east-extension/2019236_HK_N11_webimageport.jpg",
+      "sha256": "63e7c1806ff71d1f41bcd062dbe3cb956bab6f74f0f7f9a2bb22492ea55985ad",
+      "bytes": 682672
+    },
+    "N12": {
+      "url": "https://snohetta.b-cdn.net/uploads/oa/shanghai-nanjing-road-east-extension/2019236_HK_N12_webimageport.jpg",
+      "sha256": "0c98ea75766ab34ff390ce53830a8af210aa24ebee644d7896ded8c15b735648",
+      "bytes": 619940
+    }
+  },
+  "target": "Palace Hotel / Swatch Art Peace Hotel, mapped id 177998982 edge 27; exact V42 with Palace retail V41 geometry only",
+  "faceLength": 69.9678161728662,
+  "nativeRecordPins": [
+    {
+      "x": 4.897747132100634,
+      "w": 3.35,
+      "lo": 0.3,
+      "hi": 4.85,
+      "omega": false,
+      "upperGrilleHoles": 6,
+      "recessM": 0.46,
+      "transomFraction": 0.52,
+      "qualifiedHoleCenters": [
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "x": 11.19485058765859,
+      "w": 3.35,
+      "lo": 0.3,
+      "hi": 4.85,
+      "omega": true,
+      "upperGrilleHoles": 6,
+      "recessM": 0.46,
+      "transomFraction": 0.52,
+      "qualifiedHoleCenters": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "x": 17.02550193539744,
+      "w": 3.35,
+      "lo": 0.3,
+      "hi": 4.85,
+      "omega": false,
+      "upperGrilleHoles": 6,
+      "recessM": 0.46,
+      "transomFraction": 0.52,
+      "qualifiedHoleCenters": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "x": 22.996088915482023,
+      "w": 3.35,
+      "lo": 0.3,
+      "hi": 4.85,
+      "omega": true,
+      "upperGrilleHoles": 6,
+      "recessM": 0.46,
+      "transomFraction": 0.52,
+      "qualifiedHoleCenters": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "x": 28.686804630875137,
+      "w": 3.35,
+      "lo": 0.3,
+      "hi": 4.85,
+      "omega": false,
+      "upperGrilleHoles": 6,
+      "recessM": 0.46,
+      "transomFraction": 0.52,
+      "qualifiedHoleCenters": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "x": 34.70403682174163,
+      "w": 3.35,
+      "lo": 0.3,
+      "hi": 4.85,
+      "omega": true,
+      "upperGrilleHoles": 6,
+      "recessM": 0.46,
+      "transomFraction": 0.52,
+      "qualifiedHoleCenters": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "x": 40.34810732635284,
+      "w": 3.35,
+      "lo": 0.3,
+      "hi": 4.85,
+      "omega": false,
+      "upperGrilleHoles": 6,
+      "recessM": 0.46,
+      "transomFraction": 0.52,
+      "qualifiedHoleCenters": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "x": 50.9832153846285,
+      "w": 3.35,
+      "lo": 0.3,
+      "hi": 4.85,
+      "omega": false,
+      "upperGrilleHoles": 6,
+      "recessM": 0.46,
+      "transomFraction": 0.52,
+      "qualifiedHoleCenters": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "x": 57.14038320784072,
+      "w": 3.35,
+      "lo": 0.3,
+      "hi": 4.85,
+      "omega": false,
+      "upperGrilleHoles": 6,
+      "recessM": 0.46,
+      "transomFraction": 0.52,
+      "qualifiedHoleCenters": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "x": 63.43748666339868,
+      "w": 3.35,
+      "lo": 0.3,
+      "hi": 4.85,
+      "omega": false,
+      "upperGrilleHoles": 6,
+      "recessM": 0.46,
+      "transomFraction": 0.52,
+      "qualifiedHoleCenters": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    }
+  ],
+  "shadowPin": {
+    "vertexCount": 1944,
+    "targetTriangles": [
+      {
+        "i": 432,
+        "local": [
+          [
+            4.881831147479939,
+            2.051510579524716e-14,
+            -0.8545812948011984
+          ],
+          [
+            67.15318638703691,
+            2.1349997372235516e-14,
+            -0.8545776004757091
+          ],
+          [
+            4.881831147479939,
+            28.649999618530273,
+            -0.8545812948011984
+          ]
+        ]
+      },
+      {
+        "i": 435,
+        "local": [
+          [
+            67.15318638703691,
+            2.1349997372235516e-14,
+            -0.8545776004757091
+          ],
+          [
+            67.15318638703691,
+            28.649999618530273,
+            -0.8545776004757091
+          ],
+          [
+            4.881831147479939,
+            28.649999618530273,
+            -0.8545812948011984
+          ]
+        ]
+      }
+    ],
+    "attributes": [
+      "position",
+      "uv",
+      "normal"
+    ]
+  },
+  "interiorMeshPins": [
+    {
+      "color": "e4d2ad",
+      "e": "ffdbab",
+      "verts": 1836,
+      "box": [
+        [
+          3.3232433457280757,
+          0.7322499752044678,
+          -0.8725147109277005
+        ],
+        [
+          65.01198637318198,
+          2.5485000610351562,
+          -0.7324845396066744
+        ]
+      ]
+    },
+    {
+      "color": "bdb9a8",
+      "e": "e9e1c5",
+      "verts": 864,
+      "box": [
+        [
+          3.5493745300574244,
+          0.5502499938011169,
+          -0.919014767142341
+        ],
+        [
+          64.7858703488902,
+          2.5067501068115234,
+          -0.8624868547554834
+        ]
+      ]
+    },
+    {
+      "color": "d9d9d3",
+      "e": "000000",
+      "verts": 360,
+      "box": [
+        [
+          10.771858085927365,
+          1.1055047512054443,
+          -0.8320153209992247
+        ],
+        [
+          35.12703005281647,
+          1.9514952898025513,
+          -0.8319854218242186
+        ]
+      ]
+    }
+  ],
+  "lowerOpeningFraction": [
+    0.035,
+    0.505
+  ],
+  "referenceFinding": "N14 shows bright broad cream-white campaign-style center panels, warm amber recessed surrounds and narrow golden strip lighting. N11 confirms source lower case structure in daytime. Existing generic native shadow plane at z=-0.85458 intersects front of the V41 paper/case geometry; all nine normal lower apertures affected. No calibrated radiance or exact interiors inferred.",
+  "encodedImageReadouts": [
+    {
+      "kind": "warm",
+      "displayXYXY": [
+        821,
+        1114,
+        861,
+        1131
+      ],
+      "graniteXYXY": [
+        880,
+        1113,
+        902,
+        1133
+      ],
+      "display": {
+        "Y15": 0.04508590066886034,
+        "Y50": 0.27921136652742595,
+        "Y85": 0.6562559854968881
+      },
+      "granite": {
+        "Y15": 0.02804352103664187,
+        "Y50": 0.046815959578087096,
+        "Y85": 0.060070879133902085
+      },
+      "display85toGranite50": 14.017783495439843
+    },
+    {
+      "kind": "white",
+      "displayXYXY": [
+        931,
+        1116,
+        958,
+        1135
+      ],
+      "graniteXYXY": [
+        979,
+        1116,
+        995,
+        1134
+      ],
+      "display": {
+        "Y15": 0.17081346577972442,
+        "Y50": 0.8262225785458986,
+        "Y85": 0.9912254716555792
+      },
+      "granite": {
+        "Y15": 0.007780369731344595,
+        "Y50": 0.04053975768765547,
+        "Y85": 0.05459038458611338
+      },
+      "display85toGranite50": 24.450700452938612
+    },
+    {
+      "kind": "warm",
+      "displayXYXY": [
+        1007,
+        1117,
+        1040,
+        1131
+      ],
+      "graniteXYXY": [
+        1052,
+        1118,
+        1069,
+        1133
+      ],
+      "display": {
+        "Y15": 0.11194774583453929,
+        "Y50": 0.30304363088446523,
+        "Y85": 0.7120650436552082
+      },
+      "granite": {
+        "Y15": 0.03613536951965582,
+        "Y50": 0.044310338915586306,
+        "Y85": 0.053749006068221666
+      },
+      "display85toGranite50": 16.069952545651528
+    },
+    {
+      "kind": "white",
+      "displayXYXY": [
+        1081,
+        1119,
+        1097,
+        1135
+      ],
+      "graniteXYXY": [
+        1111,
+        1119,
+        1130,
+        1135
+      ],
+      "display": {
+        "Y15": 0.5530139972755166,
+        "Y50": 0.986663165009864,
+        "Y85": 0.9968267955804512
+      },
+      "granite": {
+        "Y15": 0.016867505748721635,
+        "Y50": 0.04147668827063153,
+        "Y85": 0.06589203714979075
+      },
+      "display85toGranite50": 24.033423041787934
+    }
+  ],
+  "radiometryLimits": "Same-photo p85 encoded linear luminance/median adjacent granite: warm 14.0\u201316.1x, white 24.0\u201324.5x; not calibrated photometry."
+}
