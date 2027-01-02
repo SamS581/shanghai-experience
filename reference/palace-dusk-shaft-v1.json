@@ -1,0 +1,372 @@
+{
+  "schema": 1,
+  "version": "DVB1",
+  "baseRoot": "6d28f60ca9623dd67e7dba6f7766cab813fa9efb",
+  "sourceProject": "https://www.snohetta.com/projects/shanghai-nanjing-road-east-extension",
+  "N14": {
+    "url": "https://snohetta.b-cdn.net/uploads/oa/shanghai-nanjing-road-east-extension/2019236_HK_N14_webimageland.jpg",
+    "sha256": "5d08988bf74759bf6ba4049f18b77bbee3bb7413f2593cce14f614e82c59f8d6",
+    "bytes": 713107
+  },
+  "sourcePatches": [
+    {
+      "kind": "cream-mid-field",
+      "photoXYXY": [
+        781,
+        668,
+        799,
+        689
+      ],
+      "medianSRGB": [
+        153.5,
+        119.0,
+        116.0
+      ],
+      "medianLinearRGB": [
+        0.3208,
+        0.1845,
+        0.1746
+      ],
+      "encodedY15": 0.1734,
+      "encodedY50": 0.2127,
+      "encodedY85": 0.2535
+    },
+    {
+      "kind": "warm-pier-mid",
+      "photoXYXY": [
+        829,
+        658,
+        840,
+        675
+      ],
+      "medianSRGB": [
+        203.0,
+        95.0,
+        51.0
+      ],
+      "medianLinearRGB": [
+        0.5972,
+        0.1144,
+        0.0331
+      ],
+      "encodedY15": 0.0908,
+      "encodedY50": 0.2125,
+      "encodedY85": 0.3582
+    },
+    {
+      "kind": "warm-pier-low",
+      "photoXYXY": [
+        829,
+        693,
+        841,
+        709
+      ],
+      "medianSRGB": [
+        221.0,
+        111.0,
+        56.0
+      ],
+      "medianLinearRGB": [
+        0.7231,
+        0.159,
+        0.0395
+      ],
+      "encodedY15": 0.1487,
+      "encodedY50": 0.2665,
+      "encodedY85": 0.5111
+    },
+    {
+      "kind": "warm-cornice",
+      "photoXYXY": [
+        780,
+        728,
+        799,
+        740
+      ],
+      "medianSRGB": [
+        242.0,
+        171.0,
+        100.5
+      ],
+      "medianLinearRGB": [
+        0.8879,
+        0.4072,
+        0.1288
+      ],
+      "encodedY15": 0.1191,
+      "encodedY50": 0.4951,
+      "encodedY85": 0.5802
+    },
+    {
+      "kind": "cream-mid-field",
+      "photoXYXY": [
+        908,
+        812,
+        925,
+        833
+      ],
+      "medianSRGB": [
+        133.0,
+        90.0,
+        78.0
+      ],
+      "medianLinearRGB": [
+        0.2346,
+        0.1022,
+        0.0762
+      ],
+      "encodedY15": 0.0532,
+      "encodedY50": 0.1311,
+      "encodedY85": 0.1782
+    },
+    {
+      "kind": "warm-pier-mid",
+      "photoXYXY": [
+        929,
+        819,
+        940,
+        831
+      ],
+      "medianSRGB": [
+        212.0,
+        104.5,
+        51.0
+      ],
+      "medianLinearRGB": [
+        0.6584,
+        0.1399,
+        0.0331
+      ],
+      "encodedY15": 0.1185,
+      "encodedY50": 0.2473,
+      "encodedY85": 0.365
+    },
+    {
+      "kind": "warm-pier-low",
+      "photoXYXY": [
+        930,
+        839,
+        941,
+        849
+      ],
+      "medianSRGB": [
+        223.0,
+        117.5,
+        60.5
+      ],
+      "medianLinearRGB": [
+        0.7379,
+        0.1795,
+        0.0459
+      ],
+      "encodedY15": 0.1317,
+      "encodedY50": 0.3069,
+      "encodedY85": 0.5329
+    },
+    {
+      "kind": "warm-cornice",
+      "photoXYXY": [
+        909,
+        883,
+        925,
+        894
+      ],
+      "medianSRGB": [
+        239.0,
+        143.5,
+        75.0
+      ],
+      "medianLinearRGB": [
+        0.8632,
+        0.2768,
+        0.0704
+      ],
+      "encodedY15": 0.3053,
+      "encodedY50": 0.3853,
+      "encodedY85": 0.4671
+    },
+    {
+      "kind": "cream-mid-field",
+      "photoXYXY": [
+        908,
+        943,
+        925,
+        962
+      ],
+      "medianSRGB": [
+        139.0,
+        101.0,
+        94.0
+      ],
+      "medianLinearRGB": [
+        0.2582,
+        0.1301,
+        0.1119
+      ],
+      "encodedY15": 0.1318,
+      "encodedY50": 0.1569,
+      "encodedY85": 0.183
+    },
+    {
+      "kind": "warm-pier-mid",
+      "photoXYXY": [
+        928,
+        942,
+        942,
+        960
+      ],
+      "medianSRGB": [
+        191.0,
+        92.0,
+        50.5
+      ],
+      "medianLinearRGB": [
+        0.521,
+        0.107,
+        0.0325
+      ],
+      "encodedY15": 0.0818,
+      "encodedY50": 0.1878,
+      "encodedY85": 0.3789
+    },
+    {
+      "kind": "warm-pier-low",
+      "photoXYXY": [
+        929,
+        966,
+        940,
+        980
+      ],
+      "medianSRGB": [
+        221.0,
+        110.0,
+        56.5
+      ],
+      "medianLinearRGB": [
+        0.7231,
+        0.1559,
+        0.0402
+      ],
+      "encodedY15": 0.0991,
+      "encodedY50": 0.2711,
+      "encodedY85": 0.4617
+    },
+    {
+      "kind": "warm-cornice",
+      "photoXYXY": [
+        910,
+        995,
+        925,
+        1006
+      ],
+      "medianSRGB": [
+        190.0,
+        97.0,
+        53.0
+      ],
+      "medianLinearRGB": [
+        0.5149,
+        0.1195,
+        0.0356
+      ],
+      "encodedY15": 0.0677,
+      "encodedY50": 0.1975,
+      "encodedY85": 0.2985
+    }
+  ],
+  "rootFrameSHA": "c00977de9f9a018dd62f7ced991ab2e06d2a09d6741d99eb4f05067b5d235234",
+  "rootNativeProjection": {
+    "source": "native V76 existing geometry, sampled first hit with local source opaque occluders, unmatched view/source photometry",
+    "summary": {
+      "cream": {
+        "frontSamples": 845,
+        "allSamples": 1267,
+        "quantiles": [
+          0.0610399078882173,
+          0.08038781818110613,
+          0.10320927908933276,
+          0.1295963404167292,
+          0.16206533502126483
+        ]
+      },
+      "red": {
+        "frontSamples": 348,
+        "allSamples": 1454,
+        "quantiles": [
+          0.017289624906396444,
+          0.021060886721560246,
+          0.029420868076522975,
+          0.04971481977192352,
+          0.06609205534743517
+        ]
+      },
+      "trim": {
+        "frontSamples": 481,
+        "allSamples": 1333,
+        "quantiles": [
+          0.04618129477202405,
+          0.11341971957130564,
+          0.1506537900433779,
+          0.254190110351,
+          0.349549050032862
+        ]
+      }
+    },
+    "rootFrameSha": "c00977de9f9a018dd62f7ced991ab2e06d2a09d6741d99eb4f05067b5d235234",
+    "nativeSourceSHA": "e3b619c167a599cdaf8ffb8b25b01d11ca734c92c9f8cb00013b407e424a9f0a"
+  },
+  "rootFrameCamera": [
+    78,
+    4,
+    51,
+    640,
+    410
+  ],
+  "roleFirstHit": {
+    "cream": {
+      "frontSamples": 845,
+      "allSamples": 1267,
+      "quantiles": [
+        0.0610399078882173,
+        0.08038781818110613,
+        0.10320927908933276,
+        0.1295963404167292,
+        0.16206533502126483
+      ]
+    },
+    "red": {
+      "frontSamples": 348,
+      "allSamples": 1454,
+      "quantiles": [
+        0.017289624906396444,
+        0.021060886721560246,
+        0.029420868076522975,
+        0.04971481977192352,
+        0.06609205534743517
+      ]
+    },
+    "trim": {
+      "frontSamples": 481,
+      "allSamples": 1333,
+      "quantiles": [
+        0.04618129477202405,
+        0.11341971957130564,
+        0.1506537900433779,
+        0.254190110351,
+        0.349549050032862
+      ]
+    }
+  },
+  "sourceMidPierWallRatio": 1.354365838113448,
+  "rootFrontPierWallRatio": 0.2850603001601993,
+  "fractionalRatioTrial": 2.1797145657899764,
+  "maxGain": 2.179715,
+  "nativeUV2SHA": [
+    "c260488feb05ed545de8217ef6ed59b76e01d9d3ffaf161ce15b9066215809a2",
+    "397068611a1399f83a17dc56c067027da84aaf04e7d87693e7289271e8ef47dc",
+    "f1b0851a042b68232bfa4a431ae3fded097408fb9278308783cb138a12d9ff8f"
+  ],
+  "oldShaftDecayM": 0.98,
+  "candidateShaftDecayM": 2.5,
+  "limits": "Unmatched architect westward close oblique photo vs eastward V89 start render, differing exposure/illumination. Ratios compare relative within-image role contrast only; source samples targeted warm piers, native target samples include other red front surfaces. Half-log ratio is authored bounded review, not calibrated radiance or actual fixture wattage. Existing source irradiance is retained and modified only on exact lit red front shafts and valid alpha; no new textures or source pixels."
+}
