@@ -1432,3 +1432,11 @@ color and approximate-guide diagnostic, paired plates, and private
 checksummed manifest archived. See ACT34-PHB1-PHYSICAL-LOOKDEV.md.
 Next extend verified regular geometry continuously, preserve specials and
 turret, then fresh diffuse bake. No default or photorealism claim.
+
+V96 combined day architecture lab actual source-west-local completed:
+two fixed 1.65m stations, six actual browser frames, both exact OFF
+restores and zero browser/failed/external requests. Palace:
+3,072,702/451→3,122,844/457 triangles/draws; 7,515px >8, MAE 1.259.
+Peace: 1,748,723/468→1,788,297/470; 1,713px >8, MAE .341.
+Visible source relief/geometry but one-bay discontinuity and flat
+lighting remain. No selection. See ACT34-V96-ARCHITECTURE-ACTUAL.md.
