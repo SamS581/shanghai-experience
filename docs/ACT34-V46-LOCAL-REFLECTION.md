@@ -16,3 +16,29 @@ node_modules/.bin/esbuild act34-roam-v46-local-reflection.js --bundle --minify -
 Original V46 source adapter pinned at SHA256 834a1dc0a2941c83288b7beaf1538810552f41c84d186c450b0f905c7f28bea7; candidate remains separate. Two PNGs total 130645 B wire, 3244032 B decoded RGBA8. Native projected source coverage 98.013% Peace/97.768% Palace and 97.784%/100% ground-level band. Native exact opaque source depth comparison 40/40 checks passed (max error 5.51e−8 m); 256,615 quantized pixels max depth error 9.053 mm. The independent re-run verifies 1,363,444 native geometry triangles untouched, two expected glass hooks, two distinct texture assignments, mode/toggle restore, and 56/232 sampled lower pane rays retained after depth guard. These are geometric samples, not actual screen coverage or visual proof.
 ## Actual browser gate pending
 Use an explicitly granted single browser slot. `CHROME=/tmp/chromium python tools/verify_act34_v46_local_reflection.py --out private-review/v46-local-reflection-review --face peace --station nanjingMid --mode dusk --restore` compares exact 1.65 m native eye and gaze with same original settings, preserved route/support, optional off/on/off, identical triangle and draw-call counters, no browser/HTTP/external errors and PNG restore pixel equality. Repeat for Palace, Start or opposite/translated source poses and day/night. Inspect the actual paired images, notably if glass looks like flat tinted panels or overly blurred duplicate façades; do not select by numerical difference alone. This is a bounded low-frequency proxy, not captured local lighting, animated reflections, full recursive ray tracing, or a hardware performance claim. No production flags changed.
+
+## Actual browser gate: passed native, REJECTED visual selection
+One actual off/on/off pair and restoration from exact V46 at NanjingMid, source
+Peace-target gaze bearing 236.638753°, pitch 1.635731°, 1.65 m native eye,
+dusk, 640×410. This is a single fixed camera, not proof of all visible
+glazing or translated/multi-mode views. The two exact atlas resources
+(80,808 and 49,837 B) were requested once, hash-checked and decoded.
+Both installed native glass hooks and all 3,672 connector + 1,641 terminal
+and Nanjing route samples passed; zero browser, HTTP or external failures.
+Three frames submitted **identical 3,546,944 triangles / 460 draw calls**.
+Off→on changed 4,570 pixels above maximum-channel >8 threshold; mean RGB
+absolute difference 0.269099/255, max 37/255. Off→on→off final screenshot
+is exactly pixel-identical (zero per-channel difference).
+
+**Visual inspection rejects this candidate for the default.** The localized
+change is real (transom and lower glazing), but the coarse opposite
+façade proxy produces jagged irregular reflected arch/stone silhouettes
+that resemble flat tinted patches rather than convincing glossy
+architectural glass. A low MAE is not evidence of lifelike rendering.
+The geometrically consistent technique remains useful as a diagnostic only.
+It needs a substantially stronger source radiance/lighting/material
+foundation and independent larger translated day/dusk/night captures,
+not stronger arbitrary reflection strength. Retain the original HDR
+fallback and leave V46/V47 root and production unchanged. No hardware FPS
+or complete photorealistic claim. Actual images/cropped comparison/
+difference and report privately archived in Drive.
