@@ -1,0 +1,270 @@
+{
+  "source": "https://api.openstreetmap.org/api/0.6/map.json?bbox=121.4775,31.2380,121.4856,31.2412",
+  "sourceSHA256": "34d72d87cbbcca91abb174d525bb8bd2bbb826e54dbe8130ddcf84f082787de4",
+  "sourceBytes": 1078203,
+  "count": 3172,
+  "license": "OpenStreetMap contributors ODbL 1.0; https://www.openstreetmap.org/copyright",
+  "origin": [
+    31.2397,
+    121.48613
+  ],
+  "sameFrame": "tools/calibrate_bund.py local equirectangular metres; centers arithmetic vertices, not surveyed",
+  "existingWesternMinEN": -292.05,
+  "candidates": [
+    {
+      "osmWay": 1196704494,
+      "version": 1,
+      "name": "\u65b0\u9ec4\u6d66\u91d1\u878d\u5927\u53a6",
+      "buildingLevels": "16",
+      "height": null,
+      "address": null,
+      "centerEN": [
+        -182.152,
+        -72.583
+      ],
+      "mouthDistanceM": 120.0,
+      "revealDistanceM": 203.7,
+      "existingRootContext": true
+    },
+    {
+      "osmWay": 1196676110,
+      "version": 3,
+      "name": "\u5de5\u8054\u5927\u53a6",
+      "buildingLevels": null,
+      "height": null,
+      "address": null,
+      "centerEN": [
+        -225.008,
+        -127.418
+      ],
+      "mouthDistanceM": 146.9,
+      "revealDistanceM": 237.6,
+      "existingRootContext": true
+    },
+    {
+      "osmWay": 1196704492,
+      "version": 1,
+      "name": "\u5609\u9675\u5927\u697c",
+      "buildingLevels": "16",
+      "height": null,
+      "address": "99",
+      "centerEN": [
+        -241.489,
+        -56.61
+      ],
+      "mouthDistanceM": 180.1,
+      "revealDistanceM": 265.2,
+      "existingRootContext": true
+    },
+    {
+      "osmWay": 380339984,
+      "version": 6,
+      "name": "\u60e0\u7f57\u516c\u53f8",
+      "buildingLevels": "8",
+      "height": null,
+      "address": "100",
+      "centerEN": [
+        -266.796,
+        -118.143
+      ],
+      "mouthDistanceM": 189.2,
+      "revealDistanceM": 279.7,
+      "existingRootContext": true
+    },
+    {
+      "osmWay": 1196709516,
+      "version": 1,
+      "name": "\u4e2d\u592e\u5546\u573a",
+      "buildingLevels": "8",
+      "height": null,
+      "address": null,
+      "centerEN": [
+        -291.591,
+        -53.604
+      ],
+      "mouthDistanceM": 227.6,
+      "revealDistanceM": 314.2,
+      "existingRootContext": false
+    },
+    {
+      "osmWay": 380339993,
+      "version": 6,
+      "name": "\u6148\u5b89\u91cc\u5927\u697c",
+      "buildingLevels": "4",
+      "height": null,
+      "address": "98~114",
+      "centerEN": [
+        -305.083,
+        -94.365
+      ],
+      "mouthDistanceM": 230.1,
+      "revealDistanceM": 319.9,
+      "existingRootContext": false
+    },
+    {
+      "osmWay": 1156620263,
+      "version": 1,
+      "name": "\u534e\u4fa8\u5927\u697c",
+      "buildingLevels": "8",
+      "height": null,
+      "address": null,
+      "centerEN": [
+        -286.023,
+        19.786
+      ],
+      "mouthDistanceM": 257.7,
+      "revealDistanceM": 335.2,
+      "existingRootContext": false
+    },
+    {
+      "osmWay": 1156620264,
+      "version": 7,
+      "name": "\u5916\u6ee9\u4e2d\u592e\u5e7f\u573a",
+      "buildingLevels": null,
+      "height": null,
+      "address": null,
+      "centerEN": [
+        -308.77,
+        -8.865
+      ],
+      "mouthDistanceM": 261.7,
+      "revealDistanceM": 344.3,
+      "existingRootContext": false
+    },
+    {
+      "osmWay": 380339997,
+      "version": 4,
+      "name": "\u6148\u660c\u91cc\u5927\u697c",
+      "buildingLevels": "4",
+      "height": null,
+      "address": null,
+      "centerEN": [
+        -373.119,
+        -75.404
+      ],
+      "mouthDistanceM": 300.4,
+      "revealDistanceM": 389.9,
+      "existingRootContext": false
+    },
+    {
+      "osmWay": 1156620261,
+      "version": 3,
+      "name": "\u7f8e\u4f26\u5927\u697c",
+      "buildingLevels": null,
+      "height": null,
+      "address": null,
+      "centerEN": [
+        -363.134,
+        -29.956
+      ],
+      "mouthDistanceM": 302.9,
+      "revealDistanceM": 389.5,
+      "existingRootContext": false
+    },
+    {
+      "osmWay": 320908499,
+      "version": 4,
+      "name": "\u65b0\u5eb7\u5927\u697c",
+      "buildingLevels": "12",
+      "height": null,
+      "address": null,
+      "centerEN": [
+        -339.976,
+        32.304
+      ],
+      "mouthDistanceM": 309.4,
+      "revealDistanceM": 389.2,
+      "existingRootContext": false
+    },
+    {
+      "osmWay": 380339852,
+      "version": 6,
+      "name": "\u534e\u4e1c\u7535\u529b\u7ba1\u7406\u5c40",
+      "buildingLevels": "7",
+      "height": null,
+      "address": "181",
+      "centerEN": [
+        -409.187,
+        -7.743
+      ],
+      "mouthDistanceM": 353.8,
+      "revealDistanceM": 439.8,
+      "existingRootContext": false
+    },
+    {
+      "osmWay": 378107140,
+      "version": 5,
+      "name": "\u534e\u4e1c\u7535\u529b\u5927\u697c",
+      "buildingLevels": "33",
+      "height": null,
+      "address": null,
+      "centerEN": [
+        -446.459,
+        20.047
+      ],
+      "mouthDistanceM": 398.7,
+      "revealDistanceM": 483.7,
+      "existingRootContext": false
+    },
+    {
+      "osmWay": 378107236,
+      "version": 11,
+      "name": "\u4e0a\u6d77\u65b0\u4e16\u754c\u65b0\u4e38\u4e2d\u5fc3 NEW ONE",
+      "buildingLevels": "10",
+      "height": null,
+      "address": null,
+      "centerEN": [
+        -484.902,
+        -63.155
+      ],
+      "mouthDistanceM": 412.6,
+      "revealDistanceM": 502.3,
+      "existingRootContext": false
+    },
+    {
+      "osmWay": 160821059,
+      "version": 7,
+      "name": "\u6052\u57fa\u540d\u4eba\u8d2d\u7269\u4e2d\u5fc3",
+      "buildingLevels": null,
+      "height": null,
+      "address": null,
+      "centerEN": [
+        -613.639,
+        -16.165
+      ],
+      "mouthDistanceM": 548.0,
+      "revealDistanceM": 636.9,
+      "existingRootContext": false
+    },
+    {
+      "osmWay": 160821062,
+      "version": 6,
+      "name": "",
+      "buildingLevels": "33",
+      "height": null,
+      "address": null,
+      "centerEN": [
+        -623.526,
+        -28.441
+      ],
+      "mouthDistanceM": 555.2,
+      "revealDistanceM": 644.5,
+      "existingRootContext": false
+    },
+    {
+      "osmWay": 102220714,
+      "version": 10,
+      "name": "\u5b8f\u4f0a\u56fd\u9645\u5e7f\u573a",
+      "buildingLevels": "43",
+      "height": null,
+      "address": null,
+      "centerEN": [
+        -583.89,
+        106.635
+      ],
+      "mouthDistanceM": 559.4,
+      "revealDistanceM": 642.6,
+      "existingRootContext": false
+    }
+  ]
+}
