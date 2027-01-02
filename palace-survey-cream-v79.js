@@ -1,7 +1,7 @@
 /** Exact engineering-bound native CC0 cream texture contrast. Independent of old baked light. */
 import * as T from 'three';
 import pin from './reference/palace-survey-v76-cream-pins.json' with {type:'json'};
-const key=pin.target[0].key+':palace-brick-v1',once=(s,k,v)=>{if(s.split(k).length!==2)throw Error('Survey cream source shader marker changed '+k);return s.replace(k,v);};
+const keys=[pin.target[0].key+':palace-brick-v1',pin.target[0].key+':palace-v80-survey-baked-irradiance:palace-brick-v1'],once=(s,k,v)=>{if(s.split(k).length!==2)throw Error('Survey cream source shader marker changed '+k);return s.replace(k,v);};
 export function surveyCreamContrastV79(rgb,amount=.85){
  if(!rgb.every(v=>Number.isFinite(v)&&v>=0)||amount<0||amount>1)throw Error('Invalid authored contrast');
  const y=rgb[0]*.2126+rgb[1]*.7152+rgb[2]*.0722;if(y<=1e-8||!amount)return rgb.slice();const mapped=.34338046*Math.pow(Math.max(.02,y/.34338046),.62),f=1+amount*(T.MathUtils.clamp(mapped/y,.68,1.85)-1);return rgb.map(v=>v*f);
@@ -9,7 +9,7 @@ export function surveyCreamContrastV79(rgb,amount=.85){
 export function attachSurveyCreamV79(group,{amount=.85,enabled=false}={}){
  if(!Number.isFinite(amount)||amount<0||amount>1)throw Error('Invalid survey cream amount');
  const face=group.userData?.nanjingHotelAudit?.targetFaces?.find(t=>t.kind==='palace');if(!face?.engineeringSurveyV76)throw Error('V79 requires engineering source geometry');
- const list=group.children.filter(o=>o.isMesh&&!Array.isArray(o.material)&&o.material.customProgramCacheKey()===key);
+ const list=group.children.filter(o=>o.isMesh&&!Array.isArray(o.material)&&keys.includes(o.material.customProgramCacheKey()));
  if(list.length!==1||list[0].geometry.attributes.position.count!==pin.target[0].vertices||!list[0].geometry.attributes.uv3)throw Error('V79 requires exact new mapped cream source pin');
  const o=list[0],g=o.geometry,m=o.material,old=m.onBeforeCompile,prior=m.customProgramCacheKey,u={value:enabled?amount:0};
  function patch(sh){sh.uniforms.surveyCream79=u;sh.fragmentShader=once(sh.fragmentShader,'#include <common>','#include <common>\nuniform float surveyCream79;');

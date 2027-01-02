@@ -27,3 +27,21 @@ for(const [i,o] of targets.entries()){const g=o.geometry,m=o.material;assert.equ
 assert(api.audit().unchangedGeometry);for(const gain of [36,96,180,6]){api.setGain(gain);assert.equal(api.audit().normalizedGain,gain);assert(targets.every(o=>o.material.lightMapIntensity===pins.decodeScale*Math.PI*gain));}assert.throws(()=>api.setGain(1000),/Unapproved/);assert(api.audit().enabled===false);
 });
 
+
+import {bindPalaceBrick} from '../palace-brick-v1.js';
+import {attachSurveyCreamV79} from '../palace-survey-cream-v79.js';
+import {attachSurveyCreamWarmPCW1} from '../palace-survey-cream-warm-v1.js';
+import brickPins from '../reference/palace-brick-v1-pins.json' with {type:'json'};
+import surveyCreamPins from '../reference/palace-survey-v76-cream-pins.json' with {type:'json'};
+test('V80 engineering irradiance, V79 metric brick and contrast, and PCW1 patch chain compose on exact native source',async()=>{
+ const mk=(cs)=>{const a=new T.DataTexture(new Uint8Array(1024*1024*4),1024,1024);a.colorSpace=cs;return a;};
+ const brick=await bindPalaceBrick({group,pins:brickPins,targetPin:surveyCreamPins.target[0],textures:{color:mk(T.SRGBColorSpace),normal:mk(T.NoColorSpace),roughness:mk(T.NoColorSpace)},enabled:true});
+ const contrast=attachSurveyCreamV79(group,{enabled:true});const warm=await attachSurveyCreamWarmPCW1(group,{enabled:true,mode:'dusk'});
+ const o=targets[0],m=o.material,shader={vertexShader:T.ShaderLib.standard.vertexShader,fragmentShader:T.ShaderLib.standard.fragmentShader,uniforms:{}};m.onBeforeCompile(shader,null);
+ assert(shader.uniforms.palaceBakeOn&&shader.uniforms.palaceBrickOn&&shader.uniforms.surveyCream79&&shader.uniforms.pcw1On);
+ assert(shader.fragmentShader.includes('smoothstep(5.95,6.25')&&shader.fragmentShader.includes('pcw1Tint'));
+ assert(warm.audit().active&&warm.audit().appliedCompensation===0&&contrast.audit().enabled&&brick.audit().enabled);
+ warm.setMode('day');assert.equal(warm.audit().appliedCompensation,.5);warm.setEnabled(false);assert(!warm.audit().active);
+ for(const [k,h] of [['position',pins.target[0].sourcePositionSHA256],['normal',pins.target[0].sourceNormalSHA256],['uv',pins.target[0].sourceUVSHA256],['uv1',pins.target[0].sourceUV1SHA256]])assert.equal(hash(o.geometry.attributes[k].array),h);
+ warm.dispose();contrast.dispose();brick.setEnabled(false);assert.equal(o.material.lightMap,tex);assert(o.geometry.attributes.uv2.normalized);
+});

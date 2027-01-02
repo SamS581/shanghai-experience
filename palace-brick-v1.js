@@ -1,7 +1,7 @@
 /** Optional pale stoneware-faced Palace PBR. Source pins; no photo projection. */
 import * as T from 'three';
 const TARGET='hn1-wash-palace-0.70;palace-source-v39-cream';
-const KEYS=[TARGET,TARGET+':palace-v1-baked-irradiance'];
+const KEYS=[TARGET,TARGET+':palace-v1-baked-irradiance',TARGET+':palace-v80-survey-baked-irradiance'];
 const digest=async a=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',a)),x=>x.toString(16).padStart(2,'0')).join('');
 const arrayHash=a=>digest(a.buffer.slice(a.byteOffset,a.byteOffset+a.byteLength));
 function once(s,key,newValue){if(s.split(key).length!==2)throw Error('Palace brick exact shader marker mismatch '+key);return s.replace(key,newValue);}

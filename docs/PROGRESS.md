@@ -1140,3 +1140,7 @@ heritage/real planar receiver (not far skyline). All 2,972,565
 tris /484 calls, exact restore; walls visibly brighten with a more
 continuous wash. Old geometry only; no production selection; V80
 new engineering native bake separate. Verified private proof.
+
+V80/V81 native compatibility: exact source UV2 irradiance, UV3
+metric maps, contrast and warm material shader chain 3/3 tests passed.
+Actual source image bake remains in progress.

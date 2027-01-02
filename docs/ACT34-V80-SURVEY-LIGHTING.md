@@ -36,3 +36,12 @@ python tools/unwrap_peace_lightmap_v1.py private-review/v80-survey-bake --resolu
 node --test tools/palace-survey-light-v80-native.test.mjs
 blender -b --threads 3 --python tools/blender_palace_survey_irradiance_v80.py -- private-review/v80-survey-bake 24
 ```
+
+Native exact shader chain further tested with V80 light map binding,
+V79 metric brick + contrast and PCW1 source-relative tint all installed.
+Three tests passed, including fail-closed wrong source geometry,
+unchanged position/normal/UV0/UV1, independent UV2/UV3 and correct
+mode-gated warm compensation. Uses dummy light texture for this test,
+not a claim that the actual Cycles image is finished. Existing V39/V2
+legacy key is still accepted; only exact engineering V80 material
+prefix is added for the new source.
