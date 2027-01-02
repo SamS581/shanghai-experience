@@ -1,0 +1,51 @@
+{
+  "file": "stationary_a.glb",
+  "bytes": 21583652,
+  "sha256": "ad42ac5e0c13a85560e4d9cde3897ce53375f81c05f0c4b711671004ec9d6672",
+  "sourceArchiveSha256": "e481bfbd2ae4f029d6afde7fca15f2ecd4601c449972a0177679dd68beb9ff3e",
+  "sourceOBJsha256": "34b43e1be9262064aa960eb8ac93a40b3715a8c9f7ebf5cd0a3782c4cac799ca",
+  "sourceMTLsha256": null,
+  "sourceMTLOmitted": true,
+  "sourceTextureSha256": "bd50b1f83c81375e39da2d2186421cab6366fcc961781198241ea7d0b9aa576c",
+  "sourceTextureBytes": 21119664,
+  "sourceTextureSize": [
+    4096,
+    4096
+  ],
+  "sourcePositions": 5016,
+  "sourceTriangles": 10012,
+  "exportVertices": 10693,
+  "exportTriangles": 10012,
+  "originalGeometryExactAfterRigidUnitUVTransform": true,
+  "originalTextureByteExact": true,
+  "sourceNormalsDerived": true,
+  "sourceBounds": [
+    [
+      -0.3062985892916974,
+      -0.13579200615181253,
+      5.918670197592457e-07
+    ],
+    [
+      0.24718965326856224,
+      0.3342420175949901,
+      1.685639515044122
+    ]
+  ],
+  "up": "z",
+  "sign": 1,
+  "unitMeters": 1.0,
+  "bodyBoundsMeters": [
+    [
+      -0.27674412727355957,
+      0.0,
+      -0.23501701653003693
+    ],
+    [
+      0.27674412727355957,
+      1.6856389045715332,
+      0.23501701653003693
+    ]
+  ],
+  "attribution": "HSRD-100 by Digital Reality Lab (https://www.digitalrealitylab.com/3d-human-datasets/), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Modified: Wavefront OBJ converted to ground-centered metre glTF; source pose, mesh and image retained.",
+  "limitations": "Stationary posed source scan; no skeletal movement, no subject metadata, photographic texture has capture lighting; no browser visual proof, optional only."
+}
