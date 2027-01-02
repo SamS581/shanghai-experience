@@ -87,3 +87,18 @@ glazing at 0.36m recess and correct solid wall for all four buildings.
 154 arched apertures, 3,025 rect apertures, 174 retail openings, 44 modeled
 columns, 22 dormer positions and 62 balconies (authored model, not survey).
 Native compact actual browser review required.
+
+### Actual compact native eye-height proof (V61)
+
+Full native WebGL review, 640×410, NanjingMid, heading 260°, pitch 4°,
+dusk at 1.65 m; all prior selected V59 material states on in both variants.
+Baseline 2,310,202 triangles / 413 draws; review 2,760,277 / 650.
+The image changes 3,361 pixels by more than 8/255 in at least one channel;
+mean absolute RGB difference 0.861/255. OFF→ON→OFF returns the exact
+original PNG and draw counts; no browser, network or connector/terminal
+navigation errors. Visual inspection: real additional street volumes appear
+at the previously empty vanishing point; nearer generic blocks still obscure
+the heritage detail. The scene remains conspicuously synthetic and empty.
+The additional cost is disproportionate to this single view's improvement;
+keep optional pending a wider source-specific near/far context and culling
+test. Private Drive runtime and native image proof are checksum verified.

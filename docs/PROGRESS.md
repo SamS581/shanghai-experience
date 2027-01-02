@@ -881,3 +881,11 @@ near 200m inland, leaving visible gaps where real buildings extend
 to the full 495m pedestrian extension. See its source-supported note.
 Avoid expanding walkable route until the visual evaluation of the
 actual corridor is compelling; use mapped sightline context first.
+
+**V61 mapped inland continuation review (not default):** passed actual
+full-scene NanjingMid 1.65 m dusk A/B and byte-exact restoration. Native
+mapped 486 m pedestrian continuation and 12 source-supported buildings
+close part of the distant empty street horizon, but most are occluded here;
++237 draws is too expensive for the small visible gain. Private runtime,
+source references and visual proof have checksum manifests. Do not select
+before the wider V62 context/sightline review.

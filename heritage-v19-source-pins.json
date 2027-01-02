@@ -1,0 +1,127 @@
+{
+  "source": "Previously verified exact MIT Rocketbox V18 compact merged runtime; source model versions and notices unchanged. No raw photos or identities.",
+  "webp": {
+    "mei_casual": {
+      "path": "heritage-v18-compact-merged/mei_casual.glb",
+      "bytes": 2759740,
+      "sha256": "92eb5717b0dac4912cfb0d97f2ad78ceba55ecedd528fda7c7053fdbf2f64432"
+    },
+    "carlos_casual": {
+      "path": "heritage-v18-compact-merged/carlos_casual.glb",
+      "bytes": 3449852,
+      "sha256": "0ca4e6c789263adf9056cadc9ac1337f5737fb2f13aeda894ffd25a44a08de0c"
+    },
+    "mia_smart": {
+      "path": "heritage-v18-compact-merged/mia_smart.glb",
+      "bytes": 3337296,
+      "sha256": "feb11e10e814157d56370a88949b0a25bf8c6cb47be965285699962b683c999a"
+    },
+    "olivia_smart": {
+      "path": "heritage-v18-compact-merged/olivia_smart.glb",
+      "bytes": 3038768,
+      "sha256": "0965181fc3047fdf1dbdd5e5f866a1ebee729ebc4f07cb8244e3f698c7b92b07"
+    },
+    "kenji_formal": {
+      "path": "heritage-v18-compact-merged/kenji_formal.glb",
+      "bytes": 2143464,
+      "sha256": "fb9c57b0de834f3efb6345b73bff829edaf858fbd127c1d0622efc4c1a4a0607"
+    },
+    "noah_smart": {
+      "path": "heritage-v18-compact-merged/noah_smart.glb",
+      "bytes": 3004288,
+      "sha256": "835f2da50804417e81940065a10e2dbcecae26f1940ddbe62a993d9b632c5899"
+    },
+    "ethan_casual": {
+      "path": "heritage-v18-compact-merged/ethan_casual.glb",
+      "bytes": 2402588,
+      "sha256": "dd2e4d74b0e72995c580b308db23dffb1d559b0090c684314660da2fcef1c5c0"
+    },
+    "andre_casual": {
+      "path": "heritage-v18-compact-merged/andre_casual.glb",
+      "bytes": 2768852,
+      "sha256": "3e1fc471399c5e6b0278979db98c234824c286bc5dadc8c3d780378e724788b3"
+    },
+    "emma_casual": {
+      "path": "heritage-v18-compact-merged/emma_casual.glb",
+      "bytes": 2568180,
+      "sha256": "dbea565769cce376da1ba6e257dd415172caf389c8a6445d84453535c7ce35c3"
+    },
+    "priya_casual": {
+      "path": "heritage-v18-compact-merged/priya_casual.glb",
+      "bytes": 3042084,
+      "sha256": "22a3c166b550eed57b85aa7ffca6d5ed74fc317803a5c54f809aced38493b4c9"
+    },
+    "ryan_smart_formal": {
+      "path": "heritage-v18-compact-merged/ryan_smart_formal.glb",
+      "bytes": 3078556,
+      "sha256": "4b5d6cdaa3a89aca5b37eebe74555c95bf371eaf0082f2ed72fee45b21bf2252"
+    },
+    "hannah_casual_shirt": {
+      "path": "heritage-v18-compact-merged/hannah_casual_shirt.glb",
+      "bytes": 3513188,
+      "sha256": "6e713e3c5e5b01345841d1b24bb433d0a22b28dab87fa406643d710bfb331cb3"
+    }
+  },
+  "ktx2": {
+    "andre_casual": {
+      "path": "heritage-v18-ktx2-batch/andre_casual/andre_casual.glb",
+      "bytes": 5967712,
+      "sha256": "a1aee58b62103018c14f636c0ec3c67b6bd556475f5a920e299db2f9dd87a1ab"
+    },
+    "carlos_casual": {
+      "path": "heritage-v18-ktx2-batch/carlos_casual/carlos_casual.glb",
+      "bytes": 6841448,
+      "sha256": "5a37761cfb293de721e8a1981570a927e4a189676f5de729511d90049730f4cf"
+    },
+    "emma_casual": {
+      "path": "heritage-v18-ktx2-batch/emma_casual/emma_casual.glb",
+      "bytes": 6237156,
+      "sha256": "0b7fa1ca1d2cd57cd63405c00d5ff3a83492556a0560890eeb0b7d3734aa7a97"
+    },
+    "ethan_casual": {
+      "path": "heritage-v18-ktx2-batch/ethan_casual/ethan_casual.glb",
+      "bytes": 6047144,
+      "sha256": "f9657d10d063d2baeadcb3b6e231fb3fac3d25f3969b72beee0d76a13970b55c"
+    },
+    "hannah_casual_shirt": {
+      "path": "heritage-v18-ktx2-batch/hannah_casual_shirt/hannah_casual_shirt.glb",
+      "bytes": 10563728,
+      "sha256": "73254320a89c32adbf72106ce8707538efcf0a49e29874d49de2d10644405fce"
+    },
+    "kenji_formal": {
+      "path": "heritage-v18-ktx2-batch/kenji_formal/kenji_formal.glb",
+      "bytes": 5469060,
+      "sha256": "8fa9d7bb19499036e667ef0e0c421843ee9b53f75ba29adde93e9b717f466f90"
+    },
+    "noah_smart": {
+      "path": "heritage-v18-ktx2-batch/noah_smart/noah_smart.glb",
+      "bytes": 6323312,
+      "sha256": "9b1c300fbdecd359b54eabd93c2dfea61a6220c61d1a2a21cc40b7ee49a42250"
+    },
+    "mei_casual": {
+      "path": "heritage-v18-ktx2-batch/mei_casual/mei_casual.glb",
+      "bytes": 6567112,
+      "sha256": "70d688632397bf2738f2b87bc1c2f824b24bfb0c64f860e0c16cd0590e872d83"
+    },
+    "mia_smart": {
+      "path": "heritage-v18-ktx2-batch/mia_smart/mia_smart.glb",
+      "bytes": 6986596,
+      "sha256": "d452dac29f84a0b3bbcb813355b1bff68f67de9b7e0386bb85de0329a054a714"
+    },
+    "olivia_smart": {
+      "path": "heritage-v18-ktx2-batch/olivia_smart/olivia_smart.glb",
+      "bytes": 6954372,
+      "sha256": "f451879b435e7d05e6ca6bf101eb814dba05236c2a3c3f385f138eaaaa5c1859"
+    },
+    "priya_casual": {
+      "path": "heritage-v18-ktx2-batch/priya_casual/priya_casual.glb",
+      "bytes": 6777372,
+      "sha256": "cc12f657c078745fb8e5de4fa22f35a5cee3ff1787b1efcd9934098203d15697"
+    },
+    "ryan_smart_formal": {
+      "path": "heritage-v18-ktx2-batch/ryan_smart_formal/ryan_smart_formal.glb",
+      "bytes": 7270460,
+      "sha256": "60da11ba407ab960f34fbc56e3d6a4acaf14e7dd95736fbbb2eebfafb5d6cd81"
+    }
+  }
+}
