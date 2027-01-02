@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "scope": "Palace native source x40 dusk only; 2 exact native faces, 4 absent; no full cube or PMREM",
+  "size": 512,
+  "anchor": [
+    137.6742995086328,
+    3.1,
+    -341.16086176947147
+  ],
+  "span": [
+    20,
+    60
+  ],
+  "faces": {
+    "0": {
+      "color": {
+        "path": "face-0.rgbe",
+        "bytes": 1048576,
+        "sha256": "4bc49de2642699f915b574b7e688eeb3ab9a1882e2da2793fce9535830692bfc"
+      },
+      "depth": {
+        "path": "face-0-depth.rgba8",
+        "bytes": 1048576,
+        "sha256": "93755a7065af28d453d65e3ab21bf1a9c2d11401470db6148bd51f037bb7ffc7"
+      }
+    },
+    "4": {
+      "color": {
+        "path": "face-4.rgbe",
+        "bytes": 1048576,
+        "sha256": "2981c5c128b14ef7ec1ca89a95e6aee8036b65890bc3d38a0bf6ebc7b52be79f"
+      },
+      "depth": {
+        "path": "face-4-depth.rgba8",
+        "bytes": 1048576,
+        "sha256": "c215c530c2f441504d8a9bcb08bcc93ef168f4583cd29abcee01aa3af53ab917"
+      }
+    }
+  }
+}
