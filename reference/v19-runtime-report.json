@@ -1,0 +1,21 @@
+{
+  "nativeRuntimeVerifiedModels": 12,
+  "requests": 13,
+  "parses": 12,
+  "disabledRequests": 0,
+  "sourceSkinnedDraws": 39,
+  "sourceTriangles": 96962,
+  "actualSelectedPoseProofSamples": 120,
+  "soleRangeM": [
+    0.00445324035022629,
+    0.008029224268979729
+  ],
+  "maxTravelDelta": 0,
+  "maxPoseDelta": 0,
+  "hideShowPassed": true,
+  "bfcacheRetained": true,
+  "pagehideClosed": true,
+  "borrowedEnvironmentDisposeCount": 0,
+  "corruptRejectionBeforeParse": "Error: Source GLB hash mismatch hannah_casual_shirt",
+  "limits": "Actual verified WebP GLB bytes in Node, private fetch mocked and only texture/image refs stripped in ephemeral loaded parse. Actual source skeleton animation and runtime API performed; native floor scalar from independently exact V47 geometry proof. No browser codec/actual images or real GPU rendering verified."
+}
