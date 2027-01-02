@@ -684,13 +684,16 @@ document.querySelector('#hint').textContent='Click to explore · G Guide Me · B
 let skylineSelectionIntent=0;
 addEventListener('keydown',e=>{const names={'1':'reveal','2':'heritage','3':'streetApproach','4':'ferryWest','5':'ferryEast','6':'centralWest','7':'centralEast','8':'end',...(terminals?{'9':'terminalWest','0':'terminalEast'}:{})};if(names[e.key]&&!roaming){const name=names[e.key],intent=++skylineSelectionIntent;if(nearSkyline(name)&&skylineStage){void skylineStage.request({retry:true}).then(ok=>{if(ok&&intent===skylineSelectionIntent&&!roaming)select(name);else if(!ok&&intent===skylineSelectionIntent)document.querySelector('#hint').textContent='Detail still loading · try again';});}else select(name);}});
 
+const pinnedNativeProbePlan={"x":40,"anchor":[137.6742995086328,3.1,-341.16086176947147],"coverage":9,"sourceSpan":[20,60],"clearanceM":0.22};
+
 // Explicit isolated offline capture entry; no cube update in roaming loop.
 // Original glass uses shared source HDR only (no local probe installed).
 if(query.get('captureNativeProbe')==='v1'){
  let captureActive=false;
  const asBase64=bytes=>{let chunks=[];for(let i=0;i<bytes.length;i+=32768)chunks.push(String.fromCharCode(...bytes.subarray(i,i+32768)));return btoa(chunks.join(''));};
  window.captureNativeStorefrontProbe=async ({anchor,size=512,mode='dusk',station='nanjingMid',includeRaw=false})=>{
-  if(captureActive)throw Error('Only one offline capture at a time');captureActive=true;
+  if(captureActive)throw Error('Only one offline capture at a time');
+  if(mode!=='dusk'||anchor.length!==3||!anchor.every((v,i)=>v===pinnedNativeProbePlan.anchor[i]))throw Error('First test is pinned to source Palace x40 dusk only');captureActive=true;
   try{
    if(!useHN1||!useHR2B||!hr2b||!palaceHdrResources)throw Error('Exact source hotel and mode resources required');
    await act34Review.prepareAppearanceMode(mode);
@@ -701,7 +704,7 @@ if(query.get('captureNativeProbe')==='v1'){
    const scopedExcludes=new Set([R.water,mirror,traffic?.group,people?.group,riverTraffic?.group,ferryPassengers?.group].filter(Boolean));
    const c=captureNativeProbe({renderer:R.renderer,scene,anchor,size,exclude:o=>scopedExcludes.has(o)});
    const raw=includeRaw?c.faces.map(f=>asBase64(new Uint8Array(f.buffer,f.byteOffset,f.byteLength))):null;
-   return {encoded:asBase64(c.encoded.bytes),raw,audit:{...c.audit,codec:c.encoded.audit,pose,mode,source:'V46 b6bed052 exact material and geometry, original sky fallback; native capture not source photograph'}};
+   return {encoded:asBase64(c.encoded.bytes),depth:asBase64(c.depth.bytes),raw,audit:{...c.audit,codec:c.encoded.audit,pose,mode,plan:pinnedNativeProbePlan,source:'V46 b6bed052 exact material and geometry, original sky fallback; native capture not source photograph'}};
   }finally{captureActive=false}
  };
 }

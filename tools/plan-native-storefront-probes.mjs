@@ -1,3 +1,4 @@
+import {rayToNativeFacePixel} from './native-storefront-probe-depth-r188.js';
 import fs from 'node:fs';import path from 'node:path';import crypto from 'node:crypto';import assert from 'node:assert/strict';import * as T from 'three';
 import {createHeritage,worldEN} from '../.slice-hn1/heritage-geometry-hn1.js';import {createPeaceHotelV42} from '../peace-hotel-reflection-v42.js';import {preparePalaceV37} from '../palace-surface-v39.js';import {customs13} from '../.slice-c13/customs13.js';import {createStreetProfile} from '../.slice-components-v6/heritage-street.js';import {boundedProfile} from '../joined-terrain.js';import {hotelFacadePlan} from '../nanjing-hotel-approach-v42.js';import {localReflectionHit,installLocalFacadeReflection} from '../heritage-local-reflection-v46.js';
 import pins from '../reference/local-reflection-v46-pins.json' with {type:'json'};import roadV6 from '../.slice-components-v6/reference/bund-heritage-road-v3.json' with {type:'json'};
@@ -20,8 +21,9 @@ for(const v of input.actualSourceProjectedReflectionRays)for(const sample of v.a
  if(!hit||err>.45){rejects.push({view:v.label,source:sample.kind,error:Number.isFinite(err)?err:null});continue;}
  truths.push({view:v.label,source:sample.kind,from:P,actual:hit.point.clone(),mesh:hit.object,face:hit.faceIndex,error:err});
 }
-const plans=[];
-for(const kind of ['peace','palace']){
+const pinnedWitnessOnly=process.argv.includes('--pinned-witness-only');
+const plans=pinnedWitnessOnly?JSON.parse(fs.readFileSync(path.join(out,'native-probe-anchor-plan.json'),'utf8')).plans:[];
+for(const kind of pinnedWitnessOnly?[]:['peace','palace']){
  const f=map[kind],origin=V(f.origin),U=V(f.u),N=V(f.n),samples=truths.filter(t=>t.source===kind),xs=samples.map(t=>t.from.clone().sub(origin).dot(U));
  if(!samples.length)throw Error('No actual opposite hits for '+kind);
  const candidates=[];
@@ -45,6 +47,24 @@ for(const kind of ['peace','palace']){
  for(const c of candidates){if(Math.abs(c.x-selected[0].x)<12)continue;const gain=c.matches.filter(x=>!selected[0].matches.includes(x)).length;if(gain>=Math.max(4,Math.ceil(samples.length*.15))){selected.push(c);break;}}
  plans.push({kind,actualOppositeSamples:samples.length,actualRange:[Math.min(...xs),Math.max(...xs)],candidates,selected,matchedUnique:new Set(selected.flatMap(c=>c.matches)).size});
 }
+// Exact nearest-pixel native witness preflight for the first actual Palace
+// capture, at both candidate resolutions. Opposite source mesh identity
+// and 0.10 m anchor correspondence must still hold after angular sampling.
+const firstPlan=plans.find(p=>p.kind==='palace').selected[0],palaceTruth=truths.filter(t=>t.source==='palace'),anchor=V(firstPlan.anchor),witnessChecks={};
+for(const size of [256,512]){
+ const checks=[];
+ for(const index of firstPlan.matches){
+  const item=palaceTruth[index];
+  const p=rayToNativeFacePixel(item.actual.clone().sub(anchor),size);
+  ray.set(anchor,p.direction);ray.near=.08;ray.far=160;
+  const hit=ray.intersectObjects(opaque,false)[0];
+  const error=hit?.point.distanceTo(item.actual)??Infinity;
+  if(!hit||hit.object!==item.mesh||error>.35)continue;
+  checks.push({view:item.view,face:p.face,x:p.pixelX,y:p.pixelY,direction:p.direction.toArray(),expectedDepthM:hit.distance,point:hit.point.toArray(),predictedSourceMismatchM:error});
+ }
+ witnessChecks[size]=checks;
+}
+fs.writeFileSync(path.join(out,'native-probe-palace-depth-witness.json'),JSON.stringify({anchor:firstPlan.anchor,sourceSpan:firstPlan.sourceSpan,witnessChecks,limits:'Actual full-scene native color/depth must independently pass closest source witness. This preflight uses native opaque heritage only; intervening full-scene objects may invalidate witness and must never be treated as support.'},null,2));
 const report={schema:1,sourceRoot:'b6bed0521bf5c1bd2d662c67da7180b3652d135d',priorAccepted:input.actualSourceProjectedReflectionRays.reduce((n,r)=>n+r.acceptedRays.length,0),trueFirstOppositeHits:truths.length,rejects,plans,limits:'Native geometric anchor test only. Predicted opposite depths must match first actual opaque hit within .45m; selected anchor ray must match mesh and point within .10m, source bounded ±20m. Does not establish all visible pixels, actual material response, probe color, overlap, translated view fidelity, performance or shader parity.'};
-fs.writeFileSync(path.join(out,'native-probe-anchor-plan.json'),JSON.stringify(report,null,2));
+if(!pinnedWitnessOnly)fs.writeFileSync(path.join(out,'native-probe-anchor-plan.json'),JSON.stringify(report,null,2));
 console.log(JSON.stringify({prior:report.priorAccepted,actual:truths.length,plans:plans.map(p=>({kind:p.kind,samples:p.actualOppositeSamples,matched:p.matchedUnique,selected:p.selected.map(c=>({anchor:c.anchor,x:c.x,coverage:c.coverage,sourceSpan:c.sourceSpan}))}))},null,2));

@@ -15,7 +15,7 @@ export function boundedProbeDirection(P,R,source,opposite,anchor,span,lookupDept
 /** r188 is native samplerCube PMREM. Capture has physical world axes (once
  * parity verified), so no arbitrary global envMapRotation on probe direction.
  * Distance witness texture is native world orientation, nearest linear metres
- * in R; zero means unknown. Require actual aligned depth at corrected target.
+ * in packed 24-bit millimetres; alpha zero means unknown. Require actual aligned depth at corrected target.
  */
 export const storefrontProbeGLSL=`
 uniform samplerCube nlProbePMREM,nlProbeDepth;
@@ -39,7 +39,8 @@ vec3 nlProbeRadiance(vec3 original,vec3 worldP,vec3 worldR,float rough){
  float dep2=nlProbePlaneDepth(uv);if(dep2< -2.||abs(dep2-dep)>.35)return original;
  vec3 v=H-nlProbeAnchor;float d=length(v);if(d<.5||d>160.)return original;
  vec3 direction=v/d;
- float witness=textureLod(nlProbeDepth,direction,0.).r;
+ vec4 w=floor(textureLod(nlProbeDepth,direction,0.)*255.+.5);
+ float witness=w.a>254.5?dot(w.rgb,vec3(65536.,256.,1.))*.001:0.;
  if(witness<=0.||abs(witness-d)>.35)return original; // captured first-hit visibility
  float edge=min(min(x-nlSourceBounds.x,nlSourceBounds.y-x),min(min(uv.x,1.-uv.x)*nlTargetBounds.x,min(uv.y,1.-uv.y)*(nlTargetBounds.z-nlTargetBounds.y)));
  float lod=nlProbeMaxLod*clamp(rough,0.,1.)*(2.-clamp(rough,0.,1.));

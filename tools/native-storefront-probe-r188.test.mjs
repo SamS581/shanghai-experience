@@ -40,3 +40,20 @@ test('parallax projection requires corrected finite source hit and actual captur
  assert.equal(boundedProbeDirection(P,R,source,target,a,[6,9],()=>0,()=>7.25),null);
  assert(storefrontProbeGLSL.includes('abs(witness-d)>.35'));
 });
+
+import {nativeFaceDirection,linearWitnessDistance,packWitnessMillimetres,unpackWitnessMillimetres,MAX_WITNESS_M,PROBE_NEAR,PROBE_FAR} from './native-storefront-probe-depth-r188.js';
+test('exact native face orientation matches r188 CubeCamera unprojection all faces',()=>{
+ const target=new T.WebGLCubeRenderTarget(256),cube=new T.CubeCamera(PROBE_NEAR,PROBE_FAR,target);cube.coordinateSystem=T.WebGLCoordinateSystem;cube.updateCoordinateSystem();cube.updateMatrixWorld(true);
+ let n=0,max=0;
+ for(let f=0;f<6;f++)for(let s of [-.99,-.5,0,.2,.9])for(let t of [-.98,-.6,0,.3,.97]){const v=new T.Vector3(s,t,.5).unproject(cube.children[f]).normalize();max=Math.max(max,v.distanceTo(nativeFaceDirection(f,s,t)));n++;}
+ assert.equal(n,150);assert.ok(max<1e-14);target.dispose();
+});
+test('radial distance matches exact camera projection and millimetre pack',()=>{
+ const target=new T.WebGLCubeRenderTarget(256),cube=new T.CubeCamera(PROBE_NEAR,PROBE_FAR,target);cube.coordinateSystem=T.WebGLCoordinateSystem;cube.updateCoordinateSystem();cube.updateMatrixWorld(true);
+ let n=0,max=0,maxQ=0;
+ for(let face=0;face<6;face++)for(let s of [-.9,0,.9])for(let t of [-.99,0,.99])for(let dist of [.2,1.3,15.7,30.23,80.123,159.9]){
+  const dir=nativeFaceDirection(face,s,t),projected=dir.multiplyScalar(dist).project(cube.children[face]),depth=projected.z*.5+.5;
+  const got=linearWitnessDistance(depth,s,t);max=Math.max(max,Math.abs(got-dist));const packed=unpackWitnessMillimetres(...packWitnessMillimetres(got));maxQ=Math.max(maxQ,Math.abs(packed-dist));n++;
+ }
+ assert.equal(n,324);assert.ok(max<1e-8);assert.ok(maxQ<=.00051);assert.equal(linearWitnessDistance(1,0,0),0);assert.equal(unpackWitnessMillimetres(...packWitnessMillimetres(0)),0);assert.throws(()=>packWitnessMillimetres(MAX_WITNESS_M+1));target.dispose();
+});

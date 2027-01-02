@@ -62,3 +62,37 @@ The candidate must not affect V46/V47/V48 or deploy any local reflection.
 First actual capture one 512 dusk probe, compare readback/PMREM against live
 native cube, then verify matched 1.65m translated views before adding other
 probes. High-quality source architecture/lights remain the limiting factor.
+
+## Depth witness revision: exact native color and depth in a single cube render
+The earlier concept of rerendering six scene depth passes is superseded. Three
+r188 source explicitly supports CubeDepthTexture attachment to each framebuffer
+of WebGLCubeRenderTarget. The *same* six native color renders now also produce
+the device depth. Six tiny screen quads reconstruct radial distance from the
+actual device depth using standard finite-perspective near=.08/far=650 and
+each native cubemap face's exact world-axis ray. The 24-bit millimetre output
+stores validity in alpha, rejects depth=clear and distance >160m. This avoids
+six additional whole-city passes and avoids modifying alpha-test/transparency
+materials for depth. It sees the actual first depth-writing surface; it is not
+a physical model of true transparent layers. Extra full-scene occluders can
+only cause conservative fallback. All 150 exact r188 CubeCamera pixel-ray
+directions agree to <1e-14 vector error and 324 analytic projected depth tests
+round-trip within .51mm (including quantization; not measured GPU accuracy).
+The capture command now pins **Palace x40 dusk only**, native position
+(137.6742995086328,3.1,-341.16086176947147), source x interval [20,60]m. This
+one candidate supports 9/12 verified native opposite rays before angular
+quantization; no other probe is needed until actual visible quality is convincing.
+All unqualified source spans and directions must preserve original HDR.
+Native depth and raw local cubemap use direct world samplerCube orientation;
+the external radiance upload correction is only required by PMREM import.
+No material installation, no GPU color/depth readback, no apparent-realism
+claim yet. The preview's planar water/ground reflectors are deliberately
+excluded to avoid recursive draws; some native wet materials may still use the
+prior baked planar color, so ground roughness is not a validated probe signal.
+The exact native Palace anchor ray preflight after pixel quantization retains
+8/9 rays at 256px and 9/9 at 512px within .35m of the source-gated hit.
+The corresponding native face-index/pixel/distance witnesses are committed in
+reference/native-storefront-probe-palace-witness-v1.json. The actual capture
+harness checks these independently against the real GPU depth readback,
+retains failed witnesses as diagnostic evidence, and produces a contact sheet
+from the actual linear HDR and radial-depth face bytes. It never silently
+promotes missed witnesses or the material itself.

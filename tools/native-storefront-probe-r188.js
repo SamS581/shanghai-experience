@@ -5,6 +5,7 @@
  * orientation parity required before using this in production.
  */
 import * as T from 'three';
+import {createNativeDepthAttachment,extractNativeDepthWitness,PROBE_NEAR,PROBE_FAR} from './native-storefront-probe-depth-r188.js';
 export const FACE_NAMES=['+X','-X','+Y','-Y','+Z','-Z'];
 const FACE_ORDER_X_MIRROR=[1,0,2,3,4,5];
 export function assertProbeSize(size){if(![256,512].includes(size))throw Error('Use 256 or 512 power-of-two native probe');return size;}
@@ -50,17 +51,18 @@ export function nativeToExternalCubeRGBE(bytes,size){
 export function captureNativeProbe({renderer,scene,anchor,size=512,exclude}){
  if(T.REVISION!=='188'||!renderer?.isWebGLRenderer||typeof exclude!=='function'||!scene?.isScene||!Array.isArray(anchor)||anchor.length!==3||!anchor.every(Number.isFinite))throw Error('Exact r188 offline capture input required');
  assertProbeSize(size);const gl=renderer.getContext();if(gl.isContextLost())throw Error('Capture context lost');
- const target=new T.WebGLCubeRenderTarget(size,{type:T.HalfFloatType,format:T.RGBAFormat,colorSpace:T.LinearSRGBColorSpace,depthBuffer:true,generateMipmaps:false,minFilter:T.LinearFilter,magFilter:T.LinearFilter});
- const old={target:renderer.getRenderTarget(),face:renderer.getActiveCubeFace(),mip:renderer.getActiveMipmapLevel(),tone:renderer.toneMapping,exposure:renderer.toneMappingExposure,autoClear:renderer.autoClear,xr:renderer.xr.enabled};
+ const depthTexture=createNativeDepthAttachment(renderer,size);
+ const target=new T.WebGLCubeRenderTarget(size,{depthTexture,type:T.HalfFloatType,format:T.RGBAFormat,colorSpace:T.LinearSRGBColorSpace,depthBuffer:true,generateMipmaps:false,minFilter:T.LinearFilter,magFilter:T.LinearFilter});
+ const old={target:renderer.getRenderTarget(),face:renderer.getActiveCubeFace(),mip:renderer.getActiveMipmapLevel(),tone:renderer.toneMapping,exposure:renderer.toneMappingExposure,autoClear:renderer.autoClear,autoClearColor:renderer.autoClearColor,autoClearDepth:renderer.autoClearDepth,autoClearStencil:renderer.autoClearStencil,xr:renderer.xr.enabled};
  const hides=[],audit=[];
  try{
   scene.traverse(o=>{if(o.visible&&exclude(o)){hides.push(o);audit.push({type:o.type,name:o.name||'(unnamed)'});o.visible=false;}});
-  renderer.toneMapping=T.NoToneMapping;renderer.toneMappingExposure=1;renderer.autoClear=true;
-  const camera=new T.CubeCamera(.08,650,target);camera.position.fromArray(anchor);camera.updateMatrixWorld(true);camera.update(renderer,scene);
+  renderer.toneMapping=T.NoToneMapping;renderer.toneMappingExposure=1;renderer.autoClear=true;renderer.autoClearColor=true;renderer.autoClearDepth=true;renderer.autoClearStencil=true;
+  const camera=new T.CubeCamera(PROBE_NEAR,PROBE_FAR,target);camera.position.fromArray(anchor);camera.updateMatrixWorld(true);camera.update(renderer,scene);
   if(gl.isContextLost())throw Error('Capture context lost after cube renders');
   const faces=[];for(let f=0;f<6;f++){const pixels=new Uint16Array(size*size*4).fill(0x7e00);renderer.readRenderTargetPixels(target,0,0,size,size,pixels,f);faces.push(pixels);}
-  const encoded=encodeNativeCube(faces,size);return {faces,encoded,audit:{anchor:[...anchor],hidden:audit,mode:'offline GPU actual source scene (pending visual gate)',resolution:size,format:'linear RGBA16F'}};
- }finally{for(const o of hides)o.visible=true;renderer.toneMapping=old.tone;renderer.toneMappingExposure=old.exposure;renderer.autoClear=old.autoClear;renderer.xr.enabled=old.xr;renderer.setRenderTarget(old.target,old.face,old.mip);target.dispose();}
+  const encoded=encodeNativeCube(faces,size),depth=extractNativeDepthWitness(renderer,target,size);return {faces,encoded,depth,audit:{anchor:[...anchor],hidden:audit,mode:'offline GPU actual source scene (pending visual gate)',resolution:size,format:'linear RGBA16F',depth:depth.audit}};
+ }finally{for(const o of hides)o.visible=true;renderer.toneMapping=old.tone;renderer.toneMappingExposure=old.exposure;renderer.autoClear=old.autoClear;renderer.autoClearColor=old.autoClearColor;renderer.autoClearDepth=old.autoClearDepth;renderer.autoClearStencil=old.autoClearStencil;renderer.xr.enabled=old.xr;renderer.setRenderTarget(old.target,old.face,old.mip);target.dispose();}
 }
 /** Check pinned bytes on a secure/same-origin client path before decoding.
  * PMREM generation is one-shot per loaded mode; no live reflection camera.
