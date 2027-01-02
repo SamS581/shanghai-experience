@@ -95,3 +95,18 @@ verified exact SHA/size, owner-only. Compiled ESM SHA256
 No new raw references in Git; original V89 remains unchanged. This
 is not an actual new browser render and does not establish a visual
 improvement until the root compares translated eye-height images.
+
+Follow-up actual-camera native field prediction: rerun sparse first-hit
+with original triangle barycentrics, then sample the exact V85 lossless
+RGBA atlas at native UV2 with actual bilinear orientation and evaluate
+`shaftField()` directly (same authored analytic mask). All 348 native
+red front samples have valid alpha above .8 (all quantiles 1); 307/348
+scale above 1.01, median 1.36467, p90 1.76877, source irradiance luminance
+sum ratio 1.48342 before extra legacy shaft component. No display output
+prediction: the rendered impact requires actual browser A/B. The field
+is thus meaningfully supported at this camera, not an imaginary fill of
+missing chart texels. Reproduction audit argument collision corrected;
+original source overlay's render files are unchanged. Restore original
+overlay then overlay latest Git audit scripts when reproducing this CPU
+proof. Run `python tools/audit_palace_dusk_shaft_v1_coverage.py --mask
+/tmp/dvb1-mask/native-role-mask.json --out /tmp/dvb1-coverage` from root.
