@@ -33,3 +33,12 @@ Exact V89 canonical ferry-cabin JS and HTML hashes guard all source edits. Root-
 python tools/verify-bank-foliage-v91-root.py --root <independent-review> --out <proof-output> --views reveal ferryEast --mood dusk
 ```
 Driver checks full normal scene (no optional human review), exactly matched 1.65m eye-height off/on/restore framebuffer comparison, no external requests/errors, skyline source readiness, route source, all 92 far tree state. Also compare different ferry angles and day/night separately before selection. `bankFoliage=review` requests pin verification only, default disabled. `act34Review.setBankFoliageV91(true|false)` toggles. If original chunk state changed while on, guard fails; never alter original root default. Root browser proof not executed by this task.
+
+## Private recovery checkpoints
+Owner-only Google Drive SHA-256 and exact byte metadata verified. Private folder structure, no public Drive IDs in Git:
+- `02_source_scenes_and_assets/Dusk-to-Neon-V91-PolyHaven-Tree-Small02-source.zip`: 82,885,637 bytes, `4ff42016f44759d6020fcad9218e2ab24655023ccb4dce4c1d15b5bb5d312ccb`.
+- `03_compiled_builds_and_bundles/Dusk-to-Neon-V91-bank-foliage-overlay.zip`: 3,580,985 bytes, `6d5daefcb6db66d66bfe8d73800f17335136b39115e622f89ca3c9f89f9192ab`. Extract into **independent canonical V89 overlay**, not main or root active working copy.
+- `04_visual_proofs_and_renders/Dusk-to-Neon-V91-bank-foliage-proof.zip`: 7,909,849 bytes, `740c114d91bf6ee925ed8942345872cb76e78b0d5cb34228a7599475aeb531a1`.
+- `05_manifests_and_checkpoints/Dusk-to-Neon-V91-bank-foliage-manifest.json`: 9,991 bytes, `db5189b7825dba7695df6a1c5c135a8d4ffe64cb0c1a5bb33f5af6aee54e4ecd`, includes all three archive member SHA256 and byte counts.
+
+The compiled entry is pinned SHA `6230b0f6448d29512a4ce88a888101b48a56dde1cd0b16058d8a3d6577781f06`. Actual WebGL quality pending.
