@@ -1,0 +1,313 @@
+{
+  "baseCommit": "5a4b1f2058ecf32e186ea0e657a86b6c3e407d6d",
+  "nearProjection": {
+    "baselineAverage": {
+      "totalPixels": 1585.5625,
+      "freshPixels": 226.33333333333334,
+      "count": 13.5,
+      "freshCount": 3.3333333333333335
+    },
+    "candidateAverage": {
+      "totalPixels": 3048.875,
+      "freshPixels": 1749.1875,
+      "count": 16.875,
+      "freshCount": 7.458333333333333
+    },
+    "midWest": {
+      "arc": 40,
+      "direction": 1,
+      "bearing": 260,
+      "t": 0,
+      "baseline": {
+        "totalPixels": 1641,
+        "freshPixels": 119,
+        "count": 22,
+        "freshCount": 2
+      },
+      "candidate": {
+        "totalPixels": 4487,
+        "freshPixels": 3396,
+        "count": 26,
+        "freshCount": 6
+      }
+    },
+    "triangleTests": 20247840,
+    "drawnFragments": 263114,
+    "limits": "Actual CPU native skinned triangle projection and body-body depth occlusion only, 480x308, eye1.65m, source poses. Source material textures, alpha blend, environment geometry, lighting, reflections and shadows not rasterized. Silhouette-only diagnostic, not actual browser or photoreal image."
+  },
+  "expandedProjection": {
+    "baselineAverage": {
+      "totalPixels": 1763.625,
+      "freshPixels": 404.3958333333333,
+      "count": 19.166666666666668,
+      "freshCount": 9
+    },
+    "candidateAverage": {
+      "totalPixels": 3226.8333333333335,
+      "freshPixels": 1927.1458333333333,
+      "count": 22.041666666666668,
+      "freshCount": 12.625
+    },
+    "midWest": {
+      "arc": 40,
+      "direction": 1,
+      "bearing": 260,
+      "t": 0,
+      "baseline": {
+        "totalPixels": 1765,
+        "freshPixels": 243,
+        "count": 32,
+        "freshCount": 12
+      },
+      "candidate": {
+        "totalPixels": 4609,
+        "freshPixels": 3518,
+        "count": 36,
+        "freshCount": 16
+      }
+    },
+    "triangleTests": 30109488,
+    "drawnFragments": 290963,
+    "limits": "Actual CPU native skinned triangle projection and body-body depth occlusion only, 480x308, eye1.65m, source poses. Source material textures, alpha blend, environment geometry, lighting, reflections and shadows not rasterized. Silhouette-only diagnostic, not actual browser or photoreal image."
+  },
+  "body": {
+    "newNativePoses": 1536,
+    "oldNativePoses": 2304,
+    "maxScaledRadiusM": 0.7640045656697539,
+    "minNewCenterM": 1.980000004605048,
+    "minOldCenterM": 1.8300000282749422,
+    "minMeasuredNewGapM": 0.623848820109841,
+    "minMeasuredOldGapM": 0.4994299678101193,
+    "maxSampledSpeedMps": 1.5020676773054453,
+    "continuousConservativeGapM": 0.030000028274942275,
+    "dt": 0.05,
+    "duration": 1200,
+    "checks": 20448852,
+    "limits": "All source skinned geometry, including original near phone/totes, checked in native CPU pose; 0.85m conservative isotropic envelope. 2 m/s per-actor speed bound padded over each 0.05s sampling interval; measured max speed below1.6m/s. Continuous motion/radius conservative but arbitrary future altered clips/layouts require re-proof. No browser."
+  },
+  "floor": {
+    "valid": true,
+    "failureCount": 0,
+    "failures": [],
+    "population": 24,
+    "near": 18,
+    "far": 6,
+    "ringCount": 134768,
+    "supportSamples": 143055,
+    "actualRays": 1203,
+    "hitObjects": {
+      "Nanjing East Extension continuous directional stone candidate": 90372,
+      "Visual continuation of native paver surface": 52683
+    },
+    "maxYDiff": 1.7763568394002505e-15,
+    "minY": -0.1119999960064888,
+    "maxY": -0.1119999960064888,
+    "minMapM": 0.8164374878293119,
+    "minPoleM": 2.943637205907,
+    "minGuideM": 1.7779176912489099,
+    "maxRingStep": 0,
+    "maxRouteStep": 0,
+    "approachTriangles": 5760,
+    "inlandTriangles": 476,
+    "limits": "Actual paver mesh transformed triangle interpolation compared with independent native Raycaster; no backing terrain/asphalt. Guide path unchanged; body ring may enter outer camera buffer but not leave actual paver or mapped clearance. Stationary center-strip ring also passes D.allowed."
+  },
+  "expandedClearance": {
+    "population": 32,
+    "near": 18,
+    "far": 14,
+    "distinctNewSourceRigs": 32,
+    "underlyingDistinctAcrossV70AndV79": 44,
+    "totalPopulationIncludingV70FarReuse": 56,
+    "checks": 30337264,
+    "dt": 0.05,
+    "durationS": 1200,
+    "minNewCenterM": 1.980000004605048,
+    "minOldCenterM": 1.8300000282749422,
+    "maxSampledSpeedMps": 1.5020676773054453,
+    "continuousConservativeGapM": 0.030000028274942275,
+    "limits": "Expanded optional far restores eight previously verified V74 circulation positions, with eight additional distinct licensed source bodies. Same full paver-loop body proof, new extra native contact poses verified separately. V70 existing 12 far still borrow old source identities; do not claim all 56 source-distinct. No browser."
+  },
+  "runtime": {
+    "near": {
+      "valid": true,
+      "failures": 0,
+      "near": 18,
+      "far": 0,
+      "population": 18,
+      "minGuideM": 1.7800011483243758,
+      "minPoleM": 2.943637205907,
+      "minMappedRingM": 1,
+      "minNewPairM": 1.9800010705435294,
+      "minOldPairM": 1.8325243647610636,
+      "limits": "V79 native source-compatible runtime preflight. Existing V70 actor trajectories and guide unchanged; added actors interleaved into the same validated pace lanes, plus clear central conversation pairs. Full independent native floor and collision proof separate; no source visitor count claim. Distinct original source medium mesh/textures, no recolor. Actual browser alpha, lighting, reflection, source density, and hardware performance unverified.",
+      "enabled": true,
+      "textureTiers": {
+        "256": 0,
+        "512": 0,
+        "source": 18
+      },
+      "textureTierNeedsUpgrade": 0,
+      "sourceModelCount": 18,
+      "stationary": 6,
+      "walkers": 12,
+      "expandedFar": true,
+      "cohort": "near",
+      "neutralMorphTracksRemoved": 1943,
+      "loadedBytes": 24572664,
+      "nativeTriangles": 142884,
+      "nativeBodyDraws": 51,
+      "visibleActors": 18,
+      "visibleTriangles": 142884,
+      "visibleBodyDraws": 51,
+      "culledSkinBounds": 51,
+      "nativeContactDraws": 1,
+      "maxNativeFloorStepM": 0,
+      "sourceNativeSkinning": true,
+      "sourceMorphsNeutral": true,
+      "distinctSourceRigs": true,
+      "nativeMotionDistanceInversion": true
+    },
+    "far": {
+      "valid": true,
+      "failures": 0,
+      "near": 0,
+      "far": 14,
+      "population": 14,
+      "minGuideM": 1.7800011483243758,
+      "minPoleM": 2.943637205907,
+      "minMappedRingM": 1,
+      "minNewPairM": 1.9800010705435294,
+      "minOldPairM": 1.8325243647610636,
+      "limits": "V79 native source-compatible runtime preflight. Existing V70 actor trajectories and guide unchanged; added actors interleaved into the same validated pace lanes, plus clear central conversation pairs. Full independent native floor and collision proof separate; no source visitor count claim. Distinct original source medium mesh/textures, no recolor. Actual browser alpha, lighting, reflection, source density, and hardware performance unverified.",
+      "enabled": true,
+      "textureTiers": {
+        "256": 0,
+        "512": 8,
+        "source": 6
+      },
+      "textureTierNeedsUpgrade": 0,
+      "sourceModelCount": 14,
+      "stationary": 0,
+      "walkers": 14,
+      "expandedFar": true,
+      "cohort": "far",
+      "neutralMorphTracksRemoved": 1273,
+      "loadedBytes": 19856008,
+      "nativeTriangles": 101785,
+      "nativeBodyDraws": 34,
+      "visibleActors": 14,
+      "visibleTriangles": 101785,
+      "visibleBodyDraws": 34,
+      "culledSkinBounds": 34,
+      "nativeContactDraws": 1,
+      "maxNativeFloorStepM": 0,
+      "sourceNativeSkinning": true,
+      "sourceMorphsNeutral": true,
+      "distinctSourceRigs": true,
+      "nativeMotionDistanceInversion": true
+    },
+    "positionContinuityChecks": 1440,
+    "sourcePinFetches": 36,
+    "disposed": true,
+    "limits": "Native CPU runtime with actual source SHA, source/variant GLTF skinned geometry, previously verified exact paver height callback; image declarations removed in test only. Scene browser unverified."
+  },
+  "extraNativeGeometry": {
+    "models": 16,
+    "attributes": 1541598,
+    "poses": 128,
+    "vertices": 596448,
+    "maxDelta": 0,
+    "limits": "Exact native geometry and source pose parity across both texture-only tiers on eight additional source models. Textures stripped only in CPU parser; lossless derived image proof separate."
+  },
+  "extraSourceCount": 8,
+  "extraSourceTriangles": 58117,
+  "extraSourceDraws": 20,
+  "extraNativePoseTests": 1536,
+  "extraTextureTier": {
+    "512": {
+      "models": 8,
+      "images": 50,
+      "modelBytes": 10810424,
+      "estimatedRGBA8MipBytes": 68157440,
+      "maxQuantization": 0.5,
+      "losslessStoragePixels": true,
+      "nonImageViews": 936
+    },
+    "256": {
+      "models": 8,
+      "images": 50,
+      "modelBytes": 5413424,
+      "estimatedRGBA8MipBytes": 17039360,
+      "maxQuantization": 0.5,
+      "losslessStoragePixels": true,
+      "nonImageViews": 936
+    }
+  },
+  "privateProofPins": [
+    {
+      "filename": "v79-body-clearance.json",
+      "bytes": 9465,
+      "sha256": "1543340e4b9dcb9b21a49023987ca36931e5ab910a4cb9ec05b12b11e002d3bf"
+    },
+    {
+      "filename": "v79-floor-proof.json",
+      "bytes": 929,
+      "sha256": "eb6fbfc754df2caeab0a830e8a0ff5aef8417045db52c55589471fecbf05fae5"
+    },
+    {
+      "filename": "v79-native-projection-proof.json",
+      "bytes": 18423,
+      "sha256": "a0364828ca655bd84a3217ed50a694aeea56c5e77757530556fde422cf894515"
+    },
+    {
+      "filename": "v79-expanded-projection-proof.json",
+      "bytes": 18531,
+      "sha256": "5fe15d3affee8296e4ef155da899c7a31949bb25a568347144b3e4c502602c3a"
+    },
+    {
+      "filename": "v79-expanded-clearance.json",
+      "bytes": 744,
+      "sha256": "9cc3ec34184094bc487fa90970d82f3a7f3c5a06ad08ffbd824f2fc00dafd23d"
+    },
+    {
+      "filename": "v79-runtime-proof.json",
+      "bytes": 3159,
+      "sha256": "3c930d9e62590f6294c73a8312d08469023ce48f607a2810dcf8dcb3edbb7365"
+    },
+    {
+      "filename": "v79-extra-contact-proof.json",
+      "bytes": 4017,
+      "sha256": "1753ff2f029f95374146a8cbb77f378fc7ce2ed80502e92a7a36bab4c885c235"
+    },
+    {
+      "filename": "v79-extra-texture-tier-proof.json",
+      "bytes": 81039,
+      "sha256": "e76f78509c481957e760c46c71bc8bd234154afeb71f7d42f5fd56b55ca8b849"
+    },
+    {
+      "filename": "v79-extra-tier-native-proof.json",
+      "bytes": 301,
+      "sha256": "fd3ca01334c19a354e03a85ee10fd1a0334e62121183b5d752ac652d869e1dee"
+    },
+    {
+      "filename": "v79-native-projection-contact.png",
+      "bytes": 26723,
+      "sha256": "1169a0fc99de1a3462aea90e88f9168b452981cecb81f2216e4f4ac0b7f95310"
+    },
+    {
+      "filename": "v79-expanded-projection-contact.png",
+      "bytes": 27744,
+      "sha256": "e032f400e7a4b9ed56da623dcbfdeee4ea66176cc8aa1331ab749ed3bea4ea99"
+    }
+  ],
+  "rootInputs": {
+    "nanjing-approach-v40.js": "b7928a160ba7090e2811fcf39093418e8f3878ae753e6729a2c6ce184a6981b4",
+    "nanjing-inland-context-v1.js": "fbbf35786949c0e61e72aebf8728df25687fe11c8ba6a111a790d052c8e2b0e5",
+    "reference/nanjing-east-approach-v1.json": "3953b89a8926f92c7964f686dc3271d1628f4ee088a7548b2290d6c343029230",
+    "reference/nanjing-inland-context-v1.json": "a66ab14632239248a681ac7b26dda8415dc86948c0f62abd37b588a1058a336d",
+    "bund-frame.js": "a3d006e2436e6d8dc19b8ac2ea15d95f86b261994cc2bc7d2da47e84d829701f",
+    "heritage-people-v70-layout.mjs": "012e07aab5179e9af8bf270ed1c90cb48a5dd97f832171b237560f984ae81add",
+    "heritage-people-v70-human-look.mjs": "e711ce7e9c56982ee4bd8f568cd1e1b437e7db9bc37517b20fcaaa45a1d61892",
+    "heritage-people-v65-near-density-layout.mjs": "e609abe5dab31a450f9920f861201db522ce246313409973eb10e297c023ec2c"
+  }
+}

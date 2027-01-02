@@ -1,0 +1,187 @@
+{
+  "schema": 1,
+  "derivative": "exact V74 source medium geometry; analytic mip texels only; explicit reversible optional tier",
+  "source": "v79-extra-source-pins.json",
+  "tiers": {
+    "512": {
+      "Female_Adult_06": {
+        "path": "v79-extra-mip512-assets/Female_Adult_06.mip512.glb",
+        "bytes": 1376292,
+        "sha256": "1d6351fdacccf606fa44b9a9a01ba855a3d9522b3e5ac22aee6cf58cfb0ca10b",
+        "sourceSHA256": "e5e0d50f708bc48c2b2df26714ba576ec4fefd01ecd706ff2118745d6d57058e",
+        "triangles": 6992,
+        "gender": "female",
+        "tier": 512,
+        "sourceBytes": 939596,
+        "verifiedNonImageViews": 153
+      },
+      "Female_Adult_16": {
+        "path": "v79-extra-mip512-assets/Female_Adult_16.mip512.glb",
+        "bytes": 669704,
+        "sha256": "677a7fc01da582e8a454f9630fc810ae52dfc28b9dd3e7eeb692e9717d1db2e4",
+        "sourceSHA256": "e71d74ee5a30e2115524aca443239aec3d10b63a066fa7ce027335527ed9066a",
+        "triangles": 4344,
+        "gender": "female",
+        "tier": 512,
+        "sourceBytes": 391380,
+        "verifiedNonImageViews": 76
+      },
+      "Business_Female_01": {
+        "path": "v79-extra-mip512-assets/Business_Female_01.mip512.glb",
+        "bytes": 1672668,
+        "sha256": "20b554f72346a520a65c63e6071c1ae89bf2e35f97941ffdf3af16a51de800f6",
+        "sourceSHA256": "770547be2d5b7474d9f1627f158f9d585131926e75e29e4d6724c851ef6e519b",
+        "triangles": 8966,
+        "gender": "female",
+        "tier": 512,
+        "sourceBytes": 1219204,
+        "verifiedNonImageViews": 153
+      },
+      "Business_Female_03": {
+        "path": "v79-extra-mip512-assets/Business_Female_03.mip512.glb",
+        "bytes": 1491772,
+        "sha256": "179ec2b9a81ce8f2819c5efe0f058f7adf273a2fed52bb3b331278734b61178d",
+        "sourceSHA256": "2343cf68940c7270dbd909fcf06c22c4d405aef90b7c1dff8bbe8a91c2be7481",
+        "triangles": 8438,
+        "gender": "female",
+        "tier": 512,
+        "sourceBytes": 1076920,
+        "verifiedNonImageViews": 86
+      },
+      "Business_Female_04": {
+        "path": "v79-extra-mip512-assets/Business_Female_04.mip512.glb",
+        "bytes": 1431032,
+        "sha256": "806799f2a632071d2ab4d897bd5c5233da3ed6b41c29de842f12af517bda9ed7",
+        "sourceSHA256": "f2c756294b30d7afd51f5ea103a24223bf66ea003dfff9f649d74b0c460d200a",
+        "triangles": 8270,
+        "gender": "female",
+        "tier": 512,
+        "sourceBytes": 914772,
+        "verifiedNonImageViews": 153
+      },
+      "Business_Male_01": {
+        "path": "v79-extra-mip512-assets/Business_Male_01.mip512.glb",
+        "bytes": 1473672,
+        "sha256": "7f1b18bf69677ea0ec4eb912b09a5be4152a0422c9e85402cfd864b4f7033af7",
+        "sourceSHA256": "2da01fc14819a7797a690d9660d2259a3e818a2d3de1be09c37814187c0d6095",
+        "triangles": 7435,
+        "gender": "male",
+        "tier": 512,
+        "sourceBytes": 1026016,
+        "verifiedNonImageViews": 86
+      },
+      "Business_Male_06": {
+        "path": "v79-extra-mip512-assets/Business_Male_06.mip512.glb",
+        "bytes": 1198640,
+        "sha256": "404a45a13378c72c7674557aff74b59b9c4011e7e2482211025d54918ce2616e",
+        "sourceSHA256": "e92cb92ff200a0dbe426d389bcbae343e574677d423790fe2895893ef028863a",
+        "triangles": 6950,
+        "gender": "male",
+        "tier": 512,
+        "sourceBytes": 758036,
+        "verifiedNonImageViews": 81
+      },
+      "Business_Male_07": {
+        "path": "v79-extra-mip512-assets/Business_Male_07.mip512.glb",
+        "bytes": 1496644,
+        "sha256": "fe1f9772d7fefc174df27bad92df584c6e263f61d37c9a660d35ade5b13b4186",
+        "sourceSHA256": "db292c8a7f0bd0e0fc81833851c7841f22608ea71c1f0ab6dd47ad28771a6e1d",
+        "triangles": 6722,
+        "gender": "male",
+        "tier": 512,
+        "sourceBytes": 994256,
+        "verifiedNonImageViews": 148
+      }
+    },
+    "256": {
+      "Female_Adult_06": {
+        "path": "v79-extra-mip256-assets/Female_Adult_06.mip256.glb",
+        "bytes": 746128,
+        "sha256": "e87ad3dee77d70cab2a78a359055ac2b2247d7f7808b7b26d4ffde9f627f7d18",
+        "sourceSHA256": "e5e0d50f708bc48c2b2df26714ba576ec4fefd01ecd706ff2118745d6d57058e",
+        "triangles": 6992,
+        "gender": "female",
+        "tier": 256,
+        "sourceBytes": 939596,
+        "verifiedNonImageViews": 153
+      },
+      "Female_Adult_16": {
+        "path": "v79-extra-mip256-assets/Female_Adult_16.mip256.glb",
+        "bytes": 295236,
+        "sha256": "50348ab2f75a943b6eb3853add62009c8859de982c99d6e20ed24784954f7dbd",
+        "sourceSHA256": "e71d74ee5a30e2115524aca443239aec3d10b63a066fa7ce027335527ed9066a",
+        "triangles": 4344,
+        "gender": "female",
+        "tier": 256,
+        "sourceBytes": 391380,
+        "verifiedNonImageViews": 76
+      },
+      "Business_Female_01": {
+        "path": "v79-extra-mip256-assets/Business_Female_01.mip256.glb",
+        "bytes": 833288,
+        "sha256": "26e4604986169d4623b3fe8c2ccc98da9bc4aaa3f9fe9f51924b4b17702cd3be",
+        "sourceSHA256": "770547be2d5b7474d9f1627f158f9d585131926e75e29e4d6724c851ef6e519b",
+        "triangles": 8966,
+        "gender": "female",
+        "tier": 256,
+        "sourceBytes": 1219204,
+        "verifiedNonImageViews": 153
+      },
+      "Business_Female_03": {
+        "path": "v79-extra-mip256-assets/Business_Female_03.mip256.glb",
+        "bytes": 735756,
+        "sha256": "a246d980cf60dd4a74e266415cc61c9aca68a4ae1a2290a560f43992827fc349",
+        "sourceSHA256": "2343cf68940c7270dbd909fcf06c22c4d405aef90b7c1dff8bbe8a91c2be7481",
+        "triangles": 8438,
+        "gender": "female",
+        "tier": 256,
+        "sourceBytes": 1076920,
+        "verifiedNonImageViews": 86
+      },
+      "Business_Female_04": {
+        "path": "v79-extra-mip256-assets/Business_Female_04.mip256.glb",
+        "bytes": 755200,
+        "sha256": "63bb6bf7402454112199e36bd4a9fd09c72d2a75ab76f046b377031bc2ab940b",
+        "sourceSHA256": "f2c756294b30d7afd51f5ea103a24223bf66ea003dfff9f649d74b0c460d200a",
+        "triangles": 8270,
+        "gender": "female",
+        "tier": 256,
+        "sourceBytes": 914772,
+        "verifiedNonImageViews": 153
+      },
+      "Business_Male_01": {
+        "path": "v79-extra-mip256-assets/Business_Male_01.mip256.glb",
+        "bytes": 714256,
+        "sha256": "6bd4a6b965f744478d295462b3f1f9bd82947cac2244ca0757e80b060bc22917",
+        "sourceSHA256": "2da01fc14819a7797a690d9660d2259a3e818a2d3de1be09c37814187c0d6095",
+        "triangles": 7435,
+        "gender": "male",
+        "tier": 256,
+        "sourceBytes": 1026016,
+        "verifiedNonImageViews": 86
+      },
+      "Business_Male_06": {
+        "path": "v79-extra-mip256-assets/Business_Male_06.mip256.glb",
+        "bytes": 613200,
+        "sha256": "131ff32f2072b876040316a1a01686e720bcec21628e8cd25863d90779d1828c",
+        "sourceSHA256": "e92cb92ff200a0dbe426d389bcbae343e574677d423790fe2895893ef028863a",
+        "triangles": 6950,
+        "gender": "male",
+        "tier": 256,
+        "sourceBytes": 758036,
+        "verifiedNonImageViews": 81
+      },
+      "Business_Male_07": {
+        "path": "v79-extra-mip256-assets/Business_Male_07.mip256.glb",
+        "bytes": 720360,
+        "sha256": "8900ca527794a6d75e768d9b305fa578c99b847a9588be2ce9004817f2a9f3c5",
+        "sourceSHA256": "db292c8a7f0bd0e0fc81833851c7841f22608ea71c1f0ab6dd47ad28771a6e1d",
+        "triangles": 6722,
+        "gender": "male",
+        "tier": 256,
+        "sourceBytes": 994256,
+        "verifiedNonImageViews": 148
+      }
+    }
+  }
+}
