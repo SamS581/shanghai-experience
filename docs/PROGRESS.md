@@ -1183,3 +1183,8 @@ V85 source-world denoise completed, 2.233M qualified interiors,
 source alpha unchanged, mean light ~1.7% lower. Packed exact native
 source and optional subdued gain18/legacy.35 compiled; actual
 dusk comparison pending after ferry visual gate.
+
+V84 actual local lower deck museum OFF/ON/exact restore passed;
+real source-supported central museum changes visible, native
+floor/eye preserved. Still synthetic material/lighting and stair
+topology; no production promotion. Ring actual next.

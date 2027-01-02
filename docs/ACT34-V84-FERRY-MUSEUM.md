@@ -21,3 +21,11 @@ Independent review controls `setFerryMuseum`, `setFerryRing`,
 a diagnostic, not tourist-facing teleport. The real twin aft stairs
 and map wall remain unresolved. Actual visual and interactive
 browser gates pending, not promoted as a production default.
+
+Actual vessel-local day OFF/ON/OFF at legal lower deck pose,
+eye1.65m, exact restore. 246,636/52 →272,316/79 →246,636/52
+submitted tris/calls; MAE25.6462,49,638 pixels>8, zero browser
+errors/failed/external. Both real source-supported red exhibit
+islands and educational panels clearly visible. Cabin still
+game-like and actual stairs incomplete; local scope omits city/
+river, no full-scene claim. Preferred authentic layout for review.
