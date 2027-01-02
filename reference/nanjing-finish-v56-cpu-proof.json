@@ -1,0 +1,158 @@
+{
+  "schema": 1,
+  "sourceRoot": "fdf930b02848832d3a390b952ebaf0e853e5ae96",
+  "sourcePins": {
+    "v54": "4736395811d949db60fbdabd8b6ddd51bb567468d25017cd90d567eb578a831a",
+    "v35Paver": "038e731752ef7051b94b371a65aee761b1502fbdc5bb8ce9fa01468cebe8793e",
+    "v35Reflection": "bc667ecc7b827373aafb081b57ab7a8b7fde3c31dc1bfeddbb09416ca8d0f7ab",
+    "v40Floor": "b7928a160ba7090e2811fcf39093418e8f3878ae753e6729a2c6ce184a6981b4",
+    "v53MidRouteOffPNG": "435b3f9a45d5034fc072fdea507b13e38954153965848624920fcca1afa983e5"
+  },
+  "sourceGeometryTriangles": 5760,
+  "testsPassed": 4,
+  "testsFailed": 0,
+  "moduleStats": {
+    "honedFraction": [
+      0.1111111111111111,
+      0.16666666666666666,
+      0.16666666666666666,
+      0.08333333333333333,
+      0.1111111111111111,
+      0.1111111111111111,
+      0.1111111111111111,
+      0.1111111111111111
+    ],
+    "tileCounts": [
+      14,
+      18,
+      15,
+      14,
+      18,
+      15,
+      14,
+      18
+    ],
+    "bytes": 4608
+  },
+  "sourcePavingTextureMeanSrgb": [
+    0.70859937,
+    0.67974285,
+    0.63586551
+  ],
+  "sourceNormalRGp05P95": [
+    0.4745098,
+    0.5254902
+  ],
+  "v53PavementRegion": {
+    "pixelRect": [
+      0,
+      305,
+      640,
+      410
+    ],
+    "rgbMean": [
+      54.89354167,
+      55.54020833,
+      51.9360119
+    ],
+    "rgbP05": [
+      51,
+      52,
+      47
+    ],
+    "rgbP95": [
+      60,
+      62,
+      61
+    ]
+  },
+  "nativeEyeProjection": [
+    {
+      "y": 265,
+      "eyeDistanceM": 23.57929869208125,
+      "mmPerPixelX": 54.32655016798185,
+      "mmPerPixelY": 744.3260527749025,
+      "seamPixels": [
+        0.09203602998054575,
+        0.006717486216369333
+      ],
+      "tile600Pixels": [
+        11.044323597665489,
+        0.80609834596432
+      ]
+    },
+    {
+      "y": 280,
+      "eyeDistanceM": 15.881978037711859,
+      "mmPerPixelX": 36.39543924181562,
+      "mmPerPixelY": 337.61007261192105,
+      "seamPixels": [
+        0.13737985044717843,
+        0.014809984670532753
+      ],
+      "tile600Pixels": [
+        16.485582053661414,
+        1.7771981604639302
+      ]
+    },
+    {
+      "y": 300,
+      "eyeDistanceM": 11.127118269002006,
+      "mmPerPixelX": 25.273167848091248,
+      "mmPerPixelY": 163.87312762907396,
+      "seamPixels": [
+        0.1978382777360308,
+        0.030511408870632382
+      ],
+      "tile600Pixels": [
+        23.740593328323694,
+        3.6613690644758856
+      ]
+    },
+    {
+      "y": 330,
+      "eyeDistanceM": 7.759096356705266,
+      "mmPerPixelX": 17.329465661448474,
+      "mmPerPixelY": 77.41372509449675,
+      "seamPixels": [
+        0.2885259186682896,
+        0.06458803001530596
+      ],
+      "tile600Pixels": [
+        34.62311024019475,
+        7.7505636018367134
+      ]
+    },
+    {
+      "y": 360,
+      "eyeDistanceM": 6.026381106344606,
+      "mmPerPixelX": 13.185182526825734,
+      "mmPerPixelY": 44.92603840806325,
+      "seamPixels": [
+        0.3792135596020243,
+        0.11129403297448565
+      ],
+      "tile600Pixels": [
+        45.505627152242916,
+        13.355283956938276
+      ]
+    },
+    {
+      "y": 400,
+      "eyeDistanceM": 4.7204335260677,
+      "mmPerPixelX": 9.997392396533387,
+      "mmPerPixelY": 25.877987233881957,
+      "seamPixels": [
+        0.5001304141801775,
+        0.19321440863273623
+      ],
+      "tile600Pixels": [
+        60.0156497016213,
+        23.185729035928347
+      ]
+    }
+  ],
+  "actualBrowser": false,
+  "visualSelected": false,
+  "limits": "Native source geometry CPU and actual prior V53 screenshot statistics; no V56 GPU proof."
+}
