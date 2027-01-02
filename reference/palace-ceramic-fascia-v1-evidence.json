@@ -1,0 +1,552 @@
+{
+  "schema": 1,
+  "version": "PCF1",
+  "baseRoot": "a2e835baffa5b17f4d5d20556eae417d431e5f0c",
+  "sourceProject": "https://www.snohetta.com/projects/shanghai-nanjing-road-east-extension",
+  "photos": {
+    "N11": {
+      "url": "https://snohetta.b-cdn.net/uploads/oa/shanghai-nanjing-road-east-extension/2019236_HK_N11_webimageport.jpg",
+      "sha256": "63e7c1806ff71d1f41bcd062dbe3cb956bab6f74f0f7f9a2bb22492ea55985ad",
+      "size": [
+        1440,
+        2159
+      ]
+    },
+    "N14": {
+      "url": "https://snohetta.b-cdn.net/uploads/oa/shanghai-nanjing-road-east-extension/2019236_HK_N14_webimageland.jpg",
+      "sha256": "5d08988bf74759bf6ba4049f18b77bbee3bb7413f2593cce14f614e82c59f8d6",
+      "size": [
+        2048,
+        1366
+      ]
+    }
+  },
+  "photoSamples": {
+    "creamUpper": [
+      {
+        "xyxy": [
+          787,
+          665,
+          809,
+          687
+        ],
+        "medianLinearRGB": [
+          0.4369054050078338,
+          0.31398871337571754,
+          0.238397573812271
+        ]
+      },
+      {
+        "xyxy": [
+          1018,
+          664,
+          1041,
+          686
+        ],
+        "medianLinearRGB": [
+          0.44520119451622786,
+          0.32314320911295075,
+          0.23455058216100522
+        ]
+      },
+      {
+        "xyxy": [
+          1247,
+          659,
+          1270,
+          680
+        ],
+        "medianLinearRGB": [
+          0.39675523072562685,
+          0.27467731206038465,
+          0.20155625379439707
+        ]
+      }
+    ],
+    "redUpper": [
+      {
+        "xyxy": [
+          750,
+          659,
+          775,
+          688
+        ],
+        "medianLinearRGB": [
+          0.3712376804741491,
+          0.13843161503245183,
+          0.07618538148130784
+        ]
+      },
+      {
+        "xyxy": [
+          981,
+          657,
+          1005,
+          683
+        ],
+        "medianLinearRGB": [
+          0.3419144249086609,
+          0.14126329114027164,
+          0.08650046203654976
+        ]
+      },
+      {
+        "xyxy": [
+          1201,
+          657,
+          1224,
+          683
+        ],
+        "medianLinearRGB": [
+          0.31854677812509186,
+          0.13843161503245183,
+          0.08650046203654976
+        ]
+      }
+    ],
+    "redReturn": [
+      {
+        "xyxy": [
+          812,
+          914,
+          826,
+          944
+        ],
+        "medianLinearRGB": [
+          0.17788841598362912,
+          0.07227185068231748,
+          0.05126945837404324
+        ]
+      },
+      {
+        "xyxy": [
+          1037,
+          917,
+          1052,
+          945
+        ],
+        "medianLinearRGB": [
+          0.14995978981060856,
+          0.06480326669290577,
+          0.046665086336880095
+        ]
+      },
+      {
+        "xyxy": [
+          1275,
+          912,
+          1287,
+          939
+        ],
+        "medianLinearRGB": [
+          0.1301364766903643,
+          0.06480326669290577,
+          0.04970656598412723
+        ]
+      },
+      {
+        "xyxy": [
+          813,
+          1071,
+          831,
+          1109
+        ],
+        "medianLinearRGB": [
+          0.18116424424986022,
+          0.06662593864377289,
+          0.042311410620809675
+        ]
+      },
+      {
+        "xyxy": [
+          1038,
+          1077,
+          1052,
+          1111
+        ],
+        "medianLinearRGB": [
+          0.1589608350608804,
+          0.05448027644244237,
+          0.03433980680868217
+        ]
+      },
+      {
+        "xyxy": [
+          1269,
+          1078,
+          1285,
+          1109
+        ],
+        "medianLinearRGB": [
+          0.21223075741405523,
+          0.10107023066760759,
+          0.07227185068231748
+        ]
+      }
+    ],
+    "trimLip": [
+      {
+        "xyxy": [
+          740,
+          1017,
+          780,
+          1024
+        ],
+        "medianLinearRGB": [
+          0.14412847085805777,
+          0.0595112381629812,
+          0.03954623527673283
+        ]
+      },
+      {
+        "xyxy": [
+          970,
+          1019,
+          1008,
+          1025
+        ],
+        "medianLinearRGB": [
+          0.14997670924687256,
+          0.08543833679034929,
+          0.05780543019106723
+        ]
+      },
+      {
+        "xyxy": [
+          1205,
+          1018,
+          1240,
+          1025
+        ],
+        "medianLinearRGB": [
+          0.25015828472995344,
+          0.11443537382697373,
+          0.06124605423161761
+        ]
+      },
+      {
+        "xyxy": [
+          740,
+          1216,
+          780,
+          1222
+        ],
+        "medianLinearRGB": [
+          0.13153550504542655,
+          0.06124605423161761,
+          0.03954623527673283
+        ]
+      },
+      {
+        "xyxy": [
+          970,
+          1216,
+          1008,
+          1222
+        ],
+        "medianLinearRGB": [
+          0.10702310297826761,
+          0.04817182422688942,
+          0.030713443732993635
+        ]
+      },
+      {
+        "xyxy": [
+          1205,
+          1215,
+          1240,
+          1221
+        ],
+        "medianLinearRGB": [
+          0.1714411007328226,
+          0.07036009569659588,
+          0.03954623527673283
+        ]
+      }
+    ],
+    "ceramicFrieze": [
+      {
+        "xyxy": [
+          744,
+          1002,
+          783,
+          1008
+        ],
+        "medianLinearRGB": [
+          0.3662525955988395,
+          0.29177064981753587,
+          0.24228112246555486
+        ]
+      },
+      {
+        "xyxy": [
+          970,
+          1004,
+          1006,
+          1011
+        ],
+        "medianLinearRGB": [
+          0.35153259950043936,
+          0.2704977910130658,
+          0.2232279573168085
+        ]
+      },
+      {
+        "xyxy": [
+          1204,
+          1004,
+          1240,
+          1011
+        ],
+        "medianLinearRGB": [
+          0.5520114015120001,
+          0.40197777983219574,
+          0.2961382707983211
+        ]
+      },
+      {
+        "xyxy": [
+          740,
+          1204,
+          782,
+          1211
+        ],
+        "medianLinearRGB": [
+          0.33245153634617935,
+          0.26430313116627935,
+          0.2232279573168085
+        ]
+      },
+      {
+        "xyxy": [
+          973,
+          1205,
+          1012,
+          1211
+        ],
+        "medianLinearRGB": [
+          0.31398871337571754,
+          0.2232279573168085,
+          0.18116424424986022
+        ]
+      },
+      {
+        "xyxy": [
+          1207,
+          1203,
+          1242,
+          1210
+        ],
+        "medianLinearRGB": [
+          0.5647115057049292,
+          0.386429433787049,
+          0.26635560480286247
+        ]
+      }
+    ],
+    "lowerWall": [
+      {
+        "xyxy": [
+          745,
+          908,
+          783,
+          942
+        ],
+        "medianLinearRGB": [
+          0.40197777983219574,
+          0.31398871337571754,
+          0.25818285292159576
+        ]
+      },
+      {
+        "xyxy": [
+          971,
+          908,
+          1008,
+          944
+        ],
+        "medianLinearRGB": [
+          0.3915724777497232,
+          0.29177064981753587,
+          0.238397573812271
+        ]
+      },
+      {
+        "xyxy": [
+          1205,
+          906,
+          1240,
+          940
+        ],
+        "medianLinearRGB": [
+          0.5088813208549338,
+          0.38132601143253014,
+          0.2874408377269175
+        ]
+      },
+      {
+        "xyxy": [
+          739,
+          1076,
+          780,
+          1113
+        ],
+        "medianLinearRGB": [
+          0.3712376804741491,
+          0.2874408377269175,
+          0.23074004852434915
+        ]
+      },
+      {
+        "xyxy": [
+          976,
+          1080,
+          1013,
+          1114
+        ],
+        "medianLinearRGB": [
+          0.3467040563550296,
+          0.24228112246555486,
+          0.184474994500441
+        ]
+      },
+      {
+        "xyxy": [
+          1210,
+          1073,
+          1240,
+          1106
+        ],
+        "medianLinearRGB": [
+          0.4620769996544071,
+          0.33245153634617935,
+          0.24620132670783548
+        ]
+      }
+    ]
+  },
+  "classMedianLinearRGB": {
+    "creamUpper": [
+      0.4369054050078338,
+      0.31398871337571754,
+      0.23455058216100522
+    ],
+    "redUpper": [
+      0.3419144249086609,
+      0.13843161503245183,
+      0.08650046203654976
+    ],
+    "redReturn": [
+      0.16842462552225476,
+      0.06571460266833934,
+      0.04818582616050367
+    ],
+    "trimLip": [
+      0.14705259005246518,
+      0.06580307496410674,
+      0.03954623527673283
+    ],
+    "ceramicFrieze": [
+      0.3588925975496394,
+      0.28113422041530084,
+      0.23275453989118167
+    ],
+    "lowerWall": [
+      0.39677512879095944,
+      0.3028796815966267,
+      0.24229945026005323
+    ]
+  },
+  "classMedianY": {
+    "creamUpper": 0.33438536894300325,
+    "redUpper": 0.17794263116582976,
+    "redReturn": 0.08628517586321603,
+    "trimLip": 0.08118097804646335,
+    "ceramicFrieze": 0.29417263846021985,
+    "lowerWall": 0.31846796096764124
+  },
+  "baselineFacePigment": {
+    "cream": [
+      0.3419144249086609,
+      0.3613067797835095,
+      0.3712376804741491
+    ],
+    "red": [
+      0.2733507827687713,
+      0.09570034385250302,
+      0.043268053658720065
+    ],
+    "trim": [
+      0.4396571738409188,
+      0.13075072954559142,
+      0.05644123733249924
+    ]
+  },
+  "sourceRelativeTransfer": {
+    "creamChromaRatio": [
+      1.5003229249187209,
+      0.8823237950354644,
+      0.4641359946251414
+    ],
+    "trimChromaRatio": [
+      0.8500394826746681,
+      1.147676614062345,
+      0.9851957337183367
+    ],
+    "creamLuminanceTrialNotApplied": 0.8251712220973676,
+    "trimHalfLogRelativeLuminance": 0.7991293356965697
+  },
+  "candidateCreamFaceLinearRGB": [
+    0.4282269155376966,
+    0.34701981301155976,
+    0.2586061448448619
+  ],
+  "candidateCreamFaceSRGB255": [
+    174.91480249362877,
+    159.0656411053633,
+    139.10448553915785
+  ],
+  "candidateTrimLinearMultiplier": [
+    0.7393168491840195,
+    0.8590547052706176,
+    0.7959253114911659
+  ],
+  "candidateTrimRelativeY": 0.7991293356965699,
+  "physicalTile": {
+    "periodM": [
+      0.87,
+      1.44
+    ],
+    "pitchM": [
+      0.145,
+      0.072
+    ],
+    "jointM": 0.005,
+    "recessM": 0.0007,
+    "staggered": true,
+    "faceRoughness": 0.78,
+    "mortarRoughness": 0.89
+  },
+  "fascia": {
+    "legacyMiddleBandsM": [
+      9.75,
+      14.33,
+      18.91,
+      23.49
+    ],
+    "centerBox": {
+      "dy": 0,
+      "height": 0.16,
+      "depth": 0.62,
+      "zCenter": 0.18,
+      "frontZ": 0.49
+    },
+    "observed": "N11 pale ceramic frieze between red molded profiles below upper openings: around source y995-1015 and y1195-1215, sits between rusticated red window-sill projections; N14 amber-lit corresponding frieze under dusk. Only exact middle strip frontal triangles / intervals between real source-bay sill footprint selected; preserve base/crown bands and all sculptural side/underside profiles. Existing geometry is an approximation; width of source pale panel may exceed candidate 0.16m band, not resurveyed."
+  },
+  "limits": "Unmatched local illumination, no calibrated albedo or BRDF. Adjacent sampled upper cream & exposed flat red piers, lower shaded rusticated returns & non-undercut red lips. Half-log relative chroma response, cream face luminance unchanged, bounded trim relative luminance trial (not global light/exposure). N11 individual thin joints below exact photo pixel resolution; nominal .145\u00d7.072/.005m prior source estimate, not survey. No source photo pixels or fixture light changes.",
+  "nativeUV2SliceSHA": [
+    "c260488feb05ed545de8217ef6ed59b76e01d9d3ffaf161ce15b9066215809a2",
+    "397068611a1399f83a17dc56c067027da84aaf04e7d87693e7289271e8ef47dc",
+    "f1b0851a042b68232bfa4a431ae3fded097408fb9278308783cb138a12d9ff8f"
+  ]
+}

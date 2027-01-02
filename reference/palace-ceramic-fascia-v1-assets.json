@@ -1,0 +1,167 @@
+{
+  "schema": 1,
+  "source": "Exact existing CC0 source red_brick analog through verified V58 source pins, source-adjusted color/normal/roughness only, no photo pixels.",
+  "sourceFiles": {
+    "color": {
+      "file": "red_brick_color.webp",
+      "sha256": "57b463fe1bf7c706e372773a7b7bf3e1fb2195c7760611dd413f8fe813ed91c0",
+      "bytes": 262144
+    },
+    "normal": {
+      "file": "red_brick_normal.webp",
+      "sha256": "14bc89388fb7ea7a04b02930c3c7b35275c494db1691d6e89758b2070d8b7082",
+      "bytes": 430114
+    },
+    "roughness": {
+      "file": "red_brick_roughness.webp",
+      "sha256": "9962d04366edbfe64559d3498490a48bc5b3cbd98fd82ceabb957529d50cb8a7",
+      "bytes": 18184
+    }
+  },
+  "width": 1024,
+  "height": 1024,
+  "periodM": [
+    0.87,
+    1.44
+  ],
+  "pitchM": [
+    0.145,
+    0.072
+  ],
+  "jointM": 0.005,
+  "recessM": 0.0007,
+  "files": {
+    "color": {
+      "file": "pcf1-ceramic-color.webp",
+      "bytes": 571870,
+      "sha256": "49ddbfccab60161fce44252f890d229f8c5b9ae1c427a96843212098023f62ad"
+    },
+    "normal": {
+      "file": "pcf1-ceramic-normal.webp",
+      "bytes": 510616,
+      "sha256": "a61da3ead231fa385f1c8602dfc7453f65526d3aebc417ac2d343e89523dcd5b"
+    },
+    "roughness": {
+      "file": "pcf1-ceramic-roughness.webp",
+      "bytes": 30602,
+      "sha256": "16506f1a37e7b27241438e673ad0335a37f2bb36355adb3492bd539cd5dc85e2"
+    }
+  },
+  "stats": {
+    "nativeSourceFaceCenterCoverageMean": 0.9376041783121852,
+    "nativeSourcePreFallbackFaceCoverage": 0.9542322158813477,
+    "sourceCourseCenterPx": [
+      [
+        33.0,
+        122.0
+      ],
+      [
+        80.2,
+        32.0
+      ],
+      [
+        128.9,
+        116.0
+      ],
+      [
+        189.60000000000002,
+        48.0
+      ],
+      [
+        237.3,
+        126.0
+      ],
+      [
+        285.0,
+        30.0
+      ],
+      [
+        335.70000000000005,
+        122.0
+      ],
+      [
+        390.90000000000003,
+        44.0
+      ],
+      [
+        443.1,
+        110.0
+      ],
+      [
+        494.8,
+        34.0
+      ],
+      [
+        541.0,
+        100.0
+      ],
+      [
+        590.2,
+        24.0
+      ],
+      [
+        640.4000000000001,
+        130.0
+      ],
+      [
+        701.6,
+        18.0
+      ],
+      [
+        750.8000000000001,
+        102.0
+      ],
+      [
+        801.0,
+        16.0
+      ],
+      [
+        852.7,
+        100.0
+      ],
+      [
+        897.9000000000001,
+        38.0
+      ],
+      [
+        949.1,
+        132.0
+      ],
+      [
+        1006.3000000000001,
+        36.0
+      ]
+    ],
+    "authoredTileCount": 120,
+    "targetPhysicalJointAreaApprox": 0.1015325670498084,
+    "effectiveJointFraction": 0.10149874647563428,
+    "hardMortarFraction": 0.080535888671875,
+    "oldHardMortarFraction": 0.21090221405029297,
+    "faceMedianLinearRGB": [
+      0.4277196308166522,
+      0.3466087275737857,
+      0.25829979570778516
+    ],
+    "faceMedianY": 0.3574770007224939,
+    "sourceTargetFaceY": 0.35790097616698086,
+    "mortarMedianLinearRGB": [
+      0.18651724007588844,
+      0.18404839382802124,
+      0.15901295339829244
+    ],
+    "mortarMedianY": 0.1827657117412914,
+    "mapYQuantiles": [
+      0.2617925412964268,
+      0.35299879753419316,
+      0.3917476893334684
+    ],
+    "faceP10P90Ratio": 0.8164865562324464,
+    "normalFaceXYRMS": [
+      0.028588478068882813,
+      0.051494596067331366
+    ],
+    "normalUnitLengthMaxError": 0.005412571842407066,
+    "faceRoughnessMedian": 0.7799999999999999,
+    "mortarRoughnessMedian": 0.8906941176470589
+  }
+}
