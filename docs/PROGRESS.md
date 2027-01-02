@@ -1415,3 +1415,10 @@ unbaked; actual matched physical Cycles scene prepared and unchanged-rig
 render underway. See ACT34-PHB1-ACTUAL-DAY.md. Do not select default.
 Codex 10:05 quota reset attempt immediately failed with same reported
 12:05 PM limit (timezone unconfirmed); root continues source work.
+
+V96 optional source-pinned architecture lab combines actual scoped
+Peace V94b frieze/stone, PHB1 unbaked upper hero geometry with PCF1
+active, and V94 lower Palace case/structural occlusion. 3/3
+deterministic/tamper-failure composition tests + compile passed,
+exact upstream material/bake owner guarded. Daylight joint controlled
+comparison pending, no default. See ACT34-V96-ARCHITECTURE-LAB.md.
