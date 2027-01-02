@@ -969,3 +969,23 @@ pixels >8 and full pixel-identical restored native image. This is
 strong eligibility for optional distant use at this camera, not a
 general selection or hardware FPS claim. Combined V69 native
 pedestrian LOD/density candidate now under fresh-root actual review.
+
+**V69 actual candidate single frame:** full native dusk 480×308
+with new near source phase arrangement and validated far index-only
+LOD gives 8 visible close actors, 10 active far LODs, 60,806 logical
+far triangles, 3,205,109/1,042 total frame submissions/calls. Actual
+visual scale/activity improved but remains sparse/synthetic. Capture
+identical fresh-root native arrangement baseline before comparing
+render cost or visual distribution. No promotion.
+
+**Next foreground look:** V67 translated view showed continuous
+mapped paver surface but no real continuation reflection beyond
+the original route. V61 mapped floor spans -1.02777 to -0.112m;
+native reflector floor is exactly -0.112m. New standalone
+coplanar-paver-extension-v1 helper (2 CPU tests) extracts only
+upward triangles within 0.5mm of that same verified plane, preserves
+original projected vertex/UV bytes as prefix and original floor
+unchanged. Next integrate optional continuation into the single
+V35/V56 planar target geometry, never project non-coplanar slopes
+or secondary asphalt. Actual A/B/restore, visibility and seam checks
+required; no additional framebuffer or navigation change.

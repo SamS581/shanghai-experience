@@ -36,3 +36,19 @@ tested. No default changes. Private generated source index pack and
 archive kept out of Git. Four native root source-index, frustum bounds,
 screen gate and ownership tests pass. Actual integrated browser visual
 and reflection proof pending.
+
+## Actual candidate single frame
+
+Fresh-root native candidate at NanjingMid, heading 260°, pitch 4°,
+1.65m eye, 480×308 dusk, all V67 +V66 review states, V64 far and
+V68 automatic inland selected for this comparison context. Actual single
+render passed; verified one index pack, no browser/failed/external
+requests. Eight visible near native source actors, ten distant active
+LOD actors, 60,806 far submitted source triangles (logical body geometry,
+not all-pass total); complete frame 3,205,109 tris /1,042 calls.
+Visual inspection: human scale improves and there are visibly more
+near walkers and distant life, but street is still underpopulated,
+materials and lighting synthetic, and draw budget far from release.
+This is a candidate single frame only, not matched fresh-boot A/B:
+next capture identical native layout baseline (same root, camera,
+viewport and mode). No default or visual selection.
