@@ -1039,3 +1039,10 @@ same actor count, six existing context actors redistributed to nearer
 loops. Independent exact native attachment/pose/support checks passed;
 root combined V71 pole margin 2.150m over 460,896 samples. Matched
 new fresh-boot browser validation pending; dense crowd remains unmet.
+
+**V74 local Peace east retail reflection:** native exact source
+partition (24 target triangles, 1,166 other lower/upper untouched);
+source shading retained and one 128px HDR cube/PMREM only upon
+explicit capture, no live extra pass. Root native shader/geometry/
+ray/mock restoration test reproduced. Actual HDR/browser quality
+remains unverified, optional.
