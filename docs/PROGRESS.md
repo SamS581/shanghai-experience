@@ -960,3 +960,12 @@ triangles/+99 calls for more accurate near appearance. Visually still
 dark, empty and synthetic. V68 inland distance projection and V69
 source-index native actors/density options are prepared separately with
 native integrity/source diagnostics, awaiting actual render gates.
+
+**V68 actual inland per-building source LOD:** source-mapped two
+closest hero buildings stay exact native, ten distant source buildings
+switch. Full current near-source street dusk view saves 259,662
+submitted triangles (8.4%) and 72 draws (7.9%), only 117 changed
+pixels >8 and full pixel-identical restored native image. This is
+strong eligibility for optional distant use at this camera, not a
+general selection or hardware FPS claim. Combined V69 native
+pedestrian LOD/density candidate now under fresh-root actual review.

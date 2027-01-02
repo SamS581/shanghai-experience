@@ -414,3 +414,41 @@ V63 compiled SHA256
 Use actual `tools/verify_act34_v63_south_front.py` for the source-specific
 optional native A/B, heading 240 from NanjingMid. Restore the original
 source by disabling the review, not by deleting its native geometry.
+
+## Native west context V64–V69 optional review checkpoints (Jan 2)
+
+Continue the exact prior V63 root restore chain (consolidated V57 plus
+incremental V58–V63), then the private runtime/manifests named below:
+
+- V64-Terminus-LOD-Runtime: optional pinned private source projection
+  atlas in reference/west-terminus-lod-atlas.json, separate source/native
+  selector. Actual NanjingMid near/far/restore passed.
+- V65-V66-Cull-Sky-Runtime: optional native skinned cull review and
+  source-conditioned western dusk palette. V65 full software readback
+  stalled before first frame; V66 actual same-scene dusk and restore
+  passed. See the separate checkpoint docs.
+- V67-South-Street-Runtime: original geometry + No61 lower-glazing
+  source-informed repair and restored Jialing; private generated
+  sign private-assets/no61-retail/bank-name.png is checksum-pinned.
+  Actual translated dusk and exact restore passed.
+- V68-Inland-LOD-Runtime: four private source-generated projection
+  PNGs + meta in private-assets/inland-lod-v1/. Actual distance-selected
+  source-native near and projected far preferred in one native eye
+  view; byte-identical native restoration passed. Other modes pending.
+- V69-Street-Life-Native-LOD-Runtime: optional source-index pack in
+  heritage-far-v64-assets/far-v64-indices.json, and construction-time
+  near distribution with exact source GLBs from previous V18 private
+  wardrobe. Runtime input pins embedded in source; preserve prior
+  exact asset paths. Native proofs are verified, actual fresh-boot
+  render review pending.
+
+All named ZIPs and exact JSON manifests are private in the project
+Drive artifact store. Check file lengths/SHA256 before extracting into
+the existing exact checkpoint directory, not into main or arbitrary
+new roots. Use source-only branch dot/act3-4-calibration and the
+manifest source commit to regenerate each HTML/JS bundle; source
+modules retain prior versioned HTML entries. All generated atlas,
+raw photo, texture, native source GLB and proof assets remain
+outside Git. Use the named diagnostics in ACT34-V64, ACT34-V65,
+ACT34-V66, ACT34-V67, ACT34-V68 and ACT34-V69 docs for native gates.
+None is a production default; review flags require explicit opt-in.
