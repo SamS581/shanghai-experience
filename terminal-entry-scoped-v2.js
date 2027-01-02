@@ -1,6 +1,6 @@
 /** Exact native F05 west terminal + connector geometry material A/B.
  * Diagnostic only. No Pudong, city, ferry, river mirror or HDR postprocess.
- * Same native terminal geometry in all states. Camera source-supported 1.65m.
+ * Unchanged native floor; optional entry geometry selected only in candidate states. Camera source-supported 1.65m.
  */
 import * as T from 'three';
 import {buildTerminalF05} from './.slice-components-f05/ferry-side-berth-f05.js';

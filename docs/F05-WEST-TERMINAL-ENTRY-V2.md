@@ -78,3 +78,49 @@ with independent translated wide, close gate and two kiosk views.
 Scope excludes entire city/skyline/ferry/water/mirror/postprocessing;
 actual visual candidate only, no whole-root performance or realism
 claim, no default selected.
+
+## 2027-01-02 actual scoped V2 and correction V3
+
+Original source V2 (commit 283efe7992d50f43481d1c22259029a913656723)
+rendered sixteen real 960×620 frames at four independent 1.65m poses:
+translated right dusk, close gate dusk, near kiosk day and oblique kiosk
+dusk. Baseline/canopy-only/combined/restored for each. All original
+restorations were pixel-identical, zero shader, console, request or
+external request errors. Visible triangle/draw deltas respectively
+(+10,026,+17), (+1,144,+8), (+8,122,+11), (+10,026,+17). These are actual
+native scoped renderer counts, not full scene FPS or performance.
+
+Visual judgment: the wide and gate views have much better source-matched
+narrow physical payment heads, round no-entry badges and thin rounded
+rail loops; oversized black cabinets are gone. The close kiosk shows the
+2026 source form clearly, but the original projected horizontal gray window
+sill visibly intersected both colored side posters and the alcove; V2
+kiosk therefore rejected as-is. The V3 correction removes exactly 12
+triangles of the original source frame sill at x5.4 and retains two
+native-material 0.4m end pieces outside the board; this is a targeted
+installation inference. The graphite proxy tint is lightened from
+0x66696b to 0x92908e for a restrained charcoal grey rather than nearly
+black. Eleven exact original material meshes now pinned; 22,272 removed
+and 32,314 added, 18 candidate calls, native floor and 255 clearance
+rays unchanged, kiosk AABB and rail gap unchanged. Candidate wall geometry
+and canopy source V3 remain reversible.
+
+V3 actual independent 960×620 day near-kiosk A/B+restore, four frames:
+126,672 native triangles /57 draws baseline, 126,672/59 canopy only,
+134,806/69 combined; restored baseline 126,672/57 and byte-identical.
+The close scene now has no projected sill crossing the device screens
+or poster faces; original exposed ends remain. The lighter dark stone
+looks more believable. The comparison still plainly looks like a
+synthetic game environment: flat glazing and simple interior walls,
+overbright interior strips, clean screen graphic and lack of surrounding
+surface reflection detail. This is a material and silhouette improvement,
+not a photorealistic gate or whole-city selection.
+
+V3 compiled optional scoped source (same reproducible entry filenames)
+886,284 B SHA-256
+`8f7955db31b49b450a6e75309661d4cd2700f72fad133c1074e051948f34492e`.
+V2 actual archive `F05-west-entry-v2-actual.zip`, 14,534,797 B,
+SHA-256 `ebba526eed5993d67c984f53e11522d83e798a6afb158800d58586e5524db1f5`.
+V2 wide/gate proof remains evidence for those source-backed gates only;
+the V3 sill/tint correction has its own near-kiosk actual proof.
+No complete V3 wide/oblique re-test and no city integration.
