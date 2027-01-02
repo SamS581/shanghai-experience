@@ -710,3 +710,13 @@ V50's source-native physical wash. No geometry, material color or
 exposure changes; all intensity changes reversible on the existing
 light map and arbitrary inputs fail closed. Native tests retained
 source pins and reject unapproved gains; actual visual review pending.
+
+V51 actual six native gain sweep frames passed, fixed geometry/draws
+and exact restored baseline. Gain96 produces a convincingly stronger
+broad golden wall wash without clipped target pixels, but the result
+is still too yellow and lacks the source's realistic warmth/material
+reflections. Retain as optional candidate for further source-spectrum
+calibration, translated full-frame and reflection views. Do not select
+prematurely. Glass native HDR/depth synthetic GPU microcheck passed;
+actual source capture pending. Terminal V3 full-scene native adapter
+passed route/clearance and reversible geometry checks, actual pending.
