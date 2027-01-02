@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "sources": [
+    {"url": "https://snohetta.b-cdn.net/uploads/oa/shanghai-nanjing-road-east-extension/2019236_HK_N13_webimageport.jpg", "sourceSizePx": [1440,2159], "sha256":"501bfd9f942c122a6f08fadb9b3200932536cb6c23e1e0c9f10aab490aa5d55c", "readout":"Clear northeast roof lantern: octagonal body, arched window tops and simple horizontal transom, wider projecting amber cornice, recessed green shouldered dome and long needle finial."},
+    {"url": "https://snohetta.b-cdn.net/uploads/oa/shanghai-nanjing-road-east-extension/2019236_HK_N14_webimageland.jpg", "sourceSizePx": [2048,1366], "sha256":"5d08988bf74759bf6ba4049f18b77bbee3bb7413f2593cce14f614e82c59f8d6", "readout":"Independent street-height upward view: rectangular lower glass plus round top, archivolt and keystone; roof skirt is largely obscured by cornice. Distant western green rooftop cap also visible; geographic position not yet independently calibrated."}
+  ],
+  "n13ApproximateVisibleHorizontalIntervalsPx": {"greenSkirt":[178,265],"projectingCornice":[136,301],"lanternBody":[148,294]},
+  "sameFrameRatios":{"skirtToCornice":0.5273,"lanternToCornice":0.8848,"qualitativeCornerBound":[0.50,0.57],"qualitativeLanternBound":[0.85,0.92]},
+  "nativeModel":{"existingLanternRadiusM":2.65,"existingRoofBaseRadiusM":2.862,"existingMaxCorniceVertexRadiusM":3.4104470460367953,"existingRoofVsCorniceRadiusRatio":0.8392,"existingLanternVsCorniceRadiusRatio":0.7770,"existingRoofTopM":34.555},
+  "candidate":{"preserveCenterEN":[-82.6,-118.5],"preserveLanternRadiusM":2.65,"crownRadiusM":2.98,"greenSkirtRadiusM":1.58,"roofVsCorniceRadiusRatio":0.5302,"lanternVsCorniceRadiusRatio":0.8893,"maxHeightIncludingFinialM":35.75},
+  "limits":"Manual visible pixel intervals from a single oblique view, not true orthographic radius or direct measurement; candidate ratios are visually conditioned to source and preserved nominal footprint. No new surveyed dimensions, source materials/roof/cream geometry remain unchanged."
+}

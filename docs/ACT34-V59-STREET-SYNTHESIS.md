@@ -22,3 +22,18 @@ Scope west-local excludes distant city geometry equally in all
 views and must not be interpreted as whole-route visual selection.
 Use full-root scope when feasible. No photorealism claim until
 viewed, no production default changes.
+
+## Actual scoped combined western street proof
+All three actual native West-local 768×460 dusk images at
+NanjingMid, heading260°, pitch4°, eye1.65m qualified OFF, ON,
+and restored OFF. 1,372,208 submitted triangles and 224 calls
+in all three; no errors, failed or external requests. Native
+root support checks pass before scoping. Difference MAE11.759/255
+and final restored framebuffer exactly equals baseline. Actual
+combination shows clearer pale brick and warmer architectural
+relief, with noticeably more structured reflective stone slabs
+and stronger real lamp/architecture reflections. The overall
+street still looks incomplete and synthetic: dark glass, vacant
+foreground, distant context intentionally excluded in scoped
+view, cartoon-like bright areas and simplified geometry. The
+private matched proof is archived. Full root review is separate.
