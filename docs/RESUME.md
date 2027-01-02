@@ -282,3 +282,9 @@ V44/45/46 incremental files and staged skyline pins passed, 39 source commit
 objects restored via existing pins, V46 reconstructed bundle byte-for-byte
 identical (SHA256 c281901b03997dbf9c2f70f5db517306431c0866c03eb3e834dc3d12cad8d25a),
 nine native tests passed. No runtime code change, no new heavy archive.
+
+V48 optional Cycles upper Peace baked irradiance review restores V47
+incremental archive and exact V46 dependencies, plus private V48 compiled
+runtime + lightmap and UV asset archive. Source/UV pins in
+reference/peace-upper-light-v1-pins.json. Regenerate with exact source and
+tools listed in ACT34-V48-PEACE-BAKE.md. No raw photos required.

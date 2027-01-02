@@ -649,3 +649,12 @@ review reconciles earlier main audit with latest independent native
 work and prioritizes physical irradiance/clean upper stone, glazed
 storefronts, living context and terminal before broad expansion.
 See ACT34-V47-ACTUAL-REVIEW and PHOTOREALISM-STRATEGY-RECONCILIATION.
+
+V48 physical source-grounded bake: four exact upper Peace masonry material
+meshes (25,416 unchanged native triangles), 225,532 native blockers,
+2016×2012 independent non-overlapping UV atlas, source/UV validation.
+Three actual CPU Cycles diffuse direct+indirect bake trials; layered
+long-throw candidate improves modeled upper wall illumination. Native
+source/shader reversible checks pass; optional review entry compiled.
+Actual WebGL appearance still pending; no selected visual default.
+See ACT34-V48-PEACE-BAKE.
