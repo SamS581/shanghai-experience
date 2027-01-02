@@ -63,3 +63,36 @@ test('actual native route support/coplanar reflector toggles unchanged; malforme
  f.setEnabled(false);unchanged();const normal=g.attributes.normal;const old=normal.getX(0);normal.setX(0,.01);assert.throws(()=>patchNanjingStoneFinishV1(p,mirror),/exact native source/);normal.setX(0,old);unchanged();f.dispose();report.nativeFloorRayProbes=hits.length;report.paverHits=hits.filter(Boolean).length;report.exactNoHitOrHitMatches=hits.length;
 });
 process.on('exit',()=>{if(process.env.NSF_REPORT)fs.writeFileSync(process.env.NSF_REPORT,JSON.stringify(report,null,2));});
+
+import {patchNanjingFinish56} from './nanjing-paving-v56.js';
+import {stoneCoherentCoverage56} from './nanjing-stone-finish-v1.js';
+
+test('explicit selected V56 source re-registration after native finish and continuation selection; exact active V56 restore',()=>{
+ // V35 version already disposed/restored in preceding test, as root does
+ // before enabling the distinct selected ECADI V56 finish.
+ assert.throws(()=>patchNanjingStoneFinishV1(p,mirror,{source:'v56'}),/exact selected v56/);
+ const finish=patchNanjingFinish56(p,mirror,{enabled:false});finish.setEnabled(true);
+ assert.throws(()=>patchNanjingStoneFinishV1(p,mirror,{source:'v35'}),/exact selected v35/);
+ // Actual V70 native selector with a single eligible source-format
+ // continuation triangle using the same paver material and UV prefix.
+ const cv=new T.BufferGeometry(),indices=Array.from(g.index.array.slice(0,3));
+ for(const[k,a]of Object.entries(g.attributes)){const b=[];for(const i of indices)for(let j=0;j<a.itemSize;j++)b.push(a.array[i*a.itemSize+j]);cv.setAttribute(k,new T.Float32BufferAttribute(b,a.itemSize));}
+ const continuation=new T.Mesh(cv,m);continuation.name='Visual continuation of native paver surface';scene.add(continuation);scene.updateMatrixWorld(true);
+ refl.prepareContinuation(continuation);refl.setContinuationEnabled(true);
+ const first=n.path[80];refl.update(first.e,first.s,'dusk');assert.ok(refl.continuationAudit().active);const selectedGeom=mirror.geometry,selectedTarget=mirror.getRenderTarget();
+ const selectedHook=m.onBeforeCompile, selectedKey=m.customProgramCacheKey, selectedFrag=rm.fragmentShader, selectedColor=m.color.clone(),selectedScale=m.normalScale.clone(),selectedUniforms=Object.entries(rm.uniforms),base=shader(),finishUniform=rm.uniforms.finish56Tiles;
+ const active=patchNanjingStoneFinishV1(p,mirror,{source:'v56',enabled:false});assert.equal(active.audit().selectedSource,'v56');
+ const a=active.setEnabled(true);assert.ok(a.sourceV56FinishPreserved&&a.sourceTileLUTShared&&a.sourceScanShared&&a.oneReflectionTarget);
+ assert.equal(rm.uniforms.finish56Tiles,finishUniform);assert.ok(!('nsTiles' in rm.uniforms));assert.equal(mirror.getRenderTarget(),selectedTarget);assert.equal(mirror.geometry,selectedGeom);
+ const candidate=shader();
+ for(const term of ['Finish56 tile56=finish56At(n33Meters);','mix(1.,.91,tile56.finish)*(1.-.18*pore56)','abs(abs(n33Meters.x)-5.4)','gParam56=tile56.within.y*6./tile56.extent.y','float grooveSlope56=','roughnessFactor=mix(roughBase56,mix(.55,.28,tile56.finish),wet56)'])assert.ok(base.fragmentShader.includes(term)&&candidate.fragmentShader.includes(term),term);
+ for(const term of ['finish56At(n35Meters)','finish56Coverage(field56,n35Wet,tile56.finish)','finish56WaterFresnel(facing)','tile56.finish*.025*(1.-n35Wet)','gl_FragColor=vec4(r*color,a);'])assert.ok(selectedFrag.includes(term)&&rm.fragmentShader.includes(term),term);
+ assert.ok(rm.fragmentShader.includes('nsGp=tile56.within.y*6./tile56.extent.y'));assert.ok(candidate.fragmentShader.includes('diffuseColor.rgb*=1.-seam56*.34-groove56*.11;'));
+ // Selected V56 mode and V70 continuation switching must not re-own shader.
+ for(const mode of ['day','night','dusk']){paving.setMode(mode);refl.update(first.e,first.s,mode);assert.ok(refl.continuationAudit().active);assert.equal(rm.uniforms.finish56Tiles,finishUniform);}
+ continuation.visible=false;refl.update(first.e,first.s,'dusk');assert.ok(!refl.continuationAudit().active);continuation.visible=true;refl.update(first.e,first.s,'dusk');assert.equal(mirror.geometry,selectedGeom);
+ active.setEnabled(false);assert.equal(m.onBeforeCompile,selectedHook);assert.equal(m.customProgramCacheKey,selectedKey);assert.equal(rm.fragmentShader,selectedFrag);assert.equal(mirror.geometry,selectedGeom);assert.ok(m.color.equals(selectedColor)&&m.normalScale.equals(selectedScale));assert.deepEqual(Object.entries(rm.uniforms),selectedUniforms);unchanged();
+ active.dispose();finish.setEnabled(false);assert.equal(m.onBeforeCompile,srcHook);assert.equal(m.customProgramCacheKey,key);assert.equal(rm.fragmentShader,srcFrag);
+ let cases=0;for(let i=0;i<=10;i++)for(let j=0;j<=10;j++)for(let r=0;r<=10;r++)for(let z=0;z<=10;z++)for(const type of [0,1]){const coverage=i/10,pore=j/10,roughness=r/10,joint=z/10;const x=stoneCoherentCoverage56(coverage,pore,type,roughness,joint,type*joint);assert.ok(x>=0&&x<=coverage+1e-12);if(!joint&&type===1)assert.equal(x,coverage);cases++;}
+ report.selectedV56={exactRestoration:true,selectedFinishUniformPreserved:true,finishModesPreserved:['day','dusk','night'],continuationActiveTriangles:refl.audit().activeTriangleCount,geometryUnchanged:true,coherentCombinationCases:cases};
+});

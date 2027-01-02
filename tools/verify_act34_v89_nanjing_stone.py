@@ -34,11 +34,11 @@ try:
    assert not native['nanjing']['fail'] and not native['connector']['failed'] and not native['terminal']['failed']
    assert any(x['kind']=='palace' and x.get('engineeringSurveyV76') for x in native['hotel']['targetFaces'])
    for k in ['retail','cream','warm','stone']:assert native[k]['requested'] and not native[k]['error'], (k,native[k])
-   assert native['stone']['review']['sourceTriangles']==5760 and native['stone']['review']['sourcePaverGeometryUnchanged']
+   assert native['stone']['review'] is None  # source V56 not selected until prep
    assert not out['errors'] and not out['failed'] and not out['external'];out['nativeQualified']=True;save()
    p.evaluate('m=>act34Review.prepareAppearanceMode(m)',a.mode)
-   prep=p.evaluate("""()=>{const A=act34Review;A.setFinish56(true);A.setPalaceGain(18);A.setPalaceBake(true);A.setPalaceBrick(true);A.setSurveyCream(true);A.setSurveyWarmCompensation(.5);A.setSurveyWarm(true);A.setPeaceGain(96);A.setPeaceBake(true);A.setNorthFront(true);A.setSouthFront(true);A.setTerminusContext(true);A.setInland(true);A.setTerminusLOD('far');A.setWestDuskSky(true);A.setJialing(true);A.setNo61Retail(true);A.setInlandLOD(true);A.setContinuationReflection(true);A.setPeaceRetail(true);return {retail:A.peaceRetailAudit(),bake:A.palaceBakeAudit(),stone:A.stoneFinishAudit()}}""")
-   assert prep['retail']['review']['enabled'] and not prep['stone']['review']['active'];out['prep']=prep
+   prep=p.evaluate("""()=>{const A=act34Review;A.setFinish56(true);A.setPalaceGain(18);A.setPalaceBake(true);A.setPalaceBrick(true);A.setSurveyCream(true);A.setSurveyWarmCompensation(.5);A.setSurveyWarm(true);A.setPeaceGain(96);A.setPeaceBake(true);A.setNorthFront(true);A.setSouthFront(true);A.setTerminusContext(true);A.setInland(true);A.setTerminusLOD('far');A.setWestDuskSky(true);A.setJialing(true);A.setNo61Retail(true);A.setInlandLOD(true);A.setContinuationReflection(true);A.setPeaceRetail(true);A.prepareStoneFinish();return {retail:A.peaceRetailAudit(),bake:A.palaceBakeAudit(),stone:A.stoneFinishAudit()}}""")
+   assert prep['retail']['review']['enabled'] and not prep['stone']['review']['active'] and prep['stone']['review']['selectedSource']=='v56' and prep['stone']['review']['sourceV56FinishPreserved'];assert prep['stone']['review']['sourceTriangles']==5760 and prep['stone']['review']['sourcePaverGeometryUnchanged'];out['prep']=prep
    if a.scope=='local-west':
     v=p.evaluate('act34Review.setStoneScope(true)');assert v['active'] and v['sourceWest'];out['initialVisibility']=v;save()
    for k in out['requestedViews']:
