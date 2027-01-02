@@ -658,3 +658,17 @@ long-throw candidate improves modeled upper wall illumination. Native
 source/shader reversible checks pass; optional review entry compiled.
 Actual WebGL appearance still pending; no selected visual default.
 See ACT34-V48-PEACE-BAKE.
+
+V48 actual corrected full native upper Peace source target test passed
+all 3 frames (off/on/off), 1.65 m eye, 1,758,614 tris/383 calls unchanged,
+all 5,475 support probes, no errors and pixel-exact restore. Physical
+UV2/Cycles illumination creates genuine local architectural light cues,
+but the spot-pattern pools remain too uneven versus reference broad
+wash, and surfaces still look synthetic. Reject visual promotion; retain
+the repeatable native bake pipeline and previous default. Full native
+26-test regression passed. Scoped terminal V3 independent actual proof
+reduces ceiling glare and retains original granite; still synthetic,
+full city integration unverified. Storefront proxy reflection visually
+rejected despite exact native parity. V19 and V20 native crowd candidates
+prepared, actual full scene pending. Continue larger physical quality
+work, not cosmetic tweaks.
