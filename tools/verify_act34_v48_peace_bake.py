@@ -11,19 +11,24 @@ import numpy as np
 ap=argparse.ArgumentParser()
 ap.add_argument('--out',type=Path,required=True)
 ap.add_argument('--station',choices=['nanjingMid','nanjingStart'],default='nanjingMid')
-ap.add_argument('--pitch',type=float,default=26.)
+ap.add_argument('--pitch',type=float,default=None)
+ap.add_argument('--fraction',type=float,default=.85)
+ap.add_argument('--target-height',type=float,default=15.)
 ap.add_argument('--mode',choices=['day','dusk','night'],default='dusk')
 ap.add_argument('--restore',action='store_true')
 ap.add_argument('--native-only',action='store_true')
 ap.add_argument('--size',type=int,nargs=2,default=(640,410))
 a=ap.parse_args();a.out.mkdir(parents=True,exist_ok=True)
-views={'nanjingMid':(236.63875313671286,a.pitch),'nanjingStart':(128.33724805889074,a.pitch)}
+import math
+source=json.load(open('reference/nanjing-hotel-approach-hn1.json'))['peace']
+assert 0<a.fraction<1 and 8.42<a.target_height<41.2
+target=[source['fromEN'][j]+a.fraction*(source['toEN'][j]-source['fromEN'][j]) for j in (0,1)]+[a.target_height]
 q='frontage=v10&blueglass=1&stalecontext=1&connector=f03b&terminals=f02&vessel=f04&waterfront=v3&puresky=overcast&waterv4=1&probe=0&southerncontext=f03c&venttower=v4&ferryappearance=f06&wetstone=1&mall=v5&adjacent=v6&darkmedia=v7&riverwing=v81&rivertraffic=f08&nanjing=v1&lightrow=v40&wake=f09v2&bank12=1&wash12=1&customs13=1&infiniteSky=1&bootonly=1&rail=v28&hotel=hr2b&palace=v39&upper=hr3&retail=v41&corner=pc1&canopy=v16&water=f10v2&contextbatch=v1&paving=v35&nanjingreflect=v35&textureshare=v1&skylineLOD=2048&wiretextures=v1&rangeCull=v1&bankChunks=v1&hdrStream=v1&peaceBake=review&lighting45=review'
 pins=json.load(open('reference/peace-upper-light-v1-pins.json'))
 for name,sz,sha in [(pins['texture'],pins['textureBytes'],pins['sha256']),(pins['uv'],pins['uvBytes'],pins['uvSHA256'])]:
  p=Path('peace-light-v1-assets')/name;data=p.read_bytes()
  assert len(data)==sz and hashlib.sha256(data).hexdigest()==sha
-out={'scope':'all','station':a.station,'mode':a.mode,'view':views[a.station],
+out={'scope':'all','station':a.station,'mode':a.mode,'targetWorldEN':target,'targetFraction':a.fraction,
      'errors':[],'failed':[],'external':[],'frames':[],'nativeQualified':False,'visualSelected':False}
 transfers=[]
 class Quiet(http.server.SimpleHTTPRequestHandler):
@@ -59,12 +64,12 @@ try:
    n=out['native'];assert n['bake']['enabled']==False and n['bake']['targetMeshes']==4 and n['bake']['sourceTriangles']==25416 and n['bake']['unchangedGeometry']
    assert not n['connector']['failed'] and not n['terminal']['failed'] and not n['nanjing']['fail']
    assert not out['errors'] and not out['failed'] and not out['external']
-   out['nativeQualified']=True;save();print('V48 PEACE BAKE NATIVE BOOT',flush=True)
+   coords=p.evaluate('s=>act34Review.landStations[s]',a.station);de=target[0]-coords[0];ds=target[1]-coords[1];dy=target[2]-coords[2];look=[math.degrees(math.atan2(de,-ds))%360,a.pitch if a.pitch is not None else math.degrees(math.atan2(dy,math.hypot(de,ds)))];out['view']=look;out['nativeCameraEN']=coords[:3];out['nativeQualified']=True;save();print('V48 PEACE BAKE NATIVE BOOT',look,flush=True)
    if not a.native_only:
     assert p.evaluate('act34Review.prepareSkyline()');p.evaluate('mode=>act34Review.prepareAppearanceMode(mode)',a.mode)
     for i,enabled in enumerate([False,True]+([False] if a.restore else [])):
      start=time.monotonic()
-     row=p.evaluate('''([s,m,look,on])=>{const A=act34Review;A.setPeaceBake(on);A.resetExactRange();const view=A.select(s,m,.35,look);return {view,bake:A.peaceBakeAudit(),range:A.exactRangeAudit()}}''',[a.station,a.mode,views[a.station],enabled])
+     row=p.evaluate('''([s,m,look,on])=>{const A=act34Review;A.setPeaceBake(on);A.resetExactRange();const view=A.select(s,m,.35,look);return {view,bake:A.peaceBakeAudit(),range:A.exactRangeAudit()}}''',[a.station,a.mode,look,enabled])
      row['enabled']=enabled;row['softwareWallSeconds']=time.monotonic()-start
      assert row['bake']['enabled']==enabled and row['bake']['unchangedGeometry']
      assert abs(row['view']['eyeHeight']-1.65)<.002

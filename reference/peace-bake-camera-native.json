@@ -1,0 +1,52 @@
+{
+  "cameraWorld": [
+    130.61234430444492,
+    1.538,
+    -324.55379429515926
+  ],
+  "scope": "35 ray grid per gaze, exact native source 1.65m NanjingMid, full heritage source group, first mesh intersection; four upper Peace target materials",
+  "poses": [
+    {
+      "fraction": 0.45,
+      "targetHeight": 15,
+      "heading": -86.87320419992614,
+      "pitch": 21.880186709385722,
+      "hits": 7
+    },
+    {
+      "fraction": 0.6,
+      "targetHeight": 17,
+      "heading": -67.12969793386826,
+      "pitch": 45.762276066258416,
+      "hits": 16
+    },
+    {
+      "fraction": 0.78,
+      "targetHeight": 15,
+      "heading": 42.09166717244659,
+      "pitch": 43.09003943238899,
+      "hits": 15
+    },
+    {
+      "fraction": 0.85,
+      "targetHeight": 15,
+      "heading": 56.250830009856756,
+      "pitch": 30.77905896506156,
+      "hits": 7
+    },
+    {
+      "fraction": 0.95,
+      "targetHeight": 15,
+      "heading": 64.4375390129254,
+      "pitch": 20.866478678730218,
+      "hits": 6
+    }
+  ],
+  "selectedForReview": {
+    "fraction": 0.78,
+    "targetHeight": 15,
+    "heading": 42.09166717244659,
+    "pitch": 43.09003943238899,
+    "reason": "15/35 actual first-hit rays on target, angled native perspective; no visual acceptance claim"
+  }
+}

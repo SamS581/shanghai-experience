@@ -73,7 +73,7 @@ blender -b --threads 4 --python tools/blender_peace_irradiance_v1.py -- /tmp/pea
 python tools/pack_peace_irradiance_v1.py /tmp/peace-src peace-light-v1-assets
 node --test tools/peace-upper-light-native.test.mjs
 node_modules/.bin/esbuild act34-roam-v48-peace-bake.js --bundle --minify --format=esm --outfile=staged-dist/act34-roam-v48-peace-bake.js
-python tools/verify_act34_v48_peace_bake.py --out private-review/v48-peace --station nanjingMid --pitch 26 --restore
+python tools/verify_act34_v48_peace_bake.py --out private-review/v48-peace --station nanjingMid --fraction .78 --target-height 15 --restore
 ```
 V48 optional URL parameter peaceBake=review; starts off, exact toggle
 on/off. No source material or production default changed. Compiled
@@ -82,3 +82,16 @@ Actual native browser shader, translated visual quality, and texture
 compression review pending. Don't confuse physically simulated lighting
 with measured illumination or final photorealistic appearance. This is
 a repeatable pipeline demonstration on a high-impact part of Act3.
+
+### Corrected native camera test
+The first actual V48 native full-scene boot passed exact geometry and
+all route support with no errors, but the prior glass-study heading
+label used the wrong sign on world Z for the actual drawPose convention.
+Aborted that render before any image; avoid falsely naming a camera
+target. New harness computes actual EN delta, world +Z direction and
+elevation from the native station to the pinned Peace facade segment.
+Five candidate gazes, 35 actual first-hit native Three rays each from
+the same eye position, include 15/35 hits on the four target upper
+materials at segment fraction .78, target height15m. Heading42.091667°
+and pitch43.090039°, no forced locomotion or scene changes. The first
+native test and this ray audit are not actual visual selection.
