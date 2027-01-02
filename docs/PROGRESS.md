@@ -1378,3 +1378,12 @@ MAE .318, 1,034px>8, zero error/failed/external. Visual change is
 subtle, more organic dark bank and less luminous low-bank screen.
 No hardware performance or full-scene reflection claim, no selection.
 See ACT34-V95-EAST-ASSET-ACTUAL.md, independent translated proof next.
+
+V94 Palace lower physical aperture/case source actual Mid195 640×410
+dusk 1.65m scoped review passes three frames: 1,259,378/152→
+1,260,281/156, MAE7.099, 46,747px>8, exact restore and zero errors.
+Visible true recessed warm display framing improves from flat black
+apertures; central dark spaces retained, the Omega display brightness
+needs lower-gain/other heading test. No production selection.
+See ACT34-V94-PALACE-LOWER-ACTUAL.md. Source-specific structural
+and physical material reconstruction remains the quality priority.
