@@ -998,3 +998,24 @@ but +49 calls, so not a universal performance improvement. More
 human scale; still far short of the lived-in source street. Optional
 candidate only, not pixel parity because authored initial positions
 intentionally differ. Both actual fresh views passed.
+
+**V70 actual same-plane continuation reflector:** 115 source paver
+triangles, 2,338.82m², eligible within 0.5mm of exact documented
+native plane; other 335 paver triangles excluded, secondary crossings
+not included. Actual translated NanjingStart dusk paired 640×410 and
+byte-identical native restoration passed. Real continuous wet reflection
+now extends under the street facades, +115 submitted triangles and
+unchanged 768 total draw calls (same existing planar target). Strong
+local appearance improvement, no default promotion until further
+native viewpoints. V69 matched crowd arrangement doubled nearby
+visible people at same camera, but more calls and still sparse.
+
+V70 second actual full-native view (NanjingMid, dusk): +115 triangles,
+unchanged 840 draws, MAE 0.08019/255; exact restoration. Reflection
+improvement is strongest at NanjingStart, subtle at Mid. Both actual
+view proofs preserved privately; no default or main promotion.
+
+**V71 continuation lamp row (source candidate):** original 5 posts
+plus 8 source-informed mapped placements ahead of Sichuan Middle Road;
+9 instanced batches, 6 local lights, no new shadow pass. Two native
+tests pass; no surveyed placement claim. Actual browser A/B pending.

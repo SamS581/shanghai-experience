@@ -38,3 +38,36 @@ Do not claim physically measured puddle coverage; original V56 wetness
 and materials remain authored estimates, and additional visible reflected
 features only reflect the currently imperfect source geometry. Actual visual
 and performance selection pending.
+
+## Actual translated west-facing native start review
+
+Native full root NanjingStart, heading 248°, pitch 7°, 640×410,
+dusk at 1.65m eye height. V67 source architectural improvements, V66
+source-conditioned sky, V64 source far terminus and V68 automatic inland
+LOD all applied identically; only same-plane continuation receiver toggles.
+Native source bootstrap confirms 115 triangles spanning 2,338.824m²
+eligible, 335 triangles/6,142.58m² excluded (non-coplanar paver;
+secondary crossings not considered). Maximum accepted height deviation
+0.32252mm, tolerance 0.5mm. Exact original 5,760 projection triangles
+become 5,875 only while enabled/visible. Full actual ON submits
+2,563,917 triangles vs OFF 2,563,802, both exactly 768 calls: +115
+receiver triangles and no duplicate pass/target or calls. MAE 1.8163/255
+and 21,269 pixels >8, differences confined to visible ground region.
+Restore PNG byte-identical to native OFF. Native/actual pair passed,
+no browser failed/external requests. Full image review: actual
+reflections continue under the restored façade, replacing the
+flat checkerboard near the continuation with clearly meaningful wet
+street texture/lighting. Source geometry, route and grade untouched.
+This is a preferred optional look-development pass at this view, not
+overall photorealism; still require translated west view, day/night
+and actual hardware.
+
+Second actual full-native view, NanjingMid, heading 260°, pitch 4°,
+640×410 dusk at 1.65m eye height. Native OFF 2,830,935 triangles /
+840 calls; ON 2,831,050 / 840. MAE 0.080194/255, 1,287 pixels
+with a channel difference >8; OFF restoration exactly byte-identical.
+No failed/external requests or browser errors. At this translated
+position the baseline already covered the strongest near reflections;
+the far continuation obtains a subtle change rather than a new visual
+leap. This confirms conservative locality; it does not certify day,
+night or real-device performance.
