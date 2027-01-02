@@ -25,13 +25,14 @@ with sync_playwright() as pw:
  for k in ['museum','ring','upholstery','roof']:assert n[k]['requested'] and not n[k]['error']
  assert not n['terminal']['failed'] and not n['connector']['failed'] and not n['nanjing']['fail']
  p.evaluate('()=>act34Review.prepareSkyline()')
- for station,mode in [('ferryEast','night'),('ferryEast','dusk')]:
+ station='ferryWest' if '--rail' in sys.argv else 'ferryEast'
+ for mode in ['night','dusk']:
   p.evaluate('m=>act34Review.prepareAppearanceMode(m)',mode)
   for state in [0,1,2] if mode=='night' else [0,1]:
    print('draw',mode,state,flush=True)
    rec=p.evaluate("""([station,mode,state])=>{
      riverR7.value=state===1?1:0
-     const v=act34Review.select(station,mode,.35,[78,2])
+     const v=act34Review.select(station,mode,.35,station==='ferryWest'?[28,-4]:[78,2])
      const u=pudongReview.water.material.uniforms
      return {v,wake:u.f09Enable.value,spectrum:u.f10Enabled.value,phase:u.riverV4Phase.value,enabled:u.currentR3.value}
     }""",[station,mode,state])

@@ -39,9 +39,27 @@ overlay('RiverR7-preview',r,'filtered-review',query(r,'verify_act34_v52_peace_wa
 r=Path('v89')
 for pin in ['bfed2b26','58cd9bd3']:
  overlay('RiverR7-V89-'+pin,r,'v89-r7-'+pin,query(r,'verify_act34_v89_ferry_cabin.py')+'&riverR7=review')
+# V89 controls are V89's own native water, without the R2 sky material patch.
+v89=Image.new('RGB',(1120,1400))
+for j,d in enumerate(['V89rail','V89test']):
+ folder=Path(d)
+ a=json.loads((folder/'audit.json').read_text())
+ assert not a['errors'] and len(a['frames'])==5
+ assert (folder/'night0.png').read_bytes()==(folder/'night2.png').read_bytes()
+ for i,mode in enumerate(['night','dusk']):
+  states=[a['frames'][mode+str(v)] for v in (0,1)]
+  assert states[0]['v']==states[1]['v']
+  assert states[0]['wake']==states[1]['wake']==1 and states[0]['spectrum']==states[1]['spectrum']==i
+  assert abs(states[0]['v']['eyeHeight']-1.65)<.002
+  images=[Image.open(folder/(mode+str(v)+'.png')).convert('RGB') for v in (0,1)]
+  for col,img in enumerate(images):v89.paste(img,(560*col,350*(j*2+i)))
+  delta=np.abs(np.array(images[0],dtype=float)-np.array(images[1],dtype=float))
+  stats[d+mode]={'pixelsOver8':int((delta.max(axis=2)>8).sum()),'view':states[0]['v']}
+  assert stats[d+mode]['pixelsOver8']>100
+v89.save('RiverR7-deck.jpg',quality=96)
 print(stats)
 with ZipFile('RiverR7-proof.zip','w') as z:
- for d in ['R7','V89test']:
+ for d in ['R7','V89test','V89rail']:
   for f in sorted(Path(d).glob('*')):
    if f.suffix in ['.json','.png']:add(z,d+'/'+f.name,f.read_bytes())
  add(z,'metrics.json',json.dumps(stats,indent=2).encode())
