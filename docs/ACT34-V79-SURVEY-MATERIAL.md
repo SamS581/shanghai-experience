@@ -33,3 +33,18 @@ except the engineering Palace candidate itself, existing glass and
 structural profiles. Verify V79 day before dusk/grazing; future
 actual PGL1 only for old geometry unless re-prepared on exact new
 source.
+
+## Actual scoped visual gate (January 2)
+Two fresh WebGL roots rendered the engineering geometry at NanjingMid,
+bearing 195 degrees, pitch 12 degrees, 1.65 m eye, 480 x 308,
+day, same staged skyline proxy. This was the explicit hero-local
+heritage/sky scope, not full-scene wet-reflection parity. Both
+submitted 1,236,993 triangles / 138 draws; mean RGB difference
+5.5281 / 255, 23,385 pixels above 8; zero browser errors, failed
+or external requests. The metric material adds visible brick
+relief, but reads markedly cool blue-gray against the pale warm
+off-white documented in N11. Do not select this color treatment:
+correct source-relative tint and normal response, then compare
+again. Visual comparison, source PNGs and report are privately
+archived in the project proof store; checksum manifest records
+the exact pair. Production remains unchanged.

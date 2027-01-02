@@ -1115,3 +1115,9 @@ movement state, PNG restore checks. +47,386 submitted triangles /
 +24 calls; groups mostly behind/to sides at Mid west bearing, only
 106 pixels >8. Need eastward and full-context population visual
 proof before claiming a street-life quality leap.
+
+V79 actual hero-local day gate completed: visible metric brick relief,
+but a cool-blue gray cast contradicts the source pale warm off-white.
+Candidate not selected. Both 1,236,993 triangles/138 draws; no browser
+errors/failed/external requests. Private matched comparison and report.
+Next source-relative color correction before full-scene lighting review.
