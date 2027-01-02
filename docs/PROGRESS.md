@@ -1354,3 +1354,18 @@ blank lower interiors remain recognizably synthetic. Major source-backed
 ornament/bay and actual shop-depth reconstruction next, then physical
 lighting bakes, not more arbitrary lamp/exposure tuning. No production
 selection. See ACT34-CYCLES-OIDN-REVIEW.md and private actual proofs.
+
+V93 exact selected V56 joint PCF1/NSF1 west-local Mid195 actual
+OFF/ON/OFF passes 3,072,715/464 unchanged, MAE2.288,28,728px>8,
+exact restore, zero errors. Cleaner upper materials, slightly more
+matte stone; not a major realism leap, joint only. Isolated NSF1
+close view pending. See ACT34-V93-WEST-ACTUAL.md.
+
+Actual source Cycles transport separation recombines native diffuse,
+glossy, emission and environment to scene-linear Y residual <1.7e−7.
+Sparse native role samples show direct diffuse dominates cream 83.2%,
+red 66.1%, trim 82.0%, with view-dependent glossy 6–16% and diffuse
+bounce 5–18%. The flat storefront emissive cards remain apparent.
+This directs a depth-rich source hero and actual fixture/UV2 diffuse
+bake rather than baking glossy into albedo or adjusting global gain.
+Not calibrated photometry. See ACT34-CYCLES-TRANSPORT-AUDIT.md.
