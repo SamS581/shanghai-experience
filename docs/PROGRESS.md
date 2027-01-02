@@ -1252,3 +1252,9 @@ FR1 V84 actual vessel-local dusk OFF/ON/OFF passes 1.65 m
 and exact restoration, 24,124 fewer submitted triangles, two
 extra calls. Corrected rail profile visible; still synthetic.
 Optional only. Verified private actual proof and manifest.
+
+V87 translated Start58 source-registered hero-local dusk triple
+passed, exact restoration, no error/failed/external; dark glazing
+persists, so preserve morphology as optional. Reference evidence
+suggests real directional opposite-façade reflection rather than
+unsupported emissive fill. Independent optics candidate underway.

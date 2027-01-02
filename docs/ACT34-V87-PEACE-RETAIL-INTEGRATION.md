@@ -33,3 +33,14 @@ panels now have more authentic plinth and glazing subdivision;
 glazing itself is too dark, and third bay requires independent
 translated view. Prefer source morphology for next review only,
 not visual selection or full scene claim.
+
+Translated native hero-local actual dusk Start58 pitch4, 480×308
+at 1.65 m: 665,985/104 → 682,743/114 → exact restore; MAE .5495
+and 2,303 pixels over8, zero errors/failed/external. Three-bay
+panes visible obliquely; stone/plinth and divisions agree with
+source but uniformly dark glass is still unconvincing, no final
+selection. Opposing Palace architecture is visible in reference
+reflection cues; dedicated optional native reflection study is
+next (do not brighten by unsupported constant emissive gain).
+Private visual proof Dusk-to-Neon-V87-Peace-translated-proof.zip
+SHA256 173a90eff079fe78aa84e424e097e1914e074a167eee9c8dc45334fb2a440c45.
