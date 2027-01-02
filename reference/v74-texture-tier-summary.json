@@ -1,0 +1,208 @@
+{
+  "sourceEstimatedRGBA8MipBytes": 886396245,
+  "sourceTransferBytes": 27764144,
+  "nativeGeometry": {
+    "attributes": 4893232,
+    "poses": 384,
+    "vertices": 1886960,
+    "maxDelta": 0,
+    "limits": "Independent native Meshopt GLTFLoader decoded original vs both texture variants; image declarations removed during CPU test only. Source material and image semantics audited at GLB JSON level separately."
+  },
+  "guideProjection": {
+    "tests": 1475172,
+    "verticalFOV": 42,
+    "bodyRadiusM": 0.85,
+    "bodyHeightM": 2.1,
+    "distalIDs": [
+      "Business_Female_02",
+      "Business_Male_04",
+      "Female_Adult_10",
+      "Male_Adult_14",
+      "Male_Adult_16",
+      "Male_Adult_17",
+      "Male_Adult_18",
+      "Male_Adult_20"
+    ],
+    "viewportHeight": {
+      "308": {
+        "stand": {
+          "min": 13.091350116990347,
+          "max": 86.44388763599585
+        },
+        "walk": {
+          "min": 5.341048770951698,
+          "max": 115.54689751030152
+        }
+      },
+      "720": {
+        "stand": {
+          "min": 30.60315611763977,
+          "max": 202.07662044778252
+        },
+        "walk": {
+          "min": 12.4855685554715,
+          "max": 270.109630543562
+        }
+      },
+      "1080": {
+        "stand": {
+          "min": 45.904734176459655,
+          "max": 303.11493067167373
+        },
+        "walk": {
+          "min": 18.728352833207254,
+          "max": 405.16444581534296
+        }
+      },
+      "1440": {
+        "stand": {
+          "min": 61.20631223527954,
+          "max": 404.15324089556503
+        },
+        "walk": {
+          "min": 24.971137110943,
+          "max": 540.219261087124
+        }
+      },
+      "2160": {
+        "stand": {
+          "min": 91.80946835291931,
+          "max": 606.2298613433475
+        },
+        "walk": {
+          "min": 37.45670566641451,
+          "max": 810.3288916306859
+        }
+      }
+    }
+  },
+  "freeRoamProjection": {
+    "samples": 5907,
+    "checks": 7330587,
+    "loops": [
+      {
+        "loop": 0,
+        "actors": 3,
+        "minFreeDomainM": 6.004614879239587,
+        "max720Px": 532.2663740848029,
+        "max1080Px": 798.3995611272044,
+        "max308Px": 227.69172669183237,
+        "max1440Px": 1064.5327481696058
+      },
+      {
+        "loop": 1,
+        "actors": 3,
+        "minFreeDomainM": 6.512446870566628,
+        "max720Px": 478.80816649577014,
+        "max1080Px": 718.2122497436552,
+        "max308Px": 204.82349344541277,
+        "max1440Px": 957.6163329915403
+      },
+      {
+        "loop": 2,
+        "actors": 4,
+        "minFreeDomainM": 33.68813783406455,
+        "max720Px": 75.57690491801918,
+        "max1080Px": 113.36535737702877,
+        "max308Px": 32.33012043715265,
+        "max1440Px": 151.15380983603836
+      },
+      {
+        "loop": 3,
+        "actors": 4,
+        "minFreeDomainM": 34.27428776467984,
+        "max720Px": 74.22910522325625,
+        "max1080Px": 111.34365783488438,
+        "max308Px": 31.753561678837396,
+        "max1440Px": 148.4582104465125
+      }
+    ],
+    "limits": "Actual D.allowed sampled all half-meter axial/lateral cells; nearest four cells per loop sample evaluated at direct gaze and +/-30 yaw, +/-15 pitch. Conservative body bounds. Not proof over all continuous gazes/reflections or exact visual equality."
+  },
+  "runtime": {
+    "cohort": {
+      "256": 0,
+      "512": 8,
+      "source": 16
+    },
+    "loadedBytes": 34194136,
+    "projectionExample": 215.24014567306165,
+    "sourceRigs": 24,
+    "triangleCount": 186552,
+    "bodyDraws": 65,
+    "bodySourcePins": 26,
+    "mismatchRejected": true,
+    "disposed": true,
+    "limits": "Native CPU loading exact source and mip variant bodies, texture declarations stripped in test only. No browser."
+  },
+  "tiers": {
+    "512": {
+      "models": 24,
+      "images": 163,
+      "modelBytes": 38012560,
+      "farModelBytes": 20653300,
+      "distalModelBytes": 11298052,
+      "allEstimatedRGBA8MipBytes": 223696213,
+      "farEstimatedRGBA8MipBytes": 127227221,
+      "distalEstimatedRGBA8MipBytes": 71303168,
+      "sourceDistalEstimatedRGBA8MipBytes": 276824064,
+      "hybridEstimatedRGBA8MipBytes": 680875349,
+      "hybridModelBytes": 31281800,
+      "maxQuantization": 0.5,
+      "maxAlphaMeanDelta": 7.246592465570689e-05,
+      "maxHalfAlphaCoverageDelta": 0.0046253204345703125,
+      "exactLosslessStoredTexels": true,
+      "verifiedNonImageViews": 2833
+    },
+    "256": {
+      "models": 24,
+      "images": 163,
+      "modelBytes": 18142848,
+      "farModelBytes": 10107520,
+      "distalModelBytes": 5572656,
+      "allEstimatedRGBA8MipBytes": 55924053,
+      "farEstimatedRGBA8MipBytes": 31806805,
+      "distalEstimatedRGBA8MipBytes": 17825792,
+      "sourceDistalEstimatedRGBA8MipBytes": 276824064,
+      "hybridEstimatedRGBA8MipBytes": 627397973,
+      "hybridModelBytes": 25556404,
+      "maxQuantization": 0.5,
+      "maxAlphaMeanDelta": 4.853991901176968e-05,
+      "maxHalfAlphaCoverageDelta": 0.014635086059570312,
+      "exactLosslessStoredTexels": true,
+      "verifiedNonImageViews": 2833
+    }
+  },
+  "privateProofPins": [
+    {
+      "filename": "v74-texture-tier-proof.json",
+      "bytes": 261277,
+      "sha256": "8308aa206f3547565f4188eb0a667c3fd4df8cf26d21a21f00a3d4a2ce983089"
+    },
+    {
+      "filename": "v74-tier-native-proof.json",
+      "bytes": 11164,
+      "sha256": "bc097a116fd44575cc863e9a04ed41bf855eeda85e5f98d36f7b78d6369a857e"
+    },
+    {
+      "filename": "v74-projected-proof.json",
+      "bytes": 24550,
+      "sha256": "be013893882a14573626ae878cc31bd7bc5c177c2db94b4a26fca9863e19634e"
+    },
+    {
+      "filename": "v74-free-roam-projection.json",
+      "bytes": 1295,
+      "sha256": "fae8e4fc979d02f9ff847d9b65488648591018b63c13b281d51f011b0e7526f7"
+    },
+    {
+      "filename": "v74-tier-runtime-proof.json",
+      "bytes": 401,
+      "sha256": "e150ccb0d0587ecc3c6548fc2bdd112e1e5023106bf3b3e875ffd9cc696312e2"
+    },
+    {
+      "filename": "v74-mip-source-contact.jpg",
+      "bytes": 97544,
+      "sha256": "fe2bbebc2abba799b8e28a41baf6b01b92b6401673113e8dd997e79dbcbccf95"
+    }
+  ]
+}

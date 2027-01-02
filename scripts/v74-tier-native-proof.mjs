@@ -1,0 +1,17 @@
+import fs from 'node:fs';import crypto from 'node:crypto';import assert from 'node:assert/strict';import * as T from 'three';
+import {load} from './v74-cpu-gltf.mjs';import {nativePins,nativeMotion} from '../heritage-people-v74-native.js';import variant from '../v74-texture-tier-pins.json' with {type:'json'};import {V74_STATIONARY_IDS,V74_MOVING_IDS} from '../heritage-people-v74-layout.mjs';
+function verify(p){const b=fs.readFileSync(p.path);assert.equal(b.length,p.bytes);assert.equal(crypto.createHash('sha256').update(b).digest('hex'),p.sha256);}
+const pack={};for(const [g,p] of Object.entries(nativePins.animations)){verify(p);pack[g]=await load(p.path);}
+const v=new T.Vector3(),w=new T.Vector3(),reports=[];let attrs=0,poses=0,vertices=0,maxDelta=0;
+function release(a){a.scene.traverse(m=>{if(m.isMesh){m.geometry.dispose();m.skeleton?.dispose();m.material.dispose();}});}
+for(const [id,p] of Object.entries(nativePins.models)){verify(p);const source=await load(p.path,{neutral:true});const k=V74_STATIONARY_IDS.indexOf(id),j=V74_MOVING_IDS.indexOf(id),name=k>=0?(k%2?'listen':'talk'):(j%3===0?'stroll':'walk');const motion=nativeMotion(source,pack[p.gender],name,p.gender),sm=new T.AnimationMixer(source.scene);sm.clipAction(motion.clip).play();const A=[];source.scene.traverse(o=>{if(o.isSkinnedMesh)A.push(o);});
+ for(const tier of ['512','256']){const q=variant.tiers[tier][id];verify(q);assert(q.sourceSHA256===p.sha256);const alt=await load(q.path,{neutral:true}),B=[];alt.scene.traverse(o=>{if(o.isSkinnedMesh)B.push(o);});assert.equal(B.length,A.length);const m=nativeMotion(alt,pack[p.gender],name,p.gender),fm=new T.AnimationMixer(alt.scene);fm.clipAction(m.clip).play();let localDelta=0;
+  for(let k=0;k<A.length;k++){const a=A[k],b=B[k];assert.equal(a.name,b.name);assert.equal(a.geometry.index.count,b.geometry.index.count);
+   for(let i=0;i<a.geometry.index.count;i++){assert.equal(a.geometry.index.getX(i),b.geometry.index.getX(i));attrs++;}
+   for(const [name,x] of Object.entries(a.geometry.attributes)){const y=b.geometry.attributes[name];assert(y&&x.count===y.count&&x.itemSize===y.itemSize);for(let i=0;i<x.count;i++)for(let j=0;j<x.itemSize;j++){assert.equal(x.getComponent(i,j),y.getComponent(i,j));attrs++;}}
+  }
+  for(let i=0;i<8;i++){const t=(i+.637)*motion.clip.duration/8;sm.setTime(t);fm.setTime(t);source.scene.updateMatrixWorld(true);alt.scene.updateMatrixWorld(true);poses++;for(let k=0;k<A.length;k++){const a=A[k],b=B[k];a.skeleton.update();b.skeleton.update();for(let j=0;j<a.geometry.attributes.position.count;j++){a.getVertexPosition(j,v);b.getVertexPosition(j,w);localDelta=Math.max(localDelta,v.distanceTo(w));vertices++;}}}
+  assert(localDelta===0);maxDelta=Math.max(maxDelta,localDelta);reports.push({id,tier,clip:name,triangles:q.triangles,sha256:q.sha256,maxPosedVertexDiff:localDelta});fm.stopAllAction();fm.uncacheRoot(alt.scene);release(alt);
+ }sm.stopAllAction();sm.uncacheRoot(source.scene);release(source);console.log(id,'512/256 exact geometry and poses');
+}
+fs.writeFileSync((process.argv[2]??'/tmp/v74-tier-native-proof.json'),JSON.stringify({models:reports,attributes:attrs,poses,vertices,maxDelta,limits:'Independent native Meshopt GLTFLoader decoded original vs both texture variants; image declarations removed during CPU test only. Source material and image semantics audited at GLB JSON level separately.'},null,2));console.log({attrs,poses,vertices,maxDelta});
