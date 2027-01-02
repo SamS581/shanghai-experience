@@ -1,0 +1,173 @@
+{
+  "rootCommit": "c4383f2a1f55fc887cb9eaf9626d757b7131567a",
+  "deckY": -0.1299999999999999,
+  "nominalDifference": 1.1102230246251565e-16,
+  "rootY": 0,
+  "sourceMeshes": 242,
+  "sourceLights": 40,
+  "sourceNodes": 310,
+  "support1749": {
+    "probes": 1749,
+    "baselineFloorMisses": 12,
+    "exact": true
+  },
+  "nativeRootTerminal": {
+    "probes": 1641,
+    "failed": 0,
+    "maxFloorOffset": 0.0034893698559836928,
+    "exact": true
+  },
+  "nativeRootConnector": {
+    "probes": 3672,
+    "failed": 0,
+    "maxFloorOffset": 0.014999999664724761,
+    "centerSeamM": 0,
+    "heightSeamM": 0.0018959971859777158,
+    "exact": true
+  },
+  "openLaneClearanceRays": 255,
+  "exactBaselineRestored": true,
+  "sourceScope": "V50 native root ground with mirror allocation excluded (unchanged floor source), F03B connector, contemporary F04 vessel and F05 nominal routes; no actual browser or full city renderer.",
+  "rawAudit": {
+    "on": true,
+    "removed": [
+      {
+        "material": "steel",
+        "triangles": 9528,
+        "sourceSHA256": "27bfe11efcdadc10511e5c5ddd2660b3e27a3777c2aa2f0adb5a3f2594ad7be5",
+        "retained": 960
+      },
+      {
+        "material": "black",
+        "triangles": 2400,
+        "sourceSHA256": "363602c0d703185b76e52e1ea291e7aa51779380493e912771cabd4cf8189893",
+        "retained": 24
+      },
+      {
+        "material": "dark",
+        "triangles": 3600,
+        "sourceSHA256": "cd18bf526cf4082912adfb1440457ff0691c2407192f5441e9ab9be9548dbbeb",
+        "retained": 372
+      },
+      {
+        "material": "grn",
+        "triangles": 2400,
+        "sourceSHA256": "4e972b4e2a34d21543b5cdd42031c42b6f7921f2659ff6138ad78788a89a3ffd",
+        "retained": 0
+      },
+      {
+        "material": "darkglass",
+        "triangles": 600,
+        "sourceSHA256": "777bb42ad62341c777dbdcd5dcf7cefc226ee8525441aad49d8d2b4268563392",
+        "retained": 48
+      },
+      {
+        "material": "red",
+        "triangles": 2100,
+        "sourceSHA256": "5814a9b442abc35d4d6a99f91eb3b7008f0f532df3ac8b087a96263483521be4",
+        "retained": 0
+      },
+      {
+        "material": "ivory",
+        "triangles": 600,
+        "sourceSHA256": "2297e967ebf27fd308e6157902d6db0c1260256585d021614c274b0f412e0510",
+        "retained": 12
+      },
+      {
+        "material": "panel",
+        "triangles": 432,
+        "sourceSHA256": "8ae800d058f506bd77d7146dadb5c5b61fea524e144c8180487e18ac284f688f",
+        "retained": 96
+      },
+      {
+        "material": "metal",
+        "triangles": 300,
+        "sourceSHA256": "56d249187e713169f5fcb03a9bd811d86ccf094eb3fae79482e64b175e1b969f",
+        "retained": 312
+      },
+      {
+        "material": "led",
+        "triangles": 300,
+        "sourceSHA256": "2357f8441f1a0de000ec45dd7c83e7ab47eef9466e3c31fd83c035956881d900",
+        "retained": 1872
+      },
+      {
+        "material": "frame",
+        "triangles": 12,
+        "sourceSHA256": "96b5ccb92acac24db32e7764bcfadf413b009394a7f8f2477a7f5e173fb7d991",
+        "retained": 6180
+      }
+    ],
+    "oldKioskPlanesHidden": true,
+    "added": 32314,
+    "addedCalls": 18,
+    "claddingTriangles": 132,
+    "kiosk": {
+      "x": 5.4,
+      "yBottom": 0,
+      "zRear": 0.172,
+      "width": 1.98,
+      "height": 2.18,
+      "positionStatus": "assumed retained x bay, wall-mounted form source supported; exact absolute location not calibrated"
+    },
+    "onlyWest": true,
+    "sourceFloorUnchanged": true,
+    "limits": "Photo-constrained geometry estimates, original lane centerlines. No scan or calibrated photometry. Install before canopy activation, then enable canopy first and entry last; disable in reverse order."
+  },
+  "variantStates": [
+    {
+      "state": "baseline",
+      "mode": "day",
+      "canopyEnabled": false,
+      "entryEnabled": false,
+      "originalLightsIntensitySum": 120,
+      "addedGlobalSpotLights": 0,
+      "oldKioskPlanesHidden": false
+    },
+    {
+      "state": "canopy",
+      "mode": "dusk",
+      "canopyEnabled": true,
+      "entryEnabled": false,
+      "originalLightsIntensitySum": 0,
+      "addedGlobalSpotLights": 0,
+      "oldKioskPlanesHidden": false
+    },
+    {
+      "state": "combined",
+      "mode": "night",
+      "canopyEnabled": true,
+      "entryEnabled": true,
+      "originalLightsIntensitySum": 0,
+      "addedGlobalSpotLights": 0,
+      "oldKioskPlanesHidden": true
+    },
+    {
+      "state": "entry",
+      "mode": "day",
+      "canopyEnabled": false,
+      "entryEnabled": true,
+      "originalLightsIntensitySum": 120,
+      "addedGlobalSpotLights": 0,
+      "oldKioskPlanesHidden": true
+    },
+    {
+      "state": "combined",
+      "mode": "dusk",
+      "canopyEnabled": true,
+      "entryEnabled": true,
+      "originalLightsIntensitySum": 0,
+      "addedGlobalSpotLights": 0,
+      "oldKioskPlanesHidden": true
+    },
+    {
+      "state": "baseline",
+      "mode": "night",
+      "canopyEnabled": false,
+      "entryEnabled": false,
+      "originalLightsIntensitySum": 120,
+      "addedGlobalSpotLights": 0,
+      "oldKioskPlanesHidden": false
+    }
+  ]
+}
