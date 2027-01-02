@@ -16,3 +16,11 @@ source geometry tests passed, but exact base browser material
 construction differs. Keep prior storefront; investigate actual
 source pin/ownership without weakening validation. Separate
 native/source agent patch and actual comparison required.
+
+Root actual boot mismatch diagnosed: bundled Three default
+onBeforeCompile function `toString()` differs in minified output
+from native source. Test exact identity of default prototype hook
+and default program-cache key, preserve explicit HR2 key and exact
+ordered geometry pins. This rejects arbitrary custom hooks even
+if their source spelling matches; no broadened material semantics.
+Actual root comparison rerun necessary after compiling.
