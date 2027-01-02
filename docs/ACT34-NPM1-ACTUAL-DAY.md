@@ -39,3 +39,31 @@ of reduced over-gloss and spatially coherent source-mapped daylight.
 Keep optional pending translated Palace/down and dusk/night appearance
 checks, preserve source true mirror and no transport in dusk/night.
 Private actual proof/checksum manifest saved.
+
+## Additional daylight actual view verification
+
+After reconnecting from a temporary workspace reset, actual translated
+Palace (Mid195/4) and downward Peace (Mid287/-14) reviews completed
+all six frames at 640×410 native 1.65m, source west-local. Both source
+OFF restores exact, no browser/failed/external requests.
+
+| View | Triangles/draws unchanged | Joint MAE | Pixels >8 |
+|---|---:|---:|---:|
+| Palace | 3,072,702/451 | 13.10158 | 73,921 |
+| Down | 1,756,567/474 | 28.24303 | 165,461 |
+
+The Palace gray, uniformly lit foreground becomes warmer and visibly
+muted. The downward Peace view confirms the coherent source-mapped
+long shadow and restrained material tone in a larger near-ground
+image. Some satin insert squares still appear too white at glancing
+angles, and the color contrast/artistic model is not yet a convincing
+finished street. This is a materially visible improvement, not
+calibrated or measured source photometry. Preserve as optional day
+candidate pending dusk/night independent material/transport checks.
+
+Single-boot multi-mood harness syntax checked; same source OFF/ON/OFF
+native camera, exact restoration, daylight-only transport must
+be pixel-identical in dusk and night:
+```sh
+CHROME=/tmp/chromium python tools/verify_act34_v89_paving_physical_moods.py --root . --out private-review/npm1-moods --views down --moods dusk night --size 640 410 --variants transport joint
+```

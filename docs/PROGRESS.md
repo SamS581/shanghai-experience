@@ -1485,3 +1485,9 @@ satin >235 fraction44.07%→1.45% joint (material10.41%,transport37.29%),
 far74.12%→7.06%. Still synthetic; facade-specific sun/sky physical
 transport under development. See ACT34-NPM1-ACTUAL-DAY.md. No default
 before additional views and light-mode tests.
+
+NPM1 additional actual two daylight views (Palace and downward Peace):
+six frames, unchanged geometry/draws and both exact restores.
+More coherent shadow and matte warmer ground, some insert glints remain
+too bright. Material and daytime visibility candidate is promising,
+actual dusk/night material/transport controls now in progress.
