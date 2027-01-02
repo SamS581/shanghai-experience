@@ -9,3 +9,10 @@ vestibule and source-depth review explicitly rejected. UCF1 can
 include candidate group after selection, but must be disposed
 before changing source geometry ownership. Exact range reset on
 toggle. Actual hero-local and translated views pending; no default.
+
+Actual root boot failed closed twice on native material pin
+877965. No visible frame or adoption. Native independent
+source geometry tests passed, but exact base browser material
+construction differs. Keep prior storefront; investigate actual
+source pin/ownership without weakening validation. Separate
+native/source agent patch and actual comparison required.

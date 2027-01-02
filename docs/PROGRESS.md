@@ -1215,3 +1215,16 @@ but higher resource use and less convincing generic logo outfits/
 hair than existing Rocketbox, not selected. Source rights and
 native archive retained; seek materially better human appearance.
 V87 integrated Peace actual root native 6/6 passed; visual pending.
+
+V89 optional ferry source upholstery and beam-aligned skylight,
+root actual native 9/9 passed; independent source appearance
+render gates pending. Preserve existing route and native floor.
+
+V88 actual corrected wall-only diffuse native 3-frame local
+proof passed; floor blue-gray preserved, modest warm wall fill,
+same native submissions and exact restore. Still visibly synthetic;
+no production promotion. Verified private actual proof.
+
+PRV86 actual root boot refuses mismatched native material pin
+877965. Native tests still pass; no actual visual or promotion.
+Agent investigating exact runtime source signature; preserve guard.

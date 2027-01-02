@@ -30,6 +30,7 @@ try:
   try:
    p.goto(f'http://127.0.0.1:{s.server_port}/act34-roam-v87-peace-retail.html?{q}',wait_until='domcontentloaded');p.wait_for_function('!!window.act34Review',timeout=240000);p.wait_for_load_state('networkidle')
    n=p.evaluate("""()=>{const A=act34Review;return {nanjing:A.nanjingAudit(),connector:A.auditConnectorNative(),terminal:A.auditTerminalIntegration(),retail:A.peaceRetailAudit()}}""")
+   out['native']=n;save()
    assert not n['nanjing']['fail'] and not n['connector']['failed'] and not n['terminal']['failed'] and n['retail']['requested'] and not n['retail']['error']
    assert not out['errors'] and not out['failed'] and not out['external'];out['native']=n;out['nativeQualified']=True;save()
    p.evaluate('m=>act34Review.prepareAppearanceMode(m)','dusk')
