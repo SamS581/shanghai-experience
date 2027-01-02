@@ -1,0 +1,109 @@
+{
+  "audit": {
+    "enabled": true,
+    "active": true,
+    "shadowCorrectionActive": true,
+    "mode": "dusk",
+    "gain": 1,
+    "clippedSourceTriangles": 3,
+    "removedAreaM2": 6.029352266766524,
+    "replacementTriangles": 42,
+    "sourceTriangles": 636,
+    "clippedTriangles": 675,
+    "unchangedSourceTriangles": 633,
+    "sourceRectBays": 6,
+    "sourceWestArchBays": 5,
+    "centralDarkArchesUnchanged": 3,
+    "sourceMaterials": 5,
+    "newNativeGeometryTriangles": 864,
+    "inserted": [
+      {
+        "x": 4.0740753720909435,
+        "kind": "rect",
+        "minZ": -0.75,
+        "maxZ": -0.56
+      },
+      {
+        "x": 9.210953015162133,
+        "kind": "rect",
+        "minZ": -0.75,
+        "maxZ": -0.56
+      },
+      {
+        "x": 14.259263802318301,
+        "kind": "rect",
+        "minZ": -0.75,
+        "maxZ": -0.56
+      },
+      {
+        "x": 19.39614144538949,
+        "kind": "rect",
+        "minZ": -0.75,
+        "maxZ": -0.56
+      },
+      {
+        "x": 24.26731852071562,
+        "kind": "rect",
+        "minZ": -0.75,
+        "maxZ": -0.56
+      },
+      {
+        "x": 29.227062451956765,
+        "kind": "rect",
+        "minZ": -0.75,
+        "maxZ": -0.56
+      },
+      {
+        "x": 44.10629424568021,
+        "kind": "west",
+        "minZ": -0.728,
+        "maxZ": -0.532
+      },
+      {
+        "x": 50.04027359198658,
+        "kind": "west",
+        "minZ": -0.728,
+        "maxZ": -0.532
+      },
+      {
+        "x": 55.7085523705479,
+        "kind": "west",
+        "minZ": -0.728,
+        "maxZ": -0.532
+      },
+      {
+        "x": 61.996799140514355,
+        "kind": "west",
+        "minZ": -0.728,
+        "maxZ": -0.532
+      },
+      {
+        "x": 66.60227564809541,
+        "kind": "west",
+        "minZ": -0.728,
+        "maxZ": -0.532
+      }
+    ],
+    "limits": "N11/N14 research-only relative lower display appearances, local light falloff approximation and shallow non-traversable neutral physical case relief; no exact tenant interior or calibrated photometry. Original glass, structural masonry, signs, source panels/shelves untouched."
+  },
+  "nativeRaysBefore": 1470,
+  "nativeRaysAfter": 1470,
+  "glassPins": 1470,
+  "rectFirstSurfaceUnchanged": 630,
+  "centralFirstOpaqueUnchanged": 315,
+  "sourcePaperFirstOpaquePreserved": 165,
+  "westUnblockedFirstSurfaceUnchanged": 504,
+  "shadowBeforeFrontHits": 21,
+  "shadowCorrected": 21,
+  "westNewPhysicalInteriorHits": 180,
+  "unchangedExactShadowTriangles": 633,
+  "sourceNativeMeshes": 140,
+  "caseVertices": 1728,
+  "minBehindNativeGlassM": 0.011985081660909724,
+  "maxCaseWidthFraction": 0.9552530001318871,
+  "exactRestore": true,
+  "errors": [],
+  "limits": "Native geometry triangle-scoped exact actual Three raycasting; no WebGL shader or photoreal real-world claim.",
+  "nativeShaderHooks": 6,
+  "shaderHookProof": "Six actual native Three ShaderLib.standard insertions + uniform values verified separately; GLSL WebGL compile and actual rendering pending."
+}

@@ -1,0 +1,382 @@
+{
+  "source": [
+    {
+      "id": "N11",
+      "sha256": "63e7c1806ff71d1f41bcd062dbe3cb956bab6f74f0f7f9a2bb22492ea55985ad",
+      "url": "https://snohetta.b-cdn.net/uploads/oa/shanghai-nanjing-road-east-extension/2019236_HK_N11_webimageport.jpg",
+      "researchOnly": true
+    },
+    {
+      "id": "N14",
+      "sha256": "5d08988bf74759bf6ba4049f18b77bbee3bb7413f2593cce14f614e82c59f8d6",
+      "url": "https://snohetta.b-cdn.net/uploads/oa/shanghai-nanjing-road-east-extension/2019236_HK_N14_webimageland.jpg",
+      "researchOnly": true
+    }
+  ],
+  "faceLength": 69.9678161728662,
+  "groundOpenings": [
+    {
+      "x": 4.0740753720909435,
+      "w": 3.54267423660082,
+      "lo": 0.3,
+      "hi": 4.85,
+      "shape": "rect",
+      "retail": true,
+      "portal": false,
+      "westArch": false
+    },
+    {
+      "x": 9.210953015162133,
+      "w": 3.1884068129407384,
+      "lo": 0.3,
+      "hi": 4.85,
+      "shape": "rect",
+      "retail": true,
+      "portal": false,
+      "westArch": false
+    },
+    {
+      "x": 14.259263802318301,
+      "w": 3.365540524770779,
+      "lo": 0.3,
+      "hi": 4.85,
+      "shape": "rect",
+      "retail": true,
+      "portal": false,
+      "westArch": false
+    },
+    {
+      "x": 19.39614144538949,
+      "w": 3.365540524770779,
+      "lo": 0.3,
+      "hi": 4.85,
+      "shape": "rect",
+      "retail": true,
+      "portal": false,
+      "westArch": false
+    },
+    {
+      "x": 24.26731852071562,
+      "w": 3.54267423660082,
+      "lo": 0.3,
+      "hi": 4.85,
+      "shape": "rect",
+      "retail": true,
+      "portal": false,
+      "westArch": false
+    },
+    {
+      "x": 29.227062451956765,
+      "w": 3.1884068129407384,
+      "lo": 0.3,
+      "hi": 4.85,
+      "shape": "rect",
+      "retail": true,
+      "portal": false,
+      "westArch": false
+    },
+    {
+      "x": 32.858303544472605,
+      "w": 1.5942034064703692,
+      "lo": 0.4,
+      "hi": 4.42,
+      "shape": "arch",
+      "retail": false,
+      "portal": false,
+      "westArch": false
+    },
+    {
+      "x": 36.046710357413346,
+      "w": 3.0112731011106972,
+      "lo": 0.15,
+      "hi": 4.98,
+      "shape": "arch",
+      "retail": false,
+      "portal": true,
+      "westArch": false
+    },
+    {
+      "x": 39.58938459401416,
+      "w": 1.5942034064703692,
+      "lo": 0.4,
+      "hi": 4.42,
+      "shape": "arch",
+      "retail": false,
+      "portal": false,
+      "westArch": false
+    },
+    {
+      "x": 44.10629424568021,
+      "w": 2.834139389280656,
+      "lo": 0.22,
+      "hi": 4.72,
+      "shape": "arch",
+      "retail": false,
+      "portal": false,
+      "westArch": true
+    },
+    {
+      "x": 50.04027359198658,
+      "w": 3.0112731011106972,
+      "lo": 0.22,
+      "hi": 4.72,
+      "shape": "arch",
+      "retail": false,
+      "portal": false,
+      "westArch": true
+    },
+    {
+      "x": 55.7085523705479,
+      "w": 3.0112731011106972,
+      "lo": 0.22,
+      "hi": 4.72,
+      "shape": "arch",
+      "retail": false,
+      "portal": false,
+      "westArch": true
+    },
+    {
+      "x": 61.996799140514355,
+      "w": 2.834139389280656,
+      "lo": 0.22,
+      "hi": 4.72,
+      "shape": "arch",
+      "retail": false,
+      "portal": false,
+      "westArch": true
+    },
+    {
+      "x": 66.60227564809541,
+      "w": 2.834139389280656,
+      "lo": 0.22,
+      "hi": 4.72,
+      "shape": "arch",
+      "retail": false,
+      "portal": false,
+      "westArch": true
+    }
+  ],
+  "rectRecords": [
+    {
+      "x": 4.0740753720909435,
+      "w": 3.54267423660082,
+      "lo": 0.3,
+      "hi": 4.85,
+      "omega": false,
+      "upperGrilleHoles": 6,
+      "recessM": 0.46,
+      "transomFraction": 0.52
+    },
+    {
+      "x": 9.210953015162133,
+      "w": 3.1884068129407384,
+      "lo": 0.3,
+      "hi": 4.85,
+      "omega": true,
+      "upperGrilleHoles": 6,
+      "recessM": 0.46,
+      "transomFraction": 0.52
+    },
+    {
+      "x": 14.259263802318301,
+      "w": 3.365540524770779,
+      "lo": 0.3,
+      "hi": 4.85,
+      "omega": false,
+      "upperGrilleHoles": 6,
+      "recessM": 0.46,
+      "transomFraction": 0.52
+    },
+    {
+      "x": 19.39614144538949,
+      "w": 3.365540524770779,
+      "lo": 0.3,
+      "hi": 4.85,
+      "omega": true,
+      "upperGrilleHoles": 6,
+      "recessM": 0.46,
+      "transomFraction": 0.52
+    },
+    {
+      "x": 24.26731852071562,
+      "w": 3.54267423660082,
+      "lo": 0.3,
+      "hi": 4.85,
+      "omega": false,
+      "upperGrilleHoles": 6,
+      "recessM": 0.46,
+      "transomFraction": 0.52
+    },
+    {
+      "x": 29.227062451956765,
+      "w": 3.1884068129407384,
+      "lo": 0.3,
+      "hi": 4.85,
+      "omega": true,
+      "upperGrilleHoles": 6,
+      "recessM": 0.46,
+      "transomFraction": 0.52
+    }
+  ],
+  "shadowVertexCount": 1908,
+  "shadowTargetTriangles": [
+    {
+      "i": 146,
+      "positions": [
+        [
+          67.15318638703691,
+          2.1349997372235516e-14,
+          -0.8545776004757091
+        ],
+        [
+          67.79499235337423,
+          2.1298768819585576e-14,
+          0.14686028144623897
+        ],
+        [
+          67.15318638703691,
+          28.653017044067383,
+          -0.8545776004757091
+        ]
+      ]
+    },
+    {
+      "i": 147,
+      "positions": [
+        [
+          67.79499235337423,
+          2.1298768819585576e-14,
+          0.14686028144623897
+        ],
+        [
+          67.79499235337423,
+          28.653017044067383,
+          0.14686028144623897
+        ],
+        [
+          67.15318638703691,
+          28.653017044067383,
+          -0.8545776004757091
+        ]
+      ]
+    },
+    {
+      "i": 148,
+      "positions": [
+        [
+          67.79499235337423,
+          2.1298768819585576e-14,
+          0.14686028144623897
+        ],
+        [
+          68.6641417433018,
+          2.1264982369385496e-14,
+          0.9074109347189694
+        ],
+        [
+          67.79499235337423,
+          28.653017044067383,
+          0.14686028144623897
+        ]
+      ]
+    }
+  ],
+  "sourceRectMaterialPins": {
+    "53483a": {
+      "id": 28,
+      "tag": null,
+      "c": "53483a",
+      "e": "000000",
+      "ei": 1,
+      "transparent": false,
+      "verts": 216,
+      "min": [
+        2.277739683490668,
+        0.3073311746120453,
+        -0.7983611890779843
+      ],
+      "max": [
+        30.846260755770672,
+        5.671628952026367,
+        -0.7524348742606461
+      ]
+    },
+    "e4d2ad": {
+      "id": 34,
+      "tag": null,
+      "c": "e4d2ad",
+      "e": "ffdbab",
+      "ei": 1.0530000000000002,
+      "transparent": false,
+      "verts": 972,
+      "min": [
+        2.4090142128975987,
+        0.7735572457313538,
+        -0.6899893895603486
+      ],
+      "max": [
+        30.725609116463904,
+        2.92822265625,
+        -0.6185625983228773
+      ]
+    },
+    "bdb9a8": {
+      "id": 35,
+      "tag": null,
+      "c": "bdb9a8",
+      "e": "e9e1c5",
+      "ei": 0.8736000000000002,
+      "transparent": false,
+      "verts": 432,
+      "min": [
+        2.6481475365316385,
+        0.574138879776001,
+        -0.7137034960441739
+      ],
+      "max": [
+        30.07198990102977,
+        2.8768160343170166,
+        -0.6848622240735864
+      ]
+    },
+    "d9d9d3": {
+      "id": 38,
+      "tag": null,
+      "c": "d9d9d3",
+      "e": "000000",
+      "ei": 1,
+      "transparent": false,
+      "verts": 360,
+      "min": [
+        8.787954819593752,
+        1.1949918270111084,
+        -0.669334851915556
+      ],
+      "max": [
+        29.650055943727065,
+        2.1974003314971924,
+        -0.6693056287977537
+      ]
+    },
+    "c9a66a": {
+      "id": 32,
+      "tag": null,
+      "c": "c9a66a",
+      "e": "ffd18c",
+      "ei": 0.9750000000000001,
+      "transparent": false,
+      "verts": 1296,
+      "min": [
+        2.455812574991352,
+        4.6161322593688965,
+        -0.6083898696345709
+      ],
+      "max": [
+        30.683493347911543,
+        5.428552150726318,
+        -0.5956097671427747
+      ]
+    }
+  },
+  "limits": "Numeric source shape registration and native actual triangle diagnosis only; original photos not redistributed or runtime. N14 bright lower case surrounds, white panels and amber trim, distant west beyond canopy bright openings but no specific interior details resolved."
+}

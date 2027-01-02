@@ -1,0 +1,101 @@
+{
+  "source": "N14 original 2048x1366; approximate manually bounded visible lower case crop above crowd, adjacent stone, same photo only",
+  "interpretation": "sRGB inverse-transfer encoded image luminance ratios, not luminance in cd/m2 or scene emission/exposure; no source pixels included",
+  "rows": [
+    {
+      "label": "warm lower case",
+      "casePx": [
+        820,
+        1112,
+        856,
+        1136
+      ],
+      "stonePx": [
+        878,
+        1110,
+        907,
+        1132
+      ],
+      "caseMedianLinearLuma": 0.29958854577670607,
+      "caseP85LinearLuma": 0.6838752323575613,
+      "stoneMedianLinearLuma": 0.04619609534654518,
+      "p85Ratio": 14.803745364784506
+    },
+    {
+      "label": "near-white center panel",
+      "casePx": [
+        930,
+        1115,
+        955,
+        1137
+      ],
+      "stonePx": [
+        966,
+        1110,
+        993,
+        1130
+      ],
+      "caseMedianLinearLuma": 0.8471549901380253,
+      "caseP85LinearLuma": 0.9924219989529577,
+      "stoneMedianLinearLuma": 0.04850117015246632,
+      "p85Ratio": 20.461815577505035
+    },
+    {
+      "label": "warm middle case",
+      "casePx": [
+        1007,
+        1114,
+        1031,
+        1137
+      ],
+      "stonePx": [
+        1044,
+        1110,
+        1060,
+        1130
+      ],
+      "caseMedianLinearLuma": 0.421705492006482,
+      "caseP85LinearLuma": 0.7584897482589286,
+      "stoneMedianLinearLuma": 0.04984614465570789,
+      "p85Ratio": 15.216618125592062
+    },
+    {
+      "label": "near-white middle panel",
+      "casePx": [
+        1081,
+        1115,
+        1095,
+        1137
+      ],
+      "stonePx": [
+        1109,
+        1110,
+        1129,
+        1131
+      ],
+      "caseMedianLinearLuma": 0.9866861716692142,
+      "caseP85LinearLuma": 0.9974503470979803,
+      "stoneMedianLinearLuma": 0.043512502404972495,
+      "p85Ratio": 22.92330461288281
+    },
+    {
+      "label": "warm far panel",
+      "casePx": [
+        1139,
+        1116,
+        1156,
+        1135
+      ],
+      "stonePx": [
+        1162,
+        1111,
+        1176,
+        1129
+      ],
+      "caseMedianLinearLuma": 0.04162027584548984,
+      "caseP85LinearLuma": 0.6746019604906232,
+      "stoneMedianLinearLuma": 0.046264635618766925,
+      "p85Ratio": 14.581374120170864
+    }
+  ]
+}
