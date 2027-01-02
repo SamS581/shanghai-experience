@@ -129,11 +129,11 @@ def run(mode='release'):
             if path.startswith(('data:','blob:')): return
             if not path.startswith(url): errors.append('external request')
             requests[e['requestId']]={'path':path.removeprefix(url),'bytes':None}
-        def finish(e):
+        def request_finished(e):
             if e['requestId'] in requests:
                 requests[e['requestId']]['bytes']=e['encodedDataLength']
         cdp.on('Network.requestWillBeSent',request)
-        cdp.on('Network.loadingFinished',finish)
+        cdp.on('Network.loadingFinished',request_finished)
         page.goto(url+'?review')
         page.wait_for_function('!!window.review',timeout=60000)
         page.evaluate('review.start()')

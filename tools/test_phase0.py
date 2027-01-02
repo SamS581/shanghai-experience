@@ -76,3 +76,9 @@ class Gates(unittest.TestCase):
                 self.assertTrue(assess(broken,mode)['errors'])
         report['cold'][1]['bytes']=0
         self.assertTrue(assess(report,'development')['errors'])
+
+    def test_verdict_writer_resolves_at_run_time(self):
+        import inspect
+        from .phase0 import run, finish
+        # The full CI sweep must call the verdict writer, never a CDP callback.
+        self.assertIs(inspect.getclosurevars(run).globals['finish'],finish)

@@ -157,3 +157,11 @@ work items once a compelling reference exists.
    uncertain points as passes.
 4. Re-run every gate, inspect private comparisons and require hosted
    success before delivery. No production selection or hardware claim.
+
+### Hosted follow-up
+
+Run 53296845953 completed the build, original checks, codec proof and
+120 draws of the route harness, then failed at verdict dispatch. A nested
+CDP callback shadowed the verdict writer. Renamed it and pinned the
+binding with a regression test (6/6 local). Thresholds and evidence rules
+are unchanged. A fresh hosted run is required.
