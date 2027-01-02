@@ -117,3 +117,13 @@ test native color/depth attachment, GPU raw cube upload and 150 independently
 raycast synthetic depth samples (≤2cm error). This is only a hardware/software
 engineering test and says nothing about Shanghai visual fidelity. The microcheck
 has not yet been executed.
+
+### Actual synthetic GPU check (Jan 2)
+The independently granted, synthetic-only WebGL2 preflight passed. Six 256px
+linear HDR color/depth faces yielded 393216 valid depth pixels. 150 exact
+native synthetic raycasts matched GPU radial depth to at most 6.161 mm.
+150/150 separately uploaded RGBE color direction checks passed, with maximum
+dominant-channel relative error 0.3113%. Zero page/console errors. Browser
+closed on completion. Actual Shanghai capture, PMREM prefiltering parity and
+visible storefront realism remain unverified. This result is solely an
+engineering feasibility check; no root production changes were made.

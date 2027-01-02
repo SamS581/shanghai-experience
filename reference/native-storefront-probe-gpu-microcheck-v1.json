@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "kind": "synthetic engineering GPU microcheck only",
+  "sourceCommit": "cf0b2b14238696e79f785296be5e81ceea9fdb29",
+  "threeRevision": 188,
+  "captureResolution": 256,
+  "passed": true,
+  "errors": [],
+  "depthChecks": 150,
+  "maxDepthErrorM": 0.0061611468562245975,
+  "rawOrientationChecks": 150,
+  "rawOrientationPassCount": 150,
+  "maxRelativeDominantError": 0.0031128404669260703,
+  "allDepthPixelsValid": 393216,
+  "proofSha256": "b9744535dc71ad9408fa27ad9192607a454e2f68d92dd6ea8a4826b8198aaf09",
+  "limits": "Synthetic source geometry and real GPU graphics pipeline only; actual Shanghai capture, PMREM parity and reflective-glass visual quality unverified. No production changes."
+}
