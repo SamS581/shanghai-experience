@@ -91,7 +91,9 @@ source draw submissions, **after the existing root contiguous range trim**:
 | Total | 6,443,072 / 674 | 5,357,976 / 623 |
 
 Thus **1,085,096 fewer submitted original triangles and 51 fewer draw
-calls in this native mock subset**, 16.84% less geometry. The direct F03C
+calls in this native mock subset**, 16.84% less geometry. Only two large native meshes qualify in the selected fixture: the source
+shadow backing (730 total triangles; 110 above the threshold) and roof
+(472 total; 56 eligible). The direct F03C
 portion alone falls 722,568 → 103,920 triangles. Direct heritage falls
 1,205,262 → 1,106,670, vegetation 161,012 → 66,748. Both mirrors keep
 their true cameras and native receivers. Under the candidate, direct
@@ -100,7 +102,7 @@ range retention deliberately leaves intervening uncertain blocks. All
 257 native source meshes, 235,639,300 attribute/index bytes and draw-range
 digest remained exactly identical before/after; original restore mock
 submission counts are byte-exact. Grid and source bounds allocate no
-additional geometry buffer. CPU mock bookkeeping varied roughly 16–37 ms
+additional geometry buffer. CPU mock bookkeeping varied roughly 16–58 ms
 for three passes on the shared cloud; not a measured browser cost/FPS.
 Finer blocks gave ~1.24M reduction but higher CPU overhead. Prefer the
 coarser reviewed preset pending actual hardware results.
