@@ -940,3 +940,13 @@ byte-identical native restoration. 734,550 fewer submitted triangles
 optional pending translated and other lighting views before selecting
 automatic mode. Not a hardware FPS claim. This reduces oversubmission,
 not yet the scene's shader/material/geometry realism gap.
+
+**V63 translated source facade and V66 western blue hour:** V63 native
+translated 640×410 close view restores exactly, 69,754 changed pixels
+and ~70k additional submitted triangles, proving the new geometry while
+exposing unrealistic beige storefront glazing. Source-specific repair and
+Jialing stepped Art Deco neighbor underway. V66 same-scene dusk actual
+source-conditioned sky pair and byte-identical restore passed; no new
+draws/triangles, improved cooler blue sky and reflection; still too smooth
+and explicitly optional. V64 distant LOD already visually validated in
+one full view, not hardware or full route performance sign-off.

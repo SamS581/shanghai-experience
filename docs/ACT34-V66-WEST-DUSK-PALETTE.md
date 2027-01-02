@@ -33,3 +33,19 @@ Actual paired frame, sky reflection and restore required; don't equate
 numerical source medians with full photorealism. Query
 westDuskSky=review, explicitly setWestDuskSky(true/false).
 No default selection.
+
+## Actual paired full native western dusk
+
+NanjingMid, heading 260°, pitch 4°, eye 1.65m, 640×410, all V64 optional
+physical geometry and verified far terminus scope identical. Earlier overcast
+OFF vs source-conditioned west sky ON: 2,963,283 triangles / 810 calls in all
+three renders. No geometry/draw changes, one pinned atlas request and zero
+browser errors, failed or external requests. MAE 2.48977/255, 25,028 pixels
+max-channel difference >8 across sky and actual wet pavement reflection.
+Exact restore pixel-identical. Full image review: improved saturated blue
+twilight direction and natural cooler reflected tint on wet stone, more
+consistent with the N13 reference than the pale previous horizon, but the
+sky remains overly smooth and overall street is still too synthetic and
+empty. Prefer for this optional western dusk look-development context only;
+no release selection until translated/east/other moods and source lighting
+balance have been verified.

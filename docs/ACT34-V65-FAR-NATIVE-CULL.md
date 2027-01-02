@@ -15,3 +15,11 @@ not measure real hardware FPS or overall resident memory. Test
 node --test heritage-people-v63-skin-bounds.test.mjs passed. Actual matched
 camera and reflected pixel parity remain pending; expected benefit is
 direction-dependent and west-facing native worst case remains unchanged.
+
+Full-root 480×308 east-facing actual diagnostic reached native bootstrap with
+no errors, all 39 skinned meshes prepared, but software rendering stalled on
+the first native OFF readback for over four minutes. The run was interrupted
+before any frame was returned so the browser slot could investigate
+higher-priority close architecture. No pixel parity, GPU/call saving or
+correctness claim. Consider first a bounded actor-only or reduced unrelated
+geometry reflection proof, then actual full scene on representative hardware.

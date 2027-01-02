@@ -74,3 +74,19 @@ too stylized. This is a more promising, bounded local fix than the
 distant blanket context addition; do not select before an additional
 translated high-resolution native view and exact restoration proof.
 Private native comparison and hashes archived.
+
+## Translated actual NanjingStart review
+
+Native full-root V63 at NanjingStart, heading 248°, pitch 7°, 640×410,
+dusk eye 1.65m. OFF 1,934,267 /317, ON 2,003,951 /350, byte-identical
+restored OFF, no browser/failed/external requests. MAE 7.460/255,
+69,754 pixels change >8. The near source-conditioned stepped façade replaces
+the uniform gray prism and reveals real window recesses, but the translated
+close view exposes an unacceptable remaining issue: flat beige featureless
+lower glazing and insufficient storefront material/architectural detail.
+The viewport also looks west beyond the existing walkable 80m branch
+with continuation candidate disabled, exposing untextured background ground.
+Do not declare facade photorealistic. The next optional higher-priority
+revision uses the source developer's lower segmented window grid, real
+physical shallow interior and independently verified bank signage, with
+unobserved interiors explicitly authored rather than claimed as exact.
