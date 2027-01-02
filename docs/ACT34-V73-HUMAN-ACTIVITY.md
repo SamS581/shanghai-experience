@@ -19,3 +19,14 @@ browser controls use identical native geometry and same V65/V64
 near/far selection in both, changing only humanLook/midLife. Still
 far fewer people than N13/N14; do not treat as density-quality gate.
 No main/default promotion.
+
+## Actual matched two fresh roots
+Cloud software WebGL2 retry passed, NanjingMid 260° pitch4, 480×308
+dusk, same V65 and V64 selections. Native: 3,205,224 triangles /
+1,042 calls; candidate: 3,163,448 /1,017. Far active source-native
+indices 60,806→44,844 logical triangles; near count 8 in both.
+One phone and two totes instantiated in candidate; six mid-context
+actors present. Whole frame MAE .1081/255, 478 pixels >8 because
+the activity/phase and positions intentionally differ. Very subtle
+visual difference at this view, far less than actual source crowd.
+No console errors, failed or external requests. Optional only.

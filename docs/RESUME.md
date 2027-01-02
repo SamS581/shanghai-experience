@@ -500,3 +500,14 @@ Runtime archive/relative target file hashes in private
 docs and matching test harnesses. All options separately reversible;
 reserve main production promotion for a separately validated
 slice, including actual representative translations and moods.
+
+## V76 engineering alternative
+Primary dimensional source data in reference/palace-engineering-v76.json,
+private drawing reference archive and visual proof in Drive.
+Optional root act34-roam-v76-palace-survey.html and corresponding
+staged-dist bundle, `palaceSurvey=v76` construction flag. New geometry
+is not compatible with old exact Palace baking or prior aperture
+patch pins; remaining original branch views unchanged by default.
+Run `node --test palace-survey-v76.test.mjs`, and the matching
+fresh-browser diagnostic under tools. Source drawing numeric values
+only in Git; restore private proof/compiled manifest if needed.

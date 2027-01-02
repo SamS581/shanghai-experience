@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "building": "Palace Hotel / Peace Hotel South Building, mapped id 177998982, straight Nanjing Road edge 27",
+  "primarySources": [
+    "https://m.shhorse.com/Mobile/MArticles/wwjzjgdxal_1_page2.html",
+    "https://web.chinamcloud.com/shhpdst/tzypc/dacl/348944.shtml",
+    "https://www.snohetta.com/projects/shanghai-nanjing-road-east-extension"
+  ],
+  "drawingRefs": {
+    "north": {"url":"https://m.shhorse.com/Mobile/UploadFiles/FCK/2018-03/6365802437042246874902535.jpg_280.jpg","sha256":"702d1fda53d03150c9a2f877fda99b89d636a5d216c9924ea3114652d9f55ed9","pixels":[560,350]},
+    "east": {"url":"https://m.shhorse.com/Mobile/UploadFiles/FCK/2018-03/6365802439639155116135678.jpg_280.jpg","sha256":"595ee07222341d6fc23e6aad8c709f189bc2fa0214df3501a26e1e1e3a55d86c","pixels":[560,672]},
+    "plan": {"url":"https://m.shhorse.com/Mobile/UploadFiles/FCK/2018-03/6365802435053158915258028.jpg_280.jpg","sha256":"be103d0cc98051e20f2e15742701532461e1ccd261868f87390a92681488bb1d","pixels":[560,350]}
+  },
+  "documentedStructuralAxesM":[87.06,21.25],
+  "documentedStoreyDatumM":[0,6.10,10.35,14.60,18.85,23.10,28.28,32.43],
+  "mappedStraightLengthM":69.9678161728662,
+  "normalizedDrawingStraightX":[37,432],
+  "eastRectangularOpeningsPx":[[50,70],[80,98],[108,127],[137,156],[164,184],[193,211]],
+  "centralFlankingArchesPx":[[218,227],[256,265]],
+  "centralMainArchPx":[232,249],
+  "westLargeArchesPx":[[278,294],[311,328],[343,360],[379,395],[405,421]],
+  "upperBayCentersPx":[64,92,120,148,177,204,235,252,286,315,337,361,388,416],
+  "upperArcPairIndices":[2,5,8,11],
+  "legacyBandM":[0,5.25,9.75,14.33,18.91,23.49,28.10,28.7],
+  "candidateBandM":[0,6.10,10.35,14.60,18.85,23.10,28.28,28.7],
+  "limits":"Dimensioned 2009 reinforcement case reports structural storeys, not exact decorative cornice edges or current glazed interior. Low resolution scan hand-read opening intervals and candidate tangent limits, normalized to the exact existing mapped edge (not structural-axis conversion). Retain roof/parapet and cupola above 28.7 separately pending survey of their absolute tops. Reference photographs confirm six eastern rectangular shops, north central canopy and western arch rhythm. No drawing or photo pixels used in runtime."
+}

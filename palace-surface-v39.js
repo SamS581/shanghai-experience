@@ -60,7 +60,7 @@ export function installPalaceSourceLight(mat,frame,grade,kind,role,control,bayPl
   sh.fragmentShader=sh.fragmentShader.slice(0,semi+1)+`
    if(p37On>.5){
     float strip37=0.,rise37=0.,wallRise39=0.,axis39=1000.;
-    ${PALACE_UPLIGHT_BANDS.map(h=>`strip37=max(strip37,exp(-abs(yy-${h.toFixed(2)}+.035)/.36));rise37=max(rise37,exp(-abs(yy-${h.toFixed(2)}-.35)/.92));wallRise39=max(wallRise39,step(${h.toFixed(2)}-.12,yy)*exp(-max(0.,yy-${h.toFixed(2)})/.98));`).join('\n')}
+    ${(bayPlan.lightBands??PALACE_UPLIGHT_BANDS).map(h=>`strip37=max(strip37,exp(-abs(yy-${h.toFixed(2)}+.035)/.36));rise37=max(rise37,exp(-abs(yy-${h.toFixed(2)}-.35)/.92));wallRise39=max(wallRise39,step(${h.toFixed(2)}-.12,yy)*exp(-max(0.,yy-${h.toFixed(2)})/.98));`).join('\n')}
     
     ${axes.map(x=>`axis39=min(axis39,abs(xx-${x}));`).join('\n')}
     float shaft39=exp(-pow(axis39/.38,2.))*wallRise39;

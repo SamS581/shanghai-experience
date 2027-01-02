@@ -2,7 +2,7 @@
  * No extra live cubemap pass per frame. Dispose when scene unloads. */
 import * as T from 'three';
 import {createNanjingHotelApproachV42} from './nanjing-hotel-approach-v42.js';
-export function createPeaceHotelV42({scene,useLocalProbe=true,cleanTextures=null,palaceControl=null,externalEnvironments=null,upperHR3=false,palaceRetailV41=false,cornerPC1=false}={}){
+export function createPeaceHotelV42({scene,useLocalProbe=true,cleanTextures=null,palaceControl=null,externalEnvironments=null,upperHR3=false,palaceRetailV41=false,cornerPC1=false,palaceSurveyV76=false}={}){
  let assignedExternal=null,state=null,lights=[],textures=new Map(),mode='dusk',target=null,pmrem=null;
  const modeHook=arg=>{
    if(arg.kind==='mode'){
@@ -20,7 +20,7 @@ export function createPeaceHotelV42({scene,useLocalProbe=true,cleanTextures=null
      }
    }
  };
- const factory=opts=>{state=createNanjingHotelApproachV42({...opts,modeHook,cleanTextures,palaceControl,upperHR3,palaceRetailV41,cornerPC1});if(externalEnvironments?.[mode]){state.setGlassEnvironment(externalEnvironments[mode].texture);assignedExternal=mode;}return state;};
+ const factory=opts=>{state=createNanjingHotelApproachV42({...opts,modeHook,cleanTextures,palaceControl,upperHR3,palaceRetailV41,cornerPC1,palaceSurveyV76});if(externalEnvironments?.[mode]){state.setGlassEnvironment(externalEnvironments[mode].texture);assignedExternal=mode;}return state;};
  const refreshProbe=(renderer,next=mode)=>{
    if(!state||!scene)throw Error('HR2 createHeritage must complete before probe');
    if(textures.has(next)){state.setGlassEnvironment(textures.get(next).texture);return {mode:next,cached:true};}

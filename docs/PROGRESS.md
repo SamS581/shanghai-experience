@@ -1067,3 +1067,20 @@ reflects in wet stone; visible meaningful improvement over almost
 black recesses. +2,442 triangles and 27 calls across actual passes,
 no errors or external/failed requests. Still needs translated
 views, day/night, material refinement and hardware budget work.
+
+V73 matched full native root actual comparison: -41,776 submitted
+triangles, -25 calls, same 8 visible close actors. Native phone,
+totes and middle depth active but subtle difference at this camera;
+not a crowd-density leap. All actual browser checks passed.
+
+**V76 major engineering elevation discovery and native alternative:**
+dimensioned 2009 Palace restoration north/east drawings reveal
+actual six rectangular east shops, five west arches, two smaller
+central flanks, central main portal and different structural levels.
+Construction alternative moves an approximately misplaced portal
+8.73m east, adds the correct real shapes/bay pattern, and applies
+monotone source level correction to all Palace faces for continuity.
+Two native tests: unrelated 10 building attribute hashes exactly
+unchanged, 11 direct true geometry aperture rays pass, native PC1
+core repair still exact. Major source accuracy leap, not actual
+visual proof; actual day/dusk verification pending.

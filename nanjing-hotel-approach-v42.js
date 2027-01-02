@@ -1,3 +1,4 @@
+import {palaceSurveyPlanV76} from './palace-survey-v76.js';
 import {emitPalaceCornerPC1,pc1Path} from './palace-corner-pc1.js';
 import {createPalaceRetailV41} from './palace-retail-v41.js';
 import {emitPeaceUpperHR3} from './peace-hotel-upper-hr3.js';
@@ -44,11 +45,11 @@ export function hotelFacadePlan(kind,L){
  let portal={x:entrance,w:4.6,lo:.18,hi:5.0,shape:'arch',portal:true};
  return {bays,retail,portal,ground:[...retail,portal].sort((a,b)=>a.x-b.x),h:28.7,lo:5.25};
 }
-export function createNanjingHotelApproachV42({m,box,append,material,worldEN,band,subface,column,face,solid,flagCloth,modeHook=null,cleanTextures=null,palaceControl=null,upperHR3=false,palaceRetailV41=false,cornerPC1=false}){
+export function createNanjingHotelApproachV42({m,box,append,material,worldEN,band,subface,column,face,solid,flagCloth,modeHook=null,cleanTextures=null,palaceControl=null,upperHR3=false,palaceRetailV41=false,cornerPC1=false,palaceSurveyV76=false}){
  const clockAnchors=[];let probeAnchor=null;
  const factor={value:.62},tracks=[],signMats=[],mode='dusk';
  const make=(color,rough=.7,metal=0,extra={})=>{let v=new T.MeshStandardMaterial({color,roughness:rough,metalness:metal,...extra});v.userData.hn1Material=true;return v};
- const retailV41=palaceRetailV41?createPalaceRetailV41(make):null;
+ const retailV41=palaceRetailV41?createPalaceRetailV41(make,{surveyV76:palaceSurveyV76}):null;
  const mineral=(src,color,metric,rough=.78)=>{
   const mat=make(color,rough,0,{map:src?.map||null,normalMap:src?.normalMap||null,roughnessMap:src?.roughnessMap||null,normalScale:new T.Vector2(.34,.34),side:T.DoubleSide});
   if(metric)mat.userData.metric=metric;return mat;
@@ -107,7 +108,7 @@ export function createNanjingHotelApproachV42({m,box,append,material,worldEN,ban
       float relief=max(0.,-hnNorm.y);
       float bands=0.;
       ${kind==='palace'?`
-       bands=.35+ .76*exp(-abs(yy-5.3)*2.)+.82*exp(-abs(yy-9.75)*1.9)+.85*exp(-abs(yy-14.33)*1.9)+.89*exp(-abs(yy-18.91)*1.8)+.70*exp(-abs(yy-23.49)*1.8)+.65*exp(-abs(yy-28.10)*1.8);
+       ${palaceSurveyV76?'bands=.35+.76*exp(-abs(yy-6.10)*2.)+.82*exp(-abs(yy-10.35)*1.9)+.85*exp(-abs(yy-14.60)*1.9)+.89*exp(-abs(yy-18.85)*1.8)+.70*exp(-abs(yy-23.10)*1.8)+.65*exp(-abs(yy-28.28)*1.8);':'bands=.35+ .76*exp(-abs(yy-5.3)*2.)+.82*exp(-abs(yy-9.75)*1.9)+.85*exp(-abs(yy-14.33)*1.9)+.89*exp(-abs(yy-18.91)*1.8)+.70*exp(-abs(yy-23.49)*1.8)+.65*exp(-abs(yy-28.10)*1.8);'}
        float cadence=.72+.28*cos(xx*1.13);
        reflectedLight.indirectDiffuse+=diffuseColor.rgb*vec3(1.,.55,.24)*(hnAmount*${(role*2.9).toFixed(3)}*bands*cadence*(forward*.81+relief*.65)*RECIPROCAL_PI);
       `:`
@@ -466,11 +467,14 @@ export function createNanjingHotelApproachV42({m,box,append,material,worldEN,ban
   box(f,palaceTrim,o.x,o.hi+.045,.135,w+.40,.14,.32);
  }
  function palace(f,h,grade){
-  const plan=hotelFacadePlan('palace',f.L);for(let [mat,role,k] of [[palaceCream,.70,'cream'],[palaceRed,.95,'red'],[palaceTrim,1.12,'trim'],[palaceBase,.33,'base']]){installWash(mat,f,grade,'palace',role);if(palaceControl)installPalaceSourceLight(mat,f,grade,k,role,palaceControl,plan);}
-  cutWall(f,palaceBase,.02,5.25,plan.ground,.65,true);for(let o of plan.ground)display(f,o,{palace:true});
+  const plan=palaceSurveyV76?palaceSurveyPlanV76(f.L):hotelFacadePlan('palace',f.L);for(let [mat,role,k] of [[palaceCream,.70,'cream'],[palaceRed,.95,'red'],[palaceTrim,1.12,'trim'],[palaceBase,.33,'base']]){installWash(mat,f,grade,'palace',role);if(palaceControl)installPalaceSourceLight(mat,f,grade,k,role,palaceControl,plan);}
+  cutWall(f,palaceBase,.02,5.25,plan.ground,.65,true);for(let o of plan.ground){
+   if(palaceSurveyV76&&o.westArch)glassWindow(f,o,{depth:.52,arched:true,warm:true,trim:palaceBase,glazing:palaceWindowGlass});
+   else display(f,o,{palace:true});
+  }
   // Banded cornices, timber/metal shop mullions and vaulted middle entry
   // rather than generic arch-row facade. Source curved iron-and-glass canopy.
-  const portal=plan.portal,x=portal.x,D=1.72,width=portal.w+.35,cy=3.42;
+  const portal=plan.portal,x=portal.x,D=1.72,width=plan.canopyWidth??portal.w+.35,cy=3.42;
   let G=new T.BufferGeometry(),pos=[],uv=[],idx=[];
   for(let i=0;i<=20;i++){let t=Math.PI*i/20;let xx=x+width/2*Math.cos(t),yy=cy+.62*Math.sin(t);
    for(let z of [0,D]){pos.push(xx,yy,z);uv.push(i/20,z/D)}if(i){let j=(i-1)*2;idx.push(j,j+1,j+2,j+1,j+3,j+2)}}
@@ -518,7 +522,7 @@ export function createNanjingHotelApproachV42({m,box,append,material,worldEN,ban
   trimBand(f,palaceTrim,h-.16,.19,.70,.23);
   palaceGable(f,plan.portal.x,6.25,h);
   if(palaceControl)glyphSign(f,palaceGlyphs.roofChinese,hrGold,PALACE_ROOF_TEXT.centerM,h+.08,.37,PALACE_ROOF_TEXT.widthM,PALACE_ROOF_TEXT.heightM,.025);else text(f,artPeace,f.L*.35,h-.01,.42,f.L*.39,.51);
-  tracks.push({kind:'palace',length:f.L,portals:[{x:portal.x,w:portal.w,depth:1.72,soffitY:3.40}],retail:plan.retail.length,upperBays:plan.bays.length,upperOpenings:valid.length,profiledReturns:palaceControl?valid.filter(o=>o.row<3&&![6,7,10,11].includes(o.bay)&&o.shape!=='arch').length:0,grade});
+  tracks.push({kind:'palace',length:f.L,portals:[{x:portal.x,w:portal.w,depth:1.72,soffitY:3.40}],retail:plan.retail.length,upperBays:plan.bays.length,upperOpenings:valid.length,profiledReturns:palaceControl?valid.filter(o=>o.row<3&&![6,7,10,11].includes(o.bay)&&o.shape!=='arch').length:0,grade,...(palaceSurveyV76?{engineeringSurveyV76:true,westArches:plan.west.length,centralFlankArches:plan.flank.length,actualPortalX:plan.portal.x,groundOpenings:plan.ground.map(o=>({x:o.x,w:o.w,lo:o.lo,hi:o.hi,shape:o.shape,retail:!!o.retail,portal:!!o.portal,westArch:!!o.westArch})),structuralBandM:plan.lightBands}:{} )});
  }
  function emit(id,index,f,h,grade=0){
   if(cornerPC1&&id===evidence.palace.id&&index>=17&&index<=26){
