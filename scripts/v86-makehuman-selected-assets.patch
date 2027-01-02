@@ -1,0 +1,109 @@
+--- a/scripts/build-assets.ts
++++ b/scripts/build-assets.ts
+@@ -124,6 +124,9 @@
+ // --- Textures ----------------------------------------------------------------
+ 
+ const texCache = new Map<string, string>();
++const alphaCache = new Map<string, boolean>();
++const SELECTED = new Set(['young_asian_male','young_caucasian_female']);
++const CLOTHES = new Set(['male_casualsuit02','female_casualsuit01','shoes01','shoes02']);
+ let texBytes = 0;
+ 
+ async function texture(src: string, name: string, kind: 'color' | 'normal', max = 2048): Promise<string> {
+@@ -132,19 +135,10 @@
+   const img = sharp(src);
+   const { isOpaque } = await img.stats();
+   const meta = await img.metadata();
+-  const size = Math.min(max, meta.width ?? max);
+-  let file: string;
+-  let pipeline = sharp(src).resize(size, size, { fit: 'fill' });
+-  if (kind === 'color' && !isOpaque) {
+-    file = `${name}.png`;
+-    // 256-colour palette PNG with alpha: a standard PNG every engine reads, ~70% smaller for
+-    // hair, eyes and lashes, and visually identical (they're mostly shades of one colour).
+-    pipeline = pipeline.png({ compressionLevel: 9, palette: true, quality: 90, colours: 256, effort: 10, dither: 1 });
+-  } else {
+-    file = `${name}.jpg`;
+-    pipeline = pipeline.removeAlpha().jpeg({ quality: kind === 'normal' ? 92 : 87, mozjpeg: true });
+-  }
+-  await pipeline.toFile(join(OUT, 'textures', file));
++  if (!['png','jpeg'].includes(meta.format ?? '') || !meta.width || !meta.height) throw new Error('Unsupported source texture: '+src);
++  const file = `${name}.${meta.format === 'png' ? 'png' : 'jpg'}`;
++  copyFileSync(src, join(OUT, 'textures', file));
++  alphaCache.set(file, !isOpaque);
+   texBytes += statSync(join(OUT, 'textures', file)).size;
+   texCache.set(src + kind, file);
+   return file;
+@@ -174,7 +168,7 @@
+     const src = join(dir, m.diffuseTexture);
+     if (existsSync(src)) {
+       mat.diffuse = await texture(src, `${kind}_${id}`, 'color', kind === 'eyes' || EXTRA_IDS.has(id) ? 1024 : 2048);
+-      if (mat.diffuse.endsWith('.png') && kind !== 'eyes') mat.alpha = 'mask';
++      if (alphaCache.get(mat.diffuse) && kind !== 'eyes') mat.alpha = 'mask';
+     }
+   }
+   if (m.normalmapTexture) {
+@@ -484,7 +478,7 @@
+   const skins: CatalogItem[] = [];
+   for (const id of readdirSync(join(SYS, 'skins')).sort()) {
+     const d = join(SYS, 'skins', id);
+-    if (!statSync(d).isDirectory() || id === 'toon01' || id.includes('special_suit')) continue;
++    if (!statSync(d).isDirectory() || !SELECTED.has(id)) continue;
+     const mf = readdirSync(d).find((f) => f.endsWith('.mhmat'));
+     if (!mf) continue;
+     const t = readdirSync(d).find((f) => f.endsWith('.thumb'));
+@@ -494,12 +488,12 @@
+     });
+   }
+   const baseObj = parseObj(join(MH, '3dobjs/base.obj'));
+-  await addBareScalps(OUT, skins, { positions: baseObj.v, faces: baseObj.faces.filter((f) => f.group === 'body'), uvs: baseObj.vt });
++  // Native source skins retained; these hair styles do not use shaved scalp variants.
+   log(`skins: ${skins.length} (${skins.filter((s) => s.material?.bare).length} with a shaved-scalp copy)`);
+ 
+   const eyes: CatalogItem[] = [];
+   const eyeDir = join(SYS, 'eyes/materials');
+-  for (const f of readdirSync(eyeDir).filter((x) => x.endsWith('.mhmat')).sort()) {
++  for (const f of readdirSync(eyeDir).filter((x) => ['brownlight.mhmat','brown.mhmat'].includes(x)).sort()) {
+     const id = basename(f, '.mhmat');
+     eyes.push({
+       id, name: pretty(id), tags: [], material: await material(join(eyeDir, f), id, 'eyes'),
+@@ -518,11 +512,11 @@
+     }
+   }
+   const eyeMesh = await buildProxy(join(SYS, 'eyes/high-poly/high-poly.mhclo'), 'eyes', 'high-poly', false);
+-  const teeth = await proxiesIn('teeth', 'teeth');
++  const teeth = await proxiesIn('teeth', 'teeth','.mhclo', id => id==='teeth_base');
+   const tongue = await buildProxy(join(SYS, 'tongue/tongue01/tongue01.mhclo'), 'tongue', 'tongue01');
+   await buildProxy(join(SYS, 'eyes/low-poly/low-poly.mhclo'), 'eyes', 'low-poly', false);
+ 
+-  const clothes = await proxiesIn('clothes', 'outfit');
++  const clothes = await proxiesIn('clothes', 'outfit','.mhclo', id => CLOTHES.has(id));
+   const isTag = (c: CatalogItem, t: string) => c.tags.some((x) => x.toLowerCase() === t);
+   // Re-file shoes and hats under their own kinds so the builder can treat them separately.
+   const reKind = async (items: CatalogItem[], kind: ProxyKind) => {
+@@ -539,20 +533,18 @@
+   const shoes = await reKind(clothes.filter((c) => isTag(c, 'shoes')), 'shoes');
+   const hats = await reKind(clothes.filter((c) => isTag(c, 'hats')), 'hat');
+   const outfits = clothes.filter((c) => !isTag(c, 'shoes') && !isTag(c, 'hats'));
+-  await addSportsuitRacerVariant(OUT, outfits);
+-  await addRacerCasualShirtTexture(OUT, outfits);
+-  await addOutfitDyes(OUT, outfits);
++  // Source native clothing only; all unrelated variants excluded.
+ 
+   const catalog: Catalog = {
+     skins,
+     eyes,
+-    eyebrows: await proxiesIn('eyebrows', 'eyebrows'),
+-    eyelashes: await proxiesIn('eyelashes', 'eyelashes'),
+-    hair: await proxiesIn('hair', 'hair').then(async (hair) => { await addHairDyes(OUT, hair);return hair; }),
++    eyebrows: await proxiesIn('eyebrows', 'eyebrows','.mhclo', id => id==='eyebrow001'),
++    eyelashes: await proxiesIn('eyelashes', 'eyelashes','.mhclo', id => id==='eyelashes01'),
++    hair: await proxiesIn('hair', 'hair','.mhclo', id => ['short02','bob02'].includes(id)),
+     outfits,
+     shoes,
+     hats,
+-    bodies: await proxiesIn('proxymeshes', 'body', '.proxy'),
++    bodies: [],
+     eyeMesh: eyeMesh.file!,
+     teeth,
+     tongue,
