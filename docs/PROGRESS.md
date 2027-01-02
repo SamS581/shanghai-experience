@@ -1332,3 +1332,13 @@ Finish56 shader ownership change. Repair NSF1 registration to selected
 V56 source rather than loosening its gate; no joint quality claim.
 A source-native Cycles lookdev comparison is next to diagnose
 geometry/material vs browser lighting. See ACT34-PCF1-ACTUAL.md.
+
+FPD1 upper-day FCV1+museum source vessel-local actual three-frame
+review passes exact restore, 238,348/53→260,472/56, MAE2.5684,
+7,268 pixels>8. Pale casings and ceiling closer to source; dotted
+distance edge artifacts still visible, no selection. Diagnostic
+geometry/shading refinement underway. See ACT4-FPD1-ACTUAL.md.
+V93 selected-V56 lab fixes NSF1 exact shader registration lazily
+after native source modes; preserves ownership and opt-in gates.
+2/2 native composition tests/compile pass, actual review pending.
+See ACT34-V93-SELECTED-V56-LAB.md.
