@@ -1,0 +1,146 @@
+{
+  "version": "NWF1",
+  "scope": "Optional northern inland Nanjing facade replacements; EN footprint exact; heights/elevations approximate source interpretation.",
+  "sources": {
+    "map": "OSM contributors ODbL 1.0; frozen bund-frame.json; reference/nanjing-west-context-research-v1.json fresh OSM map version",
+    "huiluo2026": {
+      "page": "https://www.gzw.sh.gov.cn/shgzw_zxzx_gqdt/20260608/63f56cbd7e4f4db98596c464942434d7.html",
+      "image": "https://www.gzw.sh.gov.cn/cmsres/fe/fe2835e788644294b8c4d3659b7c747d/ee6df7033a974fd2d6b73e2297a56fc1.png",
+      "sha256": "917ed3de33a84ad9e94936dcd502c93cac30797f672892ebc5496bfbe879fcb7",
+      "observed": "Five visible stories including retail; stepped flared crown, tall articulated vertical piers, paired corner windows with fan motif; blue retail fascia; adjacent taller stepped hotel."
+    },
+    "huiluo2023": {
+      "page": "https://m.thepaper.cn/newsDetail_forward_25140650?commTag=true",
+      "image": "https://imagepphcloud.thepaper.cn/pph/image/276/495/604.jpg",
+      "sha256": "e1702870987b18479562147f4adeeeb4e581306bf76941ae2d6c6bece9e6c7a0",
+      "observed": "Pale wall and darker inset casement band; first level rails; dark horizontal storefront fascia; chamfer and single window bands."
+    },
+    "hotel": {
+      "page": "https://www.meet-in-shanghai.net/cn/budget-hotels/metropolo-classic-nanjing-east-road-bund-hotel-364939/",
+      "image": "https://www.meet-in-shanghai.net/static//upload/mainpic/20200518160156_1000807885.jpg",
+      "sha256": "c1493062e3d3e7dc364b612500e3d3dc6cea59f943f5a0784b60dc221f49e932",
+      "observed": "Warm sandstone, giant engaged pilasters, pronounced horizontal belt under two recessed upper stories, smaller individual upper windows. Exact roof and lateral elevation unverified."
+    },
+    "heritage": "https://fgj.sh.gov.cn/yxlsjz/20200414/b9946bf8508e4b9689671fcd4146bb86.html",
+    "huiluoHistoric": "https://service.shanghai.gov.cn/sheninfo/specialdetail.aspx?Id=41f3dfeb-f4c7-4f83-8b6e-2e504bf4fa86",
+    "hotelAddress": "https://hotel.bestwehotel.com/HotelDetail/?hotelId=JJ65033",
+    "hotelMap": "https://ditu.amap.com/place/B00151228A"
+  },
+  "uncertainty": [
+    "Photo sources reference-only, no image pixels embedded.",
+    "Native OSM 29.6 m No.100 is level-derived, not surveyed; five visible current stories are modeled despite eight mapped levels.",
+    "Native No.98 15 m is estimated and too low for the six-story visible hotel; 33 m interpreted roof is intentionally provisional based only on approximate relative silhouette, not calibrated height.",
+    "Wing/party wall/rear unseen, bounded neutral walls instead of fabricated window grids.",
+    "Shopfront colors reflect 2026 image only; signs omitted until source-backed text/logos licensed.",
+    "All bay counts, setbacks, ornament dimensions and mineral technical values are interpreted, not survey data."
+  ],
+  "buildings": [
+    {
+      "id": "1196676110",
+      "source": "工联大厦",
+      "ring": [
+        [
+          -257.76,
+          -129.95
+        ],
+        [
+          -212.66,
+          -147.95
+        ],
+        [
+          -209.66,
+          -136.04
+        ],
+        [
+          -215.11,
+          -134.62
+        ],
+        [
+          -210.33,
+          -117.8
+        ],
+        [
+          -219.06,
+          -116.0
+        ],
+        [
+          -250.46,
+          -109.56
+        ]
+      ],
+      "center": [
+        -225.00571428571428,
+        -127.41714285714285
+      ],
+      "nativeHeight": 15,
+      "heightSource": "estimated",
+      "interpretedHeight": 33,
+      "elevationEdges": [
+        3,
+        4,
+        5
+      ],
+      "partyEdges": [
+        6
+      ],
+      "cornerEdges": []
+    },
+    {
+      "id": "380339984",
+      "source": "惠罗公司",
+      "ring": [
+        [
+          -292.05,
+          -130.47
+        ],
+        [
+          -273.31,
+          -137.77
+        ],
+        [
+          -262.6,
+          -141.84
+        ],
+        [
+          -257.76,
+          -129.95
+        ],
+        [
+          -250.46,
+          -109.56
+        ],
+        [
+          -248.53,
+          -103.62
+        ],
+        [
+          -271.5,
+          -94.99
+        ],
+        [
+          -278.15,
+          -96.93
+        ]
+      ],
+      "center": [
+        -266.795,
+        -118.14125
+      ],
+      "nativeHeight": 29.6,
+      "heightSource": "levels",
+      "interpretedHeight": 29.6,
+      "elevationEdges": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "partyEdges": [
+        3
+      ],
+      "cornerEdges": [
+        6
+      ]
+    }
+  ]
+}
