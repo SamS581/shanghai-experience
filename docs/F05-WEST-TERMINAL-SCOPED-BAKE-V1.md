@@ -136,3 +136,52 @@ Actual isolated material review first; only on useful visual improvement
 should the full-source integration be tested with normal root settings
 and supported free-look/translation, exact native route parity and
 whole-scene proof. No source or asset selection by compilation alone.
+
+## Actual V1–V3 review, 2027-01-02 UTC
+
+The full-source first draw originally stalled in software Chromium, even
+though native route/connector gates passed. No whole-root proof resulted.
+Instead the isolated native source and F03 connector were inspected. V1
+rendered four independent 960×620 view/mode pairs (translated left/right,
+day and near floor), each with an exact restored baseline. There were no
+GLSL, browser, request or external network errors. The excessive upward
+ceiling flare vanished, but the new forecourt granite produced visually
+obvious rectangular dark patches where native pavers meet it. Rejected.
+V2 then projected the same replacement granite in native local metric XZ
+on all seven receiver floor meshes (map, normal and roughness UVs set to
+`vF05FloorLocal.xz * vec2(0.3333333333,0.25)`). Near-floor A/B revealed a
+larger, darker material seam at the unchanged connector. Rejected.
+
+V3 retains the original native materials, texture UVs and vertex/index
+arrays; only the validated direct irradiance component is added to cloned
+original floor materials. The previous optional `full` mode retains the
+independent granite/spotlight trial, not the baked mode. Accordingly V3
+fixes the conspicuous floor-patch artifact while retaining the source
+soffit/diffuser dimensional pattern and reduced glare. The slate-grey
+ceiling remains darker and the hall interior still looks synthetic; the
+appearance is not photo-calibrated. No source-exact photometry is claimed.
+
+V3 actual scoped test: twelve frames, three unique A/B comparisons plus a
+repeat of the floor view. Each of 595,200-pixel frame restorations is
+byte-identical and eye height is exactly 1.65 m. Floor dusk 126,678 native
+triangles/60→62 calls; right dusk 135,602/61→63; left day 126,680/61→63.
+The candidate RGB channel absolute differences vs baseline are 14.6168,
+21.3617 and 14.7407 /255 respectively: **not** an accuracy or realism
+metric. Zero request, external, console or shader errors. Native tests
+also passed 13 fixed and 1749 floor rays and verified unchanged source
+geometry. The material seam disappeared in the actual translated and
+near-floor images, but preserving source pavers is preferable to using a
+physically unsupported proxy for the whole hall.
+
+Scoped V3 ES module SHA-256
+`181b0a701aa243acc793bbf32b4056aa71af30540b95ac09cbd65c4f23d1f6c6`.
+Private proof archives: `F05-west-canopy-scoped-v1-v2-actual.zip`
+(14,783,221 B, SHA-256 `fd1af14c68838b4ac66b4eaab77eade5994c24476dafa604a50a02b5f9691ab4`),
+`F05-west-canopy-scoped-v3-actual.zip` (9,378,149 B, SHA-256
+`cde7f0699e2ec264993a09353e23754bcf7755897444a4bd057d99a9942b8f13`),
+`F05-west-canopy-scoped-v3-compiled.zip` (298,904 B, SHA-256
+`915b727554565f44e2b411c1546d27edf5a83838d581f852d51370cfdb77bc7b`).
+Earlier V1 full adapter compiled archive is not a V3 build; rebuild its
+separate builder against this revision if selecting further integration.
+V3 is a scoped, optional candidate only. No main/root change and no claim
+of full-scene native performance, actual desktop FPS or photorealism.

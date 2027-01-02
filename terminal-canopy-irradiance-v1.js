@@ -39,7 +39,7 @@ export async function createTerminalFloorIrradiance(term,bytes,forecourtMaterial
  function material(m){
   if(!m.isMeshStandardMaterial)throw Error('F05 floor material must be physical');
   const q=m.clone();q.name=m.name+' [native F05 baked direct]';
-  q.customProgramCacheKey=()=> 'F05-native-floor-irradiance-v1';
+  q.customProgramCacheKey=()=> 'F05-native-floor-irradiance-v3-source-stone';
   q.onBeforeCompile=shader=>{
    const o=shader.vertexShader,f=shader.fragmentShader;for(const [v,a] of [[o,'#include <common>'],[o,'#include <project_vertex>'],[f,'#include <common>'],[f,'#include <lights_fragment_end>']])if(v.split(a).length!==2)throw Error('F05 exact Three r188 shader anchor mismatch '+a);
    Object.assign(shader.uniforms,{f05FloorAtlas:map,f05FloorMode:mode,f05FloorWorldToLocal:matrix,f05FloorColor:color});
@@ -60,7 +60,7 @@ export async function createTerminalFloorIrradiance(term,bytes,forecourtMaterial
  }
  const sourceStone=rec.find(o=>o.name==='west F05 fixed segment 0').material;
  if(rec.filter(o=>o.name!=='sloping west forecourt').some(o=>o.material!==sourceStone))throw Error('F05 source floor material pin mismatch');
- const fore=material(forecourtMaterial),stone=material(sourceStone),saved=new Map();let enabled=false,disposed=false;
+ const fore=material(rec.find(o=>o.name==='sloping west forecourt').material),stone=material(sourceStone),saved=new Map();let enabled=false,disposed=false;
  function setEnabled(on){
   if(disposed)throw Error('Disposed F05 bake');if(on===enabled)return;
   if(on){for(let o of rec){saved.set(o,o.material);o.material=o.name==='sloping west forecourt'?fore:stone;}for(let l of points)l.intensity=0;}
