@@ -1282,3 +1282,15 @@ and codec disabled/render restores exact; scan region MAE .513/.655 and
 p95 max-channel 3/4. The screenshot pair visually preserves detail.
 Retain canonical PNG; optional BC7 for verified B only. Not a hardware
 VRAM measurement or walking-human claim; additional actual gates remain.
+
+FCV1 lower cabin actual daylight vessel-local three-frame gate passed.
+Geometry-derived light field and clear glazing improve brightness and
+material separation, but the cabin still feels synthetic and the city
+reflection remains unverified. Exact OFF restore, zero errors/failed/external
+requests, 231,488/72 to 229,140/69. Optional, not promoted. See
+ACT34-FCV1-ACTUAL.md and private checksum proof.
+
+Owner priority update: defer detailed people and vehicle development until
+the buildings, materials, streets, vegetation, water and physical lighting
+achieve convincing lifelike quality. Existing optional actor work is
+preserved without further refinement in the environment-quality phase.
