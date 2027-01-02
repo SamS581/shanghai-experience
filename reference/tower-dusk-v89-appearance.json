@@ -1,0 +1,196 @@
+{
+  "source": "Lloyd Tudor, Pudong skyline at dusk, 2024-02-10; CC BY-SA 4.0, statistics only, no pixels embedded",
+  "url": "https://commons.wikimedia.org/wiki/File:Pudong_skyline_at_dusk.jpg",
+  "sha256": "93b18d4e311d56a751faa88a65dd770767fa6eca14f472516ea54eb5ca2db812",
+  "normalizedImageDimensions": [
+    1500,
+    1000
+  ],
+  "scope": "Manual approximate interior appearance boxes, uncalibrated photo exposure and pose; not measured BRDF/absolute luminance, not a held-out geometry validation.",
+  "samples": {
+    "nearby_sky": {
+      "box": [
+        1150,
+        155,
+        1190,
+        520
+      ],
+      "medianRGB": [
+        124.0,
+        145.0,
+        163.0
+      ],
+      "p10RGB": [
+        113.0,
+        131.0,
+        149.0
+      ],
+      "p90RGB": [
+        129.0,
+        152.0,
+        172.0
+      ]
+    },
+    "outer_center": {
+      "box": [
+        1223,
+        270,
+        1246,
+        310
+      ],
+      "medianRGB": [
+        62.5,
+        76.0,
+        89.0
+      ],
+      "p10RGB": [
+        30.0,
+        56.0,
+        73.0
+      ],
+      "p90RGB": [
+        106.0,
+        115.0,
+        121.0
+      ]
+    },
+    "outer_left": {
+      "box": [
+        1205,
+        270,
+        1214,
+        310
+      ],
+      "medianRGB": [
+        18.0,
+        48.0,
+        67.0
+      ],
+      "p10RGB": [
+        12.0,
+        43.9,
+        62.0
+      ],
+      "p90RGB": [
+        26.100000000000023,
+        56.0,
+        77.0
+      ]
+    },
+    "outer_right": {
+      "box": [
+        1259,
+        270,
+        1267,
+        309
+      ],
+      "medianRGB": [
+        47.0,
+        67.0,
+        82.5
+      ],
+      "p10RGB": [
+        31.0,
+        56.0,
+        72.1
+      ],
+      "p90RGB": [
+        60.900000000000034,
+        79.0,
+        93.0
+      ]
+    },
+    "lit_floor": {
+      "box": [
+        1208,
+        318,
+        1257,
+        322
+      ],
+      "medianRGB": [
+        110.5,
+        102.0,
+        96.5
+      ],
+      "p10RGB": [
+        53.5,
+        62.0,
+        72.0
+      ],
+      "p90RGB": [
+        184.0,
+        159.0,
+        135.0
+      ]
+    },
+    "crown": {
+      "box": [
+        1210,
+        156,
+        1251,
+        181
+      ],
+      "medianRGB": [
+        27.0,
+        63.0,
+        87.0
+      ],
+      "p10RGB": [
+        9.0,
+        46.400000000000006,
+        68.0
+      ],
+      "p90RGB": [
+        58.60000000000002,
+        91.0,
+        116.0
+      ]
+    },
+    "outer_mid": {
+      "box": [
+        1220,
+        355,
+        1248,
+        385
+      ],
+      "medianRGB": [
+        71.0,
+        79.0,
+        87.0
+      ],
+      "p10RGB": [
+        50.0,
+        64.0,
+        76.0
+      ],
+      "p90RGB": [
+        114.0,
+        116.0,
+        117.0
+      ]
+    },
+    "outer_top": {
+      "box": [
+        1215,
+        235,
+        1250,
+        264
+      ],
+      "medianRGB": [
+        34.0,
+        60.0,
+        78.0
+      ],
+      "p10RGB": [
+        14.0,
+        44.0,
+        63.0
+      ],
+      "p90RGB": [
+        77.0,
+        93.0,
+        106.0
+      ]
+    }
+  }
+}
