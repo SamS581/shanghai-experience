@@ -5,6 +5,7 @@ const candidatePins={
  a:{path:'v86-human-native-assets/civilian_a.glb',bytes:23749408,sha256:'a252620f56c6d373fda7c814f65444d533d22cd723e9b4d48137c53d98c95024'},
  b:{path:'v86-human-native-assets/civilian_b.glb',bytes:23082128,sha256:'39b82194a9dc3224ab16cbe552e38470f0aad71c9b77dbbfc225352942f75070'}
 };
+const losslessPins={"a":{"path":"v86-human-native-assets/civilian_a.lossless-webp.glb","bytes":17785236,"sha256":"8d5cdaa7ec480f717e74e99d38cd3d812866f02a95800e9e83e56ac7bd51f177"},"b":{"path":"v86-human-native-assets/civilian_b.lossless-webp.glb","bytes":16871972,"sha256":"8e29b8fcc63bdcc431c2a09be5f46601b3434bb6206d4d63bb2c481883f4ef67"}};
 const baseline={a:'Male_Adult_04',b:'Female_Adult_09'};
 const equivalent={walk:['stroll','Relaxed walk'],brisk:['walk','Brisk walk'],stand:['listen','Stand at ease']};
 const width=960,height=640;
@@ -38,7 +39,7 @@ async function load(id,source){
  const key=id+source;if(cache.has(key))return cache.get(key);
  const promise=(async()=>{
  const gender=id==='a'?'male':'female';
- const asset=await fetchPinnedNative(source==='candidate'?candidatePins[id]:nativePins.models[baseline[id]],loader);
+ const asset=await fetchPinnedNative(source==='candidate'?candidatePins[id]:source==='lossless'?losslessPins[id]:nativePins.models[baseline[id]],loader);
  const pack=source==='baseline'?await fetchPinnedNative(nativePins.animations[gender],loader):null;
  asset.scene.traverse(m=>{if(m.isMesh){m.castShadow=true;m.receiveShadow=true;}});
  const holder=new T.Group();holder.add(asset.scene);holder.visible=false;scene.add(holder);
@@ -47,7 +48,7 @@ async function load(id,source){
 }
 let active=[];
 async function render({id='a',source='candidate',mood='day',pose='walk',phase=.43,distance=3,angle=0}={}){
- if(!candidatePins[id]||!['candidate','baseline'].includes(source)||!equivalent[pose]||!(distance>=2&&distance<=30)||!(phase>=0&&phase<1))throw Error('Bad review parameters');
+ if((source==='lossless'&&!losslessPins[id])||!candidatePins[id]||!['candidate','baseline','lossless'].includes(source)||!equivalent[pose]||!(distance>=2&&distance<=30)||!(phase>=0&&phase<1))throw Error('Bad review parameters');
  const m=await load(id,source),selected=equivalent[pose];
  for(const item of active)item.holder.visible=false;active=[m];
  m.holder.visible=true;m.holder.position.set(0,0,0);m.holder.updateMatrixWorld(true);
@@ -66,5 +67,18 @@ async function render({id='a',source='candidate',mood='day',pose='walk',phase=.4
  if(!Number.isFinite(audit.groundResidual)||Math.abs(audit.groundResidual)>.001)throw Error('Pose ground failed');
  return audit;
 }
-window.humanV86Review={render,version:'v86-isolated-source-quality'};
+async function release(id){
+ const found=[...cache.entries()].filter(([key])=>key.startsWith(id));
+ for(const [key,promise] of found){
+  const m=await promise;cache.delete(key);m.holder.removeFromParent();active=active.filter(x=>x!==m);
+  m.mixer.stopAllAction();m.mixer.uncacheRoot(m.asset.scene);
+  const geometries=new Set(),materials=new Set(),textures=new Set(),skeletons=new Set();
+  for(const root of [m.asset.scene,m.pack?.scene].filter(Boolean))root.traverse(o=>{if(o.geometry)geometries.add(o.geometry);if(o.skeleton)skeletons.add(o.skeleton);for(const mat of [o.material].flat())if(mat)materials.add(mat);});
+  for(const mat of materials){for(const v of Object.values(mat))if(v?.isTexture)textures.add(v);mat.dispose();}
+  for(const g of geometries)g.dispose();for(const sk of skeletons)sk.dispose();
+  for(const t of textures)t.dispose();renderer.renderLists.dispose();
+ }
+ return {id,released:found.length,texturesRemaining:renderer.info.memory.textures};
+}
+window.humanV86Review={render,release,version:'v86-isolated-source-quality'};
 document.querySelector('#status').textContent='Ready (invoke humanV86Review.render())';

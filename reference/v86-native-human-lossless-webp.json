@@ -1,0 +1,300 @@
+[
+  {
+    "source": "civilian_a.glb",
+    "sourceSha256": "a252620f56c6d373fda7c814f65444d533d22cd723e9b4d48137c53d98c95024",
+    "sourceBytes": 23749408,
+    "file": "civilian_a.lossless-webp.glb",
+    "bytes": 17785236,
+    "sha256": "8d5cdaa7ec480f717e74e99d38cd3d812866f02a95800e9e83e56ac7bd51f177",
+    "saving": 0.2511292913069665,
+    "unchangedAllNonImageBufferViews": true,
+    "unchangedGeometryAnimationSkinMaterialDeclarations": true,
+    "sourceTextures": [
+      {
+        "name": "skin_young_asian_male.png",
+        "source_bytes": 3593099,
+        "webp_bytes": 2838484,
+        "rgba_sha256": "dad23b4313cef0e94b353ac7db2c222e57c37a8d610d5914cdea470a5814f036",
+        "icc_sha256": null,
+        "exact_decoded_rgba": true,
+        "source_description_keys": [
+          "dpi"
+        ]
+      },
+      {
+        "name": "skin_roughness.png",
+        "source_bytes": 59597,
+        "webp_bytes": 31586,
+        "rgba_sha256": "be28ddde5ad883d5049285f0b407f8b92188372d09fd264187ed2a91b091afef",
+        "icc_sha256": null,
+        "exact_decoded_rgba": true,
+        "source_description_keys": []
+      },
+      {
+        "name": "look_15glstf.png",
+        "source_bytes": 34438,
+        "webp_bytes": 10160,
+        "rgba_sha256": "4db109107d9a26b132ea0194b5dbe54b037de45a00b931915c708c0f67b91af2",
+        "icc_sha256": null,
+        "exact_decoded_rgba": true,
+        "source_description_keys": []
+      },
+      {
+        "name": "eyes_brownlight.png",
+        "source_bytes": 680577,
+        "webp_bytes": 438966,
+        "rgba_sha256": "74cae53b66110df48945c07d254726bb0bc037cdee1e8e30a75a44b867c02f8a",
+        "icc_sha256": null,
+        "exact_decoded_rgba": true,
+        "source_description_keys": [
+          "dpi"
+        ]
+      },
+      {
+        "name": "eyebrows_eyebrow001.png",
+        "source_bytes": 89619,
+        "webp_bytes": 61532,
+        "rgba_sha256": "08358a65166d7adf58fbcca43a7da11c3260feb8f7a92ef69fa23c7774e86186",
+        "icc_sha256": null,
+        "exact_decoded_rgba": true,
+        "source_description_keys": [
+          "dpi"
+        ]
+      },
+      {
+        "name": "eyelashes_eyelashes01.png",
+        "source_bytes": 91600,
+        "webp_bytes": 26318,
+        "rgba_sha256": "9e0f49c43ff09dac71404fccf40fea3d4062504878c71bd74f1303b10c2eb914",
+        "icc_sha256": null,
+        "exact_decoded_rgba": true,
+        "source_description_keys": [
+          "dpi"
+        ]
+      },
+      {
+        "name": "teeth_teeth_base.png",
+        "source_bytes": 1799930,
+        "webp_bytes": 1127052,
+        "rgba_sha256": "3bc1a5d74143b953277bfcd08c1b8a84ef83b9806811551183e2d59e14def3a8",
+        "icc_sha256": null,
+        "exact_decoded_rgba": true,
+        "source_description_keys": [
+          "dpi"
+        ]
+      },
+      {
+        "name": "tongue_tongue01.png",
+        "source_bytes": 625419,
+        "webp_bytes": 502508,
+        "rgba_sha256": "30b178922ad9c6e630b719bd98e7e27d1f7395bc03d438b824c07b395f1787cb",
+        "icc_sha256": null,
+        "exact_decoded_rgba": true,
+        "source_description_keys": [
+          "dpi"
+        ]
+      },
+      {
+        "name": "outfit_shoes01.png",
+        "source_bytes": 1335772,
+        "webp_bytes": 1005424,
+        "rgba_sha256": "a07171468e28485f03e5d7af8bc44a2c68ac8ca15a08edc1aa3d8b421d38369a",
+        "icc_sha256": null,
+        "exact_decoded_rgba": true,
+        "source_description_keys": [
+          "dpi"
+        ]
+      },
+      {
+        "name": "outfit_shoes01_normal.png",
+        "source_bytes": 875473,
+        "webp_bytes": 647248,
+        "rgba_sha256": "0c31321861894f18b4174e8a9e3ea5e347c600faa74ec13e0ca1e733be51e564",
+        "icc_sha256": null,
+        "exact_decoded_rgba": true,
+        "source_description_keys": [
+          "dpi"
+        ]
+      },
+      {
+        "name": "outfit_male_casualsuit02.png",
+        "source_bytes": 3094130,
+        "webp_bytes": 2343564,
+        "rgba_sha256": "f0ddbe40f52e52ee859c555853a5f87694e967b3cd20e9bf79a76dc6313b14ab",
+        "icc_sha256": null,
+        "exact_decoded_rgba": true,
+        "source_description_keys": [
+          "dpi"
+        ]
+      },
+      {
+        "name": "outfit_male_casualsuit02_normal.png",
+        "source_bytes": 6036834,
+        "webp_bytes": 4804208,
+        "rgba_sha256": "e2c7352a98ca3c14163673cead0506cf8480b7bbc18ebdd0f684f19b2102cfa2",
+        "icc_sha256": null,
+        "exact_decoded_rgba": true,
+        "source_description_keys": [
+          "dpi"
+        ]
+      },
+      {
+        "name": "hair_short02.png",
+        "source_bytes": 3553543,
+        "webp_bytes": 2068268,
+        "rgba_sha256": "b39635a37b74706430451e4ed213c864991ad59effe836b51dd8a6f761b2dbc4",
+        "icc_sha256": null,
+        "exact_decoded_rgba": true,
+        "source_description_keys": [
+          "dpi"
+        ]
+      }
+    ],
+    "visualParity": "not browser tested; optional only"
+  },
+  {
+    "source": "civilian_b.glb",
+    "sourceSha256": "39b82194a9dc3224ab16cbe552e38470f0aad71c9b77dbbfc225352942f75070",
+    "sourceBytes": 23082128,
+    "file": "civilian_b.lossless-webp.glb",
+    "bytes": 16871972,
+    "sha256": "8e29b8fcc63bdcc431c2a09be5f46601b3434bb6206d4d63bb2c481883f4ef67",
+    "saving": 0.269046077554028,
+    "unchangedAllNonImageBufferViews": true,
+    "unchangedGeometryAnimationSkinMaterialDeclarations": true,
+    "sourceTextures": [
+      {
+        "name": "skin_young_caucasian_female.png",
+        "source_bytes": 4391156,
+        "webp_bytes": 3435454,
+        "rgba_sha256": "623b424a44cb5b9a0f7d5f8199cf816f73abe377be378451aae99ae99d94bf47",
+        "icc_sha256": null,
+        "exact_decoded_rgba": true,
+        "source_description_keys": [
+          "dpi"
+        ]
+      },
+      {
+        "name": "skin_roughness.png",
+        "source_bytes": 59597,
+        "webp_bytes": 31586,
+        "rgba_sha256": "be28ddde5ad883d5049285f0b407f8b92188372d09fd264187ed2a91b091afef",
+        "icc_sha256": null,
+        "exact_decoded_rgba": true,
+        "source_description_keys": []
+      },
+      {
+        "name": "look_15glstf.png",
+        "source_bytes": 34438,
+        "webp_bytes": 10160,
+        "rgba_sha256": "4db109107d9a26b132ea0194b5dbe54b037de45a00b931915c708c0f67b91af2",
+        "icc_sha256": null,
+        "exact_decoded_rgba": true,
+        "source_description_keys": []
+      },
+      {
+        "name": "eyes_brownlight.png",
+        "source_bytes": 680577,
+        "webp_bytes": 438966,
+        "rgba_sha256": "74cae53b66110df48945c07d254726bb0bc037cdee1e8e30a75a44b867c02f8a",
+        "icc_sha256": null,
+        "exact_decoded_rgba": true,
+        "source_description_keys": [
+          "dpi"
+        ]
+      },
+      {
+        "name": "eyebrows_eyebrow001.png",
+        "source_bytes": 89619,
+        "webp_bytes": 61532,
+        "rgba_sha256": "08358a65166d7adf58fbcca43a7da11c3260feb8f7a92ef69fa23c7774e86186",
+        "icc_sha256": null,
+        "exact_decoded_rgba": true,
+        "source_description_keys": [
+          "dpi"
+        ]
+      },
+      {
+        "name": "eyelashes_eyelashes01.png",
+        "source_bytes": 91600,
+        "webp_bytes": 26318,
+        "rgba_sha256": "9e0f49c43ff09dac71404fccf40fea3d4062504878c71bd74f1303b10c2eb914",
+        "icc_sha256": null,
+        "exact_decoded_rgba": true,
+        "source_description_keys": [
+          "dpi"
+        ]
+      },
+      {
+        "name": "teeth_teeth_base.png",
+        "source_bytes": 1799930,
+        "webp_bytes": 1127052,
+        "rgba_sha256": "3bc1a5d74143b953277bfcd08c1b8a84ef83b9806811551183e2d59e14def3a8",
+        "icc_sha256": null,
+        "exact_decoded_rgba": true,
+        "source_description_keys": [
+          "dpi"
+        ]
+      },
+      {
+        "name": "tongue_tongue01.png",
+        "source_bytes": 625419,
+        "webp_bytes": 502508,
+        "rgba_sha256": "30b178922ad9c6e630b719bd98e7e27d1f7395bc03d438b824c07b395f1787cb",
+        "icc_sha256": null,
+        "exact_decoded_rgba": true,
+        "source_description_keys": [
+          "dpi"
+        ]
+      },
+      {
+        "name": "outfit_shoes02.png",
+        "source_bytes": 1282057,
+        "webp_bytes": 942488,
+        "rgba_sha256": "eba52858cf3a1dada250b3e650a910458d49dbe199765e73f8703116b5299885",
+        "icc_sha256": null,
+        "exact_decoded_rgba": true,
+        "source_description_keys": [
+          "dpi"
+        ]
+      },
+      {
+        "name": "outfit_female_casualsuit01.png",
+        "source_bytes": 3019656,
+        "webp_bytes": 2299568,
+        "rgba_sha256": "6acce891f19aececea9b495ac2dd115f8c9c3f1060e909b6eb4b444d09e3c3f0",
+        "icc_sha256": null,
+        "exact_decoded_rgba": true,
+        "source_description_keys": [
+          "dpi"
+        ]
+      },
+      {
+        "name": "outfit_female_casualsuit01_normal.png",
+        "source_bytes": 5744103,
+        "webp_bytes": 4580296,
+        "rgba_sha256": "2795450d4a6d9780be60cd0c9c0b8ed43d1471845849bbe9338a0ce5820f44b9",
+        "icc_sha256": null,
+        "exact_decoded_rgba": true,
+        "source_description_keys": [
+          "dpi"
+        ]
+      },
+      {
+        "name": "hair_bob02.png",
+        "source_bytes": 3373723,
+        "webp_bytes": 1525278,
+        "rgba_sha256": "2b3b74a288172f775c2c9bab1ad6c654ac83349625579965934ab0c3a3ffe4c1",
+        "icc_sha256": "473ac2cd6733788b5dfa2e350ca16b31208ce40ee88cca0cb61da188c35fd63c",
+        "exact_decoded_rgba": true,
+        "source_description_keys": [
+          "interlace",
+          "icc_profile",
+          "dpi",
+          "author"
+        ]
+      }
+    ],
+    "visualParity": "not browser tested; optional only"
+  }
+]
