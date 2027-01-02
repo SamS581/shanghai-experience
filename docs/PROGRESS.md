@@ -1019,3 +1019,9 @@ view proofs preserved privately; no default or main promotion.
 plus 8 source-informed mapped placements ahead of Sichuan Middle Road;
 9 instanced batches, 6 local lights, no new shadow pass. Two native
 tests pass; no surveyed placement claim. Actual browser A/B pending.
+
+**V72 Palace retail transom candidate:** 57 source-qualified native
+openings with warm independent inserts behind existing glass/grille;
+3 skipped. No copied source pixels, 3,648 triangles/5 draws, no added
+lights or shadow passes, existing geometry untouched. Native tests
+qualify; actual direct walking-height comparison pending.
