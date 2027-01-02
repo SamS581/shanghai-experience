@@ -361,3 +361,16 @@ files through the latest calibration branch. See
 docs/PALACE-MASONRY-V58.md, and rebuild/check the compiled V58
 SHA256 b46fca0b4985331c0f48d31c9f94f85b172267d544925e2a99ad25bde79624b8.
 No new photograph textures embedded.
+
+V59 combined western material/lighting review and V60 source-native
+north-east cupola candidate are incremental private runtime ZIPs
+Act34-V59-Street-Synthesis-Runtime.zip and
+Act34-V60-Palace-Cupola-Runtime.zip on V58. Exact JSON manifests
+list all dependencies/checksums. V59 compiled SHA256
+39a69fa73afd93971544899909413a3bcb35e09def9c13817cd1b188114d9c22,
+V60 c9f57d0298093628a002bf228a873f3af9902478007a673318104ff743b29046.
+V59 native dusk full-root and scoped actual reversible comparisons
+passed. V60 geometry is independent and initially optional. On reset
+restore consolidated V57 first, then V58/V59/V60 incremental runtime
+archives, and exact latest Git source from calibration branch. Existing
+full source/compiled comparison evidence stays in private manifests.

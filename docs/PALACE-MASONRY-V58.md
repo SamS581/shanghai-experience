@@ -102,3 +102,10 @@ gain24 combination as the preferred **optional** candidate in
 this specific view, not a production or photorealism selection.
 Independent broad and translated views and the planned source
 roof/cupola correction remain necessary.
+
+The separate identical 64-sample CPU Cycles run was stopped at
+the explicit 1150-second cap; it logged renderer setup and disk
+buffer messages but produced no final linear irradiance file.
+No additional high-sample result is claimed. Preserve the actual
+24-spp filtered source and prioritize larger context/material
+improvements before repeating the expensive bake unchanged.

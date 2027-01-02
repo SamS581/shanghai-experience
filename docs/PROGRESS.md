@@ -850,3 +850,16 @@ glazing remain synthetic; gain24 preferred only as a review candidate.
 V56's translated daylight local-scene review also passed three
 reversible frames; source-conditioned slate-gray ground is clearer but
 full-scene and night validation remain outstanding.
+
+V59 now passes both scoped and full-root matched dusk native street
+comparisons, all source audits and exact restoration. Its combined
+brick, physically baked architectural light and stone reflection
+improvements are favored for subsequent look-development only.
+Actual full context reveals nearest street continuation and material
+quality, dark empty storefronts, sky and living urban motion as
+larger remaining bottlenecks than isolated shader tweaking.
+V60 reconstructed the mapped Palace northeast roof lantern with
+actual eight arches, recessed glazing, terracotta trims and green
+copper cap. Exact native 1,752 fallback triangle suppression,
+9 merged draws/8,008 replacement triangles and 16 native aperture
+rays passed. Scoped browser verification is separate.

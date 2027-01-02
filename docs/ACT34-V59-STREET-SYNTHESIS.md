@@ -37,3 +37,19 @@ street still looks incomplete and synthetic: dark glass, vacant
 foreground, distant context intentionally excluded in scoped
 view, cartoon-like bright areas and simplified geometry. The
 private matched proof is archived. Full root review is separate.
+
+## Actual full-root combined western dusk street review
+The same native walking-height look (heading260°, pitch4°) completes
+all three actual full-root 640×410 native WebGL frames with all
+far context present: OFF, ON, restored OFF. 2,310,202 submitted
+triangles and 413 calls in all three. No errors, failed or external
+requests; all root support checks qualified. Active image difference
+11.6281 RGB per255, 121,588 pixels maximum channel >8. Restored
+frame exactly baseline. Inspecting the actual full context makes
+the next major bottleneck clear: generic massing beyond the hotels
+and dark glass, vacant human environment, flat uniform sky and
+incomplete distant corridor. Wall and ground material changes are
+a useful consolidated improvement, but still not photorealistic.
+Keep as preferred **optional** source candidate for subsequent
+human-scale material, life and context work; no production promotion.
+Full comparison privately checksummed.

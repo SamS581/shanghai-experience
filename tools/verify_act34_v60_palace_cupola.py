@@ -10,7 +10,7 @@ import numpy as np
 
 ap=argparse.ArgumentParser()
 ap.add_argument('--out',type=Path,required=True)
-ap.add_argument('--station',choices=['nanjingMid','nanjingStart'],default='nanjingMid')
+ap.add_argument('--station',choices=['nanjingMid','nanjingStart','reveal','revealShift','crossing'],default='nanjingMid')
 ap.add_argument('--pitch',type=float,default=None)
 ap.add_argument('--fraction',type=float,default=.85)
 ap.add_argument('--target-height',type=float,default=15.)
