@@ -35,3 +35,11 @@ CHROME=/tmp/chromium python tools/verify_act34_v89_tower_t2.py --root . --out pr
 Repeat actual `--mood day` and `--mood night` independently; no production
 selection based on these native CPU tests. Private runtime archive and
 checksummed manifest preserve the source-pinned derivative.
+
+Single-boot actual multi-mood harness reduces repeated software-browser
+startup and asset loading. Syntax checked only; all OFF/ON/OFF states
+per mood remain independently verified including exact restoration.
+
+```sh
+CHROME=/tmp/chromium python tools/verify_act34_v89_tower_t2_moods.py --root . --out private-review/tower-t2-moods --views reveal --moods dusk day night --size 640 410
+```
