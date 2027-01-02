@@ -638,3 +638,14 @@ and N8AO candidate gives only a modest cooler/contact change; no promotion.
 The facade/ground/context quality gap remains. V46 cloud reset recovery
 verified every artifact and exact source recompile (see RESUME). No visual
 quality claim based on recovery.
+
+V47 actual full native wet-film review: three fixed dusk views at
+1.65 m, −15° pitch. Original source V35 restored pixel-identically;
+4,697,429 triangles /917 calls unchanged; all 3,672 connector +1,641
+terminal probes passed, no browser/failed/external requests. More
+recognizable real scene reflections on wet stone, still artificial
+dark ground and empty street. Optional only. New owner strategy
+review reconciles earlier main audit with latest independent native
+work and prioritizes physical irradiance/clean upper stone, glazed
+storefronts, living context and terminal before broad expansion.
+See ACT34-V47-ACTUAL-REVIEW and PHOTOREALISM-STRATEGY-RECONCILIATION.
