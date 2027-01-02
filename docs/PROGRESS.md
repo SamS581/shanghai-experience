@@ -726,3 +726,9 @@ physical bake at gain96 with lower green/blue contribution based on
 source relative dusk color. Native UV and source pins, quantized
 companding, resident gain and reversal checks pass. No global scene
 exposure or albedo changed. Actual visual selection pending.
+
+V53 source-exact optional spectral A/B adapter prepared: swaps the
+two already pinned physical wash textures at fixed gain96 and
+unchanged material identity/camera/exposure, supports translated
+native route and exterior façade poses, exact restore. Two native
+tests pass; actual translated scene and visual selection pending.
