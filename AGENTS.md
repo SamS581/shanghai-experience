@@ -22,7 +22,7 @@ Do not weaken or delete existing tests to force green CI.
 - Meshopt GLB + KTX2 ETC1S color/emissive only, UASTC+Zstd normal/ORM/lightmap,
   sRGB/linear verified. Two-pocket active/preload streaming, retain shared
   horizon, dispose exclusive resources on release. No raw base64 high-res
-  textures. Hard budgets: <=250 draws, <=1M tris, <=300MiB resident GPU
+  textures. Hard final delivery budgets: <=250 draws, <=1M tris, <=300MiB resident GPU
   textures, <=12MiB initial transfer; actual bearings/elevations <=0.5°
   against verified source frame. Software SwiftShader is NOT hardware FPS;
   target real 1080p iGPU p95<33ms / dGPU<16.7ms.
@@ -32,7 +32,16 @@ Do not weaken or delete existing tests to force green CI.
   public Git. Archive heavy proofs and exact manifests to private Drive.
 - Run npm ci, npm test, npm run build, python pack.py, python smoke.py,
   python verify.py --corner, --shops, full, python ferry-proof.py,
-  then the extended phase gate. Inspect actual 1.65m and translated
+  then python verify.py --development. Require complete evidence and
+  green functional CI. Report every overage and every geographic or
+  visual defect. A development pass never grants release approval.
+  Run python verify.py --release for strict automated checks at delivery.
+  Retain independent visual, geographic and real hardware gates.
+  Author high-detail source first. Keep shared materials, LOD boundaries,
+  compressed delivery, streaming and disposal viable. Optimize accepted
+  visuals with matched views. Shipping limits do not restrict offline
+  source complexity or block development. See docs/ADR-001-development-measurement.md.
+  Inspect actual 1.65m and translated
   1280×720+ screenshots against owner-authorized private references.
   Track real metrics and blockers in docs/REVIEW-XX.md. No claimed
   photorealism from tests, numeric ratios or a hand-picked image.

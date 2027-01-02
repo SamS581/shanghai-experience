@@ -36,11 +36,13 @@ const lamp=new T.MeshBasicMaterial({color:0xffd697}),eaves=mat(0xd38c40),red=mat
 const glass=mat(0x293d49,{roughness:.21,metalness:.32}),cream=0xd4bfa2,iron=0x26272a,wood=0x692c20
 const deck=new T.Group(),lift=new T.Group();scene.add(deck,lift)
 let parent=scene
+const tops=new Map(),topIds=new Map()
 function part(geo,color,x,y,s,w,h,d,ry=0,rz=0,rx=0){
  const obj=new T.Object3D();obj.position.set(x,y,-s);obj.rotation.set(rx,ry,rz,'YXZ');obj.scale.set(w,h,d);obj.updateMatrix()
  const key=[geo.uuid,color.uuid||"tinted",parent.id,parent===scene?Math.floor(s/60):0].join('/')
  if(!batches.has(key))batches.set(key,{geo,color,parent,items:[],tints:[]})
  const batch=batches.get(key);batch.items.push(obj.matrix);if(!color.isMaterial)batch.tints.push(color)
+ return obj.matrix
 }
 const box=(...a)=>part(boxG,...a),pole=(...a)=>part(pipeG,...a),oval=(...a)=>part(ballG,...a)
 function beam(c,a,b,r){
@@ -256,12 +258,13 @@ curtain.onBeforeCompile=shader=>{
 }
 const fins=[0x39516c,0x243b51,0x566373]
 const lines=[0x64acae,0xcaba8a,0x7787c5].map(color=>new T.MeshBasicMaterial({color}))
-function tower(x,s,h,r,twist){
+function tower(x,s,h,r,twist,id){
  const count=Math.ceil(h/7),family=Math.floor(sample()*3)
  const interval=7+Math.floor(sample()*13)
  for(let i=0;i<count;i++){
  const t=i/count,w=r*(1-t*.37),a=t*twist
- box(curtain,x,h*t,s,w,7.3,w,a)
+ const slab=box(curtain,x,h*t,s,w,7.3,w,a)
+ if(id&&i===count-1)topIds.set(slab,id)
  const accent=i===count-1||i%interval===0
  box(accent?lines[family]:fins[family],x,h*t+3.28,s,w+.49,accent?.26:.17,w+.49,a)
  }
@@ -270,8 +273,8 @@ for(let i=0;i<110;i++){
  let side=i%2?1:-1
  tower(side*(85+rand()*740),1160+rand()*580,35+rand()*184,22+rand()*28,0)
 }
-tower(122,1305,381,74,.68);tower(-115,1380,492,70,.15)
-pole(0x999495,-92,230,1150,5,468,5)
+tower(122,1305,381,74,.68,'376075961');tower(-115,1380,492,70,.15,'10691100')
+topIds.set(pole(0x999495,-92,230,1150,5,468,5),'40778038')
 for(let h of [85,260,345])oval(0xb64561,-92,h,1150,h===345?22:47,h===345?22:47,h===345?22:47)
 for(let i=517;i<646;i++){
  const x=center(i),y=Math.min(8,4.8+(i-517)*.4),ny=Math.min(8,y+.4)
@@ -291,7 +294,10 @@ for(let i=0;i<78;i++){
  box(curtain,0,y,1284,52,7,44)
  for(let side of [-1,1])box(curtain,side*16,y,1258,20,7,10)
 }
-for(let i=0;i<10;i++)box(curtain,0,553+i*8,1285,46-i,8,36-i,i*.04)
+for(let i=0;i<10;i++){
+ const slab=box(curtain,0,553+i*8,1285,46-i,8,36-i,i*.04)
+ if(i===9)topIds.set(slab,'165792123')
+}
 box(0x505562,0,545.74,1267,24,.52,11)
 const floor=mat(0x91caca,{transparent:true,opacity:.18,depthWrite:false})
 box(floor,0,545.92,1256.5,24,.15,10.5)
@@ -320,7 +326,7 @@ for(let side of [-1,1]){
 for(const {geo,color,parent,items,tints} of batches.values()){
  const m=new T.InstancedMesh(geo,color.isMaterial?color:mat(0xffffff),items.length)
  if(color===leaf)m.customDepthMaterial=depth
- m.userData.zone=Math.floor(-items[0].elements[14]/60);items.forEach((v,i)=>{m.setMatrixAt(i,v);if(tints.length)m.setColorAt(i,new T.Color(tints[i]))});m.castShadow=!m.material.transparent;m.receiveShadow=true;parent.add(m)
+ m.userData.zone=Math.floor(-items[0].elements[14]/60);items.forEach((v,i)=>{m.setMatrixAt(i,v);if(topIds.has(v))tops.set(topIds.get(v),{mesh:m,i});if(tints.length)m.setColorAt(i,new T.Color(tints[i]))});m.castShadow=!m.material.transparent;m.receiveShadow=true;parent.add(m)
 }
 function craft(scale){
  const group=new T.Group()
@@ -364,5 +370,5 @@ function update(s,t,boat,weather){
  m.visible=s<265?Math.abs(z*60-s)<170:z>=3
  }
 }
-return {deck,lift,eaves,water,moving,update}
+return {tops,deck,lift,eaves,water,moving,update}
 }
