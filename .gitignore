@@ -9,3 +9,6 @@ private/
 private-assets/
 .tools/
 __pycache__/
+
+reference-local/
+private-review/

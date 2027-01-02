@@ -7,6 +7,7 @@ export function storefronts({box,pole,oval,part,beam,tex,mat}){
  const apricot=surface('white_plaster_02',1,0xe2bb9d,.49)
  const glaze=mat(0xacc5cd,{transparent:true,opacity:.135,roughness:.08,depthWrite:false})
  const glow=new T.MeshBasicMaterial({color:0xffdd9d})
+ glow.userData.fixture=true
  const pane=new T.PlaneGeometry()
  const foliage=new T.IcosahedronGeometry(.5,0)
  const rear=tex(512,256,(g,w,h)=>{
@@ -40,7 +41,9 @@ export function storefronts({box,pole,oval,part,beam,tex,mat}){
  for(let x=0;x<w;x+=64){g.fillStyle='#1f1b1b';g.fillRect(x,0,6,h)}
  for(let y=0;y<h;y+=104){g.fillStyle='#2d2926';g.fillRect(0,y,w,5)}
  })
- return mat(0xe3e1da,{map,emissiveMap:map,emissive:0x56595c,roughness:.2})
+ const glazing=mat(0xe3e1da,{map,emissiveMap:map,emissive:0x56595c,roughness:.2})
+ glazing.userData.room=i===1?.66:i===2?.28:0
+ return glazing
  })
  const face=(material,x,y,s,w,h)=>part(pane,material,x,y,s,w,h,1,-Math.PI/2)
  const leaf=(...args)=>part(foliage,...args)

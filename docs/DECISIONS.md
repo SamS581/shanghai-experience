@@ -13,3 +13,14 @@ Use a shared tangent frame for the wings and the circular nose at Wukang. Sweep 
 
 ## 006 · 2027-01-01 · Calibrated surface scans
 Adopt four CC0 scans for the first district. The same geometry is reused across instances with different dimensions. Calculate planar texture coordinates in metres so scaling a panel does not change brick dimensions. Integrate offline via a checksummed manifest and embedded WebP derivative. See [sources and memory cost](MATERIALS.md).
+
+## 007 · 2027-01-02 · Realism-first consolidation
+The historical folded route and ACES baseline are not the target. See
+[PLANS](../PLANS.md) and [ADR 001](ADR-001-development-measurement.md):
+keep development functional CI and complete measurement mandatory; defer
+shipping budget enforcement until visually accepted authored districts can
+be optimized with matched evidence. No geographic distortion or artificial
+overlays to simulate completeness. Phase1 unifies shared light, modular
+native GLB/KTX2 authoring, content-addressed asset leases and actual runtime
+verification. Phase2 replaces the folded Act3–5 landscape with calibrated
+metric geography. All private source references remain in Drive.

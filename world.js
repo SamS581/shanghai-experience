@@ -9,7 +9,7 @@ import * as T from 'three'
 import {Reflector} from 'three/examples/jsm/objects/Reflector.js'
 import {Water} from 'three/examples/jsm/objects/Water.js'
 import {center,ease} from './route.js'
-export function world(scene){
+export function world(scene,arcade,physical=false,streamArcade=false){
 let seed=3395
 const rand=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296)
 const boxG=new T.BoxGeometry(),ballG=new T.SphereGeometry(.5,12,8),pipeG=new T.CylinderGeometry(.5,.5,1,16)
@@ -35,12 +35,14 @@ const stone=mat(0xffffff,{map:masonry(false)}),brick=scannedMaterial('red_brick'
 const lamp=new T.MeshBasicMaterial({color:0xffd697}),eaves=mat(0xd38c40),red=mat(0xa32a19)
 const glass=mat(0x293d49,{roughness:.21,metalness:.32}),cream=0xd4bfa2,iron=0x26272a,wood=0x692c20
 const deck=new T.Group(),lift=new T.Group();scene.add(deck,lift)
-let parent=scene
+let parent=scene,scope=""
+const arcadePlacements=[],arcadeFallback=[],arcadeNative=[]
+const slot=streamArcade?{place(x,y,s,w,h,d,ry){const obj=new T.Object3D();obj.position.set(x,y,-s);obj.rotation.y=ry;obj.scale.set(w,h,d);obj.updateMatrix();arcadePlacements.push({matrix:obj.matrix.clone(),zone:Math.floor(s/60)})},fallback(fn){const previous=scope;scope="arcade-fallback";try{return fn()}finally{scope=previous}}}:null
 const tops=new Map(),topIds=new Map()
 function part(geo,color,x,y,s,w,h,d,ry=0,rz=0,rx=0){
  const obj=new T.Object3D();obj.position.set(x,y,-s);obj.rotation.set(rx,ry,rz,'YXZ');obj.scale.set(w,h,d);obj.updateMatrix()
- const key=[geo.uuid,color.uuid||"tinted",parent.id,parent===scene?Math.floor(s/60):0].join('/')
- if(!batches.has(key))batches.set(key,{geo,color,parent,items:[],tints:[]})
+ const key=[geo.uuid,color.uuid||"tinted",parent.id,parent===scene?Math.floor(s/60):0,scope].join('/')
+ if(!batches.has(key))batches.set(key,{geo,color,parent,scope,items:[],tints:[]})
  const batch=batches.get(key);batch.items.push(obj.matrix);if(!color.isMaterial)batch.tints.push(color)
  return obj.matrix
 }
@@ -79,12 +81,13 @@ function street(s,n,w){
 }
 street(100,12,4);street(168,72,4);street(320,160,4)
 gate(100);gate(177)
-mansion({box,part,mat,tex,brick,iron,pole})
+mansion({box,part,mat,tex,brick,iron,pole,arcade,arcadeSlot:slot})
 storefronts({box,pole,oval,part,beam,tex,mat})
 const {planeTree,leaf,depth,wind}=trees({mat,part,tex,box,pole})
 box(0x95836b,0,9,-23,95,18,6)
 for(let s=-6;s<97;s+=12){planeTree(3.55,s===6?10:s);if(s!==6&&s!==18&&s!==30)planeTree(-3.55,s+2)}
-streetscape({box,pole,oval,mat,tex,part,beam,planeTree})
+const streetLights=physical?[]:null
+streetscape({box,pole,oval,mat,tex,part,beam,planeTree,streetLights})
 const waves=tex(256,256,(g,w,h)=>{
  const image=g.createImageData(w,h)
  for(let i=0;i<w*h;i++){
@@ -323,10 +326,10 @@ for(let side of [-1,1]){
  box(lamp,side*11,547,1262,.07,.07,21)
  box(lamp,0,547,1262+side*10,22,.07,.07)
 }
-for(const {geo,color,parent,items,tints} of batches.values()){
+for(const {geo,color,parent,items,tints,scope} of batches.values()){
  const m=new T.InstancedMesh(geo,color.isMaterial?color:mat(0xffffff),items.length)
  if(color===leaf)m.customDepthMaterial=depth
- m.userData.zone=Math.floor(-items[0].elements[14]/60);items.forEach((v,i)=>{m.setMatrixAt(i,v);if(topIds.has(v))tops.set(topIds.get(v),{mesh:m,i});if(tints.length)m.setColorAt(i,new T.Color(tints[i]))});m.castShadow=!m.material.transparent;m.receiveShadow=true;parent.add(m)
+ m.userData.zone=Math.floor(-items[0].elements[14]/60);items.forEach((v,i)=>{m.setMatrixAt(i,v);if(topIds.has(v))tops.set(topIds.get(v),{mesh:m,i});if(tints.length)m.setColorAt(i,new T.Color(tints[i]))});m.castShadow=!m.material.transparent;m.receiveShadow=true;parent.add(m);if(scope==="arcade-fallback")arcadeFallback.push(m)
 }
 function craft(scale){
  const group=new T.Group()
@@ -367,8 +370,17 @@ function update(s,t,boat,weather){
  for(const m of scene.children){
  let z=m.userData.zone
  if(z===undefined)continue
- m.visible=s<265?Math.abs(z*60-s)<170:z>=3
+ m.visible=(s<265?Math.abs(z*60-s)<170:z>=3)&&(!arcadeNative.length||!arcadeFallback.includes(m))
  }
 }
-return {tops,deck,lift,eaves,water,moving,update}
+const env={streetLights,arcade,leaf,lamp,curtain,tops,deck,lift,eaves,water,moving,update,
+  mountArcade(handle,pipeline){
+   if(!slot||arcadeNative.length)throw Error('Arcade slot already owned or unavailable')
+   const zones=new Map();for(const p of arcadePlacements){if(!zones.has(p.zone))zones.set(p.zone,[]);zones.get(p.zone).push(p.matrix)}
+   for(const [zone,matrices] of zones){const mesh=new T.InstancedMesh(handle.geometry,handle.material,matrices.length);mesh.userData.zone=zone;mesh.castShadow=true;mesh.receiveShadow=true;matrices.forEach((v,i)=>mesh.setMatrixAt(i,v.clone().multiply(handle.matrix)));mesh.computeBoundingSphere();scene.add(mesh);arcadeNative.push(mesh);pipeline.register(mesh)}
+   handle.info.bays=arcadePlacements.length;env.arcade=handle;for(const m of arcadeFallback)m.visible=false
+  },
+  unmountArcade(pipeline){if(!slot)return;for(const m of arcadeNative){pipeline.unregister(m);scene.remove(m);m.dispose()}arcadeNative.length=0;env.arcade=null;for(const m of arcadeFallback)m.visible=true},
+  arcadeStatus:()=>({placements:arcadePlacements.length,fallback:arcadeFallback.filter(m=>m.visible).length,native:arcadeNative.length,horizon:distantCity.uuid})
+ };return env
 }

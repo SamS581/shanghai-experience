@@ -8,7 +8,7 @@ on:
         type: boolean
         default: false
   push:
-    branches: [main, 'dot/consolidation-v1', 'dot/phase0-v2-native-gates']
+    branches: [main, 'dot/consolidation-v1', 'dot/phase0-v2-native-gates', 'dot/phase1-shared-light']
   pull_request:
     branches: [main]
 permissions:
@@ -69,9 +69,20 @@ jobs:
           python tools/codec-proof.py
       - name: Route measurement and gate regression tests
         run: |
-          python -m unittest tools.test_phase0
+          python -m unittest tools.test_phase0 tools.test_asset_calibration
           if [ "${{ inputs.release }}" = "true" ]; then
             python verify.py --release
           else
             python verify.py --development
           fi
+      - name: Retain native measurement report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: shanghai-native-measurement
+          path: |
+            review/phase0-v2/report.json
+            review/phase0-v2/development.json
+            review/phase0-v2/release.json
+          retention-days: 7
+          if-no-files-found: warn

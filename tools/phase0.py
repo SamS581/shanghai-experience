@@ -142,8 +142,9 @@ def run(mode='release'):
                 positions=set()
                 for j,pose in enumerate(views):
                     name=f'{hero}-{j+1}-{dial}'
-                    m=page.evaluate("""args=>{
+                    m=page.evaluate("""async args=>{
                        review.pose(...args)
+                       if(review.prepareStreaming)await review.prepareStreaming()
                        review.draw(0)
                        return review.metrics()
                     }""",[i,*pose,dial])
@@ -153,13 +154,21 @@ def run(mode='release'):
                         size=sum(r['bytes'] or 0 for r in cold)
                         print('cold',size,cold,m['after'],m['issues'],flush=True)
                     failures=defects(m,hero,mood)
+                    if (stream:=m.get('streaming')) is not None:
+                        expected=['wukang','yuyuan','bund','ferry','lujiazui'][min(i,4)]
+                        active=stream.get('active') or []
+                        if stream.get('pending') is not None or stream.get('lastError') or stream.get('failedDisposals') or len(active) not in (2,3) or active[0]!='horizon' or active[1]!=expected:
+                            errors.append('invalid pocket state '+name)
+                    if (light:=m.get('lighting')) is not None and (light.get('emitterViolations')!=0 or light.get('glowingMatte')!=0):
+                        errors.append('invalid emitter selection '+name)
                     position=tuple(m['position'])
                     if position in positions: failures.append('duplicate')
                     positions.add(position)
                     data=page.evaluate("review.renderer.domElement.toDataURL('image/jpeg',.94).split(',')[1]")
                     (out/(name+'.jpg')).write_bytes(base64.b64decode(data))
                     frames.append(dict(name=name,pose=pose,failures=failures,**m))
-                    print(name,m['calls'],m['triangles'],m['eye'],failures,flush=True)
+                    bearing_values=[h['error'][0] for h in m.get('landmarks',[]) if h.get('error')]
+                    print(name,m['calls'],m['triangles'],m['eye'],failures,'estimatedTextureBytes',m['after']['bytes'],'maxProxyBearingError',max(bearing_values) if bearing_values else None,flush=True)
                     (out/'report.json').write_text(json.dumps(dict(cold=cold,initialBytes=size,
                         errors=errors,frames=frames),indent=1,allow_nan=False))
         browser.close()

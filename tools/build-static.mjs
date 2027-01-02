@@ -1,14 +1,32 @@
+import {skies} from './skies.mjs';
 import {build} from 'esbuild';
 import {mkdir,readFile,writeFile,copyFile,cp} from 'node:fs/promises';
 import {join} from 'node:path';
 const root='dist/app';
+const arcade=process.argv.includes('--arcade'),streamArcade=process.argv.includes('--stream-arcade');
+if(arcade&&streamArcade)throw Error('Select one arcade loading mode');
 await mkdir(root,{recursive:true});
-await build({entryPoints:['main.js'],bundle:true,minify:true,outfile:'dist/tour.js'});
-await build({entryPoints:['main.js'],bundle:true,format:'esm',minify:true,outfile:join(root,'tour.js')});
+await build({entryPoints:['main.js'],define:{__PHYSICAL__:'false',__ARCADE__:'false',__STREAM_ARCADE__:'false'},bundle:true,minify:true,outfile:'dist/tour.js'});
+await build({entryPoints:['main.js'],define:{__PHYSICAL__:'true',__ARCADE__:String(arcade),__STREAM_ARCADE__:String(streamArcade)},bundle:true,format:'esm',minify:true,outfile:join(root,'tour.js')});
 const src=await readFile('index.html','utf8');
 if (!src.includes('<script src="dist/tour.js"></script>')) throw Error('entry script changed');
 await writeFile(join(root,'index.html'),src.replace('<script src="dist/tour.js"></script>','<script type="module" src="./tour.js"></script>'));
 for(const name of ['models','hdri','audio']) await mkdir(join(root,'assets',name),{recursive:true});
+await skies(root);
+const pockets=[{id:'horizon',assets:[],depends:[]},...['wukang','yuyuan','bund','ferry','lujiazui'].map(id=>({id,assets:[],depends:[]}))];
+const assets=[];
+if(arcade||streamArcade){
+ const base='dist/districts/wukang/';
+ const files=JSON.parse(await readFile(base+'manifest.json','utf8'));
+ for(const file of ['arcade.glb','indirect.ktx2']){
+  const {createHash}=await import('node:crypto');
+  const bytes=await readFile(base+file);
+  if(createHash('sha256').update(bytes).digest('hex')!==files.find(r=>r.file===file).sha256)throw Error(file);
+  await writeFile(join(root,'assets/models',file),bytes);
+  if(streamArcade){const row=files.find(r=>r.file===file);assets.push({path:'assets/models/'+file,sha256:row.sha256,bytes:row.bytes,type:file.endsWith('.glb')?'glb':'ktx2'});pockets[1].assets.push(row.sha256)}
+ }
+}
+await writeFile(join(root,'assets/pockets.json'),JSON.stringify({assets,bundles:pockets},null,2));
 for(const name of ['basis','draco/gltf']) {
  const target=join(root,'decoders',name);
  await mkdir(target,{recursive:true});
