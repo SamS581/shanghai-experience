@@ -1,0 +1,827 @@
+{
+  "sourceN11": [
+    {
+      "creamXYXY": [
+        721,
+        1078,
+        785,
+        1136
+      ],
+      "graniteXYXY": [
+        675,
+        1490,
+        730,
+        1516
+      ],
+      "cream": {
+        "medianSRGB": [
+          167.0,
+          149.0,
+          136.0
+        ],
+        "medianLinearRGB": [
+          0.386429,
+          0.300544,
+          0.246201
+        ],
+        "medianLuma": 0.31488,
+        "p10p90": 0.6821,
+        "unitLumaRGB": [
+          1.227229,
+          0.954472,
+          0.78189
+        ]
+      },
+      "granite": {
+        "medianSRGB": [
+          160.0,
+          120.0,
+          92.0
+        ],
+        "medianLinearRGB": [
+          0.351533,
+          0.187821,
+          0.107023
+        ],
+        "medianLuma": 0.216792,
+        "p10p90": 0.27253,
+        "unitLumaRGB": [
+          1.621518,
+          0.866363,
+          0.493666
+        ]
+      },
+      "relativeLuma": 1.452452120004428,
+      "relativeChromaticity": [
+        0.7568395787157466,
+        1.1016998648372565,
+        1.5838441375342842
+      ]
+    },
+    {
+      "creamXYXY": [
+        945,
+        1077,
+        999,
+        1136
+      ],
+      "graniteXYXY": [
+        945,
+        1492,
+        999,
+        1517
+      ],
+      "cream": {
+        "medianSRGB": [
+          167.0,
+          143.0,
+          124.0
+        ],
+        "medianLinearRGB": [
+          0.386429,
+          0.274677,
+          0.201556
+        ],
+        "medianLuma": 0.293156,
+        "p10p90": 0.59044,
+        "unitLumaRGB": [
+          1.318168,
+          0.936965,
+          0.687538
+        ]
+      },
+      "granite": {
+        "medianSRGB": [
+          158.0,
+          117.0,
+          87.0
+        ],
+        "medianLinearRGB": [
+          0.341914,
+          0.177888,
+          0.095307
+        ],
+        "medianLuma": 0.206798,
+        "p10p90": 0.18606,
+        "unitLumaRGB": [
+          1.653374,
+          0.860204,
+          0.460872
+        ]
+      },
+      "relativeLuma": 1.4175959148541089,
+      "relativeChromaticity": [
+        0.7972594222480819,
+        1.089235809180148,
+        1.4918198545366175
+      ]
+    },
+    {
+      "creamXYXY": [
+        1201,
+        1081,
+        1264,
+        1136
+      ],
+      "graniteXYXY": [
+        1197,
+        1492,
+        1245,
+        1517
+      ],
+      "cream": {
+        "medianSRGB": [
+          193.0,
+          166.0,
+          143.0
+        ],
+        "medianLinearRGB": [
+          0.533276,
+          0.381326,
+          0.274677
+        ],
+        "medianLuma": 0.405931,
+        "p10p90": 0.62068,
+        "unitLumaRGB": [
+          1.313713,
+          0.939387,
+          0.676661
+        ]
+      },
+      "granite": {
+        "medianSRGB": [
+          126.5,
+          95.0,
+          74.0
+        ],
+        "medianLinearRGB": [
+          0.210434,
+          0.114435,
+          0.068478
+        ],
+        "medianLuma": 0.131527,
+        "p10p90": 0.07838,
+        "unitLumaRGB": [
+          1.599934,
+          0.870055,
+          0.520641
+        ]
+      },
+      "relativeLuma": 3.086294068898401,
+      "relativeChromaticity": [
+        0.8211044955604418,
+        1.079686916344369,
+        1.2996690617911382
+      ]
+    },
+    {
+      "creamXYXY": [
+        720,
+        1288,
+        785,
+        1340
+      ],
+      "graniteXYXY": [
+        681,
+        1534,
+        734,
+        1556
+      ],
+      "cream": {
+        "medianSRGB": [
+          169.0,
+          150.0,
+          134.0
+        ],
+        "medianLinearRGB": [
+          0.396755,
+          0.304987,
+          0.238398
+        ],
+        "medianLuma": 0.319689,
+        "p10p90": 0.61991,
+        "unitLumaRGB": [
+          1.241065,
+          0.954011,
+          0.745716
+        ]
+      },
+      "granite": {
+        "medianSRGB": [
+          151.0,
+          114.0,
+          87.0
+        ],
+        "medianLinearRGB": [
+          0.309469,
+          0.168269,
+          0.095307
+        ],
+        "medianLuma": 0.193021,
+        "p10p90": 0.50417,
+        "unitLumaRGB": [
+          1.603295,
+          0.871769,
+          0.493768
+        ]
+      },
+      "relativeLuma": 1.6562394765336415,
+      "relativeChromaticity": [
+        0.7740715214604924,
+        1.094339211419539,
+        1.5102558286482721
+      ]
+    },
+    {
+      "creamXYXY": [
+        945,
+        1287,
+        1000,
+        1341
+      ],
+      "graniteXYXY": [
+        946,
+        1534,
+        999,
+        1556
+      ],
+      "cream": {
+        "medianSRGB": [
+          168.0,
+          141.0,
+          122.0
+        ],
+        "medianLinearRGB": [
+          0.391572,
+          0.266356,
+          0.194618
+        ],
+        "medianLuma": 0.287797,
+        "p10p90": 0.57204,
+        "unitLumaRGB": [
+          1.360585,
+          0.925497,
+          0.676232
+        ]
+      },
+      "granite": {
+        "medianSRGB": [
+          144.0,
+          105.0,
+          79.0
+        ],
+        "medianLinearRGB": [
+          0.278894,
+          0.141263,
+          0.078187
+        ],
+        "medianLuma": 0.16597,
+        "p10p90": 0.46457,
+        "unitLumaRGB": [
+          1.680394,
+          0.85114,
+          0.471095
+        ]
+      },
+      "relativeLuma": 1.7340302464300779,
+      "relativeChromaticity": [
+        0.8096821340709381,
+        1.0873616561317763,
+        1.435447202793492
+      ]
+    },
+    {
+      "creamXYXY": [
+        1203,
+        1284,
+        1262,
+        1338
+      ],
+      "graniteXYXY": [
+        1194,
+        1535,
+        1244,
+        1556
+      ],
+      "cream": {
+        "medianSRGB": [
+          187.0,
+          159.0,
+          137.0
+        ],
+        "medianLinearRGB": [
+          0.496933,
+          0.346704,
+          0.250158
+        ],
+        "medianLuma": 0.371672,
+        "p10p90": 0.58453,
+        "unitLumaRGB": [
+          1.33702,
+          0.932822,
+          0.673062
+        ]
+      },
+      "granite": {
+        "medianSRGB": [
+          123.0,
+          91.0,
+          72.0
+        ],
+        "medianLinearRGB": [
+          0.198069,
+          0.104616,
+          0.064803
+        ],
+        "medianLuma": 0.12161,
+        "p10p90": 0.08892,
+        "unitLumaRGB": [
+          1.628725,
+          0.860262,
+          0.532878
+        ]
+      },
+      "relativeLuma": 3.0562618205739662,
+      "relativeChromaticity": [
+        0.8208997835730404,
+        1.084346396795395,
+        1.263069595667301
+      ]
+    }
+  ],
+  "actualV79": [
+    {
+      "creamXYXY": [
+        38,
+        45,
+        51,
+        69
+      ],
+      "graniteXYXY": [
+        113,
+        159,
+        127,
+        185
+      ],
+      "cream": {
+        "medianSRGB": [
+          93.0,
+          105.0,
+          121.0
+        ],
+        "medianLinearRGB": [
+          0.109462,
+          0.141263,
+          0.191202
+        ],
+        "medianLuma": 0.138108,
+        "p10p90": 0.81613,
+        "unitLumaRGB": [
+          0.792582,
+          1.022848,
+          1.384438
+        ]
+      },
+      "granite": {
+        "medianSRGB": [
+          74.0,
+          72.0,
+          66.0
+        ],
+        "medianLinearRGB": [
+          0.068478,
+          0.064803,
+          0.05448
+        ],
+        "medianLuma": 0.064839,
+        "p10p90": 0.84589,
+        "unitLumaRGB": [
+          1.056122,
+          0.999445,
+          0.840236
+        ]
+      },
+      "relativeLuma": 2.1300143432193592,
+      "relativeChromaticity": [
+        0.7504644349800497,
+        1.023415995877712,
+        1.647677557257723
+      ]
+    },
+    {
+      "creamXYXY": [
+        123,
+        59,
+        135,
+        86
+      ],
+      "graniteXYXY": [
+        113,
+        201,
+        127,
+        229
+      ],
+      "cream": {
+        "medianSRGB": [
+          93.0,
+          105.0,
+          121.0
+        ],
+        "medianLinearRGB": [
+          0.109462,
+          0.141263,
+          0.191202
+        ],
+        "medianLuma": 0.138108,
+        "p10p90": 0.83201,
+        "unitLumaRGB": [
+          0.792582,
+          1.022848,
+          1.384438
+        ]
+      },
+      "granite": {
+        "medianSRGB": [
+          73.0,
+          70.0,
+          64.0
+        ],
+        "medianLinearRGB": [
+          0.066626,
+          0.061246,
+          0.051269
+        ],
+        "medianLuma": 0.06167,
+        "p10p90": 0.8194,
+        "unitLumaRGB": [
+          1.080371,
+          0.993134,
+          0.831358
+        ]
+      },
+      "relativeLuma": 2.239468136857467,
+      "relativeChromaticity": [
+        0.7336202100944953,
+        1.029919426784301,
+        1.6652729630315701
+      ]
+    },
+    {
+      "creamXYXY": [
+        159,
+        68,
+        174,
+        99
+      ],
+      "graniteXYXY": [
+        169,
+        192,
+        181,
+        222
+      ],
+      "cream": {
+        "medianSRGB": [
+          93.0,
+          105.0,
+          120.0
+        ],
+        "medianLinearRGB": [
+          0.109462,
+          0.141263,
+          0.187821
+        ],
+        "medianLuma": 0.137864,
+        "p10p90": 0.84844,
+        "unitLumaRGB": [
+          0.793985,
+          1.024659,
+          1.362365
+        ]
+      },
+      "granite": {
+        "medianSRGB": [
+          74.0,
+          72.0,
+          66.0
+        ],
+        "medianLinearRGB": [
+          0.068478,
+          0.064803,
+          0.05448
+        ],
+        "medianLuma": 0.064839,
+        "p10p90": 0.8513,
+        "unitLumaRGB": [
+          1.056122,
+          0.999445,
+          0.840236
+        ]
+      },
+      "relativeLuma": 2.126251175989759,
+      "relativeChromaticity": [
+        0.7517928799892437,
+        1.025228001540855,
+        1.6214075569244832
+      ]
+    },
+    {
+      "creamXYXY": [
+        271,
+        89,
+        282,
+        117
+      ],
+      "graniteXYXY": [
+        289,
+        187,
+        309,
+        215
+      ],
+      "cream": {
+        "medianSRGB": [
+          94.0,
+          106.0,
+          121.0
+        ],
+        "medianLinearRGB": [
+          0.111932,
+          0.144128,
+          0.191202
+        ],
+        "medianLuma": 0.140682,
+        "p10p90": 0.87756,
+        "unitLumaRGB": [
+          0.79564,
+          1.024496,
+          1.359103
+        ]
+      },
+      "granite": {
+        "medianSRGB": [
+          77.0,
+          75.0,
+          68.0
+        ],
+        "medianLinearRGB": [
+          0.074214,
+          0.07036,
+          0.057805
+        ],
+        "medianLuma": 0.070273,
+        "p10p90": 0.85092,
+        "unitLumaRGB": [
+          1.056077,
+          1.001241,
+          0.822585
+        ]
+      },
+      "relativeLuma": 2.0019353094360564,
+      "relativeChromaticity": [
+        0.7533920348610945,
+        1.0232261763151929,
+        1.6522341156233094
+      ]
+    },
+    {
+      "creamXYXY": [
+        298,
+        87,
+        308,
+        120
+      ],
+      "graniteXYXY": [
+        289,
+        220,
+        309,
+        237
+      ],
+      "cream": {
+        "medianSRGB": [
+          95.0,
+          106.0,
+          121.5
+        ],
+        "medianLinearRGB": [
+          0.114435,
+          0.144128,
+          0.19291
+        ],
+        "medianLuma": 0.141338,
+        "p10p90": 0.8689,
+        "unitLumaRGB": [
+          0.809659,
+          1.019745,
+          1.364885
+        ]
+      },
+      "granite": {
+        "medianSRGB": [
+          76.0,
+          73.0,
+          66.0
+        ],
+        "medianLinearRGB": [
+          0.072272,
+          0.066626,
+          0.05448
+        ],
+        "medianLuma": 0.066949,
+        "p10p90": 0.84128,
+        "unitLumaRGB": [
+          1.079501,
+          0.995169,
+          0.813754
+        ]
+      },
+      "relativeLuma": 2.1111293671302036,
+      "relativeChromaticity": [
+        0.7500308012683637,
+        1.0246953030088357,
+        1.6772697891500379
+      ]
+    },
+    {
+      "creamXYXY": [
+        301,
+        109,
+        309,
+        129
+      ],
+      "graniteXYXY": [
+        351,
+        188,
+        362,
+        216
+      ],
+      "cream": {
+        "medianSRGB": [
+          95.0,
+          106.0,
+          122.0
+        ],
+        "medianLinearRGB": [
+          0.114435,
+          0.144128,
+          0.194618
+        ],
+        "medianLuma": 0.141461,
+        "p10p90": 0.87352,
+        "unitLumaRGB": [
+          0.808953,
+          1.018856,
+          1.37577
+        ]
+      },
+      "granite": {
+        "medianSRGB": [
+          83.0,
+          79.0,
+          72.0
+        ],
+        "medianLinearRGB": [
+          0.0865,
+          0.078187,
+          0.064803
+        ],
+        "medianLuma": 0.078988,
+        "p10p90": 0.85211,
+        "unitLumaRGB": [
+          1.095103,
+          0.989859,
+          0.820415
+        ]
+      },
+      "relativeLuma": 1.790917607737884,
+      "relativeChromaticity": [
+        0.7387003779553157,
+        1.0292940711757936,
+        1.6769196077594875
+      ]
+    }
+  ],
+  "sourceSummary": {
+    "creamMedianSRGB": [
+      168.5,
+      149.5,
+      135.0
+    ],
+    "graniteMedianSRGB": [
+      147.5,
+      109.5,
+      83.0
+    ],
+    "medianRelativeLuma": 1.6951348614818595,
+    "medianRelativeChromaticity": [
+      0.8034707781595101,
+      1.088298732655962,
+      1.4636335286650546
+    ],
+    "relativeLumaRange": [
+      1.4175959148541089,
+      3.086294068898401
+    ]
+  },
+  "actualSummary": {
+    "creamMedianSRGB": [
+      93.5,
+      105.5,
+      121.0
+    ],
+    "graniteMedianSRGB": [
+      75.0,
+      72.5,
+      66.0
+    ],
+    "medianRelativeLuma": 2.1186902715599816,
+    "medianRelativeChromaticity": [
+      0.7502476181242067,
+      1.0249616522748455,
+      1.6587535393274397
+    ],
+    "relativeLumaRange": [
+      1.790917607737884,
+      2.239468136857467
+    ]
+  },
+  "relativeChromaticityTransfer": [
+    1.0709407917460285,
+    1.0617945854272142,
+    0.8823694985202571
+  ],
+  "relativeLumaTransfer": 0.8000862061983887,
+  "limits": "Same-image local class readouts only. Photo and render camera/mood/exposure unmatched; base and upper illumination may differ. No calibrated reflectance or image registration inferred. Granite transfer is an apparent source-vs-render illumination/white-balance discrepancy, NOT a material reflectance estimate. Its optional partial day-only compensation is explicitly an authored visual review adjustment, not authenticated spectral albedo. Relative source tint retained all lighting modes.",
+  "graniteApparentWhiteBalanceTransfer": [
+    1.5219179602392372,
+    0.8656436784260012,
+    0.5970181560065855
+  ],
+  "tintPresets": {
+    "relativeOnly": {
+      "compensation": 0,
+      "normalizedMultiplier": [
+        1.0191820612516493,
+        1.0104778924680096,
+        0.8397244471576033
+      ]
+    },
+    "dayDefault": {
+      "compensation": 0.5,
+      "normalizedMultiplier": [
+        1.2744702447292955,
+        0.9529688513005273,
+        0.6576773340777651
+      ]
+    },
+    "strongReview": {
+      "compensation": 0.75,
+      "normalizedMultiplier": [
+        1.4154101385840177,
+        0.9191116844081813,
+        0.5780488621649115
+      ]
+    }
+  },
+  "sourceAtlas": {
+    "sha256": "87261b93b4593526063dfb2f603b8e055347e988e4249be0f67931e74fb55e3a",
+    "bytes": 621014,
+    "medianSRGB": [
+      0.6078431372549019,
+      0.6235294117647059,
+      0.6313725490196078
+    ],
+    "medianLinearRGB": [
+      0.3277780980565422,
+      0.3467040563550296,
+      0.3564001441459435
+    ],
+    "medianLuma": 0.3433804551592751,
+    "sourceP10P90": 0.44126608710357956,
+    "V79ContrastAt85Pct": {
+      "remainingP10P90": 0.5768560132627519,
+      "power": 0.62
+    },
+    "PCW1ContrastAt85Pct": {
+      "remainingP10P90": 0.6021613735369097,
+      "power": 0.56
+    }
+  },
+  "sourceN11ContrastRange": [
+    0.5949629670730374,
+    0.6819969716675575
+  ],
+  "sourceProject": "https://www.snohetta.com/projects/shanghai-nanjing-road-east-extension",
+  "sourcePhotoN11": {
+    "url": "https://snohetta.b-cdn.net/uploads/oa/shanghai-nanjing-road-east-extension/2019236_HK_N11_webimageport.jpg",
+    "sha256": "63e7c1806ff71d1f41bcd062dbe3cb956bab6f74f0f7f9a2bb22492ea55985ad",
+    "bytes": 682672
+  },
+  "actualRender": {
+    "file": "private-review/v79-survey-material-day/candidate.png",
+    "sha256": "563c629cecbef62265359e2b205af95663fe14479e570cb2d6bb560336bc399d",
+    "sizePx": [
+      480,
+      308
+    ],
+    "source": "actual root V79 hero-local day, not camera matched to N11"
+  }
+}
