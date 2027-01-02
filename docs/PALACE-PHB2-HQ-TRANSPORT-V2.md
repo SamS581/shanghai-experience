@@ -171,3 +171,23 @@ Actual preview normalization JSONs, chart masks, receiver/build preflight,
 source pins and synthetic tests privately archived. Source and scripts
 versioned separately; no heavy binaries or private references in public
 Git.
+
+## Actual tiny receiver convention (passed)
+
+Actual isolated unit receiver 64², two independent 64spp diffuse raw
+bakes per direct/indirect pass, exact 128spp matching orthographic EXR.
+All four seed hashes differ, actual runtime 2.003s CPU1.
+EXR SHA `00423a6842c0ac22859e4756a71aaddf3f545ac6cea5ca7b707860be31c801a5`.
+3,600 interior exact diffuse receiver pixels: uncolored bake × actual
+DiffCol vs matching actual raw scene-linear AOV, direct ratio-of-sums
+1.00008046 (mean abs per-pixel relative error .000567), indirect
+1.00080558 (mean abs per-pixel relative error .147664; independent seed
+relative difference .092625 due stochastic indirect), combined
+1.00013230. All relative convention gates passed; these are synthetic
+receiver units, not photometric calibration of architecture or photos.
+No arbitrary gain indicated. Relative diffuse-radiance convention
+established; standard Three lightMap irradiance interpretation π remains
+subject to actual native shader proof before any selection. Raw synthetic
+receiver actual EXR and direct/indirect independent seed bakes retained
+privately, verification JSON and checksums in proof. Full source HQ
+ceramic separate-pass actual still in progress at this checkpoint.
