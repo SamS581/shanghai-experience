@@ -1,0 +1,12 @@
+{
+  "schema": "v64-native-source-index-lod-pin-v1",
+  "path": "heritage-far-v64-assets/far-v64-indices.json",
+  "bytes": 309566,
+  "sha256": "affbe4872415674204bb76849db784e9368b60730a1d8a5b086442be48cc3a1e",
+  "sourceCount": 12,
+  "validatedNativeSourceRigs": 10,
+  "sourceTriangles": 96962,
+  "candidateTriangles": 60806,
+  "maxRuntimeHeightPx": 48,
+  "cpuReviewedHeightPx": 52
+}
