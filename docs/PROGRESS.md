@@ -73,3 +73,9 @@ now designed to transition at the gate into lower deck, modeled full Huangpu
 crossing and Dongchang terminal exit. Full mapped hull sweep (388,847 samples)
 and 47 native controller tests pass; actual primary browser proof required.
 No surveyed docking/stair claim or Act 5 completion. See `docs/REVIEW-06E.md`.
+
+06E actual primary browser audit completed 13 sampled real views/transitions
+(including East source sill physical support correction), all 1.65 m eyes and
+correct gate/plate states. Verification of the modeled connected geographic
+Bund–Jinling–Ferry–Dongchang route passed. Act5 and visual realism remain open;
+no full Phase2 release/photoreal claim.

@@ -84,3 +84,20 @@ that specific point) without changing the model or globally lifting the
 camera. Any larger deviation than 0.1m remains a failure, not silently
 accepted. East-only actual rerun pending; preserve earlier west/crossing
 proof and the failing East ray as evidence.
+
+### Final integrated controller verification
+
+All four east rerun actual primary frames passed after localized source sill
+support correction: open native gate eye 1.65 over actual F04_white step
+(+.06000015m), continuous east disembark seam eye 1.65 over native lower
+floor, native east sloped gangway eye 1.65, and exact city forecourt endpoint
+arc62.394738m eye 1.65. Combined thirteen actual WebGL primary browser
+proofs: nine West/gate/boarding/underway frames and four corrected East
+frames. Open gate and source plate states matched both modeled berths;
+all actual eyes within 0.000131m of 1.65, no GL/console errors or matte/bloom
+violations, actual user-guide gate/boarding/disembark transitions pass.
+Full route time and real-world modeled motion also covered by 47 Node tests.
+These are sampled actual frames/control transitions, not a fully rendered
+whole tour, independent real mooring survey, or photorealism acceptance.
+Native architecture/interior is recognizable but sterile, sky and materials
+synthetic, urban waterfront and greenery still incomplete. Work remains.
