@@ -6,7 +6,7 @@ export function frame(u,out=0){
  return [centerX+(R+out)*Math.sin(a)+(u-t)*Math.cos(a),
  station-(R+out)*Math.cos(a)+(u-t)*Math.sin(a),a]
 }
-export function mansion({box,part,mat,tex,brick,iron,pole}){
+export function mansion({box,part,mat,tex,brick,iron,pole,arcade}){
  let seed=903
  const rng=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296)
  const limestone=mat(0xcebea7),light=mat(0xe4d8c6),shadow=mat(0x756453),door=mat(0x4c2117)
@@ -22,7 +22,9 @@ export function mansion({box,part,mat,tex,brick,iron,pole}){
  for(let x=0;x<=256;x+=32){g.fillStyle='#332923';g.fillRect(x,0,3,256);g.fillStyle='#b9aa8d';g.fillRect(x+3,0,1,256)}
  for(let y=0;y<256;y+=48){g.fillStyle='#2c2521';g.fillRect(0,y,256,3)}
  })
- return mat(0xe0ebfa,{map:texture,roughness:.27,metalness:.18,emissiveMap:texture,emissive:0x606465})
+ const glazing=mat(0xe0ebfa,{map:texture,roughness:.27,metalness:.18,emissiveMap:texture,emissive:0x606465})
+ glazing.userData.room=i===3?1:i===4?.56:0
+ return glazing
  })
  const bays=[]
  for(let i=0;i<3;i++)bays.push([(i+.5)*arc/3,arc/3,i-1,true])
@@ -47,12 +49,15 @@ export function mansion({box,part,mat,tex,brick,iron,pole}){
  const arch=new T.ExtrudeGeometry(shape,{depth:.75,bevelEnabled:false,curveSegments:18})
  for(let [u,w,n,nose] of bays){
  const [x,s,a]=frame(u,-.73)
- part(arch,limestone,x,2.71,s,w/4.1,1,1,a)
+ if(arcade){
+  part(arcade.geometry,arcade.material,x,2.71,s,w/4.1,1,1,a).multiply(arcade.matrix)
+  arcade.info.bays++
+ }else part(arch,limestone,x,2.71,s,w/4.1,1,1,a)
  const pier=u-w/2
  flat(limestone,pier,1.35,-.3,.89,2.71,.98)
  for(let j=0;j<8;j++)flat(j===0?shadow:light,pier,.17+j*.335,-.28,j===0?1.05:.94,.31,1.03)
  for(let [y,ww] of [[.42,1.07],[2.52,1.02],[2.65,1.15],[2.74,1.24]])flat(limestone,pier,y,-.28,ww,.105,1.17)
- for(let j=0;j<19;j++){
+ if(!arcade)for(let j=0;j<19;j++){
  const b=(j+.5)*Math.PI/19,l=1.69*Math.cos(b)
  box(j===9?light:limestone,x+l*Math.cos(a)+.79*Math.sin(a),2.71+1.69*Math.sin(b),s+l*Math.sin(a)-.79*Math.cos(a),.276,j===9?.43:.22,.19,a,b+Math.PI/2)
  }

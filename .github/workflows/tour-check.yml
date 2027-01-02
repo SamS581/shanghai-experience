@@ -8,7 +8,7 @@ on:
         type: boolean
         default: false
   push:
-    branches: [main, 'dot/consolidation-v1', 'dot/phase0-v2-native-gates']
+    branches: [main, 'dot/consolidation-v1', 'dot/phase0-v2-native-gates', 'dot/phase1-shared-light']
   pull_request:
     branches: [main]
 permissions:

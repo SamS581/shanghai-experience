@@ -1,7 +1,7 @@
 import {surface} from './materials.js'
 import * as T from 'three'
 import {frame,R,left,right} from './wukang.js'
-export function streetscape({box,pole,oval,mat,tex,part,beam,planeTree}){
+export function streetscape({box,pole,oval,mat,tex,part,beam,planeTree,streetLights}){
  const steel=0x323638,cream=0xd2c5ad,yellow=0xe1b13b
  let seed=127
  const random=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296)
@@ -59,13 +59,16 @@ export function streetscape({box,pole,oval,mat,tex,part,beam,planeTree}){
  plaque('淮 海 中 路','HUAIHAI RD. (M)',-3.39,14.95,.36)
  pole(steel,-22.87,1.67,23,.082,3.35,.082)
  plaque('武 康 路','WUKANG RD.',-22.87,22.94,.64)
+ const lens=streetLights?new T.MeshBasicMaterial({color:0xffe6bd}):null
+ if(lens)lens.userData.fixture=true
  for(let x of [-3.61,3.61])for(let s=6;s<94;s+=18){
  if(s<=24&&x<0)continue
  pole(steel,x,2.87,s,.108,5.74,.108)
  pole(steel,x,.34,s,.27,.68,.27)
  beam(steel,[x,5.6,-s],[x*1.41,6.14,-s],.09)
  oval(steel,x*1.42,6.12,s,.88,.17,.35)
- oval(cream,x*1.42,6.04,s,.71,.12,.27)
+ oval(lens||cream,x*1.42,6.04,s,.71,.12,.27)
+ if(streetLights)streetLights.push(new T.Vector3(x*1.42,5.9,-s))
  }
  for(let i=0;i<8;i++){
  const x=-3.52,s=16.95+i*1.05

@@ -9,7 +9,7 @@ import * as T from 'three'
 import {Reflector} from 'three/examples/jsm/objects/Reflector.js'
 import {Water} from 'three/examples/jsm/objects/Water.js'
 import {center,ease} from './route.js'
-export function world(scene){
+export function world(scene,arcade,physical=false){
 let seed=3395
 const rand=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296)
 const boxG=new T.BoxGeometry(),ballG=new T.SphereGeometry(.5,12,8),pipeG=new T.CylinderGeometry(.5,.5,1,16)
@@ -79,12 +79,13 @@ function street(s,n,w){
 }
 street(100,12,4);street(168,72,4);street(320,160,4)
 gate(100);gate(177)
-mansion({box,part,mat,tex,brick,iron,pole})
+mansion({box,part,mat,tex,brick,iron,pole,arcade})
 storefronts({box,pole,oval,part,beam,tex,mat})
 const {planeTree,leaf,depth,wind}=trees({mat,part,tex,box,pole})
 box(0x95836b,0,9,-23,95,18,6)
 for(let s=-6;s<97;s+=12){planeTree(3.55,s===6?10:s);if(s!==6&&s!==18&&s!==30)planeTree(-3.55,s+2)}
-streetscape({box,pole,oval,mat,tex,part,beam,planeTree})
+const streetLights=physical?[]:null
+streetscape({box,pole,oval,mat,tex,part,beam,planeTree,streetLights})
 const waves=tex(256,256,(g,w,h)=>{
  const image=g.createImageData(w,h)
  for(let i=0;i<w*h;i++){
@@ -370,5 +371,5 @@ function update(s,t,boat,weather){
  m.visible=s<265?Math.abs(z*60-s)<170:z>=3
  }
 }
-return {tops,deck,lift,eaves,water,moving,update}
+return {streetLights,arcade,leaf,lamp,curtain,tops,deck,lift,eaves,water,moving,update}
 }
