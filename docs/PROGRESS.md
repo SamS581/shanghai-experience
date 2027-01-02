@@ -1228,3 +1228,9 @@ no production promotion. Verified private actual proof.
 PRV86 actual root boot refuses mismatched native material pin
 877965. Native tests still pass; no actual visual or promotion.
 Agent investigating exact runtime source signature; preserve guard.
+
+Two consenting source-native HSRD-100 stationary scans visually
+promising in 32 actual isolated front/back day/dusk 3m/8m
+frames, realistic clothing and pose vs existing Rocketbox.
+No visual claim for movement or integrated scene. Optional
+source-bound stationary contact/placement and in-scene tests next.
