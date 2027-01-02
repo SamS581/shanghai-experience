@@ -47,9 +47,9 @@ with app_server() as url,sync_playwright() as pw:
             (out/'report.json').write_text(json.dumps({'scenes':results,'errors':errors},indent=2))
     browser.close()
 assert not errors,errors
-sheet=Image.new('RGB',(1280,len(results)*244),(16,20,24));d=ImageDraw.Draw(sheet)
+sheet=Image.new('RGB',(1280,len(results)*384),(16,20,24));d=ImageDraw.Draw(sheet)
 for i,r in enumerate(results):
     for c,k in enumerate([0,2]):
-        im=Image.open(out/f"{r['place']}-{r['dial']}-{k}.png");sheet.paste(im.resize((640,220)),(c*640,i*244+24))
-        d.text((c*640+8,i*244+5),f"{r['place']} | mood {r['dial']} | {['base','translated'][c]}",fill='white')
+        im=Image.open(out/f"{r['place']}-{r['dial']}-{k}.png");sheet.paste(im.resize((640,360),Image.Resampling.LANCZOS),(c*640,i*384+24))
+        d.text((c*640+8,i*384+5),f"{r['place']} | mood {r['dial']} | {['base','translated'][c]}",fill='white')
 sheet.save(out/'translated-contact.jpg',quality=93)

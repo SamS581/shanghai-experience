@@ -95,9 +95,9 @@ intact for authoring. The actual geographic error is from the old generic
 skyline proxies, not accepted source geometry. Phase 2 must address it.
 
 Local Node 33 tests and Python 8 tests pass; original test assertions
-preserved. Full hosted development sweep following integration required.
-Phase 1 exit also requires actual moving-camera shadow-grid proof and
-review of retained integrated visuals, not simply passing unit tests.
+preserved. Full hosted development sweep verified below.
+Actual moving-camera shadow-grid proof below passes; full hosted branch CI
+verified. Main PR integration remains pending. Do not equate passing tests with a visually finished city.
 
 ## Private recovery evidence
 
@@ -109,3 +109,85 @@ review of retained integrated visuals, not simply passing unit tests.
   `5b7c0b2e2acd29da4ed0ed6d040c1045fe99631efc1035697e6d0d8cba479fcb`.
   Contains actual route/revisit frames and six material views/reports,
   comparison plates. Owner-only private Drive, no public asset pixels.
+
+## Final exact runtime replay and CSM stability
+
+The complete stream replay reran on the final `60ff09d` runtime. All ten
+JPEGs matched the prior ten byte-for-byte, including the two opposite
+traversals and original start/return. The occupied BC7 estimates were
+exactly 6,990,640 bytes, then zero through seven distant poses, then
+6,990,640 on preloading/revisit; owned event counts and genuine emitter
+checks all passed. Native resource disposal is proven for this example,
+not asserted for unbuilt districts. Both primary HTTP and optional offline
+start/drift/postcard/ferry/lift/unlock smoke checks passed.
+
+The default shared engine was also rendered at 18 actual 1280×720 poses:
+Wukang and Bund, day/dusk/night, original pose, 0.1 mm lateral and 25 cm
+lateral translations. All three 1536² cascade world projection matrices
+kept their orientation, and X/Y shadow texel origins moved only integer
+texel steps (max numerical residual 7.77e-11 texel). The submillimetre
+whole-frame RGB MAE ranged 0.0187–0.1818/255. No arbitrary screen-camera
+rotation or alternate render pipeline. All image captures passed actual
+1.65 m support and clean WebGL, half-float, PMREM, contact shading and
+emitter checks. This is finite translated proof, not a claim of zero
+shadow crawl on all hardware or moving routes.
+
+| Default 18-view sample | Result |
+|---|---:|
+| Draws, maximum | 474 |
+| Triangles, maximum | 1,511,181 |
+| Estimated textures, peak | 251.97 MiB |
+| Initial transfer (Resource Timing estimate) | 8.50 MiB |
+| Legacy proxy bearing error, maximum sampled | 93.404° |
+
+The raw images are correct 1280×720. The separately generated true-aspect
+contact sheet supersedes the earlier montage's stretched thumbnail layout;
+there is no change to the original frames. Review shows stable shadows,
+more physically readable light, but generic Bund architecture and skyline
+still deeply synthetic. This foundation is ready for source-authored
+metric districts following hosted verification, not release selection.
+
+Final private proof files, all independently verified owner-only:
+- `Phase1B-final-stream-60ff09d.zip`, 1,968,229 B, SHA-256
+  `b5d88de2547ef6c9dd6c1acfeac4f6b31a9ab080c0776b22b86a5555ec1088dc`.
+- `Phase1B-shadow-stability.zip`, 19,646,029 B, SHA-256
+  `6b3809186153a7f88560aa9610d489ed1718d31d6cc35636531694838cfd54de`.
+- `Phase1B-shadow-contact-true-aspect.jpg`, 763,953 B, SHA-256
+  `835f013c86267edc01c13dd4de46e6f46ec87d99e5529072f1aa40cb39b0e9a1`.
+- `Phase1B-HTTP-default.zip`, 8,064,709 B, SHA-256
+  `a23322447ca02f2913dd6fe94339d783fb09a4c558dff871eaf3ec550388bb6e`.
+
+## Hosted development gate and next source work
+
+Exact runtime commit `60ff09d661c35bfc9df80a97f031a3ad69f6322c`, branch
+`dot/phase1-shared-light`, [Tour checkpoint 53302675213](https://github.com/SamS581/shanghai-experience/actions/runs/53302675213)
+completed successfully at 13:26 UTC. All 33 Node + 8 Python tests, original
+functional suite, decoder proof and 120 actual full-route native renders
+passed development with zero measurement errors. Peak draws 724; peak
+triangles 1,645,103; CDP initial transfer 8,504,083 B (8.11 MiB).
+Release is still blocked in 120/120 views (42 triangle overages, all
+120 draw overages, nine support mismatches and actual geographic defects).
+Full texture peak/angle detail retained in report once workflow retention
+is enabled; the observed local peak above is an estimate, not hardware VRAM.
+Phase 1 **development** shared renderer/asset-lifecycle qualification is
+complete, pending integration PR. Full geometric and visual qualification
+remains the purpose of Phase 2/3; no production-quality city claim.
+
+Read-only Phase 2 source preparation (no scene production before phase gate):
+Python DuckDB 1.5.6 successfully queried the official pinned
+[Overture release](https://docs.overturemaps.org/getting-data/duckdb/)
+`2026-12-16.0` directly from S3 with a feature bbox around the Bund and
+Pudong (121.475,31.215,121.520,31.263). The STAC release index returned
+HTTP410 so the direct ODbL partitions were used. 73 water features and
+217 building parts validated unique IDs, valid geometries and non-null
+source provenance. The native source contains four pertinent parent
+building-part groups at the real tower locations, with 16 / 12 / 56 / 7
+parts and tagged maximum heights 630 / 492 / 468 / 420 m (Shanghai Tower,
+SWFC, Pearl, Jin Mao respectively; compare actual published dimensions).
+These are OSM-contributed geometry, not independent surveys or visual
+coverage. Full footprints/roads still pending. Archive
+`Overture-2026-12-16-Shanghai-water-and-building-parts.zip`, 310,325 B,
+SHA-256 `015a8e106229b8014973c50de73da6fa7c7c050a8b191c847a3838caad3a85fd`,
+verified owner-only private Drive research. Attribution per [official guide](https://docs.overturemaps.org/attribution/): © OpenStreetMap contributors,
+Overture Maps Foundation, ODbL 1.0; original per-feature sources preserved.
+No map geometry has yet been promoted to the world.

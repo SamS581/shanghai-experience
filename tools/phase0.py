@@ -167,7 +167,8 @@ def run(mode='release'):
                     data=page.evaluate("review.renderer.domElement.toDataURL('image/jpeg',.94).split(',')[1]")
                     (out/(name+'.jpg')).write_bytes(base64.b64decode(data))
                     frames.append(dict(name=name,pose=pose,failures=failures,**m))
-                    print(name,m['calls'],m['triangles'],m['eye'],failures,flush=True)
+                    bearing_values=[h['error'][0] for h in m.get('landmarks',[]) if h.get('error')]
+                    print(name,m['calls'],m['triangles'],m['eye'],failures,'estimatedTextureBytes',m['after']['bytes'],'maxProxyBearingError',max(bearing_values) if bearing_values else None,flush=True)
                     (out/'report.json').write_text(json.dumps(dict(cold=cold,initialBytes=size,
                         errors=errors,frames=frames),indent=1,allow_nan=False))
         browser.close()

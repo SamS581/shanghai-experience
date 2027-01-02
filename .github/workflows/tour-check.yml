@@ -75,3 +75,14 @@ jobs:
           else
             python verify.py --development
           fi
+      - name: Retain native measurement report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: shanghai-native-measurement
+          path: |
+            review/phase0-v2/report.json
+            review/phase0-v2/development.json
+            review/phase0-v2/release.json
+          retention-days: 7
+          if-no-files-found: warn

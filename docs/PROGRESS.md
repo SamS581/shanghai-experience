@@ -22,8 +22,11 @@ No claim of a finished or lifelike five-act experience.
   source-relative material views and emitter validation (33 Node + 8 Python
   tests). `Phase1B-calibrated-native-payload.zip` and
   `Phase1B-stream-native-visual.zip` archived privately with checksums in
-  [Review 05B](REVIEW-05B.md). Moving-camera shadow and full hosted integration
-  gates remain in progress.
+  [Review 05B](REVIEW-05B.md). The final exact runtime stream replay passed again (10/10 byte-identical
+  across the previous and final run); 18 actual three-mood moving-shadow
+  views passed stable texel-grid and emitter checks. Hosted push 53302675213 passed all 120 development views at runtime
+  `60ff09d661c35bfc9df80a97f031a3ad69f6322c` (strict release still 120/120
+  failed); Phase 1 development qualification passed, integration PR pending.
   The existing physical blockout is visibly synthetic; no production
   selection of the pilot or claim of all-district streaming.
 
