@@ -740,3 +740,8 @@ baseline. Under the same native projected mask, linear green/red
 grain, dark glazing and other synthetic scene details remain; not selected.
 V53 same-render translated A/B underway; higher-sample physical bake
 started with source geometry unchanged to test visible noise.
+
+V53 wide full-scene native browser captured off and V51 neutral at
+Nanjing Mid (4,564,815 triangles/922 draws fixed); timeout before
+warm/restore and translated poses. Partial actual proof only, no
+selection. Source detail and crowd/ground fidelity remain poor.

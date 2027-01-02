@@ -33,3 +33,17 @@ node --test tools/peace-upper-spectrum-native.test.mjs
 node_modules/.bin/esbuild act34-roam-v53-peace-spectrum.js --bundle --minify --format=esm --outfile=staged-dist/act34-roam-v53-peace-spectrum.js
 python tools/verify_act34_v53_peace_spectrum.py --out private-review/v53-peace-spectrum --poses midRoute startRoute startFacade --size 640 410
 ```
+
+## Partial actual run (full native street view)
+The actual 440 s bounded software WebGL run reached native bootstrap
+and two full Nanjing Mid route frames, OFF and V51 neutral gain96.
+Both 4,564,815 submitted triangles /922 draws at exact native camera
+eye-height 1.65 m. The neutral frame affects 12,022 pixels >8 levels,
+MAE2.8947/255; no errors before timeout. The bright upper left façade
+is now visible in its street context, but the road, empty street and
+synthetic right-side trim remain obvious. The warm and restore frames
+were NOT completed, nor were the two translated poses. Timeout exit
+124, browser process closed. Preserve this as partial proof only.
+No claim of a matched spectrum pair or full route validation. Retry
+one closer translated façade pose in a separate bounded run, or
+separately optimize exact native visibility for the full street.
