@@ -792,3 +792,10 @@ area strips. Initial quantized UV candidate rejected two collapses;
 revised2656px atlas preserves all source triangle UV corners.
 Actual24-sample diffuse Cycles bake underway. No source geometry
 or default lighting change.
+
+V55 actual native browser installed and verified both exact source
+reflection shader pins, all native route support and zero errors.
+Full candidate-first wide render timed out before initial readback;
+no draw savings/pixel parity claim or default selection. Preserve
+existing renderer. V56 dual finish source-based pavement independent
+candidate native CPU tests pass and actual downward 1.65m review underway.

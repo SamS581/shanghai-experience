@@ -43,3 +43,16 @@ same browser after pixel-identical prior reference or same-page
 candidate parity. If the optimization changes pixels, the optional
 warm-wide test is skipped, rather than combining a disqualified
 optimization with a visual comparison. Use `--after-bake`.
+
+## Actual native browser attempt
+The exact V54-root browser bootstrap passed both source reflective
+shader fingerprints (waterV44 and wetV35), native connector/terminal/
+Nanjing support checks and no errors or failed/external requests.
+Candidate-first full wide NanjingMid software rendering exceeded the
+440 s cap (exit124) before its initial readback. No actual cull counts,
+pixel parity or hardware performance are available. Preserve the
+native qualification and the timeout, not a performance or visual
+claim. Retain the prior renderer. A future narrow source-correct
+pose or smaller (explicitly diagnostic) framebuffer may establish
+actual pixel parity before another large full-wide run; do not
+repin modified V56 wet shader as the sampling warp/blur changes.
