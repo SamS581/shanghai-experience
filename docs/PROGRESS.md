@@ -950,3 +950,13 @@ source-conditioned sky pair and byte-identical restore passed; no new
 draws/triangles, improved cooler blue sky and reflection; still too smooth
 and explicitly optional. V64 distant LOD already visually validated in
 one full view, not hardware or full route performance sign-off.
+
+**V67 source-conditioned glazing + Jialing actual translated proof:**
+the previously flat No61 storefront now has physical window grid,
+subdued shallow interior and independently verified bank-name fascia;
+neighbor Jialing has reconstructed stepped source shape. Actual full
+NanjingStart dusk paired 640×410 and exact restore passed; +127k submitted
+triangles/+99 calls for more accurate near appearance. Visually still
+dark, empty and synthetic. V68 inland distance projection and V69
+source-index native actors/density options are prepared separately with
+native integrity/source diagnostics, awaiting actual render gates.

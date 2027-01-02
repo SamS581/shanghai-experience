@@ -46,3 +46,23 @@ projected far terminus and V66 western dusk palette same in both, No.61
 V1 geometry same, only Jialing and No61 lower-glazing refinement toggle.
 Keep options isolated for review; no visual selection before actual
 matched images. No source photo or generated heavy assets in Git.
+
+## Actual full translated browser proof
+
+NanjingStart heading 248°, pitch 7°, 1.65m eye at 640×410 native dusk.
+All V64/source context, far terminus and V66 western sky and source V59
+look fixed in both. Only new No61 lower-glazing repair and source
+Jialing replacement toggle. OFF 2,587,076 triangles /711 total render
+calls, ON 2,714,390 /810; +127,314 submitted triangles /99 calls
+across full actual scene passes. OFF restore byte-identical.
+26,672 of 262,400 pixels differ >8 (10.16% of image), RGB MAE5.43968;
+no browser failures or external requests. Native 92/415/286/18 aperture
+and oblique tests remain prior geometric proof; actual comparison itself
+is a rendered visual proof, not another ray measurement. Inspecting full
+image: featureless beige lower panes convincingly become dark segmented
+bank windows, small source-confirmed text signage and subtler visible
+depth; Jialing's stepped mass is less generic. But both shaded storefronts
+and whole street still look synthetic, empty and under-lit. This is a
+clear geometry/material improvement to retain as a preferred **optional**
+review combination while improving people, lighting and street activity.
+Do not declare lifelike or select as production default prematurely.
