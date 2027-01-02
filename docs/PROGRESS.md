@@ -807,3 +807,22 @@ samples and lower trim. Native source and optional shader tests pass;
 24spp projected wash noisy and cornice highlights concentrated,
 actual source-relative gain sweep and higher-sample comparison needed.
 No selected material or scene change.
+
+V56 source dual-finish pavement independent branch full-root downward
+attempt captured baseline only (timeout before candidate); local
+West source scoped actual matched OFF/ON/OFF passes 1,287,956 triangles
+and216 draws unchanged, zero errors and exact restoration. Ground
+slab/finish rhythm and color contrast now visible; still slightly
+checker-like and not final Kameijin roughness. Prefer continuing this
+source-derived design approach; actual full scene and translated
+day/night still outstanding. Do not select solely on local proof.
+
+Palace P2 independent source branch verified selective one-bay
+integration and 5 matched scoped day/dusk walking-height views,
+86.4m guided walk, exact restoration, surrounding 1.30M triangles
+preserved; full root actual render timed out. Codex continuation
+stopped at reported usage limit, so preserve P2 and resume P3 when
+available rather than duplicate its uncommitted continuation. Root
+bounded real source glass actual off/on/off proof also passed with
+small localized effect, not visually decisive; source should be
+recaptured once stronger lighting/frontage is accepted.
