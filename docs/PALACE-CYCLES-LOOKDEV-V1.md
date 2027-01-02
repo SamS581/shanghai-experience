@@ -170,3 +170,21 @@ guide, not a dedicated Cycles denoise AOV. Normal normalization is
 explicit and original pass retained. No CPU denoise performed by this
 task. External OIDN result should be compared both with and without
 approximate guides; preserve raw physical data.
+
+### Independent OIDN diagnostic (coordinator's separate proof)
+
+Coordinator ran official OpenImageDenoise v2.4.0 prebuilt Linux CPU tool
+on the raw scene-linear full EXR, color-only and approximate diffuse+
+glossy color / world-normal feature variants. Version binary archive
+SHA 9ec7a60688de12c41f8437b42e0c29508bc13b03733af536f48e473d1a9fa677.
+Reproduced original raw AgX EV+2.4 PNG with .454 RGB MAE, max2,
+zero pixels >8, independently supporting extracted raw color display
+conversion. Both denoised previews remove severe Monte Carlo noise;
+the feature variant more clearly retains coherent trim and recess
+shadows, but smoothing and darker windows still look stylized. This
+supports the raw diagnosis: physical light transport improves warm
+molding appearance, not missing optical/interior/spatial detail.
+The small dark wedge in the left foreground warrants source floor
+overlap/occlusion diagnosis. Denoising is a separate diagnostic
+postprocess, not new detail, source renderer, ground-truth photo or
+production selection. Coordinator independently archives OIDN workflow.
