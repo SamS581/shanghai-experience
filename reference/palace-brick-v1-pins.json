@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "sourceCC0": "Poly Haven red_brick full scan as existing licensed private V7 derivative; source texture files pinned; use source normal convention unchanged",
+  "source": {
+    "color": {
+      "file": "red_brick_color.webp",
+      "sha256": "57b463fe1bf7c706e372773a7b7bf3e1fb2195c7760611dd413f8fe813ed91c0",
+      "bytes": 262144
+    },
+    "normal": {
+      "file": "red_brick_normal.webp",
+      "sha256": "14bc89388fb7ea7a04b02930c3c7b35275c494db1691d6e89758b2070d8b7082",
+      "bytes": 430114
+    },
+    "roughness": {
+      "file": "red_brick_roughness.webp",
+      "sha256": "9962d04366edbfe64559d3498490a48bc5b3cbd98fd82ceabb957529d50cb8a7",
+      "bytes": 18184
+    }
+  },
+  "files": {
+    "color": {
+      "file": "palace-brick-color.webp",
+      "sha256": "87261b93b4593526063dfb2f603b8e055347e988e4249be0f67931e74fb55e3a",
+      "bytes": 621014
+    },
+    "normal": {
+      "file": "palace-brick-normal.webp",
+      "sha256": "cdeb0055d1ed4ac946656a6669198ea79ff14565afb3f1285f712eba05333068",
+      "bytes": 1655730
+    },
+    "roughness": {
+      "file": "palace-brick-roughness.webp",
+      "sha256": "397f24cc20b22bec439bb980cc2b248360e5493a6ddb377fbfa7418f57dcd566",
+      "bytes": 71326
+    }
+  },
+  "width": 1024,
+  "height": 1024,
+  "periodM": [
+    0.87,
+    1.44
+  ],
+  "brickPitchM": [
+    0.145,
+    0.072
+  ],
+  "stats": {
+    "dominantCoursesFFT": 20,
+    "dominantHorizontalAutocorrelationPx": 172,
+    "horizontalBrickCount": 6,
+    "facePixels": 707878,
+    "mortarPixels": 221147,
+    "sourceFaceMedian": 106.7672,
+    "sourceMortarMedian": 112.6848,
+    "derivedFaceMedianRGB": [
+      158.0,
+      162.0,
+      164.0
+    ],
+    "derivedMortarMedianRGB": [
+      116.0,
+      119.0,
+      118.0
+    ]
+  },
+  "notes": "Source N13/N14 show pale neutral/cool facing and visible gray mortar. Authored source-conditioned material, not measured spectral albedo. Native CC0 grain and joints, normal and roughness preserved exactly decoded. No reference photo pixels."
+}
