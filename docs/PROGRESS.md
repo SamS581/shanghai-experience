@@ -677,3 +677,18 @@ V49 optional exact Three r188 SMAA pass added before existing HDR
 OutputPass, official lookup decode guarded, three screen quads and no
 new native scene rendering. Two lifecycle/ordering tests passed.
 Actual matched visual and resource review pending; old V48/47 remain.
+
+V50 optional continuous upper Peace physical wash: rebuilt discrete
+spot pools as overlapping linear area emitters, actual 64-sample CPU
+Cycles bake complete. The exact native first-hit illuminance diagnostic
+shows continuous lower and upper wall light, unlike V48's scalloped
+pools. Preserved all source geometry/material UV attributes and
+1,289,553 chart interior texels with zero overlap. Two native tests
+passed; runtime proof still pending. Raw and compact recovery artifacts
+and checksummed manifest are private in Drive.
+
+V19 independent crowd branch completed actual optional browser review;
+the pedestrians add human scale but look subdued and synthetic.
+Terminal V3 independent scoped correction removes clipping native sill
+from the source-based kiosk, with exact restored browser frames; still
+requires whole-scene selection. Neither is the root visual default.

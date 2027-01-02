@@ -4,7 +4,7 @@ Never use a recovered image as photograph or select a visual default.
 from pathlib import Path
 import argparse,hashlib,json,numpy as np
 from PIL import Image
-ap=argparse.ArgumentParser();ap.add_argument('folder',type=Path);ap.add_argument('out',type=Path);ap.add_argument('--trials',nargs='*',type=Path,default=[]);a=ap.parse_args();d=a.folder;out=a.out;out.mkdir(parents=True,exist_ok=True)
+ap=argparse.ArgumentParser();ap.add_argument('folder',type=Path);ap.add_argument('out',type=Path);ap.add_argument('--trials',nargs='*',type=Path,default=[]);ap.add_argument('--rgb-scale',nargs=3,type=float,default=[1.,1.,1.]);a=ap.parse_args();assert all(np.isfinite(a.rgb_scale)) and min(a.rgb_scale)>0;d=a.folder;out=a.out;out.mkdir(parents=True,exist_ok=True)
 sha=lambda p: hashlib.sha256(p.read_bytes()).hexdigest()
 src=json.loads((d/'native-source.json').read_text());unwrap=json.loads((d/'unwrap-report.json').read_text())
 uv=np.fromfile(d/'light-uv.f32','<f4').reshape(-1,3,2);q=np.fromfile(d/'light-uv.u16','<u2').reshape(-1,3,2).astype('f4')/65535.
@@ -27,7 +27,7 @@ def stats(trial):
   bands.append({'zM':[lo,hi],'nativeFrontFaces':int(idx.sum()),'areaM2':float(area[idx].sum()),'positiveAreaFraction':float(np.average(v[idx,0]>.0001,weights=area[idx])),'redRadianceAreaWeightedP10P50P90P95':wq(v[idx,0],area[idx])})
  return {'rig':r.get('rigVersion','broad-v1'),'bakeSeconds':r['seconds'],'maxRadiance':r['rgbMax'],'bands':bands,'definedCentroidFraction':float(np.mean(v[:,3]>.5))}
 rows=[stats(x) for x in a.trials+[d]]
-r=json.loads((d/'bake-report.json').read_text());im=np.load(d/'irradiance-linear.npy');H,W=im.shape[:2];assert (W,H)==(unwrap['atlasWidth'],unwrap['atlasHeight'])
+r=json.loads((d/'bake-report.json').read_text());im=np.load(d/'irradiance-linear.npy');im[:,:,:3]*=np.array(a.rgb_scale,dtype='f4');H,W=im.shape[:2];assert (W,H)==(unwrap['atlasWidth'],unwrap['atlasHeight'])
 # Independent conservative texel-center overlap audit, strict interior only.
 owner=np.zeros((H,W),np.int32);overlaps=0;interior=0;subpixel=0
 for i,f in enumerate(uv):
@@ -59,7 +59,7 @@ read=bilinear(back.astype('f4')/255,qs)**2*scale;ref=bilinear(im[:,:,:3],samples
 assert np.isfinite(read).all()
 # Runtime exact source corner order and the packed UV attribute.
 uvraw=(d/'light-uv.u16').read_bytes();(out/'peace-upper-light-uv.u16').write_bytes(uvraw)
-runtime={'schema':1,'width':W,'height':H,'texture':'peace-upper-irradiance.webp','sha256':sha(out/'peace-upper-irradiance.webp'),'textureBytes':(out/'peace-upper-irradiance.webp').stat().st_size,'uv':'peace-upper-light-uv.u16','uvSHA256':sha(out/'peace-upper-light-uv.u16'),'uvBytes':len(uvraw),'decodeScale':float(scale),'gain':6.0,'legacyMix':0.80,'target':[{'i':m['i'],'key':m['key'],'vertices':m['vertices'],'start':m['start'],'sourcePositionSHA256':m['sourcePositionSHA256'],'sourceNormalSHA256':m['sourceNormalSHA256'],'sourceUVSHA256':m['sourceUVSHA256'],'sourceUV1SHA256':m['sourceUV1SHA256']} for m in src['target']],'limits':'Source-derived native upper Peace masonry, authored physically baked lamp rig with normalization gain in Three scene units; no pose-dependent imagery; no new light geometry; actual visual selection pending.'}
+runtime={'schema':1,'width':W,'height':H,'texture':'peace-upper-irradiance.webp','sha256':sha(out/'peace-upper-irradiance.webp'),'textureBytes':(out/'peace-upper-irradiance.webp').stat().st_size,'uv':'peace-upper-light-uv.u16','uvSHA256':sha(out/'peace-upper-light-uv.u16'),'uvBytes':len(uvraw),'decodeScale':float(scale),'sourceRGBScale':a.rgb_scale,'gain':6.0,'legacyMix':0.80,'target':[{'i':m['i'],'key':m['key'],'vertices':m['vertices'],'start':m['start'],'sourcePositionSHA256':m['sourcePositionSHA256'],'sourceNormalSHA256':m['sourceNormalSHA256'],'sourceUVSHA256':m['sourceUVSHA256'],'sourceUV1SHA256':m['sourceUV1SHA256']} for m in src['target']],'limits':'Source-derived native upper Peace masonry, authored physically baked lamp rig with normalization gain in Three scene units; no pose-dependent imagery; no new light geometry; actual visual selection pending.'}
 (out/'peace-upper-light-pins.json').write_text(json.dumps(runtime,indent=2)+'\n')
 report={'trials':rows,'selectedForReview':r['rigVersion'],'independentUVInteriorTexels':interior,'interiorOverlapTexels':overlaps,'subpixelFaces':subpixel,'centroidDefinedFraction':rows[-1]['definedCentroidFraction'],'sourceGeometryTriangles':src['counts']['targetTris'],'quantizationMaxUV':unwrap['quantizationMaxUV'],'scale':float(scale),'linearTexelMae':float(delta.mean()),'linearTexelP95':float(np.percentile(delta,95)),'linearTexelMax':float(delta.max()),'sampledNativeFaceCornerErrorMAE':float(sample_error.mean()),'sampledNativeFaceCornerErrorP95':float(np.percentile(sample_error,95)),'sampledNativeFaceCornerErrorMax':float(sample_error.max()),'runtime':runtime}
 (out/'peace-upper-light-audit.json').write_text(json.dumps(report,indent=2));print(json.dumps({k:v for k,v in report.items() if k not in ['trials','runtime']},indent=2))

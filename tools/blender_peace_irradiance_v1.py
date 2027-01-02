@@ -68,6 +68,33 @@ elif rig_version in ('longthrow-v2','layered-v3'):
   light('crown architectural down %02d'%i,float(x),-1.45,40.93,float(x),.02,31.0,170.,20.,.11,(1.,.69,.42))
   if rig_version=='layered-v3':
    light('crown broad wash %02d'%i,float(x),-1.65,41.00,float(x),.02,36.8,130.,37.,.14,(1.,.69,.42))
+elif rig_version in ('linear-v4','linear-v5'):
+ # Source N13/N14: continuous warm architectural facade wash, not the
+ # discrete intense spots of V48. Approximate a continuous linear strip
+ # with nearly contiguous rectangular area emitters. Multiple overlapping
+ # angular profiles represent an authored asymmetric wall-washer optical
+ # distribution. The exact luminaire optics, wattage and fixture mounts
+ # are not surveyed; this is a physical lighting look-dev hypothesis.
+ def area(name,x,y,z,tx,ty,tz,power,angle,width,depth,col):
+  data=bpy.data.lights.new(name,'AREA');power=power*(.0075 if rig_version=='linear-v5' else 1.);data.energy=power;data.color=col
+  data.shape='RECTANGLE';data.size=width;data.size_y=depth
+  data.spread=math.radians(angle)
+  ob=bpy.data.objects.new(name,data);scene.collection.objects.link(ob)
+  ob.location=(x,y,z);ob.rotation_euler=(Vector((tx,ty,tz))-ob.location).to_track_quat('-Z','Y').to_euler()
+  rig.append({'name':name,'pos':[x,y,z],'aim':[tx,ty,tz],'radiantW':power,'spreadDeg':angle,'widthM':width,'depthM':depth,'color':col,'kind':'area'})
+ # Near-contiguous geometry is local to the physical bake, invisible in
+ # the browser and not another light allocation. Width 4.24m across a
+ # 4.30m stride; ensure the single source row is not a periodic dot light.
+ count=31;step=L/count;width=step-.055
+ for i in range(count):
+  x=(i+.5)*step
+  # Each shared housing is modeled as three broad angular lobes, all along
+  # the same frieze location and with distributed horizontal emission.
+  area('frieze linear broad low %02d'%i,x,-1.82,8.71,x,.02,13.2,125.,63.,width,.13,(1.,.68,.40))
+  area('frieze linear medium wash %02d'%i,x,-1.87,8.76,x,.02,20.0,265.,33.,width,.11,(1.,.68,.40))
+  area('frieze linear tall wash %02d'%i,x,-1.92,8.81,x,.02,29.3,315.,19.,width,.10,(1.,.68,.40))
+  # A separate less intense crown strip preserves the actual warm cornice.
+  area('crown linear downward %02d'%i,x,-1.50,40.93,x,.02,32.0,175.,31.,width,.12,(1.,.70,.43))
 else:raise ValueError(rig_version)
 # No global point lights or source camera assumptions. Render into independent UV2.
 W=unwrap['atlasWidth'];H=unwrap['atlasHeight'];image=bpy.data.images.new('Peace upper irradiance',width=W,height=H,alpha=True,float_buffer=True);image.colorspace_settings.name='Non-Color'
@@ -80,5 +107,5 @@ buf=np.empty(W*H*4,dtype=np.float32);image.pixels.foreach_get(buf);a=buf.reshape
 np.save(d/'irradiance-linear.npy',a)
 valid=(a[:,:,3]>.5);vals=a[:,:,:3][valid]
 assert np.isfinite(a).all() and len(vals)>0
-report={'rigVersion':rig_version,'samples':samples,'seconds':time.monotonic()-t,'width':W,'height':H,'receiverTris':len(target.data.polygons),'occluderTris':len(occ.data.polygons),'lights':rig,'definedTexels':int(valid.sum()),'rgbMin':float(vals.min()),'rgbMax':float(vals.max()),'rgbMedian':np.median(vals,axis=0).tolist(),'rgbP95':np.percentile(vals,95,axis=0).tolist(),'sourceUVSHA256':sha(uvfile),'rawSHA256':sha(d/'irradiance-linear.npy'),'limits':'Actual CPU Cycles white diffuse direct+indirect, exact source geometry, assumed warm fixtures and neutral blockers; not measured photometry. No scene environment, sky or existing wash baked. Actual visual selection pending.'}
+report={'rigVersion':rig_version,'areaEnergyRelativeToV4':.0075 if rig_version=='linear-v5' else (1 if rig_version=='linear-v4' else None),'samples':samples,'seconds':time.monotonic()-t,'width':W,'height':H,'receiverTris':len(target.data.polygons),'occluderTris':len(occ.data.polygons),'lights':rig,'definedTexels':int(valid.sum()),'rgbMin':float(vals.min()),'rgbMax':float(vals.max()),'rgbMedian':np.median(vals,axis=0).tolist(),'rgbP95':np.percentile(vals,95,axis=0).tolist(),'sourceUVSHA256':sha(uvfile),'rawSHA256':sha(d/'irradiance-linear.npy'),'limits':'Actual CPU Cycles white diffuse direct+indirect, exact source geometry, assumed warm fixtures and neutral blockers; not measured photometry. No scene environment, sky or existing wash baked. Actual visual selection pending.'}
 (d/'bake-report.json').write_text(json.dumps(report,indent=2));print(json.dumps({k:v for k,v in report.items() if k!='lights'},indent=2),flush=True)
