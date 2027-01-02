@@ -1,0 +1,43 @@
+{
+  "nativeTriangles": 1552693,
+  "meshes": 246,
+  "geometrySourceBinaryIdentical": true,
+  "existingAccessorAndBufferViewsIdentical": true,
+  "graniteSourceMeshIDs": [
+    51,
+    62,
+    77,
+    81,
+    85,
+    86
+  ],
+  "glassIDs": {
+    "7": "ordinary",
+    "22": "palace",
+    "58": "peace",
+    "103": "ordinary",
+    "105": "ordinary",
+    "172": "ordinary",
+    "177": "ordinary",
+    "178": "ordinary",
+    "184": "ordinary",
+    "219": "ordinary",
+    "226": "ordinary"
+  },
+  "dayEmissionZeroAllNative": true,
+  "emissionCount": 38,
+  "actualFixtureIDs": [
+    32,
+    37,
+    42,
+    57,
+    67,
+    109,
+    116,
+    135,
+    163,
+    210
+  ],
+  "newDraws": 0,
+  "actualPrimaryRenderVerified": false
+}

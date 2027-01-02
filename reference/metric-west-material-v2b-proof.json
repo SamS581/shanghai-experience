@@ -1,0 +1,595 @@
+{
+  "schema": 1,
+  "baselineSHA256": "e03208946e140b4e1f41f18f5c5d6c8685efbc91d34d674e341aaa49e4108699",
+  "candidateSHA256": "96d3e60fbca6742eae22b083ecfe7096eacc61644a22076dfb5ae7eecc8a63a8",
+  "candidateBytes": 124604596,
+  "originalBinaryPrefixBytes": 123195496,
+  "originalBinaryPrefixSHA256": "9bc518c70422d7027608680dc7217d3838689484936ce4aacb05cd59eafaa7d6",
+  "originalGeometryByteIdentical": true,
+  "nativeTriangles": 1552693,
+  "nativeMeshes": 246,
+  "sourceGraniteStatisticsSHA256": "be6fa993d4fccc227a03000d69e8e6b7d7ff9c1c75a3e150fa95b12fb37cc966",
+  "sourceGraniteMeanRelative": [
+    0.8911584812549785,
+    0.9385492254508194,
+    1.0494131147430303,
+    1.1208791785511714
+  ],
+  "sourceGraniteProofSource": "Peace Hotel - Sassoon House 20251127.jpg",
+  "graniteSourceRoleIds": [
+    51,
+    62,
+    77,
+    81,
+    85,
+    86
+  ],
+  "graniteMeshStats": [
+    {
+      "mesh": "heritage-geometry / heritage native batch 051",
+      "sourceMaterial": 51,
+      "vertices": 82700,
+      "multiplierMinMeanMax": [
+        0.8362781912517865,
+        1.0030422215501833,
+        1.1208791783051013
+      ]
+    },
+    {
+      "mesh": "heritage-geometry / heritage native batch 062",
+      "sourceMaterial": 62,
+      "vertices": 5610,
+      "multiplierMinMeanMax": [
+        0.8555296772077541,
+        0.9902945288899743,
+        1.1208791779454932
+      ]
+    },
+    {
+      "mesh": "heritage-geometry / heritage native batch 077",
+      "sourceMaterial": 77,
+      "vertices": 6748,
+      "multiplierMinMeanMax": [
+        0.9292530128076489,
+        1.0042688787932879,
+        1.0785714660582615
+      ]
+    },
+    {
+      "mesh": "heritage-geometry / heritage native batch 081",
+      "sourceMaterial": 81,
+      "vertices": 17376,
+      "multiplierMinMeanMax": [
+        0.9292530128076489,
+        1.000887674204221,
+        1.0785714660582615
+      ]
+    },
+    {
+      "mesh": "heritage-geometry / heritage native batch 085",
+      "sourceMaterial": 85,
+      "vertices": 10368,
+      "multiplierMinMeanMax": [
+        0.9292530128076489,
+        1.0017341633827297,
+        1.0785714660582615
+      ]
+    },
+    {
+      "mesh": "heritage-geometry / heritage native batch 086",
+      "sourceMaterial": 86,
+      "vertices": 15456,
+      "multiplierMinMeanMax": [
+        0.9292530128157298,
+        1.0035417434473057,
+        1.0785714660582615
+      ]
+    }
+  ],
+  "sourceChromeGlassRoles": {
+    "22": "palace",
+    "58": "peace",
+    "7": "ordinary",
+    "103": "ordinary",
+    "105": "ordinary",
+    "177": "ordinary",
+    "178": "ordinary",
+    "219": "ordinary",
+    "226": "ordinary",
+    "172": "ordinary",
+    "184": "ordinary"
+  },
+  "emissionRoles": [
+    {
+      "id": 6,
+      "role": "interior-backdrop-or-low-luminance-source",
+      "nightEmissionRGB": [
+        0.16230036218620542,
+        0.0642289838341755,
+        0.012413870461592784
+      ]
+    },
+    {
+      "id": 13,
+      "role": "interior-backdrop-or-low-luminance-source",
+      "nightEmissionRGB": [
+        0.3,
+        0.23738938209844654,
+        0.12860714898116749
+      ]
+    },
+    {
+      "id": 32,
+      "role": "physical-fixture-or-authored-sign",
+      "nightEmissionRGB": [
+        2.05,
+        1.5127163379728248,
+        0.8457123576211736
+      ]
+    },
+    {
+      "id": 37,
+      "role": "physical-fixture-or-authored-sign",
+      "nightEmissionRGB": [
+        1.1076,
+        0.016844950570428435,
+        0.013608514500174196
+      ]
+    },
+    {
+      "id": 39,
+      "role": "interior-backdrop-or-low-luminance-source",
+      "nightEmissionRGB": [
+        0.18207195016136496,
+        0.1013990834230007,
+        0.03632445578195003
+      ]
+    },
+    {
+      "id": 42,
+      "role": "physical-fixture-or-authored-sign",
+      "nightEmissionRGB": [
+        1.23,
+        0.8713022092593442,
+        0.36425007306865664
+      ]
+    },
+    {
+      "id": 45,
+      "role": "interior-backdrop-or-low-luminance-source",
+      "nightEmissionRGB": [
+        0.3,
+        0.15863078569864553,
+        0.05009347147963617
+      ]
+    },
+    {
+      "id": 52,
+      "role": "interior-backdrop-or-low-luminance-source",
+      "nightEmissionRGB": [
+        0.1404,
+        0.08571357814034408,
+        0.040964599232865405
+      ]
+    },
+    {
+      "id": 54,
+      "role": "interior-backdrop-or-low-luminance-source",
+      "nightEmissionRGB": [
+        0.0221612740192798,
+        0.011157006453910852,
+        0.004149081437774643
+      ]
+    },
+    {
+      "id": 55,
+      "role": "interior-backdrop-or-low-luminance-source",
+      "nightEmissionRGB": [
+        0.05049528017071589,
+        0.03521813471097151,
+        0.016650355735099657
+      ]
+    },
+    {
+      "id": 57,
+      "role": "physical-fixture-or-authored-sign",
+      "nightEmissionRGB": [
+        0.8580000000000001,
+        0.5180838567311901,
+        0.21124073830607365
+      ]
+    },
+    {
+      "id": 63,
+      "role": "interior-backdrop-or-low-luminance-source",
+      "nightEmissionRGB": [
+        0.06494639685634056,
+        0.0361697950014972,
+        0.012957199166122422
+      ]
+    },
+    {
+      "id": 67,
+      "role": "physical-fixture-or-authored-sign",
+      "nightEmissionRGB": [
+        0.9750000000000001,
+        0.655632078027238,
+        0.3150646288746728
+      ]
+    },
+    {
+      "id": 72,
+      "role": "interior-backdrop-or-low-luminance-source",
+      "nightEmissionRGB": [
+        0.04329759790422704,
+        0.04064771177455828,
+        0.03213086231892988
+      ]
+    },
+    {
+      "id": 84,
+      "role": "interior-backdrop-or-low-luminance-source",
+      "nightEmissionRGB": [
+        0.08659519580845408,
+        0.04951505279327392,
+        0.019838312214336594
+      ]
+    },
+    {
+      "id": 92,
+      "role": "interior-backdrop-or-low-luminance-source",
+      "nightEmissionRGB": [
+        0.01688634954086239,
+        0.011865779594465876,
+        0.008068006702319368
+      ]
+    },
+    {
+      "id": 97,
+      "role": "interior-backdrop-or-low-luminance-source",
+      "nightEmissionRGB": [
+        0.0005387958420481789,
+        0.0007677591351466912,
+        0.0012266086289430965
+      ]
+    },
+    {
+      "id": 100,
+      "role": "interior-backdrop-or-low-luminance-source",
+      "nightEmissionRGB": [
+        0.3,
+        0.20125355576167267,
+        0.09271179939302751
+      ]
+    },
+    {
+      "id": 101,
+      "role": "interior-backdrop-or-low-luminance-source",
+      "nightEmissionRGB": [
+        0.0767375581680096,
+        0.08498890803126666,
+        0.07875438491213758
+      ]
+    },
+    {
+      "id": 107,
+      "role": "interior-backdrop-or-low-luminance-source",
+      "nightEmissionRGB": [
+        0.3,
+        0.19760036507932846,
+        0.09378324522360075
+      ]
+    },
+    {
+      "id": 109,
+      "role": "physical-fixture-or-authored-sign",
+      "nightEmissionRGB": [
+        1.1,
+        0.8035068140931875,
+        0.5798266382666073
+      ]
+    },
+    {
+      "id": 116,
+      "role": "physical-fixture-or-authored-sign",
+      "nightEmissionRGB": [
+        1.7429999999999999,
+        1.0875629626766197,
+        0.3762448516799546
+      ]
+    },
+    {
+      "id": 119,
+      "role": "interior-backdrop-or-low-luminance-source",
+      "nightEmissionRGB": [
+        0.3,
+        0.28940587436809834,
+        0.2492309630312914
+      ]
+    },
+    {
+      "id": 124,
+      "role": "interior-backdrop-or-low-luminance-source",
+      "nightEmissionRGB": [
+        0.009850413396424028,
+        0.007627238700947575,
+        0.007177724171396155
+      ]
+    },
+    {
+      "id": 127,
+      "role": "interior-backdrop-or-low-luminance-source",
+      "nightEmissionRGB": [
+        0.07116258640960829,
+        0.05072598838705524,
+        0.029292615542984242
+      ]
+    },
+    {
+      "id": 129,
+      "role": "interior-backdrop-or-low-luminance-source",
+      "nightEmissionRGB": [
+        0.3,
+        0.19760036507932846,
+        0.07796884656145024
+      ]
+    },
+    {
+      "id": 130,
+      "role": "interior-backdrop-or-low-luminance-source",
+      "nightEmissionRGB": [
+        0.0007400088049606662,
+        0.0006722950299489608,
+        0.0006083405767579789
+      ]
+    },
+    {
+      "id": 135,
+      "role": "physical-fixture-or-authored-sign",
+      "nightEmissionRGB": [
+        0.04261115274595888,
+        0.00047794595187982753,
+        0.0010430150877276732
+      ]
+    },
+    {
+      "id": 143,
+      "role": "interior-backdrop-or-low-luminance-source",
+      "nightEmissionRGB": [
+        0.13097387072676947,
+        0.06795569770060332,
+        0.0197478497091595
+      ]
+    },
+    {
+      "id": 145,
+      "role": "interior-backdrop-or-low-luminance-source",
+      "nightEmissionRGB": [
+        0.07008941014596805,
+        0.0393333717655005,
+        0.01465665266641836
+      ]
+    },
+    {
+      "id": 156,
+      "role": "interior-backdrop-or-low-luminance-source",
+      "nightEmissionRGB": [
+        0.006955729807980231,
+        0.004647291352394262,
+        0.0022938782476695295
+      ]
+    },
+    {
+      "id": 157,
+      "role": "interior-backdrop-or-low-luminance-source",
+      "nightEmissionRGB": [
+        0.012947507736080997,
+        0.009030290951531156,
+        0.004269321983358887
+      ]
+    },
+    {
+      "id": 163,
+      "role": "physical-fixture-or-authored-sign",
+      "nightEmissionRGB": [
+        2.05,
+        1.4521703487655735,
+        0.7817183234153537
+      ]
+    },
+    {
+      "id": 200,
+      "role": "interior-backdrop-or-low-luminance-source",
+      "nightEmissionRGB": [
+        0.026225065751888765,
+        0.021586050010324417,
+        0.010946171076915333
+      ]
+    },
+    {
+      "id": 203,
+      "role": "interior-backdrop-or-low-luminance-source",
+      "nightEmissionRGB": [
+        0.15959050509570866,
+        0.1298836463102062,
+        0.07864031772654424
+      ]
+    },
+    {
+      "id": 205,
+      "role": "interior-backdrop-or-low-luminance-source",
+      "nightEmissionRGB": [
+        0.027852203052606852,
+        0.023972004431284544,
+        0.01486189750423299
+      ]
+    },
+    {
+      "id": 210,
+      "role": "physical-fixture-or-authored-sign",
+      "nightEmissionRGB": [
+        0.36,
+        0.36,
+        0.36
+      ]
+    },
+    {
+      "id": 222,
+      "role": "interior-backdrop-or-low-luminance-source",
+      "nightEmissionRGB": [
+        0.066,
+        0.03643275249922704,
+        0.01785285420614862
+      ]
+    }
+  ],
+  "removedEmissions": [
+    {
+      "id": 7,
+      "priorEmission": [
+        0.16230036218620542,
+        0.0642289838341755,
+        0.012413870461592784
+      ],
+      "reason": "glazing or inferred matte wash; physical emission not carried"
+    },
+    {
+      "id": 30,
+      "priorEmission": [
+        1.64,
+        1.0456588733383079,
+        0.4300910783309757
+      ],
+      "reason": "glazing or inferred matte wash; physical emission not carried"
+    },
+    {
+      "id": 103,
+      "priorEmission": [
+        0.14027131227709008,
+        0.07417599530828645,
+        0.026870529888433664
+      ],
+      "reason": "glazing or inferred matte wash; physical emission not carried"
+    },
+    {
+      "id": 105,
+      "priorEmission": [
+        0.55,
+        0.31766924223180154,
+        0.12277537651836264
+      ],
+      "reason": "glazing or inferred matte wash; physical emission not carried"
+    },
+    {
+      "id": 120,
+      "priorEmission": [
+        0.6224999999999999,
+        0.21582327507439591,
+        0.009467300225796045
+      ],
+      "reason": "glazing or inferred matte wash; physical emission not carried"
+    },
+    {
+      "id": 172,
+      "priorEmission": [
+        0.231,
+        0.12034997740813205,
+        0.03329367676592986
+      ],
+      "reason": "glazing or inferred matte wash; physical emission not carried"
+    },
+    {
+      "id": 176,
+      "priorEmission": [
+        0.099,
+        0.05464912874884056,
+        0.0192671652126761
+      ],
+      "reason": "glazing or inferred matte wash; physical emission not carried"
+    },
+    {
+      "id": 177,
+      "priorEmission": [
+        0.18150000000000002,
+        0.0967896673263066,
+        0.029408331676656647
+      ],
+      "reason": "glazing or inferred matte wash; physical emission not carried"
+    },
+    {
+      "id": 178,
+      "priorEmission": [
+        0.0538088960309002,
+        0.07711163771617571,
+        0.10450000000000001
+      ],
+      "reason": "glazing or inferred matte wash; physical emission not carried"
+    },
+    {
+      "id": 184,
+      "priorEmission": [
+        0.00698815068438081,
+        0.05254021056734624,
+        0.20350000000000001
+      ],
+      "reason": "glazing or inferred matte wash; physical emission not carried"
+    },
+    {
+      "id": 186,
+      "priorEmission": [
+        0.12100000000000001,
+        0.06679337958191624,
+        0.02354875748215968
+      ],
+      "reason": "glazing or inferred matte wash; physical emission not carried"
+    },
+    {
+      "id": 187,
+      "priorEmission": [
+        0.10279780154741983,
+        0.06446045682354654,
+        0.15191566956739172
+      ],
+      "reason": "glazing or inferred matte wash; physical emission not carried"
+    },
+    {
+      "id": 219,
+      "priorEmission": [
+        0.1254863721206627,
+        0.07744451453559782,
+        0.02840914915146464
+      ],
+      "reason": "glazing or inferred matte wash; physical emission not carried"
+    },
+    {
+      "id": 226,
+      "priorEmission": [
+        0.03491958277302052,
+        0.0572444203060694,
+        0.07463454688709417
+      ],
+      "reason": "glazing or inferred matte wash; physical emission not carried"
+    },
+    {
+      "id": 227,
+      "priorEmission": [
+        0.11000000000000001,
+        0.0664210072732295,
+        0.027517411319108065
+      ],
+      "reason": "glazing or inferred matte wash; physical emission not carried"
+    },
+    {
+      "id": 230,
+      "priorEmission": [
+        0.08800000000000001,
+        0.05025898499217952,
+        0.02132073877602114
+      ],
+      "reason": "glazing or inferred matte wash; physical emission not carried"
+    }
+  ],
+  "actualPrimaryRenderVerified": false,
+  "selected": false,
+  "limits": "Material candidate only; bound source-relative stone pigment, no photographic pixels, unchanged source triangles/UV/index. Primary shared-light day sky may still require correction. Third-party source photo only statistics, not copied maps."
+}
