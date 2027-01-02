@@ -36,7 +36,7 @@ try:
    def boot():
     p.goto(f'http://127.0.0.1:{s.server_port}/act34-roam-v46-native-probe-face.html?{q}',wait_until='domcontentloaded')
     p.wait_for_function('!!window.captureNativeStorefrontFace',timeout=180000);p.wait_for_load_state('networkidle');return True
-   stage('boot',boot);stage('resources',lambda:p.evaluate("nativeFaceStage('resources')"));stage('mode',lambda:p.evaluate("nativeFaceStage('mode')"))
+   stage('boot',boot);stage('resources',lambda:p.evaluate("nativeFaceStage('resources')"));mode=stage('mode',lambda:p.evaluate("nativeFaceStage('mode')"));assert mode['pose']['viewerRasterSkipped'] and mode['pose']['exactSourceTextureEager']
    out['runningStage']='face';save();begin=time.monotonic();c=p.evaluate('opts=>captureNativeStorefrontFace(opts)',{'face':a.face,'size':n})
    color=base64.b64decode(c['encoded']);raw=base64.b64decode(c['raw']);assert len(color)==n*n*4 and len(raw)==n*n*8
    out['color']=write(f'face-{a.face}.rgbe',color);out['raw']=write(f'face-{a.face}.rgba16f',raw)
