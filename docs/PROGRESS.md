@@ -799,3 +799,11 @@ Full candidate-first wide render timed out before initial readback;
 no draw savings/pixel parity claim or default selection. Preserve
 existing renderer. V56 dual finish source-based pavement independent
 candidate native CPU tests pass and actual downward 1.65m review underway.
+
+Palace V57 actual24-sample physical source bake completed; exact UV2
+no chart interior overlap, 97.93% native face centroids defined.
+Lossless RGBA validity fallback preserves existing wash on undefined
+samples and lower trim. Native source and optional shader tests pass;
+24spp projected wash noisy and cornice highlights concentrated,
+actual source-relative gain sweep and higher-sample comparison needed.
+No selected material or scene change.

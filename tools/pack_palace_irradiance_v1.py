@@ -45,11 +45,13 @@ assert overlaps==0,(overlaps,'independently observed chart overlap')
 # Square-root companding avoids low-radiance banding with 8-bit storage.
 # Scale is the next power-of-two above exact source max, no clipping.
 scale=2.**np.ceil(np.log2(max(float(im[:,:,:3].max()),1e-8)))
-enc=np.rint(np.sqrt(np.clip(im[:,:,:3]/scale,0,1))*255).astype('u1')
+mask=im[:,:,3]>.5
+enc=np.rint(np.sqrt(np.clip(im[:,:,:3]/scale,0,1))*255).astype('u1');enc[~mask]=0
+rgba=np.concatenate([enc,mask[:,:,None].astype('u1')*255],axis=2)
 # PIL file rows top-down; Three TextureLoader flipsY true, Blender raw bottom-up.
-Image.fromarray(enc[::-1,:,:]).save(out/'palace-upper-irradiance.webp',lossless=True,method=6)
+Image.fromarray(rgba[::-1,:,:],'RGBA').save(out/'palace-upper-irradiance.webp',lossless=True,method=6)
 # Validate decoded file equals exact encoded bytes and quantify linear errors.
-back=np.array(Image.open(out/'palace-upper-irradiance.webp'))[::-1,:,:];assert np.array_equal(back,enc)
+backRGBA=np.array(Image.open(out/'palace-upper-irradiance.webp').convert('RGBA'))[::-1,:,:];assert np.array_equal(backRGBA,rgba);back=backRGBA[:,:,:3]
 dec=(back.astype('f4')/255.)**2*scale
 mask=im[:,:,3]>.5;delta=np.abs(dec-im[:,:,:3])[mask]
 # Compare sampled reference using actual quantized UVs and GPU-like bilinear companded read.
@@ -59,7 +61,7 @@ read=bilinear(back.astype('f4')/255,qs)**2*scale;ref=bilinear(im[:,:,:3],samples
 assert np.isfinite(read).all()
 # Runtime exact source corner order and the packed UV attribute.
 uvraw=(d/'light-uv.u16').read_bytes();(out/'palace-upper-light-uv.u16').write_bytes(uvraw)
-runtime={'schema':1,'width':W,'height':H,'texture':'palace-upper-irradiance.webp','sha256':sha(out/'palace-upper-irradiance.webp'),'textureBytes':(out/'palace-upper-irradiance.webp').stat().st_size,'uv':'palace-upper-light-uv.u16','uvSHA256':sha(out/'palace-upper-light-uv.u16'),'uvBytes':len(uvraw),'decodeScale':float(scale),'sourceRGBScale':a.rgb_scale,'gain':a.gain,'legacyMix':0.10,'target':[{'i':m['i'],'key':m['key'],'vertices':m['vertices'],'start':m['start'],'sourcePositionSHA256':m['sourcePositionSHA256'],'sourceNormalSHA256':m['sourceNormalSHA256'],'sourceUVSHA256':m['sourceUVSHA256'],'sourceUV1SHA256':m['sourceUV1SHA256']} for m in src['target']],'limits':'Source-derived native Palace cream/red/trim masonry; lower trim source light preserved, authored physically baked lamp rig with normalization gain in Three scene units; no pose-dependent imagery; no new light geometry; actual visual selection pending.'}
+runtime={'schema':1,'width':W,'height':H,'texture':'palace-upper-irradiance.webp','sha256':sha(out/'palace-upper-irradiance.webp'),'textureBytes':(out/'palace-upper-irradiance.webp').stat().st_size,'uv':'palace-upper-light-uv.u16','uvSHA256':sha(out/'palace-upper-light-uv.u16'),'uvBytes':len(uvraw),'decodeScale':float(scale),'sourceRGBScale':a.rgb_scale,'gain':a.gain,'legacyMix':0.10,'validityAlpha':'raw Blender defined texel mask; exact lossless RGBA, zero alpha retains source wash','target':[{'i':m['i'],'key':m['key'],'vertices':m['vertices'],'start':m['start'],'sourcePositionSHA256':m['sourcePositionSHA256'],'sourceNormalSHA256':m['sourceNormalSHA256'],'sourceUVSHA256':m['sourceUVSHA256'],'sourceUV1SHA256':m['sourceUV1SHA256']} for m in src['target']],'limits':'Source-derived native Palace cream/red/trim masonry; lower trim source light preserved, authored physically baked lamp rig with normalization gain in Three scene units; no pose-dependent imagery; no new light geometry; actual visual selection pending.'}
 (out/'palace-upper-light-pins.json').write_text(json.dumps(runtime,indent=2)+'\n')
 report={'trials':rows,'selectedForReview':r['rigVersion'],'independentUVInteriorTexels':interior,'interiorOverlapTexels':overlaps,'subpixelFaces':subpixel,'centroidDefinedFraction':rows[-1]['definedCentroidFraction'],'sourceGeometryTriangles':src['counts']['targetTris'],'quantizationMaxUV':unwrap['quantizationMaxUV'],'scale':float(scale),'linearTexelMae':float(delta.mean()),'linearTexelP95':float(np.percentile(delta,95)),'linearTexelMax':float(delta.max()),'sampledNativeFaceCornerErrorMAE':float(sample_error.mean()),'sampledNativeFaceCornerErrorP95':float(np.percentile(sample_error,95)),'sampledNativeFaceCornerErrorMax':float(sample_error.max()),'runtime':runtime}
 (out/'palace-upper-light-audit.json').write_text(json.dumps(report,indent=2));print(json.dumps({k:v for k,v in report.items() if k not in ['trials','runtime']},indent=2))

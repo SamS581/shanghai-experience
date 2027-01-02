@@ -49,3 +49,34 @@ adds only independent UV2 and physically simulated light-map
 contribution, keeps lower trim analytic light, attenuates upper V39
 analytic band to 10% only during enabled test. No visual result
 or acceptance until actual browser comparison and source review.
+
+## Actual source-native bake and V57 candidate
+The first exact24-sample CPU Cycles run completed417.60 s, raw
+SHA256 d2498eaa9a843a1219b0c1dd58f163f43fd7251bf7ea876fa6c4cfcd44b9279e.
+Source target79,736 triangles, occluder60,453. On exact exterior
+projection 162,561 visible native pixels and139,565 same-material
+adjacent pairs, floor-band median red .0059–.0083, upper crown
+.04156; positive coverage82.8–88.0%, with obvious high-frequency
+Monte Carlo variation and thin real cornice highlights. The sampled
+ortho diagnostic is illumination only, not a browser or photo.
+Raw RGB peak .88644, P95 [.02176,.01522,.01020].
+Independent UV chart audit: 2,859,122 interior texels, zero overlap,
+25,440 subpixel faces and 97.9257% centroid defined. The 2.1%
+undefined centroids and imperfect micro-ornament UV density prohibit
+blindly treating missing irradiance as black light. Therefore lossless
+RGBA stores the actual raw Blender validity mask in alpha, invalid
+RGB zero; both physical contribution and upper analytic reduction
+gate on the decoded validity. Source analytic wash is retained if
+undefined, lower native trim remains unchanged. This is a conservative
+fallback, not fabricated light. Companding validated exact encoded
+RGBA, sample-corner linear MAE .000571, P95 .002841; normalized
+gain36 initial (optional bounded sweep6/36/96), sample-noise
+and actual browser validation required. Two native tests pass across
+all three exact material instances and original geometry/UV identity.
+
+```sh
+cp palace-light-v1-assets/palace-upper-light-pins.json reference/palace-upper-light-v1-pins.json
+node --test tools/palace-upper-light-native.test.mjs
+node_modules/.bin/esbuild act34-roam-v57-palace-physical.js --bundle --minify --format=esm --outfile=staged-dist/act34-roam-v57-palace-physical.js
+python tools/verify_act34_v57_palace_physical.py --out private-review/v57-palace-physical --station nanjingMid --fraction .55 --target-height 15 --restore --size 640 410
+```

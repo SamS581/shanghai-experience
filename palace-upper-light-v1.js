@@ -7,7 +7,7 @@ function replaceOnce(s,key,value){if(s.split(key).length!==2)throw Error('Palace
 async function checked(url,size,sha){let u=new URL(url,location.href);if(u.origin!==location.origin)throw Error('Palace source same-origin only');const response=await fetch(u,{redirect:'error'});if(!response.ok)throw Error('Palace bake asset HTTP '+response.status);let a=await response.arrayBuffer();if(a.byteLength!==size||await digest(a)!==sha)throw Error('Palace bake asset integrity mismatch');return a;}
 export async function bindPalaceUpperLight({group,pins,uvBytes,texture,enabled=false}){
  if(uvBytes.byteLength!==pins.uvBytes||await digest(uvBytes)!==pins.uvSHA256||pins.target.length!==3)throw Error('Palace exact UV/target pins mismatch');
- if(texture.channel!==2||texture.colorSpace!==T.NoColorSpace)throw Error('Palace bake requires linear third UV channel');
+ if(!pins.validityAlpha||texture.channel!==2||texture.colorSpace!==T.NoColorSpace)throw Error('Palace bake requires linear third UV channel');
  const state={value:enabled?1:0},chosen=[],matSet=new Set();let gain=pins.gain;
  const nodes=group.children.filter(o=>o.isMesh&&!Array.isArray(o.material));
  // Verify the four target objects fully before modifying any geometry.
@@ -34,10 +34,10 @@ export async function bindPalaceUpperLight({group,pins,uvBytes,texture,enabled=f
    sh.fragmentShader=replaceOnce(sh.fragmentShader,'#include <common>','#include <common>\nuniform float palaceBakeOn;');
    const chunk=T.ShaderChunk.lights_fragment_maps;
    const oldMap='vec3 lightMapIrradiance = lightMapTexel.rgb * lightMapIntensity;';
-   const newMap='vec3 lightMapIrradiance = (lightMapTexel.rgb * lightMapTexel.rgb) * lightMapIntensity * palaceBakeOn * hnAmount * smoothstep(5.10,5.40,max(0.,hnWorld.y-hnGrade));';
+   const newMap='vec3 lightMapIrradiance = (lightMapTexel.rgb * lightMapTexel.rgb) * lightMapIntensity * palaceBakeOn * smoothstep(.20,.80,lightMapTexel.a) * hnAmount * smoothstep(5.10,5.40,max(0.,hnWorld.y-hnGrade));';
    sh.fragmentShader=replaceOnce(sh.fragmentShader,'#include <lights_fragment_maps>',replaceOnce(chunk,oldMap,newMap));
    const marker='reflectedLight.indirectDiffuse+=diffuseColor.rgb*vec3(1.,.64,.255)*(hnAmount*flux37*RECIPROCAL_PI);';
-   sh.fragmentShader=replaceOnce(sh.fragmentShader,marker,`reflectedLight.indirectDiffuse+=diffuseColor.rgb*vec3(1.,.64,.255)*(hnAmount*flux37*RECIPROCAL_PI)*mix(1.,${pins.legacyMix.toFixed(5)},palaceBakeOn*smoothstep(5.10,5.40,max(0.,hnWorld.y-hnGrade)));`);
+   sh.fragmentShader=replaceOnce(sh.fragmentShader,marker,`reflectedLight.indirectDiffuse+=diffuseColor.rgb*vec3(1.,.64,.255)*(hnAmount*flux37*RECIPROCAL_PI)*mix(1.,${pins.legacyMix.toFixed(5)},palaceBakeOn*smoothstep(.20,.80,lightMapTexel.a)*smoothstep(5.10,5.40,max(0.,hnWorld.y-hnGrade)));`);
   };
   m.customProgramCacheKey=function(){return key.call(this)+':palace-v1-baked-irradiance';};m.needsUpdate=true;
  }
