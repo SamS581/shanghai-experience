@@ -1,8 +1,14 @@
 name: Tour checkpoint
 on:
   workflow_dispatch:
+    inputs:
+      release:
+        description: Enforce strict automated delivery thresholds
+        required: false
+        type: boolean
+        default: false
   push:
-    branches: [main, 'dot/consolidation-v1']
+    branches: [main, 'dot/consolidation-v1', 'dot/phase0-v2-native-gates']
   pull_request:
     branches: [main]
 permissions:
@@ -10,7 +16,7 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-24.04
-    timeout-minutes: 18
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
         with:
@@ -25,7 +31,7 @@ jobs:
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y imagemagick fonts-noto-cjk
-          python -m pip install playwright==1.51.0
+          python -m pip install playwright==1.51.0 Pillow==11.2.1
           python -m playwright install --with-deps chromium
           python - <<'PY' >> "$GITHUB_ENV"
           from playwright.sync_api import sync_playwright
@@ -39,6 +45,7 @@ jobs:
           npm run build
           python pack.py
           python smoke.py
+          python smoke.py --offline
           python verify.py --corner
           python verify.py --shops
           python verify.py
@@ -53,3 +60,18 @@ jobs:
             review/*.jpg
           retention-days: 7
           if-no-files-found: error
+      - name: Check local decoder and compressed fixture
+        run: |
+          bash tools/install-ktx-linux.sh
+          export PATH="$PWD/.tools/ktx/KTX-Software-4.4.2-Linux-x86_64/bin:$PATH"
+          node tools/build-static.mjs --codec-proof
+          python tools/compressed-fixture.py
+          python tools/codec-proof.py
+      - name: Route measurement and gate regression tests
+        run: |
+          python -m unittest tools.test_phase0
+          if [ "${{ inputs.release }}" = "true" ]; then
+            python verify.py --release
+          else
+            python verify.py --development
+          fi

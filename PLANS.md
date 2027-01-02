@@ -1,7 +1,20 @@
 # Shanghai · Dusk to Neon — gated consolidation plan
 2027-01-02 | Owner directive accepted | Plan / audit, before code changes
 
-## Decision and current repository audit
+## Owner-approved update · 2027-01-02
+
+Establish visual realism first. Preserve high-detail source assets and
+physically measured geometry. Carry shared materials, compression, LOD
+boundaries, streaming and disposal through authoring. After visual
+acceptance, optimize with matched views at the same pose and light.
+Measure continuously. Draws, triangles, resident texture bytes, transfer
+and real hardware timing remain hard final delivery requirements. They
+do not block visual authoring or offline hero studies. Geographic accuracy,
+source rights and visual fidelity remain mandatory. See
+[ADR 001](docs/ADR-001-development-measurement.md) and
+[Phase 0b progress](docs/REVIEW-04B.md).
+
+## Decision and original repository audit
 We are stopping disconnected look-development overlays. One integration branch
 starts at exact main `3b64be7de0801c382cb58c81e79b29d8f4273a0b`; isolated
 worktree `dot/consolidation-v1` per phase, no edits to historical experiments.
@@ -95,7 +108,7 @@ private paths, IDs, photos or asset caches in public Git):
    entry and physically allowed camera positions (no arbitrary raw render
    bypass). Add `window.review.metrics()` accurate aggregate and per-pass
    counts, before/after texture bytes and format/mip accounting, true
-   request transfer, source-relative bearing/elevation checks. Hard ≤250
+   request transfer, source-relative bearing/elevation checks. At release ≤250
    calls, ≤1M triangles per view (include relevant passes), ≤300MiB
    resident GPU texture budget, ≤12MiB initial transfer, ≤0.5° verified
    landmark errors; don't confuse JS memory estimates or CPU SwiftShader
@@ -103,10 +116,14 @@ private paths, IDs, photos or asset caches in public Git):
    than silently zero. Before/after and private photo comparison plates
    retained privately. Budget/scene mismatches become defects, not
    disabled tests. Report exact Node/test results & hosted CI.
-**Exit:** all Node tests, complete hosted Tour checkpoint, complete actual
-browser checks and hard metric/sightline verifier gates; no console/WebGL
-errors. If existing blockout fails hard gates, fix concrete failure
-before moving on, not record-only green.
+**Exit:** green functional hosted CI, all Node tests, actual complete
+browser sweep, repeatable private comparison plates and credible
+measurement with no browser, GL or instrumentation errors. Run
+`python verify.py --development`. Report all baseline performance,
+visual and geographic deficits as open release criteria. Missing or
+inconsistent measurements fail the checkpoint. Run
+`python verify.py --release` for strict automated enforcement, plus
+independent hardware, licensing, geography and visual signoff for delivery.
 
 ### 1 — shared photoreal engine / modular build (Checkpoint 05)
 Start from Phase0 accepted integration. WebGL2 common renderer and
@@ -130,11 +147,11 @@ optional lite; no big base64. Two-pocket active/preload, shared horizon
 retained, release exclusive assets on refcount zero, revisit proof.
 **Exit:** actual emitter-only bloom, visible contact shadows, translated
 stable CSM, valid fog/sky, KTX2 actual decode and memory lifecycle,
-all hard budgets, CI; do not jump ahead.
+complete measurement and functional CI.
 
 ### 2 — one source-accurate Act3/4 scene and shared horizon (Checkpoint 06)
 Audit source geometry/visual winners above, incorporate only accepted
-and budget-compliant into one root metric world, author final Blender
+source-proven work into one root metric world, author final Blender
 hero GLBs for HSBC dome, Customs clock tower, Palace and Peace
 (including continuous source PHB2 bay form); source-correct PBR materials
 and world-space glazing/visibility, NPM1 day matte, actual weather-
@@ -148,22 +165,22 @@ LOD/culling and texture compression with actual measured transfer and
 resident format/mip byte accounting; no removing desired visible detail.
 **Exit:** unified Act3/4 build, not a collection of overlay demos;
 all accepted source components merged, rejected recorded inactive,
-visual near-photo ≥4/5 each hero/mood, all hard budget and sightline
-checks, CI. Unresolved geometry/lighting keeps phase open.
+visual near-photo ≥4/5 each hero/mood, verified sightlines, measured
+budget deltas and functional CI. Unresolved geometry/lighting keeps phase open.
 
 ### 3 — matching Acts 1, 2, 5 (Checkpoint 07)
 Headless Blender authored source assets, 20–24 rights cleared material
 sets, Wukang actual masonry, varied 4–5 Concession villa/boutique
 modules, checked plaques/signs, bark and twig-supported plane trees
-(Act1 ≤650K triangles). Yuyuan enclosed courtyard with actual Jiangnan
+(Act 1 final delivery ≤650K triangles). Yuyuan enclosed courtyard with actual Jiangnan
 double-eave tiled hall, upturned eaves/lattice, Huxinting tea house,
 pierced Taihu rocks and no horizon leaks, warm lantern optics.
 Real Lujiazui circular skywalk, authentic 118F gallery and lift above.
 Same engine/metric horizon/quality; no hero raw JS primitives.
 **Exit:** four cardinal Yuyuan closed horizon views, Wukang actual
-grounding/650K limit, actual full observatory views, contact sheets
+grounding and reported triangle count, actual full observatory views, contact sheets
 pass contact shadows, glazing/grazing PBR grain, source silhouette,
-no tiling seams, selective bloom and horizon completeness. Budget+CI.
+no tiling seams, selective bloom and horizon completeness. Record budget deltas and require functional CI.
 
 ### 4 — living world and end-to-end stability (Checkpoint 08)
 Only after physical quality gates: nonintrusive believable city motion

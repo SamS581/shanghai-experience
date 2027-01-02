@@ -7,6 +7,17 @@ import sys
 import threading
 from playwright.sync_api import sync_playwright
 
+if len(sys.argv)>1 and sys.argv[1] not in ('--corner','--shops'):
+    import argparse
+    from tools.phase0 import run
+    parser=argparse.ArgumentParser()
+    modes=parser.add_mutually_exclusive_group(required=True)
+    modes.add_argument('--development',action='store_true')
+    modes.add_argument('--release','--extended',action='store_true')
+    args=parser.parse_args()
+    run('development' if args.development else 'release')
+    sys.exit(0)
+
 corner = '--corner' in sys.argv
 views = [(0,0,.51,.342)]
 shops = '--shops' in sys.argv

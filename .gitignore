@@ -4,3 +4,8 @@ review/
 
 assets/cache/
 assets/maps.js
+.references/
+private/
+private-assets/
+.tools/
+__pycache__/

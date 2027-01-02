@@ -1,3 +1,4 @@
+import {instrument,sights,support} from './review-meter.js'
 import {narrator} from './narration.js'
 import {legacyDeckZ} from './ferry.js'
 import {surfacesReady} from './materials.js'
@@ -11,7 +12,10 @@ surfacesReady.then(startTour).catch(error=>{
 })
 function startTour(){
 const $=id=>document.getElementById(id),canvas=document.querySelector('canvas')
+const meter=location.search.includes('review')?instrument(canvas):null
+let stats
 const renderer=new T.WebGLRenderer({canvas,antialias:true,preserveDrawingBuffer:true})
+if(meter)renderer.info.autoReset=false
 renderer.toneMapping=T.ACESFilmicToneMapping
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFShadowMap
 const scene=new T.Scene(),cam=new T.PerspectiveCamera(64,1,.05,3500)
@@ -202,10 +206,22 @@ function draw(now){
  sun.position.copy(cam.position).add(new T.Vector3(40,42-7*light,28));sun.target.position.copy(cam.position)
  env.eaves.emissive.set(0xff9a32);env.eaves.emissiveIntensity=2*ease((p.s-138)/5)
  thread();if(started)sound(dt,d,i)
+ if(meter){renderer.info.reset();meter().begin()}
  renderer.render(scene,cam)
+ if(meter)stats=meter().end(renderer.info)
  if(!window.review?.manual)requestAnimationFrame(draw)
 }
-if(location.search.includes('review'))window.review={manual:true,draw:(step=.05)=>draw(last+1000*clamp(step,0,.1)),p,goto,cam,renderer,look:(a,b)=>{yaw=a;pitch=b},start:()=>{started=true;$('intro').hidden=true;audio=false}}
+if(location.search.includes('review'))window.review={manual:true,
+ pose:(i,s,offset,a,b,dial)=>{
+  goto(i);Object.assign(p,{s,x:center(s)+offset,boat:i===3?41:p.boat})
+  yaw=a;pitch=b;$('dial').selectedIndex=dial
+ },
+ metrics:()=>({...stats,position:cam.position.toArray(),eye:support(scene,cam),
+  resolution:[canvas.width,canvas.height],mood:$('dial').selectedOptions[0].text,
+  landmarks:act(p.s)===2?sights(cam,canvas,env.tops):[],
+  transfer:[...performance.getEntriesByType('navigation'),...performance.getEntriesByType('resource')]
+   .filter(r=>r.name.startsWith(location.origin+'/')).map(r=>({path:new URL(r.name).pathname,bytes:r.transferSize,body:r.encodedBodySize}))}),
+ draw:(step=.05)=>draw(last+1000*clamp(step,0,.1)),p,goto,cam,renderer,look:(a,b)=>{yaw=a;pitch=b},start:()=>{started=true;$('intro').hidden=true;audio=false}}
 if(!window.review?.manual)requestAnimationFrame(draw)
 
 }
