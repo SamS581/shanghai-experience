@@ -86,3 +86,87 @@ view. Bake irradiance (not base-color or view-specific reflections)
 on existing V85 UV2 and separately transfer bounded reflection
 probes with explicit linear encoding, compare actual A/B in web.
 No default promotion without whole-scene translated visuals.
+
+## Actual CPU benchmark (Jan 2; no production selection)
+
+Root exclusive CPU slot: actual Blender 4.3.2 installed build has no
+OpenImageDenoise support; integrated denoising failed before any frame.
+All actual renders below are raw Monte Carlo, not externally enhanced.
+The denoise failure is preserved in the private proof. Actual two-thread
+320x205 12spp exposure 0/world strength 1 took 17.60s and is severely
+dark/noisy. Native V30 normalized its dusk HDR to just 45% of previous
+hemisphere diffuse energy (docs/LIGHTING-V30.md). A second 320x205
+48spp actual trial restores the full relative share with world
+strength 1/.45; 53.43s and still dark/grainy. No change in source
+geometry, material, fixture radiance, or camera during this ambient
+correction. Physical area fixtures retain 13.32× source bake power
+(18× source bake gain and .74 dusk factor). Relative constants are
+not measured watts/lux.
+
+The subsequent exposure bracket is grounded in an independent visible
+N14 open sky patch, not an arbitrary scene gain or photo pixel transfer.
+Original architect source photo SHA
+5d08988bf74759bf6ba4049f18b77bbee3bb7413f2593cce14f614e82c59f8d6,
+2048x1366 open sky box [1297,228,1548,455]. Its median display-linear
+Y is .57452 (SRGB medians .67843/.80/.88235). Twelve actual world-only
+64x64 frames at native Mid195 bearing and 20/30/40° elevation with
+AgX EV 0/1/2/3 and restored relative world strength give interpolated
+EV 2.399/2.328/2.464. Rounded +2.4 is a plausible display hypothesis,
+not an absolute lighting or camera calibration: N14 exposure, weather,
+sky direction unknown, AgX desaturation differs. No photo pixels in the
+artifact. The full actual Cycles 640x410 render at 32 spp, two CPU
+threads, 6 max bounces took 145.32s. Both EV0 and EV+2.4 display PNGs
+are from exactly the same raw scene-linear rendering, no postprocessed
+image gain nor geometry edits. Multilayer EXR contains linear combined,
+diffuse color/direct/indirect, glossy color/direct/indirect, depth,
+world normal, emission, environment, AO (pass only). AO is not
+multiplied into the beauty image.
+
+Native source V89 screenshot same camera and pixel size (except actual
+nonheritage context layers). Actual PCF1 heritage-only comparison is
+480x320 and has no foreground surface; compare qualitatively, not
+pixel-error-match. Sparse native role support sampled x>145 to exclude
+the large actual root foreground post. V89 vs raw Cycles EV2.4 median
+display-linear Y cream .0952→.0439, trim .1093→.0975; cream p90
+.1628→.5040 with large light/shadow and Monte Carlo variation. This is
+diagnostic of lighting contrast, **not an improvement score**.
+
+### Visual diagnosis and next high-leverage experiment
+
+The physical frame has clearer recess shading and less uniformly
+orange trim, and traces genuine occlusion rather than painting light
+onto surfaces. However the untreated noisy image still looks gamey,
+and OIDN is essential to judge fine shadows. Even after source-relative
+exposure, the lower façade remains dark and flat: glazing dark/opaque,
+illuminated display cards and shop panes too planar, simplified
+repeating cornice/sill and stone profiles. The native source image N14
+shows varied carved pilasters, stronger differentiated warmth across
+vertical returns, bright shop interiors and recognizable physical
+depth. More samples or tone/exposure changes alone cannot recover
+missing profiles, actual interior geometry or reflected surrounding city.
+The next quality leap should be a depth-rich, calibrated hero cross-
+section bay, using source multi-plane molding profiles, sill returns,
+granite course joints, true glass/transmission plus separate physical
+shop interior surfaces and fixtures, with source-varying detail across
+bays. Fit fixture mounting/aim and broad vertical wash to source
+apparent relative transport once geometry exists, not simply higher
+global gain. If the polished physical asset establishes substantial
+visual advantage, transfer **only irradiance** to existing or
+revalidated light UV and independent static diffuse/glossy probes
+(never bake view-specific photographic color or reflections into masonry).
+Validate translated full-scene native A/B before making any default.
+
+Reproducible explicit actual-render CLI:
+```bash
+blender -b Palace-Cycles-Lookdev-V1.blend --threads 2 --python tools/render_palace_cycles_lookdev_v1.py -- --mode smoke --out /tmp/PCF-smoke
+# modes ambient, skycal, full use same validated source .blend
+python tools/audit_palace_cycles_lookdev_v1.py --n14 /private/N14.jpg --sky /tmp/PCF-sky --native-mask /private/PCF1-native-material-role-mask.json --baseline /private/V89-mid.png --cycles /tmp/PCF-full/mid195.png --cycles-ev0 /tmp/PCF-full/mid195-ev0.png --out /tmp/PCF-full/diagnostic.json
+python tools/extract_palace_cycles_exr_v1.py /tmp/PCF-full/mid195.exr /tmp/PCF-full/features
+```
+The latter strictly parses actual ZIP single-part FLOAT EXR scanline
+blocks and exports exact HDR RGB/diffuse/glossy/normal PFMs. The optional
+clipped diffuse+glossy color sum is an approximate first-hit albedo
+guide, not a dedicated Cycles denoise AOV. Normal normalization is
+explicit and original pass retained. No CPU denoise performed by this
+task. External OIDN result should be compared both with and without
+approximate guides; preserve raw physical data.
