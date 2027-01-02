@@ -1128,3 +1128,9 @@ their area through normalized uint16, native 2/2 exact/hash/shader
 tests passed. Physically simulated broad wash follows corrected
 structural levels; 24-sample CPU Cycles bake ongoing. Source and
 recovery pack archived; no rendered realism claim or default change.
+
+V81 source-relative PCW1 material integrated as optional exact V79
+engineering review. All 1,048,576 actual source texels checked,
+native source pin/lifecycle tests passed; partial day-only authored
+color compensation is not calibrated reflectance. No geometry or
+draw changes. Actual matched visual comparison pending.

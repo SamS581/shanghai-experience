@@ -15,7 +15,7 @@ ap.add_argument('--palace-gain',type=float,default=12.)
 ap.add_argument('--mode',choices=['day','dusk','night'],default='dusk')
 ap.add_argument('--restore',action='store_true')
 ap.add_argument('--size',type=int,nargs=2,default=(640,410))
-ap.add_argument('--scope',choices=['all','west-local'],default='all')
+ap.add_argument('--scope',choices=['all','west-local','hero-local'],default='all')
 a=ap.parse_args();a.out.mkdir(parents=True,exist_ok=True)
 q='frontage=v10&blueglass=1&stalecontext=1&connector=f03b&terminals=f02&vessel=f04&waterfront=v3&puresky=overcast&waterv4=1&probe=0&southerncontext=f03c&venttower=v4&ferryappearance=f06&wetstone=1&mall=v5&adjacent=v6&darkmedia=v7&riverwing=v81&rivertraffic=f08&nanjing=v1&lightrow=v40&wake=f09v2&bank12=1&wash12=1&customs13=1&infiniteSky=1&bootonly=1&rail=v28&hotel=hr2b&palace=v39&upper=hr3&retail=v41&corner=pc1&canopy=v16&water=f10v2&contextbatch=v1&paving=v35&nanjingreflect=v35&textureshare=v1&skylineLOD=2048&wiretextures=v1&rangeCull=v1&bankChunks=v1&hdrStream=v1&peaceBake=review&lighting45=review&finish56=review&palaceBake=review&palaceBrick=review&inland=review&westFacades=review&westTerminus=review&westTerminusLOD=review&southFacades=review&westDuskSky=review&jialing=review&no61Retail=review&inlandLOD=review&continuationReflect=review&continuationLamps=review&palaceTransom=review&palaceDisplay=review&palaceGrazing=review'
 pins=json.load(open('reference/peace-upper-light-v4-pins.json'))
@@ -60,7 +60,9 @@ try:
    assert len(n['inland']['ids'])==12 and not n['inland']['enabled'] and n['inland']['seamMaxM']<.08 and n['inland']['originalNavigationUnchanged']
    assert not n['connector']['failed'] and not n['terminal']['failed'] and not n['nanjing']['fail']
    assert not out['errors'] and not out['failed'] and not out['external'];out['nativeQualified']=True;save()
-   if a.scope=='west-local':
+   if a.scope=='hero-local':
+    out['scopeNote']='actual heritage/sky lighting scope, excludes ground/receiver and context; no reflection claim';out['visibility']=p.evaluate("""()=>{const R=pudongReview;const names=['heritage-geometry','infinite world-direction sky background'];return R.scene.children.map(o=>{const keep=o.isLight||names.includes(o.name)||(o.isMesh&&o.material?.uniforms?.pureSkyTexture);if(!keep)o.visible=false;return {name:o.name,keep:!!keep};});}""");save()
+   elif a.scope=='west-local':
     out['visibility']=p.evaluate("""()=>{const R=pudongReview;const names=['heritage-geometry','heritage-ground-prototype','source-bounded near-field physical plants','source-informed central axis lighting row','mapped-edge provisional river rail','infinite world-direction sky background','wet-ground-actual-mirrored-view'];return R.scene.children.map(o=>{const keep=o.isLight||names.includes(o.name)||(o.isMesh&&o.material?.uniforms?.pureSkyTexture);if(!keep)o.visible=false;return {name:o.name,keep:!!keep};});}""");save()
    else:assert p.evaluate('act34Review.prepareSkyline()')
    p.evaluate('mode=>act34Review.prepareAppearanceMode(mode)',a.mode)
