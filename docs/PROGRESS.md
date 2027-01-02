@@ -1109,3 +1109,9 @@ and incorrect red ground trim: exact newly mapped native cream
 PBR pin, 35,620 metric edges max relative .00882%, no degenerate
 triangles; source maps/shader/geometry exact restore tested. Actual
 V79 visual proof pending. Next continuous source quality gate.
+
+V78 first actual ten-distinct-near A/B passed all native source,
+movement state, PNG restore checks. +47,386 submitted triangles /
++24 calls; groups mostly behind/to sides at Mid west bearing, only
+106 pixels >8. Need eastward and full-context population visual
+proof before claiming a street-life quality leap.

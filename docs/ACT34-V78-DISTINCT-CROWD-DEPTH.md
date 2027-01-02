@@ -43,3 +43,16 @@ Actual first near native boot: ten additional source rigs loaded
 and source floor proof passed (16,165,432 B loaded including source
 motion packs, 82,886 native body triangles); existing source V73
 human/mid flags unchanged. Actual paired images still pending.
+
+## Actual first near cohort browser proof
+Full matched staged-proxy root, Mid bearing260 pitch4, 480×308 dusk,
+same old V73 cohort and camera, new near 10 source avatars OFF→ON→OFF.
+All 10 distinct rigs and 30 native body draws, 82,886 logical tris
+active; root submits OFF3,163,448/1,017→ON3,210,834/1,041.
+Exact PNG restore and no browser errors/failed/external requests.
+At this west-looking camera the new stationary groups mainly
+occupy side or behind-camera locations: only 106 pixels >8,
+MAE .02279/255. Therefore this is actual native integration and
+performance submission evidence, NOT a meaningful visible crowd
+improvement at this camera. Next test an eastward source route view
+and full additional mid/far cohort, preserving scene/old actors.
