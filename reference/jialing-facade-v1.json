@@ -1,0 +1,182 @@
+{
+  "version": "JAL1",
+  "building": {
+    "id": "1196704492",
+    "name": "Jialing Building",
+    "bank": "west",
+    "ring": [
+      [
+        -234.53,
+        -63.79
+      ],
+      [
+        -226.77,
+        -38.82
+      ],
+      [
+        -243.08,
+        -33.97
+      ],
+      [
+        -244.69,
+        -38.14
+      ],
+      [
+        -260.49,
+        -77.13
+      ],
+      [
+        -243.4,
+        -81.49
+      ],
+      [
+        -237.46,
+        -62.94
+      ]
+    ],
+    "height": 59.2,
+    "heightSource": "levels",
+    "center": [
+      -241.48857142857145,
+      -56.61142857142857
+    ],
+    "sceneCenter": [
+      254.0392795119016,
+      -395.98292142851034
+    ]
+  },
+  "source": {
+    "heritageRegister": "https://fgj.sh.gov.cn/yxlsjz/20210922/8f72fa07617c4828a25ef948cd1c5da7.html",
+    "governmentHistory": "https://service.shanghai.gov.cn/sheninfo/specialdetail.aspx?Id=9085e4cc-fc63-43f6-b138-f08fe4787179",
+    "localHousingAuthority2020": "https://www.thepaper.cn/newsDetail_forward_9239369",
+    "localRestoration2024": "https://sghexport.shobserver.com/html/baijiahao/2024/06/06/1344014.html",
+    "localHistory2023": "https://www.sohu.com/a/719877718_121124759",
+    "localRestoration2024Mirror": "https://finance.sina.com.cn/jjxw/2024-06-06/doc-inaxuyst4261736.shtml"
+  },
+  "photos": {
+    "north2017": {
+      "referenceUrl": "https://service.shanghai.gov.cn/static/obj-shine-cn/files/2019/01/23/a186181c-2c8a-4108-a72d-d6b72aefe2ee_0.jpg",
+      "sha256": "a8b75136963941d5f692f2ffa036168bc7da1353bb1e9507288ad762e73905c7",
+      "bytes": 226025,
+      "observation": "Government-hosted photograph by Zhang Xuefei; near-frontal north elevation before later restoration. Six rows / double-height podium, three central fins, top geometric frieze."
+    },
+    "west2020": {
+      "referenceUrl": "https://imagepphcloud.thepaper.cn/pph/image/89/394/521.jpg",
+      "sha256": "f6d7c3e8b29e2830ab42c3bc3a7016ec106ae3732e8e89b4cd1adcb8be47026c",
+      "bytes": 70049,
+      "observation": "Shanghai housing authority article; corner night view with warm pier wash, gold cornice, northern low façade, taller stepped volumes."
+    },
+    "side2020": {
+      "referenceUrl": "https://imagepphcloud.thepaper.cn/pph/image/89/394/565.jpg",
+      "sha256": "7fb21e52739e60954febc6da39d6b0bd247e219ddf8f689b8f10b8dd567cec07",
+      "bytes": 355866,
+      "observation": "Actual repair scaffold and neutral side elevation geometry; simple steel casements."
+    },
+    "illustration2017": {
+      "referenceUrl": "https://service.shanghai.gov.cn/static/obj-shine-cn/files/2019/01/23/0d0e0d89-853c-4e17-bd35-f50145a575bc_0.jpg",
+      "sha256": "d3923a7f8b3f91b9f84d9456de3d977f3388b361ef3ee5cd403d6d49eaacf3a1",
+      "bytes": 167481,
+      "observation": "Illustration by Liao Fang; confirms stepped massing on Sichuan Road; not measured."
+    },
+    "west2023": {
+      "referenceUrl": "https://p0.itc.cn/q_70/images03/20230912/3db5601baa4f4578b7da18daa6edc041.jpeg",
+      "sha256": "51c40acf4df48195971dd0a7eba145c09f0d5bba4022a08f9bce0ce03249eb53",
+      "bytes": 173798,
+      "observation": "2023 local-history article actual street image from southern tower, showing stepped volumes and tall recessed vertical slots."
+    },
+    "north2024": {
+      "referenceUrl": "https://sghimages.shobserver.com/img/catch/2024/06/06/6c210fea-9455-4659-9254-e122f1bf8fcc.jpg",
+      "observation": "Actual restored north face viewed through web search. Original host fetch timed out; same image successfully archived from Sina reprint as restored2024-0."
+    },
+    "restored2024-0": {
+      "referenceUrl": "https://n.sinaimg.cn/spider20240606/694/w640h854/20240606/e97a-02faaa76a14a3f8c9a820a22f0fc9ef5.jpg",
+      "sha256": "540a71d24633e461fa7f2ea71343966d1696fd7c05fe5344e69b43d03678ac66",
+      "bytes": 89176,
+      "observation": "Restored northern façade, yellow-sand scored cast cement, central stepped gray granite portal, actual narrow windows and fluted fins."
+    },
+    "restored2024-6": {
+      "referenceUrl": "https://n.sinaimg.cn/spider20240606/178/w640h1138/20240606/d947-e7d9d91b732f8a8fd42d4f6cbaf28964.jpg",
+      "sha256": "e8b4358ef750eb8ed24bcf54b241d8a4df5df20d176a9307ace0cd991381ca1d",
+      "bytes": 109449,
+      "observation": "Restoration close-up: scored warm stone render around recessed dark steel window."
+    },
+    "restored2024-7": {
+      "referenceUrl": "https://n.sinaimg.cn/spider20240606/178/w640h1138/20240606/ba22-ad530e12d0b454ca23fb9e83500094a6.jpg",
+      "sha256": "3cbd82df35310d58c1bf6d6c0032821a9ec7a28cf9c47be47eb4b48f9c78c5e1",
+      "bytes": 122932,
+      "observation": "Original-pattern dark steel casement installation."
+    },
+    "restored2024-8": {
+      "referenceUrl": "https://n.sinaimg.cn/spider20240606/24/w640h984/20240606/396a-66ef00c69221cdd383f3f8ae80faf981.jpg",
+      "sha256": "18a302baafcb378fe7cda0275aa12c9ceeb3f719c6d80ae0f90a8ac5b6083c9f",
+      "bytes": 133795,
+      "observation": "Restored authentic window: thin dark steel, upper transom/horizontal cross rails and deep raised reveal."
+    },
+    "restored2024-9": {
+      "referenceUrl": "https://n.sinaimg.cn/spider20240606/659/w640h819/20240606/aead-caf1f7953c7e778d6609bd885cfe6c3c.jpg",
+      "sha256": "2dd595cbbb93c81d0604374bdfc0aae6e12b057e909431ebee5c3a2e1c13da7d",
+      "bytes": 107579,
+      "observation": "Actual completed north-west corner, tall vertical ground windows and scored stone podium, narrow steel casements and visible discrete AC housings on upper western facade, stepped north/mid/south mass. Current restoration corroborates old photo layout."
+    }
+  },
+  "normalizedFrontInterpretation": {
+    "framePixelSize": [
+      625,
+      1000
+    ],
+    "outerNorthLeftX": 61,
+    "outerNorthRightX": 539,
+    "outerRoofY": 94,
+    "outerGroundY": 894,
+    "centralRoofY": 40,
+    "centralFinsTopY": 19,
+    "podiumTopY": 627,
+    "outerCasementCentersX": [
+      141,
+      460
+    ],
+    "centralCasementCentersX": [
+      236,
+      279,
+      320,
+      362
+    ],
+    "casementRowsCenterYBottomToTop": [
+      602,
+      518,
+      434,
+      351,
+      267,
+      182
+    ],
+    "notes": "Approximate manual landmarks on near-frontal 2017 government photograph, normalized to 625x1000. No photogrammetric calibration. Relative geometry supported better than surveyed dimensions. Near-parallel front boundaries give approximate height-to-width ratio 1.67. 2024 restored base differs from older base and is represented from the restoration image, not older cladding."
+  },
+  "interpretation": {
+    "northExternalEdge": 4,
+    "westExternalEdge": 3,
+    "levelCounts": [
+      8,
+      10,
+      13
+    ],
+    "northHeightM": 29.5,
+    "additionalFloorPitchM": 3.1,
+    "northCenterParapetExtraM": 2,
+    "northFinsExtraM": 2.65,
+    "tierCutFractions": [
+      0.44,
+      0.7
+    ],
+    "footprintAreaM2": 805.86725,
+    "historicPlotAreaM2": 1084,
+    "nativeHeightM": 59.2
+  },
+  "uncertainty": [
+    "Native mapped 59.2m is inferred from level count (uniform 16 levels); published 8/10/13 floor stepped building contradicts that. No surveyed elevation data.",
+    "Original historic plot 1084m² is not the same as OSM area ~806m²; preserve exact mapped footprint, not an inferred larger footprint.",
+    "Tier cut locations, height pitches, window cross-sections, stone seams and rear details are interpretations. North frontal photo yields approximate ratio, not a calibrated elevation.",
+    "Source 2017 photo before restoration: use architecture layout only; restored yellow-sand material and gray stone stepped portal from 2020/2024 restoration evidence.",
+    "East and south elevations less documented than north/west; limited interpretation from actual side and tower images. No tenant signage or unlicensed photo pixels in runtime.",
+    "West/south only: visible discrete AC units in 2024/2023 photos; modeled distribution and typical dimensions are approximate and not spatially surveyed. North preserved without AC units."
+  ]
+}
