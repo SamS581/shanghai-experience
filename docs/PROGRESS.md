@@ -1188,3 +1188,10 @@ V84 actual local lower deck museum OFF/ON/exact restore passed;
 real source-supported central museum changes visible, native
 floor/eye preserved. Still synthetic material/lighting and stair
 topology; no production promotion. Ring actual next.
+
+V86 source-conditioned street-canyon diffuse candidate integrated
+as optional after selected native geometry/material controls.
+77 mapped envelopes, 1404 probes; native 2 tests passed;
+actual matched visual comparison pending. Cloud reset recovered
+all exact V57–V85 runtime and actor assets; new partitioned backup
+avoids repeated incremental downloads.

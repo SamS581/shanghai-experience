@@ -1,0 +1,291 @@
+{
+  "version": "UCF1-relative-sky-bounce",
+  "source": "https://www.snohetta.com/projects/shanghai-nanjing-road-east-extension",
+  "photos": {
+    "N13": {
+      "url": "https://snohetta.b-cdn.net/uploads/oa/shanghai-nanjing-road-east-extension/2019236_HK_N13_webimageport.jpg",
+      "sha256": "501bfd9f942c122a6f08fadb9b3200932536cb6c23e1e0c9f10aab490aa5d55c",
+      "bytes": 719394
+    },
+    "N14": {
+      "url": "https://snohetta.b-cdn.net/uploads/oa/shanghai-nanjing-road-east-extension/2019236_HK_N14_webimageland.jpg",
+      "sha256": "5d08988bf74759bf6ba4049f18b77bbee3bb7413f2593cce14f614e82c59f8d6",
+      "bytes": 713107
+    }
+  },
+  "sourceClassReadouts": {
+    "sky": {
+      "samples": [
+        {
+          "boxXYXY": [
+            450,
+            730,
+            530,
+            840
+          ],
+          "medianDisplayRGB": [
+            98.0,
+            164.0,
+            199.0
+          ],
+          "medianLinearY": 0.33271110473848864
+        },
+        {
+          "boxXYXY": [
+            550,
+            760,
+            630,
+            870
+          ],
+          "medianDisplayRGB": [
+            103.0,
+            169.0,
+            201.0
+          ],
+          "medianLinearY": 0.35536036414260963
+        },
+        {
+          "boxXYXY": [
+            630,
+            690,
+            710,
+            800
+          ],
+          "medianDisplayRGB": [
+            108.0,
+            173.0,
+            205.0
+          ],
+          "medianLinearY": 0.37483063419665114
+        }
+      ],
+      "medianDisplayRGB": [
+        103.0,
+        169.0,
+        201.0
+      ],
+      "medianLinearY": 0.35536036414260963
+    },
+    "warm wall": {
+      "samples": [
+        {
+          "boxXYXY": [
+            1242,
+            525,
+            1276,
+            565
+          ],
+          "medianDisplayRGB": [
+            243.0,
+            166.0,
+            62.0
+          ],
+          "medianLinearY": 0.4654581525122878
+        },
+        {
+          "boxXYXY": [
+            1250,
+            720,
+            1288,
+            755
+          ],
+          "medianDisplayRGB": [
+            218.0,
+            136.0,
+            52.0
+          ],
+          "medianLinearY": 0.3264069331365633
+        },
+        {
+          "boxXYXY": [
+            1260,
+            920,
+            1300,
+            960
+          ],
+          "medianDisplayRGB": [
+            239.0,
+            160.0,
+            63.0
+          ],
+          "medianLinearY": 0.4402907943996548
+        },
+        {
+          "boxXYXY": [
+            1340,
+            1030,
+            1380,
+            1080
+          ],
+          "medianDisplayRGB": [
+            192.5,
+            115.0,
+            53.0
+          ],
+          "medianLinearY": 0.23857163303760395
+        }
+      ],
+      "medianDisplayRGB": [
+        228.5,
+        148.0,
+        57.5
+      ],
+      "medianLinearY": 0.38334886376810906
+    },
+    "neutral wall": {
+      "samples": [
+        {
+          "boxXYXY": [
+            1310,
+            1290,
+            1344,
+            1330
+          ],
+          "medianDisplayRGB": [
+            102.0,
+            70.0,
+            50.0
+          ],
+          "medianLinearY": 0.07389414662687503
+        },
+        {
+          "boxXYXY": [
+            1320,
+            1360,
+            1350,
+            1400
+          ],
+          "medianDisplayRGB": [
+            78.0,
+            56.0,
+            44.0
+          ],
+          "medianLinearY": 0.046224660635627406
+        },
+        {
+          "boxXYXY": [
+            1350,
+            1390,
+            1385,
+            1420
+          ],
+          "medianDisplayRGB": [
+            87.0,
+            65.0,
+            47.0
+          ],
+          "medianLinearY": 0.06064471268840667
+        },
+        {
+          "boxXYXY": [
+            109,
+            1360,
+            170,
+            1403
+          ],
+          "medianDisplayRGB": [
+            73.0,
+            61.0,
+            47.0
+          ],
+          "medianLinearY": 0.04895113402860655
+        }
+      ],
+      "medianDisplayRGB": [
+        82.5,
+        63.0,
+        47.0
+      ],
+      "medianLinearY": 0.05479792335850661
+    },
+    "ground": {
+      "samples": [
+        {
+          "boxXYXY": [
+            307,
+            1750,
+            410,
+            1780
+          ],
+          "medianDisplayRGB": [
+            72.0,
+            84.0,
+            103.0
+          ],
+          "medianLinearY": 0.08638465033795031
+        },
+        {
+          "boxXYXY": [
+            304,
+            1820,
+            407,
+            1855
+          ],
+          "medianDisplayRGB": [
+            65.0,
+            81.0,
+            101.0
+          ],
+          "medianLinearY": 0.07867983415102785
+        },
+        {
+          "boxXYXY": [
+            524,
+            1845,
+            574,
+            1872
+          ],
+          "medianDisplayRGB": [
+            56.0,
+            83.0,
+            107.0
+          ],
+          "medianLinearY": 0.08096977690688914
+        },
+        {
+          "boxXYXY": [
+            1030,
+            1730,
+            1095,
+            1768
+          ],
+          "medianDisplayRGB": [
+            73.0,
+            77.0,
+            90.0
+          ],
+          "medianLinearY": 0.07524878863002092
+        }
+      ],
+      "medianDisplayRGB": [
+        68.5,
+        82.0,
+        102.0
+      ],
+      "medianLinearY": 0.07982480552895849
+    }
+  },
+  "sourceClassRGB": {
+    "sky": [
+      103,
+      169,
+      201
+    ],
+    "warm wall": [
+      228,
+      148,
+      58
+    ],
+    "neutral wall": [
+      82,
+      63,
+      47
+    ],
+    "ground": [
+      68,
+      82,
+      102
+    ]
+  },
+  "limits": "N13 same-photo encoded view-dependent radiance class samples, no calibrated HDR, no pose or photo pixels copied. Approximate low-frequency class radiance using inverse existing ACES and authored scene-unit gain; visible direct sky unchanged. Mapped geometry nominal envelope, not precise street visibility/survey."
+}
