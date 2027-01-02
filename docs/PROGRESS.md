@@ -1440,3 +1440,12 @@ restores and zero browser/failed/external requests. Palace:
 Peace: 1,748,723/468→1,788,297/470; 1,713px >8, MAE .341.
 Visible source relief/geometry but one-bay discontinuity and flat
 lighting remain. No selection. See ACT34-V96-ARCHITECTURE-ACTUAL.md.
+
+PHB2 replaces the isolated PHB1 sample with ten source-supported regular
+Palace bays (30 apertures, 360 rusticated courses, continuous profiles).
+Native geometry 4/4; source endpoint joins within0.117mm, ordinary joins
+within2.9e-9m. Actual two-view 640×410 day six-frame native heritage
+scope passed, each +23,844 triangles/+3 draws; exact restores and zero
+errors/failed/external requests. More coherent relief but new trim is too dark
+and unbaked; physical-lookdev/fresh diffuse bake needed. See
+ACT34-PHB2-ACTUAL-DAY.md. No production default.
