@@ -175,7 +175,7 @@ export function addNanjingWestFacades(scene,{terrainPlan=null,enabled=true,miner
    const rows=hotel?3:4,bodyLo=base+.25,bodyHi=top-.49,dy=(bodyHi-bodyLo)/rows;
    for(let i=0;i<n;i++){
     const a=i*pitch,b=(i+1)*pitch,x=(a+b)*.5;
-    let channel=hotel?pitch*.56:corner?pitch*.67:pitch*.61;
+    let channel=hotel?pitch*.56:corner?pitch*.65:pitch*.44;
     // Huiluo has paired casements only on chamfer or wide bay; observed
     // street piers read predominantly as single dark vertical windows.
     const count=corner?2:(hotel?2:(pitch>4.35?2:1));
@@ -226,7 +226,7 @@ export function addNanjingWestFacades(scene,{terrainPlan=null,enabled=true,miner
    } else {
     // Chamfer ornament is a carved Deco fan (not a photographic sticker).
     // For narrow corners, split into repeated small raised fan panels.
-    const fans=corner?[L*.5]:Array.from({length:n},(_,i)=>(i+.5)*pitch);
+    const fans=corner?[L*.5]:Array.from({length:n+1},(_,i)=>clamp(i*pitch,.40,L-.40));
     for(const x of fans){
      const y=height-.64,fanWidth=Math.min(pitch*.37,corner?1.50:.70);
      const z=.065;
@@ -282,7 +282,7 @@ export function addNanjingWestFacades(scene,{terrainPlan=null,enabled=true,miner
  function setMode(mode){
    const k=mode==='night'?1:mode==='dusk'?.55:0;
    mat.litWarm.emissiveIntensity=.33*k;mat.litCold.emissiveIntensity=.19*k;
-   mat.huPier.emissiveIntensity=.22*k;mat.htPier.emissiveIntensity=.18*k;mat.shopBlue.emissiveIntensity=.58*k;mat.shopWarm.emissiveIntensity=.42*k;mat.fan.emissiveIntensity=.32*k;
+   mat.huPier.emissiveIntensity=.22*k;mat.htPier.emissiveIntensity=.18*k;mat.shopBlue.emissiveIntensity=.37*k;mat.shopWarm.emissiveIntensity=.42*k;mat.fan.emissiveIntensity=.32*k;
  }
  return {group,stats,setMode,setEnabled(value){group.visible=!!value},dispose(){scene.remove(group);owned.forEach(g=>g.dispose());Object.values(mat).forEach(m=>m.dispose());if(ownsTextures)Object.values(textures).forEach(t=>t.dispose())}};
 }

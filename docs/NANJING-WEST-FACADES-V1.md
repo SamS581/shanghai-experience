@@ -56,7 +56,7 @@ ground grade propagation, coincident party wall, distinct elevation row
 counts, 192 actual Three center rays hit recessed glazing within 3 cm
 of the intended depth (zero misses), additional solid masonry/mesh
 attribute checks, reversible visibility and bounded illumination modes.
-42,148 triangles and 33 material-grouped draws across both buildings,
+42,436 triangles and 33 material-grouped draws across both buildings,
 224 physical apertures including 32 upper setback apertures.
 Actual browser and full street scene visual selection remain outstanding.
 The separate optional Blender CPU isolated geometry proof is a material
@@ -74,3 +74,14 @@ the original synthetic mineral tile. Upper tier and roof UVs now use the same
 metric mapping as the main masonry. Fifth native test passes exact position
 and UV array equality between the two map sets, rejection of partial override
 before scene mutation, and no caller texture mutation/disposal.
+
+### Isolated geometry proof refinement
+The actual two Cycles CPU previews show much clearer coherent city mass and
+vertical recess geometry than the generic source form, but also exposed
+excessive ordinary Huiluo window width. The 2023 and 2026 source photos
+indicate the ordinary casement width is materially narrower than the paired
+chamfer opening; revised ordinary channel width is .44 of interpreted bay
+(.65 for chamfer pair). This is a relative source fit, not a rectified measured
+elevation. The side crown fan is aligned with the vertical pier rather than
+centered over ordinary glazing. Retail emissive intensity is reduced to
+avoid block-like luminous panes. The full actual web render is still needed.
