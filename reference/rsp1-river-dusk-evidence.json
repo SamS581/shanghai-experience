@@ -1,0 +1,192 @@
+{
+  "source": {
+    "title": "Pudong skyline at dusk",
+    "photographer": "Lloyd Tudor",
+    "date": "2024-02-10",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Pudong_skyline_at_dusk.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Pudong_skyline_at_dusk.jpg/1280px-Pudong_skyline_at_dusk.jpg",
+    "sha256": "7f344393044c2f919e156c408d9fa9e902bd658ef2b5aad3061939f8af0e4f82",
+    "analysisSize": [
+      640,
+      427
+    ]
+  },
+  "actualV97": {
+    "checkpoint": "a77c0c0afd018d976d4ded00a027d2039b955fda",
+    "sha256": "cfaa97357768123e4ea78c949e7fd4cb68d898f9d189d5bbec0748481a588684",
+    "analysisSize": [
+      640,
+      410
+    ]
+  },
+  "method": "Display-referred BT.709 RGB linear coefficient luma on 8-bit codes, 2px Gaussian highpass; mean absolute neighboring differences. Hand-selected unobstructed water boxes, equal rendered width, unknown pose/exposure/weather/river state. Photo not registered to renderer; no claimed photo error or wind inference. No photo pixels in runtime.",
+  "sourceDusk": [
+    {
+      "xyxy": [
+        56,
+        389,
+        210,
+        407
+      ],
+      "meanY": 50.12656038961038,
+      "q10_50_90": [
+        33.7232,
+        46.3662,
+        72.48924000000001
+      ],
+      "highpassGradX": 3.418705507754321,
+      "highpassGradY": 3.8182419353307577,
+      "ratioYoverX": 1.1168677520395385,
+      "highpassSDOverMean": 0.0888610999895205
+    },
+    {
+      "xyxy": [
+        65,
+        390,
+        207,
+        415
+      ],
+      "meanY": 49.417091774647886,
+      "q10_50_90": [
+        34.2258,
+        44.727199999999996,
+        71.1432
+      ],
+      "highpassGradX": 3.6115777324124925,
+      "highpassGradY": 4.08230399836705,
+      "ratioYoverX": 1.1303381238980332,
+      "highpassSDOverMean": 0.09344836909198179
+    },
+    {
+      "xyxy": [
+        420,
+        386,
+        481,
+        410
+      ],
+      "meanY": 44.45365150273224,
+      "q10_50_90": [
+        25.796599999999998,
+        45.132999999999996,
+        61.00444000000001
+      ],
+      "highpassGradX": 5.860092176651401,
+      "highpassGradY": 6.385875679476318,
+      "ratioYoverX": 1.0897227359186972,
+      "highpassSDOverMean": 0.17753595496412794
+    }
+  ],
+  "actualV97Far": [
+    {
+      "xyxy": [
+        0,
+        258,
+        70,
+        299
+      ],
+      "meanY": 102.79092139372824,
+      "q10_50_90": [
+        86.02633999999999,
+        105.7668,
+        112.5542
+      ],
+      "highpassGradX": 1.2578359394105927,
+      "highpassGradY": 11.033918646662547,
+      "ratioYoverX": 8.772144522943838,
+      "highpassSDOverMean": 0.09578795603794674
+    },
+    {
+      "xyxy": [
+        75,
+        259,
+        440,
+        299
+      ],
+      "meanY": 67.0929151369863,
+      "q10_50_90": [
+        30.0172,
+        68.9468,
+        101.3284
+      ],
+      "highpassGradX": 4.452365421954532,
+      "highpassGradY": 11.514494091973063,
+      "ratioYoverX": 2.5861520788916614,
+      "highpassSDOverMean": 0.1615319095707906
+    },
+    {
+      "xyxy": [
+        500,
+        257,
+        638,
+        297
+      ],
+      "meanY": 71.50747246376812,
+      "q10_50_90": [
+        38.48842,
+        59.2902,
+        115.6946
+      ],
+      "highpassGradX": 2.083140507028128,
+      "highpassGradY": 8.391811362996599,
+      "ratioYoverX": 4.028442313268927,
+      "highpassSDOverMean": 0.1085117423047905
+    }
+  ],
+  "actualV97Near": [
+    {
+      "xyxy": [
+        236,
+        344,
+        421,
+        355
+      ],
+      "meanY": 66.08133267813267,
+      "q10_50_90": [
+        31.61928,
+        59.3966,
+        117.62239999999998
+      ],
+      "highpassGradX": 4.781603426461192,
+      "highpassGradY": 24.981641715216796,
+      "ratioYoverX": 5.224532335109482,
+      "highpassSDOverMean": 0.32955871465612196
+    },
+    {
+      "xyxy": [
+        241,
+        370,
+        411,
+        380
+      ],
+      "meanY": 58.69152047058823,
+      "q10_50_90": [
+        47.03959999999999,
+        52.3244,
+        79.98262
+      ],
+      "highpassGradX": 2.960191835531103,
+      "highpassGradY": 12.70067566679587,
+      "ratioYoverX": 4.2904907426437715,
+      "highpassSDOverMean": 0.22239355552618326
+    },
+    {
+      "xyxy": [
+        234,
+        391,
+        409,
+        404
+      ],
+      "meanY": 76.40326865934065,
+      "q10_50_90": [
+        46.8992,
+        65.1158,
+        131.28544000000002
+      ],
+      "highpassGradX": 4.055607268281543,
+      "highpassGradY": 17.50091277592151,
+      "ratioYoverX": 4.315238537220854,
+      "highpassSDOverMean": 0.25511141498216733
+    }
+  ]
+}
